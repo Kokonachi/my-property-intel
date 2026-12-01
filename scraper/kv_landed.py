@@ -296,7 +296,7 @@ def cmd_mudah():
 def cmd_locs():
     locs = json.loads(LOCS_FP.read_text()) if LOCS_FP.exists() else {}
     store = json.loads(MUDAH_FP.read_text()) if MUDAH_FP.exists() else {}
-    names = sorted({c["loc"] for v in store.values() for c in v.get("cards", []) if c.get("loc")} - set(locs))
+    names = sorted({c["loc"] for v in store.values() for c in v.get("cards", []) if c.get("loc")} - {k for k, v in locs.items() if v})
     print("locs to geocode", len(names), flush=True)
     # Photon (komoot, OSM data) so this does not share Nominatim's 1 req/s budget with `geo`; places only, in Malaysia
     scrape.DELAY["photon.komoot.io"] = 1.5
@@ -307,7 +307,7 @@ def cmd_locs():
         except Exception as e:
             print("  photon error", n, type(e).__name__, flush=True); time.sleep(20); continue
         hits = [f for f in js.get("features", []) if f["properties"].get("countrycode") == "MY"
-                and f["properties"].get("state") in ("Selangor", "Kuala Lumpur", "Wilayah Persekutuan Kuala Lumpur", "Putrajaya", "Wilayah Persekutuan Putrajaya", "Negeri Sembilan", "Perak")]
+                and re.search(r"Selangor|Kuala Lumpur|Putrajaya|Negeri Sembilan|Perak", f["properties"].get("state") or f["properties"].get("city") or "")]
         locs[n] = [round(hits[0]["geometry"]["coordinates"][1], 4), round(hits[0]["geometry"]["coordinates"][0], 4)] if hits else None
         LOCS_FP.write_text(json.dumps(locs, ensure_ascii=False, indent=0))
     print("geocoded", sum(1 for v in locs.values() if v), "of", len(locs))
