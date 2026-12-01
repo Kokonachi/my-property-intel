@@ -524,12 +524,21 @@ def cmd_build():
     geo = json.loads(GEO_FP.read_text()) if GEO_FP.exists() else {}
     mudah = json.loads(MUDAH_FP.read_text()) if MUDAH_FP.exists() else {}
     out, keep = [], []
-    for p in batch2_projects():
+    ps = batch2_projects()
+    # An ad matched by several projects ("Harmoni Apartment @ Eco Majestic" matches both HARMONI @ ECO MAJESTIC and the
+    # township-wide ECO MAJESTIC) counts only for the most specific name(s): most distinctive words, ties keep all.
+    spec = {p["id"]: len([t for t in K.toks(re.sub(r"\([^)]*\)", "", p["name"])) if t not in GENERIC_OSM and t not in K.GENERIC]) for p in ps}
+    ad_key = lambda a: ((a[3] or "") + "|" + a[4], a[0], a[1])
+    best_spec = {}
+    for p in ps:
+        for a in (mudah.get(p["id"]) or {}).get("ads", []):
+            best_spec[ad_key(a)] = max(best_spec.get(ad_key(a), 0), spec[p["id"]])
+    for p in ps:
         aid, en, zh = TOWNS[(p["state"], p["town_slug"])]
         m = mudah.get(p["id"])
         typ = K.type_of(p["brickz_type"])
         raw = [dict(price=a[0], size=a[1], rooms=a[2], url=a[3], title=a[4], src="Mudah") for a in (m or {}).get("ads", [])
-               if digits_ok(p["name"], a[4])]
+               if digits_ok(p["name"], a[4]) and spec[p["id"]] >= best_spec[ad_key(a)]]
         if too_generic(p["name"]) or name_is_town(p["name"]):
             raw = []   # e.g. "SERI KEMBANGAN": the search returns every condo in the town
         rents, _ = clean_whole_unit_rents(raw, typ=typ, brickz_type=p["brickz_type"])
