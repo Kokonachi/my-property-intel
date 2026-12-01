@@ -172,7 +172,12 @@ def batch2_projects():
 # ---------------- town centres ----------------
 def nominatim(q, **extra):
     params = {"q": q, "format": "jsonv2", "limit": 5, "countrycodes": "my", "namedetails": 1, **extra}
-    return scrape.fetch("https://nominatim.openstreetmap.org/search", kind="json", params=params) or []
+    try:
+        return scrape.fetch("https://nominatim.openstreetmap.org/search", kind="json", params=params) or []
+    except Exception as e:   # timeout / dropped connection: treat as no hit for this query (not cached, retried next run)
+        print(f"  nominatim error for {q!r}: {type(e).__name__}", flush=True)
+        time.sleep(30)
+        return []
 
 
 def cmd_towns():
