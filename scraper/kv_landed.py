@@ -441,8 +441,12 @@ def match_ads(p, cards, ref, locs):
     for it in cards:
         if not any(scrape.title_matches(v, it["title"]) for v in vs):
             why["title"] += 1; continue
-        if not (it["price"] and it["size"] and 400 <= it["size"] <= 10000):
+        # 700 sqft floor: a 450–650 sqft "1/2-bed" is a condo or a room, not a house.
+        # Ads with 0–1 rooms are the same (studio / 1-bed apartment).
+        if not (it["price"] and it["size"] and 700 <= it["size"] <= 10000):
             why["size"] += 1; continue
+        if it.get("rooms") is not None and it["rooms"] < 2:
+            why["not a house"] += 1; continue
         lc = locs.get(it.get("loc") or "")
         if not lc or km(lc, ref) > LOC_KM:
             why["location"] += 1; continue

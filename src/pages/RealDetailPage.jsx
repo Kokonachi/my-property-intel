@@ -252,7 +252,11 @@ export default function RealDetailPage({ p }) {
   const isDesktop = useDesktop()
   const { t, L } = useLang()
   const est = p.rent_estimate
-  const samples = (p.ask_rent.samples || []).filter(s => s.size > 0 && s.rent > 0).map(s => ({ ...s, size: +s.size, rent: +s.rent, psf: +(s.rent / s.size).toFixed(2) }))
+  const rawSamples = (p.ask_rent.samples || []).filter(s => s.size > 0 && s.rent > 0).map(s => ({ ...s, size: +s.size, rent: +s.rent, psf: +(s.rent / s.size).toFixed(2) }))
+  // Landed cash-flow / unit buckets must not include condo-sized or 1-bed ads (they skew the default to "1房 · 450 sqft").
+  const samples = p.type === 'Landed'
+    ? rawSamples.filter(s => s.size >= 700 && (s.rooms == null || s.rooms >= 2))
+    : rawSamples
   const [showAll, setShowAll] = useState(false)
   // Rank only projects with enough rent ads; thin-sample and no-yield projects follow, unranked.
   const byGross = (x, y) => (y.gross ?? -1) - (x.gross ?? -1)
@@ -291,20 +295,24 @@ export default function RealDetailPage({ p }) {
 
   const quote = useQuoteOverrides(p.id)
   const fallbackKey = defaultTypKey(buckets, p)
-  const selectedKey = (quote.selected && (buckets.some(b => typKey(b) === quote.selected) || quote.selected === 'default'))
-    ? quote.selected
-    : fallbackKey
+  const userPicked = !!(quote.selected && (buckets.some(b => typKey(b) === quote.selected) || quote.selected === 'default'))
+  const selectedKey = userPicked ? quote.selected : fallbackKey
   const selectedRow = buckets.find(b => typKey(b) === selectedKey) || null
-  const quoteKey = selectedRow ? typKey(selectedRow) : 'default'
-  const marketPrice = selectedRow?.value ?? mortPrice
+  // Until the user picks a unit type, cash-flow uses the same size/rent/value as the yield (net_costs.ref_*).
+  const useYieldBasis = !userPicked
+  const quoteKey = useYieldBasis ? 'default' : typKey(selectedRow)
+  const marketPrice = useYieldBasis ? mortPrice : (selectedRow?.value ?? mortPrice)
   const calcPrice = quote.prices[quoteKey] ?? marketPrice
-  const calcRent = selectedRow?.rent ?? mortRent
-  const calcMaint = selectedRow?.size && p.net_costs
-    ? (p.net_costs.maint_psf || 0) * selectedRow.size
+  const calcRent = useYieldBasis ? mortRent : (selectedRow?.rent ?? mortRent)
+  const calcSize = useYieldBasis ? (p.net_costs?.ref_size || p.size) : (selectedRow?.size || p.net_costs?.ref_size)
+  const calcMaint = calcSize && p.net_costs
+    ? (p.net_costs.maint_psf || 0) * calcSize
     : mortMaint
-  const typLabel = selectedRow
-    ? [roomsLabel(selectedRow.rooms, t), selectedRow.size ? `${Math.round(selectedRow.size).toLocaleString('en-MY')} sqft` : null].filter(Boolean).join(' · ')
-    : null
+  const typLabel = useYieldBasis
+    ? [roomsLabel(roomsNear(samples, p.net_costs?.ref_size) ?? rentRooms, t), calcSize ? `${Math.round(calcSize).toLocaleString('en-MY')} sqft` : null].filter(Boolean).join(' · ') || null
+    : selectedRow
+      ? [roomsLabel(selectedRow.rooms, t), selectedRow.size ? `${Math.round(selectedRow.size).toLocaleString('en-MY')} sqft` : null].filter(Boolean).join(' · ')
+      : null
   const setQuotePrice = n => quote.setPrice(quoteKey, n)
 
   const txCount = p.tx?.count || 0

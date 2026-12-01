@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-02T03:15+08:00",
+ "generated_at": "2026-12-02T03:21+08:00",
  "batch": "kv-landed",
  "summary": {
-  "projects": 586,
-  "searched": 586,
-  "with_ads": 259,
-  "on_map": 212,
-  "yield_display": 123,
-  "shown": 281,
+  "projects": 611,
+  "searched": 611,
+  "with_ads": 264,
+  "on_map": 223,
+  "yield_display": 124,
+  "shown": 292,
   "by_district": {
    "Kuala Langat": {
     "projects": 4,
@@ -1078,7 +1078,8 @@
    "mudah_searched": true,
    "batch": "kv-landed",
    "drop_reasons": {
-    "location": 6
+    "location": 4,
+    "size": 2
    }
   },
   {
@@ -9240,21 +9241,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 7,
+    "count": 6,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 7
+     "Mudah": 6
     },
     "rent_median": 1300.0,
-    "size_median": 1200.0,
+    "size_median": 1299.5,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 1200.0,
-      "size": 600.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
      {
       "rent": 1600.0,
       "size": 1600.0,
@@ -9293,21 +9288,21 @@
      }
     ]
    },
-   "gross_yield": 5.15,
-   "net_yield": 4.32,
+   "gross_yield": 4.97,
+   "net_yield": 4.18,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0,
     "fixed_rm_yr": 550,
-    "ref_size": 1200.0,
-    "ref_value": 279600,
+    "ref_size": 1299.5,
+    "ref_value": 302784,
     "ref_rent": 1300.0,
     "pts": {
-     "vacancy": 0.429,
-     "assessment": 0.206,
+     "vacancy": 0.414,
+     "assessment": 0.199,
      "maintenance": 0.0,
-     "quit_rent_insurance": 0.197
+     "quit_rent_insurance": 0.182
     }
    },
    "gross_yield_vs_asking": null,
@@ -9328,7 +9323,7 @@
    "batch": "kv-landed",
    "drop_reasons": {
     "location": 5,
-    "size": 2,
+    "size": 3,
     "title": 3
    }
   },
@@ -9377,13 +9372,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 27,
+    "count": 26,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 27
+     "Mudah": 26
     },
     "rent_median": 1500.0,
-    "size_median": 1700.0,
+    "size_median": 1808.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -9489,12 +9484,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 600.0,
-      "size": 650.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1500.0,
       "size": 1200.0,
       "rooms": 4.0,
@@ -9551,20 +9540,20 @@
     ]
    },
    "gross_yield": 3.75,
-   "net_yield": 3.16,
+   "net_yield": 3.17,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0,
     "fixed_rm_yr": 550,
-    "ref_size": 1700.0,
-    "ref_value": 428400,
+    "ref_size": 1808.0,
+    "ref_value": 455616,
     "ref_rent": 1500.0,
     "pts": {
      "vacancy": 0.312,
      "assessment": 0.15,
      "maintenance": 0.0,
-     "quit_rent_insurance": 0.128
+     "quit_rent_insurance": 0.121
     }
    },
    "gross_yield_vs_asking": null,
@@ -9584,7 +9573,8 @@
    "mudah_searched": true,
    "batch": "kv-landed",
    "drop_reasons": {
-    "title": 13
+    "title": 13,
+    "size": 1
    }
   },
   {
@@ -9980,10 +9970,10 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 37,
+    "count": 36,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 37
+     "Mudah": 36
     },
     "rent_median": 1500.0,
     "size_median": 1400.0,
@@ -10065,12 +10055,6 @@
       "rent": 1500.0,
       "size": 1300.0,
       "rooms": 4.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 850.0,
-      "size": 500.0,
-      "rooms": 3.0,
       "src": "Mudah"
      },
      {
@@ -10247,6 +10231,7 @@
    "mudah_searched": true,
    "batch": "kv-landed",
    "drop_reasons": {
+    "size": 1,
     "location": 2
    }
   },
@@ -11676,25 +11661,19 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 11,
+    "count": 9,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 11
+     "Mudah": 9
     },
-    "rent_median": 3000.0,
-    "size_median": 1400.0,
+    "rent_median": 4000.0,
+    "size_median": 2000.0,
     "rent_psf_median": null,
     "samples": [
      {
       "rent": 2200.0,
       "size": 900.0,
       "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1200.0,
-      "size": 450.0,
-      "rooms": 1.0,
       "src": "Mudah"
      },
      {
@@ -11719,12 +11698,6 @@
       "rent": 5500.0,
       "size": 4240.0,
       "rooms": 6.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1100.0,
-      "size": 450.0,
-      "rooms": 1.0,
       "src": "Mudah"
      },
      {
@@ -11753,21 +11726,21 @@
      }
     ]
    },
-   "gross_yield": 6.79,
-   "net_yield": 5.86,
+   "gross_yield": 5.46,
+   "net_yield": 4.72,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0,
     "fixed_rm_yr": 550,
-    "ref_size": 1400.0,
-    "ref_value": 604800,
-    "ref_rent": 3000.0,
+    "ref_size": 2000.0,
+    "ref_value": 864000,
+    "ref_rent": 4000.0,
     "pts": {
-     "vacancy": 0.566,
-     "assessment": 0.272,
+     "vacancy": 0.455,
+     "assessment": 0.218,
      "maintenance": 0.0,
-     "quit_rent_insurance": 0.091
+     "quit_rent_insurance": 0.064
     }
    },
    "gross_yield_vs_asking": null,
@@ -11787,6 +11760,7 @@
    "mudah_searched": true,
    "batch": "kv-landed",
    "drop_reasons": {
+    "size": 2,
     "location": 1
    }
   },
@@ -13313,13 +13287,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 26,
+    "count": 25,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 26
+     "Mudah": 25
     },
     "rent_median": 2000.0,
-    "size_median": 1780.0,
+    "size_median": 1800.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -13425,12 +13399,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1600.0,
-      "size": 637.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 2300.0,
       "size": 1920.0,
       "rooms": 4.0,
@@ -13480,19 +13448,19 @@
      }
     ]
    },
-   "gross_yield": 2.65,
-   "net_yield": 2.26,
+   "gross_yield": 2.51,
+   "net_yield": 2.14,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0,
     "fixed_rm_yr": 550,
-    "ref_size": 1780.0,
-    "ref_value": 913140,
+    "ref_size": 1800.0,
+    "ref_value": 923400,
     "ref_rent": 2000.0,
     "pts": {
-     "vacancy": 0.221,
-     "assessment": 0.106,
+     "vacancy": 0.209,
+     "assessment": 0.1,
      "maintenance": 0.0,
      "quit_rent_insurance": 0.06
     }
@@ -13514,7 +13482,8 @@
    "mudah_searched": true,
    "batch": "kv-landed",
    "drop_reasons": {
-    "title": 1
+    "title": 1,
+    "size": 1
    }
   },
   {
@@ -16840,13 +16809,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 24,
+    "count": 23,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 24
+     "Mudah": 23
     },
     "rent_median": 2700.0,
-    "size_median": 2402.0,
+    "size_median": 2404.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -16913,12 +16882,6 @@
       "rent": 2800.0,
       "size": 1709.0,
       "rooms": 4.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1250.0,
-      "size": 451.0,
-      "rooms": 1.0,
       "src": "Mudah"
      },
      {
@@ -16995,19 +16958,19 @@
      }
     ]
    },
-   "gross_yield": 3.24,
-   "net_yield": 2.79,
+   "gross_yield": 3.19,
+   "net_yield": 2.74,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0,
     "fixed_rm_yr": 550,
-    "ref_size": 2402.0,
-    "ref_value": 1004036,
+    "ref_size": 2404.0,
+    "ref_value": 1004872,
     "ref_rent": 2700.0,
     "pts": {
-     "vacancy": 0.27,
-     "assessment": 0.13,
+     "vacancy": 0.266,
+     "assessment": 0.128,
      "maintenance": 0.0,
      "quit_rent_insurance": 0.055
     }
@@ -17030,6 +16993,7 @@
    "batch": "kv-landed",
    "drop_reasons": {
     "title": 14,
+    "size": 1,
     "location": 1
    }
   },
@@ -17287,7 +17251,7 @@
    "mudah_searched": true,
    "batch": "kv-landed",
    "drop_reasons": {
-    "location": 1
+    "not a house": 1
    }
   },
   {
@@ -21112,21 +21076,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 5,
+    "count": 4,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 5
+     "Mudah": 4
     },
-    "rent_median": 2500.0,
-    "size_median": 1300.0,
+    "rent_median": 2650.0,
+    "size_median": 1400.0,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 2000.0,
-      "size": 645.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
      {
       "rent": 3700.0,
       "size": 2353.0,
@@ -21153,21 +21111,21 @@
      }
     ]
    },
-   "gross_yield": 3.36,
-   "net_yield": 2.88,
+   "gross_yield": 3.09,
+   "net_yield": 2.65,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0,
     "fixed_rm_yr": 550,
-    "ref_size": 1300.0,
-    "ref_value": 867100,
-    "ref_rent": 2500.0,
+    "ref_size": 1400.0,
+    "ref_value": 933800,
+    "ref_rent": 2650.0,
     "pts": {
-     "vacancy": 0.28,
-     "assessment": 0.134,
+     "vacancy": 0.258,
+     "assessment": 0.124,
      "maintenance": 0.0,
-     "quit_rent_insurance": 0.063
+     "quit_rent_insurance": 0.059
     }
    },
    "gross_yield_vs_asking": null,
@@ -21188,6 +21146,7 @@
    "batch": "kv-landed",
    "drop_reasons": {
     "title": 2,
+    "size": 1,
     "location": 1
    }
   },
@@ -23148,7 +23107,8 @@
    "mudah_searched": true,
    "batch": "kv-landed",
    "drop_reasons": {
-    "location": 20
+    "location": 19,
+    "not a house": 1
    }
   },
   {
@@ -23690,24 +23650,18 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 20,
+    "count": 14,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 20
+     "Mudah": 14
     },
     "rent_median": 1675.0,
-    "size_median": 996.5,
+    "size_median": 1200.0,
     "rent_psf_median": null,
     "samples": [
      {
       "rent": 1600.0,
       "size": 1776.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1600.0,
-      "size": 600.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -23760,12 +23714,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1700.0,
-      "size": 602.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1300.0,
       "size": 860.0,
       "rooms": 2.0,
@@ -23775,18 +23723,6 @@
       "rent": 1700.0,
       "size": 1700.0,
       "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1300.0,
-      "size": 602.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1600.0,
-      "size": 550.0,
-      "rooms": 3.0,
       "src": "Mudah"
      },
      {
@@ -23802,40 +23738,28 @@
       "src": "Mudah"
      },
      {
-      "rent": 1700.0,
-      "size": 550.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 2200.0,
       "size": 1763.0,
       "rooms": 3.0,
       "src": "Mudah"
-     },
-     {
-      "rent": 1800.0,
-      "size": 602.0,
-      "rooms": 2.0,
-      "src": "Mudah"
      }
     ]
    },
-   "gross_yield": 2.98,
-   "net_yield": 2.52,
+   "gross_yield": 2.77,
+   "net_yield": 2.36,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0,
     "fixed_rm_yr": 550,
-    "ref_size": 996.5,
-    "ref_value": 623809,
+    "ref_size": 1200.0,
+    "ref_value": 751200,
     "ref_rent": 1675.0,
     "pts": {
-     "vacancy": 0.248,
-     "assessment": 0.119,
+     "vacancy": 0.231,
+     "assessment": 0.111,
      "maintenance": 0.0,
-     "quit_rent_insurance": 0.088
+     "quit_rent_insurance": 0.073
     }
    },
    "gross_yield_vs_asking": null,
@@ -23855,7 +23779,7 @@
    "mudah_searched": true,
    "batch": "kv-landed",
    "drop_reasons": {
-    "location": 1
+    "size": 7
    }
   },
   {
@@ -32691,22 +32615,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 1,
+    "count": 0,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 1
+     "Mudah": 0
     },
-    "rent_median": 650.0,
-    "size_median": 650.0,
+    "rent_median": null,
+    "size_median": null,
     "rent_psf_median": null,
-    "samples": [
-     {
-      "rent": 650.0,
-      "size": 650.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     }
-    ]
+    "samples": []
    },
    "gross_yield": null,
    "net_yield": null,
@@ -32718,16 +32635,14 @@
     {
      "name": "Brickz.my (transacted)",
      "url": "https://www.brickz.my/transactions/residential/selangor/semenyih/bandar-sunway-semenyih/landed/"
-    },
-    {
-     "name": "Mudah.my (rent listings)",
-     "url": "https://www.mudah.my/selangor/houses-for-rent?q=bandar+sunway+semenyih"
     }
    ],
-   "scraped_at": "2026-12-02T00:33+08:00",
+   "scraped_at": null,
    "mudah_searched": true,
    "batch": "kv-landed",
-   "drop_reasons": {}
+   "drop_reasons": {
+    "size": 1
+   }
   },
   {
    "id": "real-taman-sejati-kehijauan-landed",
@@ -39958,21 +39873,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 21,
+    "count": 19,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 21
+     "Mudah": 19
     },
     "rent_median": 1700.0,
     "size_median": 1765.0,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 650.0,
-      "size": 650.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
      {
       "rent": 1400.0,
       "size": 1400.0,
@@ -39983,12 +39892,6 @@
       "rent": 1700.0,
       "size": 3500.0,
       "rooms": 4.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 15000.0,
-      "size": 4000.0,
-      "rooms": 1.0,
       "src": "Mudah"
      },
      {
@@ -40129,6 +40032,8 @@
    "mudah_searched": true,
    "batch": "kv-landed",
    "drop_reasons": {
+    "size": 1,
+    "not a house": 1,
     "location": 1,
     "room/price": 1
    }
@@ -48683,21 +48588,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 22,
+    "count": 20,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 22
+     "Mudah": 20
     },
-    "rent_median": 1725.0,
+    "rent_median": 1775.0,
     "size_median": 2050.0,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 1300.0,
-      "size": 1380.0,
-      "rooms": 1.0,
-      "src": "Mudah"
-     },
      {
       "rent": 1700.0,
       "size": 2000.0,
@@ -48789,12 +48688,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1300.0,
-      "size": 2290.0,
-      "rooms": 1.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 2499.0,
       "size": 2500.0,
       "rooms": 4.0,
@@ -48835,7 +48728,7 @@
     "fixed_rm_yr": 550,
     "ref_size": 2050.0,
     "ref_value": 910200,
-    "ref_rent": 1725.0,
+    "ref_rent": 1775.0,
     "pts": {
      "vacancy": 0.205,
      "assessment": 0.098,
@@ -48860,6 +48753,7 @@
    "mudah_searched": true,
    "batch": "kv-landed",
    "drop_reasons": {
+    "not a house": 2,
     "location": 1
    }
   },
@@ -50158,7 +50052,7 @@
    "mudah_searched": true,
    "batch": "kv-landed",
    "drop_reasons": {
-    "location": 1
+    "size": 1
    }
   },
   {
@@ -56306,6 +56200,1932 @@
     }
    ],
    "scraped_at": "2026-12-02T02:14+08:00",
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-bukit-oug-townhouse-landed",
+   "name": "Bukit Oug Townhouse",
+   "area": "bj",
+   "area_en": "Bukit Jalil",
+   "area_zh": "武吉加里尔",
+   "brickz_town": "Bukit Jalil",
+   "region": "kv",
+   "district": null,
+   "state": "kuala-lumpur",
+   "lat": 3.060344,
+   "lng": 101.666228,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "estate",
+   "geo_detail": "OpenStreetMap object whose own name matches the estate (Nominatim / Overpass, inside the Brickz town, 2026-12-01) · Bukit OUG Townhouse",
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Town House",
+   "tx": {
+    "psf_median": 544.0,
+    "psf_q": [
+     349.0,
+     669.0
+    ],
+    "price_median": 650000.0,
+    "price_q": [
+     590000.0,
+     800000.0
+    ],
+    "count": 7,
+    "period": [
+     "04/08/2025",
+     "23/04/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 2,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 2
+    },
+    "rent_median": 2300.0,
+    "size_median": 1640.0,
+    "rent_psf_median": null,
+    "samples": [
+     {
+      "rent": 2300.0,
+      "size": 1600.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2300.0,
+      "size": 1680.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     }
+    ]
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/kuala-lumpur/bukit-jalil/bukit-oug-townhouse/landed/"
+    },
+    {
+     "name": "Mudah.my (rent listings)",
+     "url": "https://www.mudah.my/kuala-lumpur/houses-for-rent?q=bukit+oug+townhouse"
+    }
+   ],
+   "scraped_at": "2026-12-02T02:15+08:00",
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-seputeh-landed",
+   "name": "Taman Seputeh",
+   "area": "seputeh",
+   "area_en": "Seputeh",
+   "area_zh": "士布爹",
+   "brickz_town": "Seputeh",
+   "region": "kv",
+   "district": null,
+   "state": "kuala-lumpur",
+   "lat": null,
+   "lng": null,
+   "on_map": false,
+   "geo_source": "none",
+   "geo_precision": null,
+   "geo_detail": null,
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Bungalow",
+   "tx": {
+    "psf_median": 597.0,
+    "psf_q": [
+     477.0,
+     956.0
+    ],
+    "price_median": 2150000.0,
+    "price_q": [
+     1600000.0,
+     3350000.0
+    ],
+    "count": 7,
+    "period": [
+     "13/08/2025",
+     "08/09/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/kuala-lumpur/seputeh/taman-seputeh/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-melewar-landed",
+   "name": "Taman Melewar",
+   "area": "batucaves-kl",
+   "area_en": "Batu Caves (KL)",
+   "area_zh": "黑风洞（吉隆坡）",
+   "brickz_town": "Batu Caves (KL)",
+   "region": "kv",
+   "district": null,
+   "state": "kuala-lumpur",
+   "lat": 3.220804,
+   "lng": 101.700487,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "estate",
+   "geo_detail": "OpenStreetMap object whose own name matches the estate (Nominatim / Overpass, inside the Brickz town, 2026-12-01) · Taman Melewar",
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Leasehold",
+   "type": "Landed",
+   "brickz_type": "Terrace House",
+   "tx": {
+    "psf_median": 400.0,
+    "psf_q": [
+     288.0,
+     500.0
+    ],
+    "price_median": 650000.0,
+    "price_q": [
+     500000.0,
+     755000.0
+    ],
+    "count": 7,
+    "period": [
+     "22/09/2025",
+     "04/06/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/kuala-lumpur/batu-caves/taman-melewar/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-pantai-hill-landed",
+   "name": "Pantai Hill",
+   "area": "bs",
+   "area_en": "Bangsar",
+   "area_zh": "孟沙",
+   "brickz_town": "Bangsar",
+   "region": "kv",
+   "district": null,
+   "state": "kuala-lumpur",
+   "lat": null,
+   "lng": null,
+   "on_map": false,
+   "geo_source": "none",
+   "geo_precision": null,
+   "geo_detail": null,
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Bungalow",
+   "tx": {
+    "psf_median": 907.0,
+    "psf_q": [
+     513.0,
+     1593.0
+    ],
+    "price_median": 9500000.0,
+    "price_q": [
+     7350000.0,
+     11388000.0
+    ],
+    "count": 7,
+    "period": [
+     "29/08/2025",
+     "19/08/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/kuala-lumpur/bangsar/pantai-hill/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-mulia-landed",
+   "name": "Taman Mulia",
+   "area": "cheras",
+   "area_en": "Cheras",
+   "area_zh": "蕉赖",
+   "brickz_town": "Cheras",
+   "region": "kv",
+   "district": null,
+   "state": "kuala-lumpur",
+   "lat": 3.093574,
+   "lng": 101.716002,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "estate",
+   "geo_detail": "OpenStreetMap object whose own name matches the estate (Nominatim / Overpass, inside the Brickz town, 2026-12-01) · Flat Taman Mulia",
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Bungalow",
+   "tx": {
+    "psf_median": 427.0,
+    "psf_q": [
+     309.0,
+     513.0
+    ],
+    "price_median": 823000.0,
+    "price_q": [
+     738000.0,
+     910000.0
+    ],
+    "count": 7,
+    "period": [
+     "08/09/2025",
+     "13/05/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 1,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 1
+    },
+    "rent_median": 2200.0,
+    "size_median": 1600.0,
+    "rent_psf_median": null,
+    "samples": [
+     {
+      "rent": 2200.0,
+      "size": 1600.0,
+      "rooms": 4.0,
+      "src": "Mudah"
+     }
+    ]
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/kuala-lumpur/cheras/taman-mulia/landed/"
+    },
+    {
+     "name": "Mudah.my (rent listings)",
+     "url": "https://www.mudah.my/kuala-lumpur/houses-for-rent?q=taman+mulia"
+    }
+   ],
+   "scraped_at": "2026-12-02T02:15+08:00",
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-mutiara-landed",
+   "name": "Taman Mutiara",
+   "area": "cheras",
+   "area_en": "Cheras",
+   "area_zh": "蕉赖",
+   "brickz_town": "Cheras",
+   "region": "kv",
+   "district": null,
+   "state": "kuala-lumpur",
+   "lat": null,
+   "lng": null,
+   "on_map": false,
+   "geo_source": "none",
+   "geo_precision": null,
+   "geo_detail": null,
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Semi-D",
+   "tx": {
+    "psf_median": 405.0,
+    "psf_q": [
+     367.0,
+     486.0
+    ],
+    "price_median": 1300000.0,
+    "price_q": [
+     800000.0,
+     1650000.0
+    ],
+    "count": 7,
+    "period": [
+     "08/09/2025",
+     "10/08/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/kuala-lumpur/cheras/taman-mutiara/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-bukit-cheras-landed",
+   "name": "Taman Bukit Cheras",
+   "area": "cheras",
+   "area_en": "Cheras",
+   "area_zh": "蕉赖",
+   "brickz_town": "Cheras",
+   "region": "kv",
+   "district": null,
+   "state": "kuala-lumpur",
+   "lat": null,
+   "lng": null,
+   "on_map": false,
+   "geo_source": "none",
+   "geo_precision": null,
+   "geo_detail": null,
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Bungalow",
+   "tx": {
+    "psf_median": 281.0,
+    "psf_q": [
+     252.0,
+     466.0
+    ],
+    "price_median": 820000.0,
+    "price_q": [
+     450000.0,
+     1180000.0
+    ],
+    "count": 7,
+    "period": [
+     "11/08/2025",
+     "16/03/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 3,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 3
+    },
+    "rent_median": 2600.0,
+    "size_median": 1650.0,
+    "rent_psf_median": null,
+    "samples": [
+     {
+      "rent": 2800.0,
+      "size": 1650.0,
+      "rooms": 4.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2600.0,
+      "size": 3100.0,
+      "rooms": 5.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1600.0,
+      "size": 1080.0,
+      "rooms": 4.0,
+      "src": "Mudah"
+     }
+    ]
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/kuala-lumpur/cheras/taman-bukit-cheras/landed/"
+    },
+    {
+     "name": "Mudah.my (rent listings)",
+     "url": "https://www.mudah.my/kuala-lumpur/houses-for-rent?q=taman+bukit+cheras"
+    }
+   ],
+   "scraped_at": "2026-12-02T02:16+08:00",
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {
+    "title": 2
+   }
+  },
+  {
+   "id": "real-taman-sri-bintang-landed",
+   "name": "Taman Sri Bintang",
+   "area": "segambut",
+   "area_en": "Segambut",
+   "area_zh": "泗岩沫",
+   "brickz_town": "Segambut",
+   "region": "kv",
+   "district": null,
+   "state": "kuala-lumpur",
+   "lat": null,
+   "lng": null,
+   "on_map": false,
+   "geo_source": "none",
+   "geo_precision": null,
+   "geo_detail": null,
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Terrace House",
+   "tx": {
+    "psf_median": 678.0,
+    "psf_q": [
+     571.0,
+     736.0
+    ],
+    "price_median": 1100000.0,
+    "price_q": [
+     650000.0,
+     1150000.0
+    ],
+    "count": 7,
+    "period": [
+     "08/10/2025",
+     "29/04/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 1,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 1
+    },
+    "rent_median": 1900.0,
+    "size_median": 1040.0,
+    "rent_psf_median": null,
+    "samples": [
+     {
+      "rent": 1900.0,
+      "size": 1040.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     }
+    ]
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/kuala-lumpur/segambut/taman-sri-bintang/landed/"
+    },
+    {
+     "name": "Mudah.my (rent listings)",
+     "url": "https://www.mudah.my/kuala-lumpur/houses-for-rent?q=taman+sri+bintang"
+    }
+   ],
+   "scraped_at": "2026-12-02T02:16+08:00",
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-kampung-cheras-baru-landed",
+   "name": "Kampung Cheras Baru",
+   "area": "cheras",
+   "area_en": "Cheras",
+   "area_zh": "蕉赖",
+   "brickz_town": "Cheras",
+   "region": "kv",
+   "district": null,
+   "state": "kuala-lumpur",
+   "lat": 3.109834,
+   "lng": 101.744836,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "estate",
+   "geo_detail": "OpenStreetMap object whose own name matches the estate (Nominatim / Overpass, inside the Brickz town, 2026-12-01) · Kampung Cheras Baru",
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Leasehold",
+   "type": "Landed",
+   "brickz_type": "Bungalow",
+   "tx": {
+    "psf_median": 180.0,
+    "psf_q": [
+     130.0,
+     209.0
+    ],
+    "price_median": 870000.0,
+    "price_q": [
+     520000.0,
+     1180000.0
+    ],
+    "count": 7,
+    "period": [
+     "18/08/2025",
+     "22/07/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/kuala-lumpur/cheras/kampung-cheras-baru/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-kajang-baru-landed",
+   "name": "Taman Kajang Baru",
+   "area": "kajang",
+   "area_en": "Kajang",
+   "area_zh": "加影",
+   "brickz_town": "Kajang",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": 2.98261,
+   "lng": 101.79603,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "estate",
+   "geo_detail": "OpenStreetMap object whose own name matches the estate (Nominatim / Overpass, inside the Brickz town, 2026-12-01) · Taman Bukit Kajang Baru",
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Bungalow",
+   "tx": {
+    "psf_median": 371.0,
+    "psf_q": [
+     206.0,
+     521.0
+    ],
+    "price_median": 450000.0,
+    "price_q": [
+     390000.0,
+     590000.0
+    ],
+    "count": 7,
+    "period": [
+     "06/08/2025",
+     "18/05/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/kajang/taman-kajang-baru/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-maznah-landed",
+   "name": "Taman Maznah",
+   "area": "klang",
+   "area_en": "Klang",
+   "area_zh": "巴生",
+   "brickz_town": "Klang",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": 3.026938,
+   "lng": 101.476518,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "estate",
+   "geo_detail": "OpenStreetMap object whose own name matches the estate (Nominatim / Overpass, inside the Brickz town, 2026-12-01) · Taman Maznah",
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Terrace House",
+   "tx": {
+    "psf_median": 197.0,
+    "psf_q": [
+     101.0,
+     324.0
+    ],
+    "price_median": 499000.0,
+    "price_q": [
+     450000.0,
+     600000.0
+    ],
+    "count": 7,
+    "period": [
+     "11/09/2025",
+     "05/08/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/klang/taman-maznah/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-kajang-raya-landed",
+   "name": "Taman Kajang Raya",
+   "area": "kajang",
+   "area_en": "Kajang",
+   "area_zh": "加影",
+   "brickz_town": "Kajang",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": 2.98068,
+   "lng": 101.778995,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "estate",
+   "geo_detail": "OpenStreetMap object whose own name matches the estate (Nominatim / Overpass, inside the Brickz town, 2026-12-01) · Taman Kajang Raya",
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Terrace House",
+   "tx": {
+    "psf_median": 310.0,
+    "psf_q": [
+     298.0,
+     445.0
+    ],
+    "price_median": 558000.0,
+    "price_q": [
+     390000.0,
+     625000.0
+    ],
+    "count": 7,
+    "period": [
+     "17/09/2025",
+     "03/06/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 1,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 1
+    },
+    "rent_median": 1700.0,
+    "size_median": 1870.0,
+    "rent_psf_median": null,
+    "samples": [
+     {
+      "rent": 1700.0,
+      "size": 1870.0,
+      "rooms": 5.0,
+      "src": "Mudah"
+     }
+    ]
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/kajang/taman-kajang-raya/landed/"
+    },
+    {
+     "name": "Mudah.my (rent listings)",
+     "url": "https://www.mudah.my/selangor/houses-for-rent?q=taman+kajang+raya"
+    }
+   ],
+   "scraped_at": "2026-12-02T02:17+08:00",
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-bukit-jati-landed",
+   "name": "Taman Bukit Jati",
+   "area": "klang",
+   "area_en": "Klang",
+   "area_zh": "巴生",
+   "brickz_town": "Klang",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": null,
+   "lng": null,
+   "on_map": false,
+   "geo_source": "none",
+   "geo_precision": null,
+   "geo_detail": null,
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Terrace House",
+   "tx": {
+    "psf_median": 303.0,
+    "psf_q": [
+     200.0,
+     315.0
+    ],
+    "price_median": 400000.0,
+    "price_q": [
+     280000.0,
+     430000.0
+    ],
+    "count": 7,
+    "period": [
+     "11/08/2025",
+     "15/06/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/klang/taman-bukit-jati/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-ss7-petaling-jaya-landed",
+   "name": "Ss7 Petaling Jaya",
+   "area": "pj",
+   "area_en": "Petaling Jaya",
+   "area_zh": "八打灵再也",
+   "brickz_town": "Petaling Jaya",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": null,
+   "lng": null,
+   "on_map": false,
+   "geo_source": "none",
+   "geo_precision": null,
+   "geo_detail": null,
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold, Leasehold",
+   "type": "Landed",
+   "brickz_type": "Bungalow",
+   "tx": {
+    "psf_median": 350.0,
+    "psf_q": [
+     237.0,
+     522.0
+    ],
+    "price_median": 680000.0,
+    "price_q": [
+     440000.0,
+     2050000.0
+    ],
+    "count": 7,
+    "period": [
+     "06/08/2025",
+     "29/07/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/petaling-jaya/ss7-petaling-jaya/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-sri-putri-ii-landed",
+   "name": "Taman Sri Putri Ii",
+   "area": "kapar",
+   "area_en": "Kapar",
+   "area_zh": "加埔",
+   "brickz_town": "Kapar",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": null,
+   "lng": null,
+   "on_map": false,
+   "geo_source": "none",
+   "geo_precision": null,
+   "geo_detail": null,
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Terrace House",
+   "tx": {
+    "psf_median": 282.0,
+    "psf_q": [
+     273.0,
+     301.0
+    ],
+    "price_median": 310000.0,
+    "price_q": [
+     300000.0,
+     370000.0
+    ],
+    "count": 7,
+    "period": [
+     "13/12/2025",
+     "06/07/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/kapar/taman-sri-putri-ii/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-sri-mewah-meru-landed",
+   "name": "Taman Sri Mewah, Meru",
+   "area": "kapar",
+   "area_en": "Kapar",
+   "area_zh": "加埔",
+   "brickz_town": "Kapar",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": null,
+   "lng": null,
+   "on_map": false,
+   "geo_source": "none",
+   "geo_precision": null,
+   "geo_detail": null,
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Terrace House",
+   "tx": {
+    "psf_median": 485.0,
+    "psf_q": [
+     307.0,
+     485.0
+    ],
+    "price_median": 610000.0,
+    "price_q": [
+     430000.0,
+     610000.0
+    ],
+    "count": 7,
+    "period": [
+     "24/09/2025",
+     "14/07/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/kapar/taman-sri-mewah--meru/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-rashna-landed",
+   "name": "Taman Rashna",
+   "area": "kapar",
+   "area_en": "Kapar",
+   "area_zh": "加埔",
+   "brickz_town": "Kapar",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": null,
+   "lng": null,
+   "on_map": false,
+   "geo_source": "none",
+   "geo_precision": null,
+   "geo_detail": null,
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Semi-D",
+   "tx": {
+    "psf_median": 230.0,
+    "psf_q": [
+     203.0,
+     299.0
+    ],
+    "price_median": 460000.0,
+    "price_q": [
+     288000.0,
+     1300000.0
+    ],
+    "count": 7,
+    "period": [
+     "22/09/2025",
+     "20/07/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/kapar/taman-rashna/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-off-jalan-sungai-putus-landed",
+   "name": "Off Jalan Sungai Putus",
+   "area": "kapar",
+   "area_en": "Kapar",
+   "area_zh": "加埔",
+   "brickz_town": "Kapar",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": null,
+   "lng": null,
+   "on_map": false,
+   "geo_source": "none",
+   "geo_precision": null,
+   "geo_detail": null,
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Terrace House",
+   "tx": {
+    "psf_median": 286.0,
+    "psf_q": [
+     262.0,
+     410.0
+    ],
+    "price_median": 495000.0,
+    "price_q": [
+     400000.0,
+     740000.0
+    ],
+    "count": 7,
+    "period": [
+     "13/08/2025",
+     "21/08/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/kapar/off-jalan-sungai-putus/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-sentosa-perdana-landed",
+   "name": "Taman Sentosa Perdana",
+   "area": "klang",
+   "area_en": "Klang",
+   "area_zh": "巴生",
+   "brickz_town": "Klang",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": 3.008272,
+   "lng": 101.481241,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "estate",
+   "geo_detail": "OpenStreetMap object whose own name matches the estate (Nominatim / Overpass, inside the Brickz town, 2026-12-01) · Taman Sentosa Perdana",
+   "excluded": null,
+   "rent_method": "listings",
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Terrace House",
+   "tx": {
+    "psf_median": 465.0,
+    "psf_q": [
+     277.0,
+     483.0
+    ],
+    "price_median": 480000.0,
+    "price_q": [
+     360000.0,
+     526500.0
+    ],
+    "count": 7,
+    "period": [
+     "13/08/2025",
+     "10/06/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 5,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 5
+    },
+    "rent_median": 1600.0,
+    "size_median": 1650.0,
+    "rent_psf_median": null,
+    "samples": [
+     {
+      "rent": 1600.0,
+      "size": 1650.0,
+      "rooms": 4.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1600.0,
+      "size": 1650.0,
+      "rooms": 4.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1600.0,
+      "size": 1650.0,
+      "rooms": 4.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1600.0,
+      "size": 2275.0,
+      "rooms": 4.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1600.0,
+      "size": 1765.0,
+      "rooms": 4.0,
+      "src": "Mudah"
+     }
+    ]
+   },
+   "gross_yield": 2.5,
+   "net_yield": 2.12,
+   "net_costs": {
+    "vacancy_months": 1,
+    "assessment_rate": 0.04,
+    "maint_psf": 0,
+    "fixed_rm_yr": 550,
+    "ref_size": 1650.0,
+    "ref_value": 767250,
+    "ref_rent": 1600.0,
+    "pts": {
+     "vacancy": 0.208,
+     "assessment": 0.1,
+     "maintenance": 0.0,
+     "quit_rent_insurance": 0.072
+    }
+   },
+   "gross_yield_vs_asking": null,
+   "yield_display": true,
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/klang/taman-sentosa-perdana/landed/"
+    },
+    {
+     "name": "Mudah.my (rent listings)",
+     "url": "https://www.mudah.my/selangor/houses-for-rent?q=taman+sentosa+perdana"
+    }
+   ],
+   "scraped_at": "2026-12-02T02:19+08:00",
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-daya-landed",
+   "name": "Taman Daya",
+   "area": "kepong-sel",
+   "area_en": "Kepong (Selangor)",
+   "area_zh": "甲洞（雪兰莪）",
+   "brickz_town": "Kepong (Selangor)",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": 3.223064,
+   "lng": 101.636113,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "estate",
+   "geo_detail": "OpenStreetMap object whose own name matches the estate (Nominatim / Overpass, inside the Brickz town, 2026-12-01) · Taman Daya",
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold, Leasehold",
+   "type": "Landed",
+   "brickz_type": "Terrace House",
+   "tx": {
+    "psf_median": 524.0,
+    "psf_q": [
+     393.0,
+     631.0
+    ],
+    "price_median": 530000.0,
+    "price_q": [
+     385000.0,
+     860000.0
+    ],
+    "count": 7,
+    "period": [
+     "23/09/2025",
+     "10/08/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/kepong/taman-daya/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {
+    "location": 4
+   }
+  },
+  {
+   "id": "real-idaman-grand-residence-sentosa-idaman-landed",
+   "name": "Idaman Grand Residence/Sentosa Idaman",
+   "area": "klang",
+   "area_en": "Klang",
+   "area_zh": "巴生",
+   "brickz_town": "Klang",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": null,
+   "lng": null,
+   "on_map": false,
+   "geo_source": "none",
+   "geo_precision": null,
+   "geo_detail": null,
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Terrace House",
+   "tx": {
+    "psf_median": 394.0,
+    "psf_q": [
+     381.0,
+     406.0
+    ],
+    "price_median": 475000.0,
+    "price_q": [
+     460000.0,
+     490000.0
+    ],
+    "count": 7,
+    "period": [
+     "20/08/2025",
+     "02/07/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/klang/idaman-grand-residence-sentosa-idaman/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-seksyen-18-landed",
+   "name": "Seksyen 18",
+   "area": "pj",
+   "area_en": "Petaling Jaya",
+   "area_zh": "八打灵再也",
+   "brickz_town": "Petaling Jaya",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": 3.080483,
+   "lng": 101.657098,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "estate",
+   "geo_detail": "OpenStreetMap object whose own name matches the estate (Nominatim / Overpass, inside the Brickz town, 2026-12-01) · Seksyen 18",
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold, Leasehold",
+   "type": "Landed",
+   "brickz_type": "Bungalow",
+   "tx": {
+    "psf_median": 231.0,
+    "psf_q": [
+     155.0,
+     261.0
+    ],
+    "price_median": 1300000.0,
+    "price_q": [
+     455000.0,
+     1800000.0
+    ],
+    "count": 7,
+    "period": [
+     "09/10/2025",
+     "19/08/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/petaling-jaya/seksyen-18/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-maju-satu-landed",
+   "name": "Taman Maju Satu",
+   "area": "kajang",
+   "area_en": "Kajang",
+   "area_zh": "加影",
+   "brickz_town": "Kajang",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": null,
+   "lng": null,
+   "on_map": false,
+   "geo_source": "none",
+   "geo_precision": null,
+   "geo_detail": null,
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Terrace House",
+   "tx": {
+    "psf_median": 322.0,
+    "psf_q": [
+     273.0,
+     389.0
+    ],
+    "price_median": 430000.0,
+    "price_q": [
+     370000.0,
+     530000.0
+    ],
+    "count": 7,
+    "period": [
+     "17/10/2025",
+     "19/08/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/kajang/taman-maju-satu/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-sri-kelah-landed",
+   "name": "Taman Sri Kelah",
+   "area": "uluyam",
+   "area_en": "Ulu Yam",
+   "area_zh": "乌鲁音",
+   "brickz_town": "Ulu Yam",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": null,
+   "lng": null,
+   "on_map": false,
+   "geo_source": "none",
+   "geo_precision": null,
+   "geo_detail": null,
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Freehold",
+   "type": "Landed",
+   "brickz_type": "Terrace House",
+   "tx": {
+    "psf_median": 347.0,
+    "psf_q": [
+     249.0,
+     362.0
+    ],
+    "price_median": 458888.0,
+    "price_q": [
+     330000.0,
+     478888.0
+    ],
+    "count": 7,
+    "period": [
+     "10/10/2025",
+     "10/08/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/ulu-yam/taman-sri-kelah/landed/"
+    }
+   ],
+   "scraped_at": null,
+   "mudah_searched": true,
+   "batch": "kv-landed",
+   "drop_reasons": {}
+  },
+  {
+   "id": "real-taman-indah-perdana-landed",
+   "name": "Taman Indah Perdana",
+   "area": "kepong-sel",
+   "area_en": "Kepong (Selangor)",
+   "area_zh": "甲洞（雪兰莪）",
+   "brickz_town": "Kepong (Selangor)",
+   "region": "kv",
+   "district": null,
+   "state": "selangor",
+   "lat": 3.21791,
+   "lng": 101.635913,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "estate",
+   "geo_detail": "OpenStreetMap object whose own name matches the estate (Nominatim / Overpass, inside the Brickz town, 2026-12-01) · Taman Indah Perdana",
+   "excluded": null,
+   "rent_method": null,
+   "rent_estimate": null,
+   "tenure": "Leasehold",
+   "type": "Landed",
+   "brickz_type": "Terrace House",
+   "tx": {
+    "psf_median": 534.0,
+    "psf_q": [
+     415.0,
+     574.0
+    ],
+    "price_median": 618000.0,
+    "price_q": [
+     580000.0,
+     680000.0
+    ],
+    "count": 7,
+    "period": [
+     "13/08/2025",
+     "25/04/2026"
+    ]
+   },
+   "ask_sale": {
+    "price_median": null,
+    "psf_median": null,
+    "count": 0
+   },
+   "ask_rent": {
+    "count": 0,
+    "by_source": {
+     "PropertyGuru": 0,
+     "Mudah": 0
+    },
+    "rent_median": null,
+    "size_median": null,
+    "rent_psf_median": null,
+    "samples": []
+   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
+   "gross_yield_vs_asking": null,
+   "yield_display": false,
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Brickz.my (transacted)",
+     "url": "https://www.brickz.my/transactions/residential/selangor/kepong/taman-indah-perdana/landed/"
+    }
+   ],
+   "scraped_at": null,
    "mudah_searched": true,
    "batch": "kv-landed",
    "drop_reasons": {}

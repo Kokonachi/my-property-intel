@@ -29,13 +29,13 @@ export function defaultTypKey(buckets, p) {
   if (!buckets?.length) return 'default'
   const refSize = p.net_costs?.ref_size
   if (refSize != null) {
-    const hit = buckets.find(b => b.size != null && Math.abs(b.size - refSize) < 1)
-    if (hit) return typKey(hit)
+    const scored = buckets.filter(b => b.size != null).map(b => [Math.abs(b.size - refSize), -(b.n || 0), b])
+    if (scored.length) return typKey(scored.sort((a, b) => a[0] - b[0] || a[1] - b[1])[0][2])
   }
   const refVal = p.net_costs?.ref_value
   if (refVal != null) {
-    const hit = buckets.find(b => b.value != null && Math.abs(b.value - refVal) < 1)
-    if (hit) return typKey(hit)
+    const scored = buckets.filter(b => b.value != null).map(b => [Math.abs(b.value - refVal), -(b.n || 0), b])
+    if (scored.length) return typKey(scored.sort((a, b) => a[0] - b[0] || a[1] - b[1])[0][2])
   }
   return typKey(buckets[0])
 }
