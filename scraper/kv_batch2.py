@@ -410,7 +410,10 @@ TYPE_WORDS = {"pangsapuri", "apartment", "apartments", "apartmen", "flat", "flat
               "serviced", "suites", "suite", "at"}
 
 
-TOWN_WORDS = {t for v in list(TOWNS.values()) + [(None, b[2]) for b in K.BATCH1.values()] for t in K.toks(v[1])} | {"kl", "ttdi", "pj", "kuala", "lumpur", "selangor"}
+# Town words come from the original 54 towns only: the 2026-12-01 additions (Pandan, Saujana, Kemuning, ...) are also
+# common estate names ("Desa Saujana", "Sri Kemuning"), and counting them as town words would drop those projects.
+TOWNS_V1 = dict(list(TOWNS.items())[:54])
+TOWN_WORDS = {t for v in list(TOWNS_V1.values()) + [(None, b[2]) for b in K.BATCH1.values()] for t in K.toks(v[1])} | {"kl", "ttdi", "pj", "kuala", "lumpur", "selangor"}
 
 
 OK_EXTRA = TOWN_WORDS | {"phase", "fasa", "luxury", "condominiums", "kondo"}   # the only words an OSM name may add
