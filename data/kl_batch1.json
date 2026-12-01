@@ -4,7 +4,7 @@
  "summary": {
   "projects": 329,
   "with_rent_data": 172,
-  "on_map": 240,
+  "on_map": 241,
   "yield_display": 64,
   "confidence": {
    "medium": 57,
@@ -29537,11 +29537,11 @@
    "area_zh": "白沙罗高原",
    "brickz_town": "damansara-heights",
    "region": "kv",
-   "lat": null,
-   "lng": null,
-   "on_map": false,
-   "geo_source": "none",
-   "geo_precision": null,
+   "lat": 3.149836,
+   "lng": 101.669527,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "building",
    "pg_condo": {
     "url": "https://www.propertyguru.com.my/condo/damansara-villa-166",
     "id": "166",
@@ -29626,7 +29626,8 @@
      "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=damansara+villa"
     }
    ],
-   "scraped_at": "2026-11-25"
+   "scraped_at": "2026-11-25",
+   "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · Damansara Villa"
   },
   {
    "id": "real-southbank-residence",
