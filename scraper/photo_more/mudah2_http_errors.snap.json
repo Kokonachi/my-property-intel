@@ -50,5 +50,13 @@
  {
   "event": "-> HTTP 429",
   "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=nadia+parkfront"
+ },
+ {
+  "event": "-> HTTP 429",
+  "url": "https://www.mudah.my/selangor/apartment-condominium-for-sale?q=tiara+damansara"
+ },
+ {
+  "event": "-> HTTP 429",
+  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=suria+magna"
  }
 ]
