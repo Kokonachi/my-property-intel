@@ -1,62 +1,123 @@
-[
- {
-  "event": "-> HTTP 429",
-  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=sky+suites+klcc"
- },
- {
-  "event": "-> HTTP 429",
-  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=le+yuan+residence"
- },
- {
-  "event": "net real-residensi-astrea-mont-kiara Timeout",
-  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=residensi+astrea+mont+kiara"
- },
- {
-  "event": "-> HTTP 429",
-  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=kiaramas+danai"
- },
- {
-  "event": "-> HTTP 429",
-  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=tiffani+kiara"
- },
- {
-  "event": "-> HTTP 429",
-  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=kiaramas+ayuria"
- },
- {
-  "event": "-> HTTP 429",
-  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=menara+belfield"
- },
- {
-  "event": "-> HTTP 429",
-  "url": "https://www.mudah.my/selangor/apartment-condominium-for-rent?q=seri+maya"
- },
- {
-  "event": "-> HTTP 429",
-  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=twins+damansara+heights"
- },
- {
-  "event": "-> HTTP 429",
-  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=mont+kiara+aman"
- },
- {
-  "event": "-> HTTP 429",
-  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=regalia+residence"
- },
- {
-  "event": "-> HTTP 429",
-  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=robson+condominium"
- },
- {
-  "event": "-> HTTP 429",
-  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=nadia+parkfront"
- },
- {
-  "event": "-> HTTP 429",
-  "url": "https://www.mudah.my/selangor/apartment-condominium-for-sale?q=tiara+damansara"
- },
- {
-  "event": "-> HTTP 429",
-  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=suria+magna"
- }
-]
+{
+ "drop_from_done": [
+  "real-kiaramas-ayuria|apartment-condominium-for-rent",
+  "real-kiaramas-danai|apartment-condominium-for-rent",
+  "real-le-yuan-residence|apartment-condominium-for-rent",
+  "real-lily-rose|apartment-condominium-for-sale",
+  "real-menara-belfield|apartment-condominium-for-rent",
+  "real-midlands-city|apartment-condominium-for-sale",
+  "real-mont-kiara-aman|apartment-condominium-for-sale",
+  "real-nadia-parkfront|apartment-condominium-for-sale",
+  "real-regalia-residence|apartment-condominium-for-sale",
+  "real-robson-condominium|apartment-condominium-for-sale",
+  "real-seri-maya|apartment-condominium-for-rent",
+  "real-sky-suites-klcc|apartment-condominium-for-rent",
+  "real-sunway-sutera-condominium|apartment-condominium-for-sale",
+  "real-suria-magna|apartment-condominium-for-sale",
+  "real-tiara-damansara|apartment-condominium-for-sale",
+  "real-tiffani-kiara|apartment-condominium-for-rent",
+  "real-twins-damansara-heights|apartment-condominium-for-sale"
+ ],
+ "errors": [
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=sky+suites+klcc"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=le+yuan+residence"
+  },
+  {
+   "type": "timeout",
+   "event": "net real-residensi-astrea-mont-kiara Timeout",
+   "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=residensi+astrea+mont+kiara"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=kiaramas+danai"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=tiffani+kiara"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=kiaramas+ayuria"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=menara+belfield"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/selangor/apartment-condominium-for-rent?q=seri+maya"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=twins+damansara+heights"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=mont+kiara+aman"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=regalia+residence"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=robson+condominium"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=nadia+parkfront"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/selangor/apartment-condominium-for-sale?q=tiara+damansara"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=suria+magna"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/selangor/apartment-condominium-for-sale?q=sunway+sutera+condominium"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/selangor/apartment-condominium-for-sale?q=midlands+city"
+  },
+  {
+   "type": "429",
+   "event": "-> HTTP 429",
+   "url": "https://www.mudah.my/selangor/apartment-condominium-for-sale?q=lily+rose"
+  },
+  {
+   "type": "timeout",
+   "event": "net real-eco-grandeur-landed Timeout",
+   "url": "https://www.mudah.my/selangor/houses-for-sale?q=eco+grandeur"
+  },
+  {
+   "type": "timeout",
+   "event": "net real-bandar-puchong-jaya-landed Timeout",
+   "url": "https://www.mudah.my/selangor/houses-for-sale?q=bandar+puchong+jaya"
+  }
+ ]
+}
