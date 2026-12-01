@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-01T17:53+08:00",
+ "generated_at": "2026-12-01T17:55+08:00",
  "batch": "kv-2",
  "summary": {
   "projects": 1052,
   "mudah_searched": 1052,
-  "with_rent_ads": 569,
+  "with_rent_ads": 566,
   "on_map": 587,
-  "yield_display": 308,
-  "shown_on_site": 688,
+  "yield_display": 298,
+  "shown_on_site": 686,
   "by_area": {
    "Damansara Perdana": 10,
    "Kepong (Selangor)": 9,
@@ -38,7 +38,7 @@
    "Tropicana": 4,
    "Kajang": 25,
    "Bandar Kinrara": 10,
-   "Rawang": 6,
+   "Rawang": 5,
    "Setapak": 31,
    "Jalan Kuching": 9,
    "Titiwangsa": 3,
@@ -46,7 +46,7 @@
    "Sungai Besi": 4,
    "Petaling Jaya": 44,
    "Kapar": 5,
-   "Shah Alam": 25,
+   "Shah Alam": 24,
    "Jalan Ipoh": 6,
    "Ampang (KL)": 16,
    "Setia Alam": 13,
@@ -1593,10 +1593,10 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 16,
+    "count": 15,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 16
+     "Mudah": 15
     },
     "rent_median": 1400.0,
     "size_median": 1012.0,
@@ -1665,12 +1665,6 @@
      {
       "rent": 2200.0,
       "size": 1100.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1680.0,
-      "size": 980.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -4313,13 +4307,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 30,
+    "count": 25,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 30
+     "Mudah": 25
     },
-    "rent_median": 1300.0,
-    "size_median": 1015.0,
+    "rent_median": 1200.0,
+    "size_median": 1004.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -4359,26 +4353,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 1700.0,
-      "size": 1290.0,
-      "rooms": 4.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1100.0,
       "size": 850.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1500.0,
-      "size": 1040.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1300.0,
-      "size": 1250.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -4461,12 +4437,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1100.0,
-      "size": 850.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 3500.0,
       "size": 1026.0,
       "rooms": 2.0,
@@ -4475,12 +4445,6 @@
      {
       "rent": 1500.0,
       "size": 1048.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1300.0,
-      "size": 915.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -4504,19 +4468,19 @@
      }
     ]
    },
-   "gross_yield": 3.94,
-   "net_yield": 2.64,
+   "gross_yield": 3.92,
+   "net_yield": 2.62,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.25,
     "fixed_rm_yr": 250,
-    "ref_size": 1015.0,
-    "ref_value": 406000,
-    "ref_rent": 1300.0,
+    "ref_size": 1004.0,
+    "ref_value": 401600,
+    "ref_rent": 1200.0,
     "pts": {
-     "vacancy": 0.328,
-     "assessment": 0.158,
+     "vacancy": 0.327,
+     "assessment": 0.157,
      "maintenance": 0.75,
      "quit_rent_insurance": 0.062
     }
@@ -5540,13 +5504,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 35,
+    "count": 29,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 35
+     "Mudah": 29
     },
     "rent_median": 950.0,
-    "size_median": 900.0,
+    "size_median": 950.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -5574,18 +5538,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 910.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 930.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 850.0,
       "size": 950.0,
       "rooms": 3.0,
@@ -5604,20 +5556,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 920.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1300.0,
       "size": 950.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1120.0,
-      "size": 800.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -5648,12 +5588,6 @@
      {
       "rent": 800.0,
       "size": 850.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 900.0,
-      "size": 901.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -5730,12 +5664,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1500.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 800.0,
       "size": 810.0,
       "rooms": 3.0,
@@ -5768,14 +5696,14 @@
     "assessment_rate": 0.04,
     "maint_psf": 0.25,
     "fixed_rm_yr": 250,
-    "ref_size": 900.0,
-    "ref_value": 282600,
+    "ref_size": 950.0,
+    "ref_value": 298300,
     "ref_rent": 950.0,
     "pts": {
      "vacancy": 0.338,
      "assessment": 0.162,
      "maintenance": 0.955,
-     "quit_rent_insurance": 0.088
+     "quit_rent_insurance": 0.084
     }
    },
    "gross_yield_vs_asking": null,
@@ -7854,13 +7782,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 14,
+    "count": 13,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 14
+     "Mudah": 13
     },
     "rent_median": 2300.0,
-    "size_median": 1236.0,
+    "size_median": 1200.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -7897,12 +7825,6 @@
       "rent": 1100.0,
       "size": 700.0,
       "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1850.0,
-      "size": 1272.0,
-      "rooms": 4.0,
       "src": "Mudah"
      },
      {
@@ -7949,21 +7871,21 @@
      }
     ]
    },
-   "gross_yield": 5.73,
-   "net_yield": 4.56,
+   "gross_yield": 6.11,
+   "net_yield": 4.89,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.12,
     "fixed_rm_yr": 250,
-    "ref_size": 1236.0,
-    "ref_value": 435072,
+    "ref_size": 1200.0,
+    "ref_value": 422400,
     "ref_rent": 2300.0,
     "pts": {
-     "vacancy": 0.478,
-     "assessment": 0.229,
+     "vacancy": 0.509,
+     "assessment": 0.244,
      "maintenance": 0.409,
-     "quit_rent_insurance": 0.057
+     "quit_rent_insurance": 0.059
     }
    },
    "gross_yield_vs_asking": null,
@@ -8549,27 +8471,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 36,
+    "count": 17,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 36
+     "Mudah": 17
     },
-    "rent_median": 975.0,
-    "size_median": 900.0,
+    "rent_median": 1150.0,
+    "size_median": 1045.0,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 900.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1250.0,
-      "size": 950.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
      {
       "rent": 1188.0,
       "size": 1000.0,
@@ -8601,30 +8511,12 @@
       "src": "Mudah"
      },
      {
-      "rent": 850.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1150.0,
       "size": 1045.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
      {
-      "rent": 850.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 900.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 800.0,
       "size": 800.0,
       "rooms": 3.0,
@@ -8633,42 +8525,12 @@
      {
       "rent": 800.0,
       "size": 800.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 800.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 950.0,
-      "size": 905.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1100.0,
-      "size": 904.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 900.0,
-      "size": 900.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
      {
       "rent": 1120.0,
       "size": 1045.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1000.0,
-      "size": 900.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -8685,26 +8547,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 1600.0,
-      "size": 1000.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1150.0,
       "size": 1045.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1000.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 950.0,
-      "size": 900.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -8721,26 +8565,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 910.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 930.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1420.0,
       "size": 1045.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1000.0,
-      "size": 900.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -8751,46 +8577,28 @@
       "src": "Mudah"
      },
      {
-      "rent": 1000.0,
-      "size": 800.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 900.0,
-      "size": 850.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1200.0,
       "size": 1045.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 850.0,
-      "size": 800.0,
       "rooms": 3.0,
       "src": "Mudah"
      }
     ]
    },
-   "gross_yield": 2.94,
-   "net_yield": 1.83,
+   "gross_yield": 3.02,
+   "net_yield": 1.91,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.25,
     "fixed_rm_yr": 250,
-    "ref_size": 900.0,
-    "ref_value": 394200,
-    "ref_rent": 975.0,
+    "ref_size": 1045.0,
+    "ref_value": 457710,
+    "ref_rent": 1150.0,
     "pts": {
-     "vacancy": 0.245,
-     "assessment": 0.118,
+     "vacancy": 0.252,
+     "assessment": 0.121,
      "maintenance": 0.685,
-     "quit_rent_insurance": 0.063
+     "quit_rent_insurance": 0.055
     }
    },
    "gross_yield_vs_asking": null,
@@ -11214,7 +11022,7 @@
    "geo_precision": "building",
    "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · Uptown Residences",
    "excluded": null,
-   "rent_method": "listings",
+   "rent_method": null,
    "rent_estimate": null,
    "tenure": "Freehold",
    "type": "Serviced Residence",
@@ -11242,101 +11050,17 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 20,
+    "count": 3,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 20
+     "Mudah": 3
     },
     "rent_median": 2000.0,
-    "size_median": 929.5,
+    "size_median": 1093.0,
     "rent_psf_median": null,
     "samples": [
      {
-      "rent": 1500.0,
-      "size": 551.0,
-      "rooms": 1.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 3500.0,
-      "size": 1572.0,
-      "rooms": 5.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2900.0,
-      "size": 1093.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1500.0,
-      "size": 859.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1800.0,
-      "size": 859.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1800.0,
-      "size": 859.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2500.0,
-      "size": 1093.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1800.0,
-      "size": 859.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2000.0,
-      "size": 859.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1900.0,
-      "size": 1093.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2000.0,
-      "size": 859.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1900.0,
-      "size": 1093.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2000.0,
-      "size": 859.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2500.0,
-      "size": 1093.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2500.0,
       "size": 1093.0,
       "rooms": 3.0,
       "src": "Mudah"
@@ -11348,24 +11072,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1750.0,
-      "size": 859.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2300.0,
-      "size": 1000.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 3300.0,
-      "size": 1572.0,
-      "rooms": 4.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 2000.0,
       "size": 859.0,
       "rooms": 2.0,
@@ -11373,26 +11079,12 @@
      }
     ]
    },
-   "gross_yield": 2.49,
-   "net_yield": 1.77,
-   "net_costs": {
-    "vacancy_months": 1,
-    "assessment_rate": 0.04,
-    "maint_psf": 0.35,
-    "fixed_rm_yr": 250,
-    "ref_size": 929.5,
-    "ref_value": 1013155,
-    "ref_rent": 2000.0,
-    "pts": {
-     "vacancy": 0.208,
-     "assessment": 0.1,
-     "maintenance": 0.385,
-     "quit_rent_insurance": 0.025
-    }
-   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
    "gross_yield_vs_asking": null,
-   "yield_display": true,
-   "confidence": "high",
+   "yield_display": false,
+   "confidence": "low",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
@@ -11841,12 +11533,12 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 12,
+    "count": 10,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 12
+     "Mudah": 10
     },
-    "rent_median": 975.0,
+    "rent_median": 1050.0,
     "size_median": 750.0,
     "rent_psf_median": null,
     "samples": [
@@ -11863,12 +11555,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 800.0,
-      "size": 650.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1200.0,
       "size": 750.0,
       "rooms": 3.0,
@@ -11877,12 +11563,6 @@
      {
       "rent": 1100.0,
       "size": 750.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 900.0,
-      "size": 650.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -11924,8 +11604,8 @@
      }
     ]
    },
-   "gross_yield": 4.57,
-   "net_yield": 3.07,
+   "gross_yield": 4.71,
+   "net_yield": 3.2,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
@@ -11933,10 +11613,10 @@
     "fixed_rm_yr": 250,
     "ref_size": 750.0,
     "ref_value": 267750,
-    "ref_rent": 975.0,
+    "ref_rent": 1050.0,
     "pts": {
-     "vacancy": 0.381,
-     "assessment": 0.183,
+     "vacancy": 0.393,
+     "assessment": 0.188,
      "maintenance": 0.84,
      "quit_rent_insurance": 0.093
     }
@@ -14805,13 +14485,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 8,
+    "count": 7,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 8
+     "Mudah": 7
     },
     "rent_median": 1100.0,
-    "size_median": 912.5,
+    "size_median": 910.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -14845,12 +14525,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1100.0,
-      "size": 915.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1300.0,
       "size": 915.0,
       "rooms": 3.0,
@@ -14864,26 +14538,26 @@
      }
     ]
    },
-   "gross_yield": 3.24,
-   "net_yield": 2.13,
+   "gross_yield": 3.29,
+   "net_yield": 2.17,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.25,
     "fixed_rm_yr": 250,
-    "ref_size": 912.5,
-    "ref_value": 418838,
+    "ref_size": 910.0,
+    "ref_value": 417690,
     "ref_rent": 1100.0,
     "pts": {
-     "vacancy": 0.27,
-     "assessment": 0.13,
+     "vacancy": 0.274,
+     "assessment": 0.132,
      "maintenance": 0.654,
      "quit_rent_insurance": 0.06
     }
    },
    "gross_yield_vs_asking": null,
    "yield_display": true,
-   "confidence": "high",
+   "confidence": "medium",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
@@ -16911,7 +16585,7 @@
    "geo_precision": "building",
    "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · Surian Residences",
    "excluded": null,
-   "rent_method": "listings",
+   "rent_method": null,
    "rent_estimate": null,
    "tenure": "Freehold",
    "type": "Condo",
@@ -16939,13 +16613,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 4,
+    "count": 2,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 4
+     "Mudah": 2
     },
-    "rent_median": 2250.0,
-    "size_median": 1220.0,
+    "rent_median": 2950.0,
+    "size_median": 1119.5,
     "rent_psf_median": null,
     "samples": [
      {
@@ -16959,41 +16633,15 @@
       "size": 1001.0,
       "rooms": 3.0,
       "src": "Mudah"
-     },
-     {
-      "rent": 2500.0,
-      "size": 1220.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2000.0,
-      "size": 1220.0,
-      "rooms": 3.0,
-      "src": "Mudah"
      }
     ]
    },
-   "gross_yield": 3.77,
-   "net_yield": 2.59,
-   "net_costs": {
-    "vacancy_months": 1,
-    "assessment_rate": 0.04,
-    "maint_psf": 0.35,
-    "fixed_rm_yr": 250,
-    "ref_size": 1220.0,
-    "ref_value": 746640,
-    "ref_rent": 2250.0,
-    "pts": {
-     "vacancy": 0.314,
-     "assessment": 0.151,
-     "maintenance": 0.686,
-     "quit_rent_insurance": 0.033
-    }
-   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
    "gross_yield_vs_asking": null,
-   "yield_display": true,
-   "confidence": "medium",
+   "yield_display": false,
+   "confidence": "low",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
@@ -17122,10 +16770,10 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 27,
+    "count": 26,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 27
+     "Mudah": 26
     },
     "rent_median": 1200.0,
     "size_median": 750.0,
@@ -17270,12 +16918,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1300.0,
-      "size": 750.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 900.0,
       "size": 750.0,
       "rooms": 3.0,
@@ -17295,8 +16937,8 @@
      }
     ]
    },
-   "gross_yield": 3.19,
-   "net_yield": 2.17,
+   "gross_yield": 3.13,
+   "net_yield": 2.12,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
@@ -17306,8 +16948,8 @@
     "ref_value": 398250,
     "ref_rent": 1200.0,
     "pts": {
-     "vacancy": 0.266,
-     "assessment": 0.128,
+     "vacancy": 0.261,
+     "assessment": 0.125,
      "maintenance": 0.565,
      "quit_rent_insurance": 0.063
     }
@@ -18668,24 +18310,18 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 28,
+    "count": 25,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 28
+     "Mudah": 25
     },
-    "rent_median": 1599.5,
-    "size_median": 830.0,
+    "rent_median": 1599.0,
+    "size_median": 810.0,
     "rent_psf_median": null,
     "samples": [
      {
       "rent": 6300.0,
       "size": 2013.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1950.0,
-      "size": 900.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -18720,12 +18356,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1200.0,
-      "size": 820.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1550.0,
       "size": 800.0,
       "rooms": 3.0,
@@ -18752,12 +18382,6 @@
      {
       "rent": 1600.0,
       "size": 925.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1900.0,
-      "size": 900.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -18847,21 +18471,21 @@
      }
     ]
    },
-   "gross_yield": 5.3,
-   "net_yield": 3.6,
+   "gross_yield": 5.29,
+   "net_yield": 3.59,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.35,
     "fixed_rm_yr": 250,
-    "ref_size": 830.0,
-    "ref_value": 358560,
-    "ref_rent": 1599.5,
+    "ref_size": 810.0,
+    "ref_value": 349920,
+    "ref_rent": 1599.0,
     "pts": {
-     "vacancy": 0.442,
+     "vacancy": 0.441,
      "assessment": 0.212,
      "maintenance": 0.972,
-     "quit_rent_insurance": 0.07
+     "quit_rent_insurance": 0.071
     }
    },
    "gross_yield_vs_asking": null,
@@ -19216,24 +18840,18 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 22,
+    "count": 21,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 22
+     "Mudah": 21
     },
     "rent_median": 1200.0,
-    "size_median": 1011.0,
+    "size_median": 1022.0,
     "rent_psf_median": null,
     "samples": [
      {
       "rent": 1400.0,
       "size": 1032.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1000.0,
-      "size": 700.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -19366,14 +18984,14 @@
     "assessment_rate": 0.04,
     "maint_psf": 0.25,
     "fixed_rm_yr": 250,
-    "ref_size": 1011.0,
-    "ref_value": 357894,
+    "ref_size": 1022.0,
+    "ref_value": 361788,
     "ref_rent": 1200.0,
     "pts": {
      "vacancy": 0.377,
      "assessment": 0.181,
      "maintenance": 0.847,
-     "quit_rent_insurance": 0.07
+     "quit_rent_insurance": 0.069
     }
    },
    "gross_yield_vs_asking": null,
@@ -21580,13 +21198,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 10,
+    "count": 8,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 10
+     "Mudah": 8
     },
-    "rent_median": 1700.0,
-    "size_median": 1230.5,
+    "rent_median": 1650.0,
+    "size_median": 1224.5,
     "rent_psf_median": null,
     "samples": [
      {
@@ -21598,12 +21216,6 @@
      {
       "rent": 2500.0,
       "size": 1219.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1700.0,
-      "size": 1432.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -21638,12 +21250,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1799.0,
-      "size": 1300.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 950.0,
       "size": 650.0,
       "rooms": 2.0,
@@ -21651,21 +21257,21 @@
      }
     ]
    },
-   "gross_yield": 5.94,
-   "net_yield": 3.66,
+   "gross_yield": 6.1,
+   "net_yield": 3.8,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.35,
     "fixed_rm_yr": 250,
-    "ref_size": 1230.5,
-    "ref_value": 350692,
-    "ref_rent": 1700.0,
+    "ref_size": 1224.5,
+    "ref_value": 348982,
+    "ref_rent": 1650.0,
     "pts": {
-     "vacancy": 0.495,
-     "assessment": 0.238,
+     "vacancy": 0.508,
+     "assessment": 0.244,
      "maintenance": 1.474,
-     "quit_rent_insurance": 0.071
+     "quit_rent_insurance": 0.072
     }
    },
    "gross_yield_vs_asking": null,
@@ -21842,36 +21448,18 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 26,
+    "count": 14,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 26
+     "Mudah": 14
     },
-    "rent_median": 1150.0,
-    "size_median": 1041.5,
+    "rent_median": 1600.0,
+    "size_median": 1058.5,
     "rent_psf_median": null,
     "samples": [
      {
-      "rent": 1100.0,
-      "size": 825.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1800.0,
       "size": 1188.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1480.0,
-      "size": 1052.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1500.0,
-      "size": 1117.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -21907,12 +21495,6 @@
      },
      {
       "rent": 1000.0,
-      "size": 1063.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1000.0,
       "size": 1067.0,
       "rooms": 3.0,
       "src": "Mudah"
@@ -21930,12 +21512,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1200.0,
-      "size": 700.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1800.0,
       "size": 1456.0,
       "rooms": 4.0,
@@ -21944,18 +21520,6 @@
      {
       "rent": 1750.0,
       "size": 1300.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 900.0,
-      "size": 824.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1200.0,
-      "size": 1052.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -21976,54 +21540,24 @@
       "size": 750.0,
       "rooms": 3.0,
       "src": "Mudah"
-     },
-     {
-      "rent": 900.0,
-      "size": 700.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 800.0,
-      "size": 704.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 900.0,
-      "size": 1008.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 850.0,
-      "size": 850.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 900.0,
-      "size": 800.0,
-      "rooms": 3.0,
-      "src": "Mudah"
      }
     ]
    },
-   "gross_yield": 10.2,
-   "net_yield": 6.84,
+   "gross_yield": 11.15,
+   "net_yield": 7.67,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.25,
     "fixed_rm_yr": 250,
-    "ref_size": 1041.5,
-    "ref_value": 160391,
-    "ref_rent": 1150.0,
+    "ref_size": 1058.5,
+    "ref_value": 163009,
+    "ref_rent": 1600.0,
     "pts": {
-     "vacancy": 0.85,
-     "assessment": 0.408,
+     "vacancy": 0.929,
+     "assessment": 0.446,
      "maintenance": 1.948,
-     "quit_rent_insurance": 0.156
+     "quit_rent_insurance": 0.153
     }
    },
    "gross_yield_vs_asking": null,
@@ -22329,10 +21863,10 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 19,
+    "count": 15,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 19
+     "Mudah": 15
     },
     "rent_median": 1200.0,
     "size_median": 1288.0,
@@ -22346,18 +21880,6 @@
      },
      {
       "rent": 1300.0,
-      "size": 1288.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1200.0,
-      "size": 1288.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1250.0,
       "size": 1288.0,
       "rooms": 3.0,
       "src": "Mudah"
@@ -22399,12 +21921,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1200.0,
-      "size": 1288.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1400.0,
       "size": 1288.0,
       "rooms": 3.0,
@@ -22425,12 +21941,6 @@
      {
       "rent": 1200.0,
       "size": 1288.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1600.0,
-      "size": 1295.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -22504,7 +22014,7 @@
    "geo_precision": "estate",
    "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · Taman Megah",
    "excluded": null,
-   "rent_method": "listings",
+   "rent_method": null,
    "rent_estimate": null,
    "tenure": "Freehold",
    "type": "Condo",
@@ -22532,33 +22042,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 6,
+    "count": 2,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 6
+     "Mudah": 2
     },
-    "rent_median": 875.0,
-    "size_median": 750.0,
+    "rent_median": 1100.0,
+    "size_median": 675.0,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 1000.0,
-      "size": 950.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 850.0,
-      "size": 800.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 800.0,
-      "size": 603.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
      {
       "rent": 1300.0,
       "size": 600.0,
@@ -22570,35 +22062,15 @@
       "size": 750.0,
       "rooms": 3.0,
       "src": "Mudah"
-     },
-     {
-      "rent": 850.0,
-      "size": 750.0,
-      "rooms": 3.0,
-      "src": "Mudah"
      }
     ]
    },
-   "gross_yield": 4.95,
-   "net_yield": 3.16,
-   "net_costs": {
-    "vacancy_months": 1,
-    "assessment_rate": 0.04,
-    "maint_psf": 0.25,
-    "fixed_rm_yr": 250,
-    "ref_size": 750.0,
-    "ref_value": 212250,
-    "ref_rent": 875.0,
-    "pts": {
-     "vacancy": 0.413,
-     "assessment": 0.198,
-     "maintenance": 1.06,
-     "quit_rent_insurance": 0.118
-    }
-   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
    "gross_yield_vs_asking": null,
-   "yield_display": true,
-   "confidence": "medium",
+   "yield_display": false,
+   "confidence": "low",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
@@ -22657,13 +22129,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 24,
+    "count": 10,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 24
+     "Mudah": 10
     },
-    "rent_median": 1125.0,
-    "size_median": 905.0,
+    "rent_median": 1100.0,
+    "size_median": 825.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -22685,44 +22157,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 950.0,
-      "size": 650.0,
-      "rooms": 4.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1100.0,
       "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 3300.0,
-      "size": 1711.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1200.0,
-      "size": 920.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1200.0,
-      "size": 910.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1000.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1100.0,
-      "size": 920.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -22733,38 +22169,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 1199.0,
-      "size": 650.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1150.0,
       "size": 963.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1100.0,
-      "size": 700.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1500.0,
-      "size": 920.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1200.0,
-      "size": 920.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1300.0,
-      "size": 920.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -22781,26 +22187,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 950.0,
-      "size": 650.0,
-      "rooms": 4.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1950.0,
       "size": 1054.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1150.0,
-      "size": 920.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1250.0,
-      "size": 920.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -22812,21 +22200,21 @@
      }
     ]
    },
-   "gross_yield": 9.39,
-   "net_yield": 7.23,
+   "gross_yield": 8.48,
+   "net_yield": 6.41,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.12,
     "fixed_rm_yr": 250,
-    "ref_size": 905.0,
-    "ref_value": 154755,
-    "ref_rent": 1125.0,
+    "ref_size": 825.0,
+    "ref_value": 141075,
+    "ref_rent": 1100.0,
     "pts": {
-     "vacancy": 0.783,
-     "assessment": 0.376,
+     "vacancy": 0.707,
+     "assessment": 0.339,
      "maintenance": 0.842,
-     "quit_rent_insurance": 0.162
+     "quit_rent_insurance": 0.177
     }
    },
    "gross_yield_vs_asking": null,
@@ -24071,21 +23459,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 21,
+    "count": 15,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 21
+     "Mudah": 15
     },
-    "rent_median": 999.0,
+    "rent_median": 1000.0,
     "size_median": 781.0,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 800.0,
-      "size": 650.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
      {
       "rent": 1100.0,
       "size": 900.0,
@@ -24117,12 +23499,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 800.0,
-      "size": 650.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 900.0,
       "size": 650.0,
       "rooms": 3.0,
@@ -24131,12 +23507,6 @@
      {
       "rent": 800.0,
       "size": 754.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1200.0,
-      "size": 800.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -24153,26 +23523,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 999.0,
-      "size": 890.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1500.0,
       "size": 800.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 800.0,
-      "size": 650.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1000.0,
-      "size": 890.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -24594,13 +23946,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 8,
+    "count": 7,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 8
+     "Mudah": 7
     },
-    "rent_median": 925.0,
-    "size_median": 765.0,
+    "rent_median": 900.0,
+    "size_median": 780.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -24629,12 +23981,6 @@
      },
      {
       "rent": 1000.0,
-      "size": 750.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1000.0,
       "size": 880.0,
       "rooms": 3.0,
       "src": "Mudah"
@@ -24653,26 +23999,26 @@
      }
     ]
    },
-   "gross_yield": 7.1,
-   "net_yield": 5.33,
+   "gross_yield": 6.93,
+   "net_yield": 5.19,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.12,
     "fixed_rm_yr": 250,
-    "ref_size": 765.0,
-    "ref_value": 151470,
-    "ref_rent": 925.0,
+    "ref_size": 780.0,
+    "ref_value": 154440,
+    "ref_rent": 900.0,
     "pts": {
-     "vacancy": 0.592,
-     "assessment": 0.284,
+     "vacancy": 0.578,
+     "assessment": 0.277,
      "maintenance": 0.727,
-     "quit_rent_insurance": 0.165
+     "quit_rent_insurance": 0.162
     }
    },
    "gross_yield_vs_asking": null,
    "yield_display": true,
-   "confidence": "high",
+   "confidence": "medium",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
@@ -25793,27 +25139,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 6,
+    "count": 4,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 6
+     "Mudah": 4
     },
     "rent_median": 900.0,
-    "size_median": 700.0,
+    "size_median": 675.0,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 1000.0,
-      "size": 1100.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 900.0,
-      "size": 860.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
      {
       "rent": 900.0,
       "size": 650.0,
@@ -25840,21 +25174,21 @@
      }
     ]
    },
-   "gross_yield": 5.52,
-   "net_yield": 3.57,
+   "gross_yield": 6.07,
+   "net_yield": 4.04,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.25,
     "fixed_rm_yr": 250,
-    "ref_size": 700.0,
-    "ref_value": 184800,
+    "ref_size": 675.0,
+    "ref_value": 178200,
     "ref_rent": 900.0,
     "pts": {
-     "vacancy": 0.46,
-     "assessment": 0.221,
+     "vacancy": 0.506,
+     "assessment": 0.243,
      "maintenance": 1.136,
-     "quit_rent_insurance": 0.135
+     "quit_rent_insurance": 0.14
     }
    },
    "gross_yield_vs_asking": null,
@@ -26243,13 +25577,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 6,
+    "count": 5,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 6
+     "Mudah": 5
     },
     "rent_median": 1300.0,
-    "size_median": 1143.5,
+    "size_median": 1289.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -26262,12 +25596,6 @@
       "rent": 1750.0,
       "size": 1400.0,
       "rooms": 4.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1950.0,
-      "size": 998.0,
-      "rooms": 3.0,
       "src": "Mudah"
      },
      {
@@ -26290,21 +25618,21 @@
      }
     ]
    },
-   "gross_yield": 6.88,
-   "net_yield": 5.15,
+   "gross_yield": 6.44,
+   "net_yield": 4.78,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.12,
     "fixed_rm_yr": 250,
-    "ref_size": 1143.5,
-    "ref_value": 214978,
+    "ref_size": 1289.0,
+    "ref_value": 242332,
     "ref_rent": 1300.0,
     "pts": {
-     "vacancy": 0.573,
-     "assessment": 0.275,
+     "vacancy": 0.537,
+     "assessment": 0.258,
      "maintenance": 0.766,
-     "quit_rent_insurance": 0.116
+     "quit_rent_insurance": 0.103
     }
    },
    "gross_yield_vs_asking": null,
@@ -26368,30 +25696,18 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 35,
+    "count": 26,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 35
+     "Mudah": 26
     },
-    "rent_median": 1400.0,
-    "size_median": 1022.0,
+    "rent_median": 1475.0,
+    "size_median": 1021.0,
     "rent_psf_median": null,
     "samples": [
      {
       "rent": 1600.0,
       "size": 1560.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1300.0,
-      "size": 1022.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1150.0,
-      "size": 1100.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -26414,20 +25730,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 1300.0,
-      "size": 1022.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1700.0,
       "size": 1000.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1150.0,
-      "size": 1022.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -26440,12 +25744,6 @@
      {
       "rent": 1200.0,
       "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1450.0,
-      "size": 1022.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -26486,18 +25784,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1000.0,
-      "size": 1022.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1100.0,
-      "size": 1030.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1650.0,
       "size": 1000.0,
       "rooms": 3.0,
@@ -26506,12 +25792,6 @@
      {
       "rent": 1500.0,
       "size": 1050.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1000.0,
-      "size": 1022.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -26580,28 +25860,22 @@
       "size": 1022.0,
       "rooms": 3.0,
       "src": "Mudah"
-     },
-     {
-      "rent": 1200.0,
-      "size": 1040.0,
-      "rooms": 3.0,
-      "src": "Mudah"
      }
     ]
    },
-   "gross_yield": 5.96,
-   "net_yield": 4.61,
+   "gross_yield": 6.26,
+   "net_yield": 4.88,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.12,
     "fixed_rm_yr": 250,
-    "ref_size": 1022.0,
-    "ref_value": 282072,
-    "ref_rent": 1400.0,
+    "ref_size": 1021.0,
+    "ref_value": 281796,
+    "ref_rent": 1475.0,
     "pts": {
-     "vacancy": 0.497,
-     "assessment": 0.238,
+     "vacancy": 0.522,
+     "assessment": 0.25,
      "maintenance": 0.522,
      "quit_rent_insurance": 0.089
     }
@@ -27549,13 +26823,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 14,
+    "count": 9,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 14
+     "Mudah": 9
     },
-    "rent_median": 2275.0,
-    "size_median": 1026.0,
+    "rent_median": 2500.0,
+    "size_median": 893.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -27565,38 +26839,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 1950.0,
-      "size": 1026.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2450.0,
-      "size": 675.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1950.0,
-      "size": 1026.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 3000.0,
       "size": 1276.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1950.0,
-      "size": 1026.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1900.0,
-      "size": 1050.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -27644,21 +26888,21 @@
      }
     ]
    },
-   "gross_yield": 5.49,
-   "net_yield": 4.02,
+   "gross_yield": 5.97,
+   "net_yield": 4.44,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.35,
     "fixed_rm_yr": 250,
-    "ref_size": 1026.0,
-    "ref_value": 577638,
-    "ref_rent": 2275.0,
+    "ref_size": 893.0,
+    "ref_value": 502759,
+    "ref_rent": 2500.0,
     "pts": {
-     "vacancy": 0.458,
-     "assessment": 0.22,
+     "vacancy": 0.497,
+     "assessment": 0.239,
      "maintenance": 0.746,
-     "quit_rent_insurance": 0.043
+     "quit_rent_insurance": 0.05
     }
    },
    "gross_yield_vs_asking": null,
@@ -29529,7 +28773,7 @@
    "geo_precision": "building",
    "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · Pangsapuri Wira",
    "excluded": null,
-   "rent_method": "listings",
+   "rent_method": null,
    "rent_estimate": null,
    "tenure": "Freehold",
    "type": "Condo",
@@ -29557,67 +28801,29 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 5,
+    "count": 1,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 5
+     "Mudah": 1
     },
-    "rent_median": 1200.0,
-    "size_median": 1052.0,
+    "rent_median": 950.0,
+    "size_median": 850.0,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 1480.0,
-      "size": 1052.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1500.0,
-      "size": 1117.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
      {
       "rent": 950.0,
       "size": 850.0,
       "rooms": 3.0,
       "src": "Mudah"
-     },
-     {
-      "rent": 1200.0,
-      "size": 1052.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1200.0,
-      "size": 1052.0,
-      "rooms": 3.0,
-      "src": "Mudah"
      }
     ]
    },
-   "gross_yield": 3.2,
-   "net_yield": 2.05,
-   "net_costs": {
-    "vacancy_months": 1,
-    "assessment_rate": 0.04,
-    "maint_psf": 0.25,
-    "fixed_rm_yr": 250,
-    "ref_size": 1052.0,
-    "ref_value": 450256,
-    "ref_rent": 1200.0,
-    "pts": {
-     "vacancy": 0.267,
-     "assessment": 0.128,
-     "maintenance": 0.701,
-     "quit_rent_insurance": 0.056
-    }
-   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
    "gross_yield_vs_asking": null,
-   "yield_display": true,
-   "confidence": "medium",
+   "yield_display": false,
+   "confidence": "low",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
@@ -31136,21 +30342,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 7,
+    "count": 4,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 7
+     "Mudah": 4
     },
-    "rent_median": 1400.0,
+    "rent_median": 1450.0,
     "size_median": 900.0,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 1450.0,
-      "size": 800.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
      {
       "rent": 1500.0,
       "size": 900.0,
@@ -31159,18 +30359,6 @@
      },
      {
       "rent": 1100.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1300.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1300.0,
       "size": 900.0,
       "rooms": 3.0,
       "src": "Mudah"
@@ -33034,12 +32222,12 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 25,
+    "count": 24,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 25
+     "Mudah": 24
     },
-    "rent_median": 1000.0,
+    "rent_median": 999.5,
     "size_median": 880.0,
     "rent_psf_median": null,
     "samples": [
@@ -33134,12 +32322,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1100.0,
-      "size": 1050.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1200.0,
       "size": 880.0,
       "rooms": 3.0,
@@ -33204,7 +32386,7 @@
     "fixed_rm_yr": 250,
     "ref_size": 880.0,
     "ref_value": 321200,
-    "ref_rent": 1000.0,
+    "ref_rent": 999.5,
     "pts": {
      "vacancy": 0.302,
      "assessment": 0.145,
@@ -38347,12 +37529,12 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 14,
+    "count": 13,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 14
+     "Mudah": 13
     },
-    "rent_median": 1190.0,
+    "rent_median": 1080.0,
     "size_median": 855.0,
     "rent_psf_median": null,
     "samples": [
@@ -38377,12 +37559,6 @@
      {
       "rent": 1500.0,
       "size": 805.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1900.0,
-      "size": 1001.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -38442,8 +37618,8 @@
      }
     ]
    },
-   "gross_yield": 7.52,
-   "net_yield": 5.7,
+   "gross_yield": 7.27,
+   "net_yield": 5.48,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
@@ -38451,10 +37627,10 @@
     "fixed_rm_yr": 250,
     "ref_size": 855.0,
     "ref_value": 166725,
-    "ref_rent": 1190.0,
+    "ref_rent": 1080.0,
     "pts": {
-     "vacancy": 0.627,
-     "assessment": 0.301,
+     "vacancy": 0.606,
+     "assessment": 0.291,
      "maintenance": 0.738,
      "quit_rent_insurance": 0.15
     }
@@ -43676,21 +42852,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 6,
+    "count": 5,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 6
+     "Mudah": 5
     },
-    "rent_median": 1750.0,
-    "size_median": 867.0,
+    "rent_median": 1700.0,
+    "size_median": 880.0,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 1800.0,
-      "size": 750.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
      {
       "rent": 1700.0,
       "size": 850.0,
@@ -43723,21 +42893,21 @@
      }
     ]
    },
-   "gross_yield": 4.99,
-   "net_yield": 3.41,
+   "gross_yield": 4.82,
+   "net_yield": 3.26,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.35,
     "fixed_rm_yr": 250,
-    "ref_size": 867.0,
-    "ref_value": 404022,
-    "ref_rent": 1750.0,
+    "ref_size": 880.0,
+    "ref_value": 410080,
+    "ref_rent": 1700.0,
     "pts": {
-     "vacancy": 0.416,
-     "assessment": 0.2,
+     "vacancy": 0.402,
+     "assessment": 0.193,
      "maintenance": 0.901,
-     "quit_rent_insurance": 0.062
+     "quit_rent_insurance": 0.061
     }
    },
    "gross_yield_vs_asking": null,
@@ -44267,10 +43437,10 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 17,
+    "count": 15,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 17
+     "Mudah": 15
     },
     "rent_median": 1600.0,
     "size_median": 872.0,
@@ -44304,18 +43474,6 @@
       "rent": 1700.0,
       "size": 872.0,
       "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1500.0,
-      "size": 1090.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1700.0,
-      "size": 1323.0,
-      "rooms": 5.0,
       "src": "Mudah"
      },
      {
@@ -44528,13 +43686,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 11,
+    "count": 8,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 11
+     "Mudah": 8
     },
-    "rent_median": 1050.0,
-    "size_median": 982.0,
+    "rent_median": 1125.0,
+    "size_median": 987.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -44550,26 +43708,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 1150.0,
-      "size": 810.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1000.0,
       "size": 987.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 900.0,
-      "size": 800.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1000.0,
-      "size": 810.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -44605,19 +43745,19 @@
      }
     ]
    },
-   "gross_yield": 3.95,
-   "net_yield": 2.59,
+   "gross_yield": 3.92,
+   "net_yield": 2.57,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.25,
     "fixed_rm_yr": 250,
-    "ref_size": 982.0,
-    "ref_value": 367268,
-    "ref_rent": 1050.0,
+    "ref_size": 987.0,
+    "ref_value": 369138,
+    "ref_rent": 1125.0,
     "pts": {
-     "vacancy": 0.329,
-     "assessment": 0.158,
+     "vacancy": 0.327,
+     "assessment": 0.157,
      "maintenance": 0.802,
      "quit_rent_insurance": 0.068
     }
@@ -46468,7 +45608,7 @@
    "geo_precision": null,
    "geo_detail": null,
    "excluded": null,
-   "rent_method": "listings",
+   "rent_method": null,
    "rent_estimate": null,
    "tenure": "Leasehold",
    "type": "Condo",
@@ -46496,30 +45636,18 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 5,
+    "count": 3,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 5
+     "Mudah": 3
     },
     "rent_median": 1200.0,
     "size_median": 950.0,
     "rent_psf_median": null,
     "samples": [
      {
-      "rent": 1250.0,
-      "size": 950.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1500.0,
       "size": 950.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1000.0,
-      "size": 815.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -46537,26 +45665,12 @@
      }
     ]
    },
-   "gross_yield": 5.41,
-   "net_yield": 3.58,
-   "net_costs": {
-    "vacancy_months": 1,
-    "assessment_rate": 0.04,
-    "maint_psf": 0.25,
-    "fixed_rm_yr": 250,
-    "ref_size": 950.0,
-    "ref_value": 266000,
-    "ref_rent": 1200.0,
-    "pts": {
-     "vacancy": 0.451,
-     "assessment": 0.216,
-     "maintenance": 1.071,
-     "quit_rent_insurance": 0.094
-    }
-   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
    "gross_yield_vs_asking": null,
-   "yield_display": true,
-   "confidence": "medium",
+   "yield_display": false,
+   "confidence": "low",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
@@ -47043,10 +46157,10 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 40,
+    "count": 38,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 40
+     "Mudah": 38
     },
     "rent_median": 1800.0,
     "size_median": 750.0,
@@ -47167,12 +46281,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1900.0,
-      "size": 1000.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1700.0,
       "size": 750.0,
       "rooms": 2.0,
@@ -47285,17 +46393,11 @@
       "size": 650.0,
       "rooms": 2.0,
       "src": "Mudah"
-     },
-     {
-      "rent": 1650.0,
-      "size": 750.0,
-      "rooms": 2.0,
-      "src": "Mudah"
      }
     ]
    },
-   "gross_yield": 6.04,
-   "net_yield": 4.46,
+   "gross_yield": 6.08,
+   "net_yield": 4.49,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
@@ -47305,8 +46407,8 @@
     "ref_value": 406500,
     "ref_rent": 1800.0,
     "pts": {
-     "vacancy": 0.503,
-     "assessment": 0.242,
+     "vacancy": 0.507,
+     "assessment": 0.243,
      "maintenance": 0.775,
      "quit_rent_insurance": 0.062
     }
@@ -47730,27 +46832,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 12,
+    "count": 10,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 12
+     "Mudah": 10
     },
     "rent_median": 1300.0,
     "size_median": 1250.0,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 1300.0,
-      "size": 1250.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1300.0,
-      "size": 1250.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
      {
       "rent": 1300.0,
       "size": 1200.0,
@@ -47961,10 +47051,10 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 25,
+    "count": 24,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 25
+     "Mudah": 24
     },
     "rent_median": 1500.0,
     "size_median": 850.0,
@@ -48051,12 +47141,6 @@
      {
       "rent": 1500.0,
       "size": 805.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1200.0,
-      "size": 950.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -49169,13 +48253,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 25,
+    "count": 17,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 25
+     "Mudah": 17
     },
-    "rent_median": 1150.0,
-    "size_median": 786.0,
+    "rent_median": 1200.0,
+    "size_median": 753.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -49191,26 +48275,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 1100.0,
-      "size": 950.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1300.0,
       "size": 853.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1200.0,
-      "size": 950.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1000.0,
-      "size": 620.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -49221,20 +48287,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 1150.0,
-      "size": 950.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 850.0,
       "size": 650.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1000.0,
-      "size": 620.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -49275,18 +48329,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1150.0,
-      "size": 960.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 950.0,
-      "size": 670.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1350.0,
       "size": 750.0,
       "rooms": 3.0,
@@ -49295,12 +48337,6 @@
      {
       "rent": 850.0,
       "size": 650.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1150.0,
-      "size": 960.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -49330,21 +48366,21 @@
      }
     ]
    },
-   "gross_yield": 4.52,
-   "net_yield": 3.02,
+   "gross_yield": 4.53,
+   "net_yield": 3.03,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.25,
     "fixed_rm_yr": 250,
-    "ref_size": 786.0,
-    "ref_value": 277458,
-    "ref_rent": 1150.0,
+    "ref_size": 753.0,
+    "ref_value": 265809,
+    "ref_rent": 1200.0,
     "pts": {
-     "vacancy": 0.377,
+     "vacancy": 0.378,
      "assessment": 0.181,
      "maintenance": 0.85,
-     "quit_rent_insurance": 0.09
+     "quit_rent_insurance": 0.094
     }
    },
    "gross_yield_vs_asking": null,
@@ -53873,33 +52909,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 30,
+    "count": 16,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 30
+     "Mudah": 16
     },
-    "rent_median": 1750.0,
-    "size_median": 792.0,
+    "rent_median": 1900.0,
+    "size_median": 795.5,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 1900.0,
-      "size": 792.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1500.0,
-      "size": 750.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2200.0,
-      "size": 903.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
      {
       "rent": 2000.0,
       "size": 738.0,
@@ -53913,21 +52931,9 @@
       "src": "Mudah"
      },
      {
-      "rent": 1600.0,
-      "size": 637.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 2300.0,
       "size": 1057.0,
       "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1750.0,
-      "size": 637.0,
-      "rooms": 2.0,
       "src": "Mudah"
      },
      {
@@ -53943,38 +52949,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 1700.0,
-      "size": 792.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1800.0,
       "size": 720.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1300.0,
-      "size": 639.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1700.0,
-      "size": 792.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1700.0,
-      "size": 893.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1700.0,
-      "size": 792.0,
       "rooms": 2.0,
       "src": "Mudah"
      },
@@ -53982,12 +52958,6 @@
       "rent": 1750.0,
       "size": 637.0,
       "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2000.0,
-      "size": 1046.0,
-      "rooms": 3.0,
       "src": "Mudah"
      },
      {
@@ -54015,21 +52985,9 @@
       "src": "Mudah"
      },
      {
-      "rent": 2000.0,
-      "size": 1125.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1700.0,
       "size": 867.0,
       "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2000.0,
-      "size": 721.0,
-      "rooms": 2.0,
       "src": "Mudah"
      },
      {
@@ -54055,28 +53013,22 @@
       "size": 721.0,
       "rooms": 2.0,
       "src": "Mudah"
-     },
-     {
-      "rent": 1700.0,
-      "size": 790.0,
-      "rooms": 2.0,
-      "src": "Mudah"
      }
     ]
    },
-   "gross_yield": 5.48,
-   "net_yield": 3.87,
+   "gross_yield": 5.93,
+   "net_yield": 4.27,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.35,
     "fixed_rm_yr": 250,
-    "ref_size": 792.0,
-    "ref_value": 383328,
-    "ref_rent": 1750.0,
+    "ref_size": 795.5,
+    "ref_value": 385022,
+    "ref_rent": 1900.0,
     "pts": {
-     "vacancy": 0.457,
-     "assessment": 0.219,
+     "vacancy": 0.494,
+     "assessment": 0.237,
      "maintenance": 0.868,
      "quit_rent_insurance": 0.065
     }
@@ -58801,22 +57753,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 1,
+    "count": 0,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 1
+     "Mudah": 0
     },
-    "rent_median": 1600.0,
-    "size_median": 900.0,
+    "rent_median": null,
+    "size_median": null,
     "rent_psf_median": null,
-    "samples": [
-     {
-      "rent": 1600.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     }
-    ]
+    "samples": []
    },
    "gross_yield": null,
    "net_yield": null,
@@ -58828,13 +57773,9 @@
     {
      "name": "Brickz.my (transacted)",
      "url": "https://www.brickz.my/transactions/residential/kuala-lumpur/ampang/pandan-mas-residence/non-landed/"
-    },
-    {
-     "name": "Mudah.my (rent listings)",
-     "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=pandan+mas+residence"
     }
    ],
-   "scraped_at": "2026-11-26T09:17+08:00",
+   "scraped_at": null,
    "mudah_searched": true,
    "batch": "kv-2"
   },
@@ -66059,25 +65000,19 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 29,
+    "count": 20,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 29
+     "Mudah": 20
     },
-    "rent_median": 1200.0,
-    "size_median": 901.0,
+    "rent_median": 1199.5,
+    "size_median": 900.5,
     "rent_psf_median": null,
     "samples": [
      {
       "rent": 950.0,
       "size": 678.0,
       "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 950.0,
-      "size": 650.0,
-      "rooms": 4.0,
       "src": "Mudah"
      },
      {
@@ -66089,24 +65024,6 @@
      {
       "rent": 1299.0,
       "size": 950.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1500.0,
-      "size": 1044.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1500.0,
-      "size": 1100.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 850.0,
-      "size": 650.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -66141,33 +65058,9 @@
       "src": "Mudah"
      },
      {
-      "rent": 1700.0,
-      "size": 1290.0,
-      "rooms": 4.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1500.0,
-      "size": 1044.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1500.0,
-      "size": 1040.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1100.0,
       "size": 350.0,
       "rooms": 1.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1000.0,
-      "size": 753.0,
-      "rooms": 3.0,
       "src": "Mudah"
      },
      {
@@ -66180,12 +65073,6 @@
       "rent": 1000.0,
       "size": 350.0,
       "rooms": 1.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 850.0,
-      "size": 754.0,
-      "rooms": 3.0,
       "src": "Mudah"
      },
      {
@@ -66244,19 +65131,19 @@
      }
     ]
    },
-   "gross_yield": 4.9,
-   "net_yield": 3.36,
+   "gross_yield": 5.1,
+   "net_yield": 3.54,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.25,
     "fixed_rm_yr": 250,
-    "ref_size": 901.0,
-    "ref_value": 317152,
-    "ref_rent": 1200.0,
+    "ref_size": 900.5,
+    "ref_value": 316976,
+    "ref_rent": 1199.5,
     "pts": {
-     "vacancy": 0.408,
-     "assessment": 0.196,
+     "vacancy": 0.425,
+     "assessment": 0.204,
      "maintenance": 0.852,
      "quit_rent_insurance": 0.079
     }
@@ -70534,10 +69421,10 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 19,
+    "count": 18,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 19
+     "Mudah": 18
     },
     "rent_median": 1000.0,
     "size_median": 850.0,
@@ -70546,12 +69433,6 @@
      {
       "rent": 1300.0,
       "size": 760.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 900.0,
-      "size": 850.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -74563,24 +73444,18 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 34,
+    "count": 20,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 34
+     "Mudah": 20
     },
-    "rent_median": 1250.0,
-    "size_median": 908.0,
+    "rent_median": 1150.0,
+    "size_median": 767.5,
     "rent_psf_median": null,
     "samples": [
      {
       "rent": 1150.0,
       "size": 768.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2200.0,
-      "size": 1137.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -74615,44 +73490,14 @@
       "src": "Mudah"
      },
      {
-      "rent": 2200.0,
-      "size": 900.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 850.0,
       "size": 969.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
      {
-      "rent": 1200.0,
-      "size": 1000.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1200.0,
-      "size": 875.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1150.0,
       "size": 650.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2000.0,
-      "size": 1160.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1250.0,
-      "size": 764.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -74675,20 +73520,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 2500.0,
-      "size": 1137.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1300.0,
       "size": 1100.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1600.0,
-      "size": 1170.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -74707,42 +73540,6 @@
      {
       "rent": 1000.0,
       "size": 893.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1300.0,
-      "size": 800.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1250.0,
-      "size": 1085.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1200.0,
-      "size": 950.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1600.0,
-      "size": 1060.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1700.0,
-      "size": 1150.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1500.0,
-      "size": 1154.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -74778,21 +73575,21 @@
      }
     ]
    },
-   "gross_yield": 6.86,
-   "net_yield": 5.33,
+   "gross_yield": 6.65,
+   "net_yield": 5.13,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.12,
     "fixed_rm_yr": 250,
-    "ref_size": 908.0,
-    "ref_value": 227908,
-    "ref_rent": 1250.0,
+    "ref_size": 767.5,
+    "ref_value": 192642,
+    "ref_rent": 1150.0,
     "pts": {
-     "vacancy": 0.572,
-     "assessment": 0.274,
+     "vacancy": 0.554,
+     "assessment": 0.266,
      "maintenance": 0.574,
-     "quit_rent_insurance": 0.11
+     "quit_rent_insurance": 0.13
     }
    },
    "gross_yield_vs_asking": null,
@@ -75100,22 +73897,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 1,
+    "count": 0,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 1
+     "Mudah": 0
     },
-    "rent_median": 1800.0,
-    "size_median": 1195.0,
+    "rent_median": null,
+    "size_median": null,
     "rent_psf_median": null,
-    "samples": [
-     {
-      "rent": 1800.0,
-      "size": 1195.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     }
-    ]
+    "samples": []
    },
    "gross_yield": null,
    "net_yield": null,
@@ -75127,13 +73917,9 @@
     {
      "name": "Brickz.my (transacted)",
      "url": "https://www.brickz.my/transactions/residential/selangor/cheras/resilion-residence--residensi-rimbunan-/non-landed/"
-    },
-    {
-     "name": "Mudah.my (rent listings)",
-     "url": "https://www.mudah.my/selangor/apartment-condominium-for-rent?q=resilion+residence+residensi+rimbunan"
     }
    ],
-   "scraped_at": "2026-12-01T15:20+08:00",
+   "scraped_at": null,
    "mudah_searched": true,
    "batch": "kv-2"
   },
@@ -76686,21 +75472,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 22,
+    "count": 14,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 22
+     "Mudah": 14
     },
     "rent_median": 1200.0,
     "size_median": 842.0,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 1200.0,
-      "size": 825.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
      {
       "rent": 1200.0,
       "size": 825.0,
@@ -76726,19 +75506,7 @@
       "src": "Mudah"
      },
      {
-      "rent": 1200.0,
-      "size": 842.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1100.0,
-      "size": 842.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1150.0,
       "size": 842.0,
       "rooms": 3.0,
       "src": "Mudah"
@@ -76768,30 +75536,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1200.0,
-      "size": 842.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1250.0,
-      "size": 947.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1200.0,
-      "size": 842.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1300.0,
-      "size": 842.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1000.0,
       "size": 842.0,
       "rooms": 3.0,
@@ -76800,12 +75544,6 @@
      {
       "rent": 1200.0,
       "size": 850.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1300.0,
-      "size": 842.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -76829,8 +75567,8 @@
      }
     ]
    },
-   "gross_yield": 4.89,
-   "net_yield": 3.0,
+   "gross_yield": 4.83,
+   "net_yield": 2.95,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
@@ -76840,8 +75578,8 @@
     "ref_value": 294700,
     "ref_rent": 1200.0,
     "pts": {
-     "vacancy": 0.407,
-     "assessment": 0.196,
+     "vacancy": 0.403,
+     "assessment": 0.193,
      "maintenance": 1.2,
      "quit_rent_insurance": 0.085
     }
@@ -77668,7 +76406,7 @@
    "geo_precision": "building",
    "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · Desa Putra Condominium",
    "excluded": null,
-   "rent_method": "listings",
+   "rent_method": null,
    "rent_estimate": null,
    "tenure": "Leasehold",
    "type": "Condo",
@@ -77696,48 +76434,18 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 7,
+    "count": 2,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 7
+     "Mudah": 2
     },
-    "rent_median": 1450.0,
-    "size_median": 850.0,
+    "rent_median": 3650.0,
+    "size_median": 1197.5,
     "rent_psf_median": null,
     "samples": [
      {
-      "rent": 1350.0,
-      "size": 850.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1300.0,
-      "size": 823.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 2800.0,
       "size": 1286.0,
-      "rooms": 4.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1380.0,
-      "size": 850.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1450.0,
-      "size": 850.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1650.0,
-      "size": 917.0,
       "rooms": 4.0,
       "src": "Mudah"
      },
@@ -77749,26 +76457,12 @@
      }
     ]
    },
-   "gross_yield": 4.54,
-   "net_yield": 2.98,
-   "net_costs": {
-    "vacancy_months": 1,
-    "assessment_rate": 0.04,
-    "maint_psf": 0.35,
-    "fixed_rm_yr": 250,
-    "ref_size": 850.0,
-    "ref_value": 383350,
-    "ref_rent": 1450.0,
-    "pts": {
-     "vacancy": 0.378,
-     "assessment": 0.182,
-     "maintenance": 0.931,
-     "quit_rent_insurance": 0.065
-    }
-   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
    "gross_yield_vs_asking": null,
-   "yield_display": true,
-   "confidence": "medium",
+   "yield_display": false,
+   "confidence": "low",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
@@ -79316,7 +78010,7 @@
    "geo_precision": "building",
    "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · MH Platinum Residence",
    "excluded": null,
-   "rent_method": "listings",
+   "rent_method": null,
    "rent_estimate": null,
    "tenure": "Leasehold",
    "type": "Serviced Residence",
@@ -79344,13 +78038,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 12,
+    "count": 2,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 12
+     "Mudah": 2
     },
-    "rent_median": 1900.0,
-    "size_median": 692.0,
+    "rent_median": 1350.0,
+    "size_median": 666.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -79360,93 +78054,19 @@
       "src": "Mudah"
      },
      {
-      "rent": 1700.0,
-      "size": 806.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1300.0,
       "size": 682.0,
       "rooms": 2.0,
       "src": "Mudah"
-     },
-     {
-      "rent": 2000.0,
-      "size": 860.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1900.0,
-      "size": 806.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1400.0,
-      "size": 600.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1800.0,
-      "size": 861.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2200.0,
-      "size": 692.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1950.0,
-      "size": 692.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1900.0,
-      "size": 806.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1950.0,
-      "size": 692.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1950.0,
-      "size": 692.0,
-      "rooms": 3.0,
-      "src": "Mudah"
      }
     ]
    },
-   "gross_yield": 6.17,
-   "net_yield": 4.41,
-   "net_costs": {
-    "vacancy_months": 1,
-    "assessment_rate": 0.04,
-    "maint_psf": 0.35,
-    "fixed_rm_yr": 250,
-    "ref_size": 692.0,
-    "ref_value": 315552,
-    "ref_rent": 1900.0,
-    "pts": {
-     "vacancy": 0.514,
-     "assessment": 0.247,
-     "maintenance": 0.921,
-     "quit_rent_insurance": 0.079
-    }
-   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
    "gross_yield_vs_asking": null,
-   "yield_display": true,
-   "confidence": "medium",
+   "yield_display": false,
+   "confidence": "low",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
@@ -79477,7 +78097,7 @@
    "geo_precision": "building",
    "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · MH Platinum Residence",
    "excluded": null,
-   "rent_method": "listings",
+   "rent_method": null,
    "rent_estimate": null,
    "tenure": "Freehold",
    "type": "Serviced Residence",
@@ -79505,13 +78125,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 13,
+    "count": 2,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 13
+     "Mudah": 2
     },
-    "rent_median": 1900.0,
-    "size_median": 692.0,
+    "rent_median": 1350.0,
+    "size_median": 666.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -79521,99 +78141,19 @@
       "src": "Mudah"
      },
      {
-      "rent": 1700.0,
-      "size": 806.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2000.0,
-      "size": 622.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1300.0,
       "size": 682.0,
       "rooms": 2.0,
       "src": "Mudah"
-     },
-     {
-      "rent": 2000.0,
-      "size": 860.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1900.0,
-      "size": 806.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1400.0,
-      "size": 600.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1800.0,
-      "size": 861.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2200.0,
-      "size": 692.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1950.0,
-      "size": 692.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1900.0,
-      "size": 806.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1950.0,
-      "size": 692.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1950.0,
-      "size": 692.0,
-      "rooms": 3.0,
-      "src": "Mudah"
      }
     ]
    },
-   "gross_yield": 7.05,
-   "net_yield": 5.04,
-   "net_costs": {
-    "vacancy_months": 1,
-    "assessment_rate": 0.04,
-    "maint_psf": 0.35,
-    "fixed_rm_yr": 250,
-    "ref_size": 692.0,
-    "ref_value": 277492,
-    "ref_rent": 1900.0,
-    "pts": {
-     "vacancy": 0.588,
-     "assessment": 0.282,
-     "maintenance": 1.047,
-     "quit_rent_insurance": 0.09
-    }
-   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
    "gross_yield_vs_asking": null,
-   "yield_display": true,
-   "confidence": "medium",
+   "yield_display": false,
+   "confidence": "low",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
@@ -82212,27 +80752,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 17,
+    "count": 10,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 17
+     "Mudah": 10
     },
-    "rent_median": 1350.0,
-    "size_median": 750.0,
+    "rent_median": 1399.5,
+    "size_median": 767.5,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 1300.0,
-      "size": 450.0,
-      "rooms": 1.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1700.0,
-      "size": 960.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
      {
       "rent": 2200.0,
       "size": 634.0,
@@ -82240,33 +80768,9 @@
       "src": "Mudah"
      },
      {
-      "rent": 1100.0,
-      "size": 815.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 2200.0,
       "size": 2000.0,
       "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1700.0,
-      "size": 450.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1700.0,
-      "size": 700.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1350.0,
-      "size": 657.0,
-      "rooms": 1.0,
       "src": "Mudah"
      },
      {
@@ -82312,12 +80816,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1100.0,
-      "size": 920.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1200.0,
       "size": 452.0,
       "rooms": 2.0,
@@ -82325,21 +80823,21 @@
      }
     ]
    },
-   "gross_yield": 3.91,
-   "net_yield": 2.71,
+   "gross_yield": 3.85,
+   "net_yield": 2.66,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.35,
     "fixed_rm_yr": 250,
-    "ref_size": 750.0,
-    "ref_value": 473250,
-    "ref_rent": 1350.0,
+    "ref_size": 767.5,
+    "ref_value": 484292,
+    "ref_rent": 1399.5,
     "pts": {
-     "vacancy": 0.326,
-     "assessment": 0.156,
+     "vacancy": 0.321,
+     "assessment": 0.154,
      "maintenance": 0.666,
-     "quit_rent_insurance": 0.053
+     "quit_rent_insurance": 0.052
     }
    },
    "gross_yield_vs_asking": null,
@@ -84909,7 +83407,7 @@
    "geo_precision": null,
    "geo_detail": null,
    "excluded": null,
-   "rent_method": "listings",
+   "rent_method": null,
    "rent_estimate": null,
    "tenure": "Freehold",
    "type": "Condo",
@@ -84937,27 +83435,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 5,
+    "count": 3,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 5
+     "Mudah": 3
     },
-    "rent_median": 900.0,
-    "size_median": 650.0,
+    "rent_median": 1100.0,
+    "size_median": 736.0,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 800.0,
-      "size": 650.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 900.0,
-      "size": 650.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
      {
       "rent": 900.0,
       "size": 650.0,
@@ -84978,26 +83464,12 @@
      }
     ]
    },
-   "gross_yield": 5.87,
-   "net_yield": 3.95,
-   "net_costs": {
-    "vacancy_months": 1,
-    "assessment_rate": 0.04,
-    "maint_psf": 0.25,
-    "fixed_rm_yr": 250,
-    "ref_size": 650.0,
-    "ref_value": 183950,
-    "ref_rent": 900.0,
-    "pts": {
-     "vacancy": 0.489,
-     "assessment": 0.235,
-     "maintenance": 1.06,
-     "quit_rent_insurance": 0.136
-    }
-   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
    "gross_yield_vs_asking": null,
-   "yield_display": true,
-   "confidence": "medium",
+   "yield_display": false,
+   "confidence": "low",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
@@ -88022,13 +86494,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 36,
+    "count": 33,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 36
+     "Mudah": 33
     },
-    "rent_median": 1950.0,
-    "size_median": 1011.5,
+    "rent_median": 2000.0,
+    "size_median": 1050.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -88046,12 +86518,6 @@
      {
       "rent": 1200.0,
       "size": 820.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1100.0,
-      "size": 838.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -88170,12 +86636,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 2200.0,
-      "size": 1000.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1550.0,
       "size": 850.0,
       "rooms": 3.0,
@@ -88240,30 +86700,24 @@
       "size": 1145.0,
       "rooms": 3.0,
       "src": "Mudah"
-     },
-     {
-      "rent": 1000.0,
-      "size": 838.0,
-      "rooms": 3.0,
-      "src": "Mudah"
      }
     ]
    },
-   "gross_yield": 6.81,
-   "net_yield": 5.03,
+   "gross_yield": 6.82,
+   "net_yield": 5.04,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.25,
     "fixed_rm_yr": 250,
-    "ref_size": 1011.5,
-    "ref_value": 347956,
-    "ref_rent": 1950.0,
+    "ref_size": 1050.0,
+    "ref_value": 361200,
+    "ref_rent": 2000.0,
     "pts": {
      "vacancy": 0.568,
-     "assessment": 0.272,
+     "assessment": 0.273,
      "maintenance": 0.872,
-     "quit_rent_insurance": 0.072
+     "quit_rent_insurance": 0.069
     }
    },
    "gross_yield_vs_asking": null,
@@ -90582,13 +89036,13 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 13,
+    "count": 9,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 13
+     "Mudah": 9
     },
     "rent_median": 1800.0,
-    "size_median": 917.0,
+    "size_median": 859.0,
     "rent_psf_median": null,
     "samples": [
      {
@@ -90598,20 +89052,8 @@
       "src": "Mudah"
      },
      {
-      "rent": 1750.0,
-      "size": 1116.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1800.0,
       "size": 859.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2200.0,
-      "size": 1100.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -90634,12 +89076,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 2200.0,
-      "size": 1100.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 2000.0,
       "size": 850.0,
       "rooms": 3.0,
@@ -90658,12 +89094,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1700.0,
-      "size": 917.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 3800.0,
       "size": 980.0,
       "rooms": 3.0,
@@ -90671,21 +89101,21 @@
      }
     ]
    },
-   "gross_yield": 6.65,
-   "net_yield": 5.36,
+   "gross_yield": 7.82,
+   "net_yield": 6.38,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
     "maint_psf": 0.12,
     "fixed_rm_yr": 250,
-    "ref_size": 917.0,
-    "ref_value": 331037,
+    "ref_size": 859.0,
+    "ref_value": 310099,
     "ref_rent": 1800.0,
     "pts": {
-     "vacancy": 0.554,
-     "assessment": 0.266,
+     "vacancy": 0.652,
+     "assessment": 0.313,
      "maintenance": 0.399,
-     "quit_rent_insurance": 0.076
+     "quit_rent_insurance": 0.081
     }
    },
    "gross_yield_vs_asking": null,
@@ -93823,24 +92253,18 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 17,
+    "count": 14,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 17
+     "Mudah": 14
     },
-    "rent_median": 1600.0,
+    "rent_median": 1649.5,
     "size_median": 1000.0,
     "rent_psf_median": null,
     "samples": [
      {
       "rent": 1500.0,
       "size": 1100.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1500.0,
-      "size": 1000.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -93853,12 +92277,6 @@
      {
       "rent": 1600.0,
       "size": 1000.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1350.0,
-      "size": 935.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -93911,12 +92329,6 @@
       "src": "Mudah"
      },
      {
-      "rent": 1050.0,
-      "size": 650.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
       "rent": 1399.0,
       "size": 1000.0,
       "rooms": 3.0,
@@ -93936,8 +92348,8 @@
      }
     ]
    },
-   "gross_yield": 3.35,
-   "net_yield": 2.16,
+   "gross_yield": 3.44,
+   "net_yield": 2.24,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
@@ -93945,10 +92357,10 @@
     "fixed_rm_yr": 250,
     "ref_size": 1000.0,
     "ref_value": 576000,
-    "ref_rent": 1600.0,
+    "ref_rent": 1649.5,
     "pts": {
-     "vacancy": 0.279,
-     "assessment": 0.134,
+     "vacancy": 0.287,
+     "assessment": 0.138,
      "maintenance": 0.729,
      "quit_rent_insurance": 0.043
     }
@@ -94333,27 +92745,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 17,
+    "count": 12,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 17
+     "Mudah": 12
     },
-    "rent_median": 1400.0,
+    "rent_median": 1275.0,
     "size_median": 850.0,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 1400.0,
-      "size": 844.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1400.0,
-      "size": 844.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
      {
       "rent": 850.0,
       "size": 850.0,
@@ -94364,18 +92764,6 @@
       "rent": 1300.0,
       "size": 840.0,
       "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1650.0,
-      "size": 850.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1650.0,
-      "size": 850.0,
-      "rooms": 2.0,
       "src": "Mudah"
      },
      {
@@ -94404,12 +92792,6 @@
      },
      {
       "rent": 1400.0,
-      "size": 850.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1100.0,
       "size": 850.0,
       "rooms": 3.0,
       "src": "Mudah"
@@ -94446,8 +92828,8 @@
      }
     ]
    },
-   "gross_yield": 6.06,
-   "net_yield": 4.3,
+   "gross_yield": 5.68,
+   "net_yield": 3.97,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
@@ -94455,10 +92837,10 @@
     "fixed_rm_yr": 250,
     "ref_size": 850.0,
     "ref_value": 277100,
-    "ref_rent": 1400.0,
+    "ref_rent": 1275.0,
     "pts": {
-     "vacancy": 0.505,
-     "assessment": 0.242,
+     "vacancy": 0.473,
+     "assessment": 0.227,
      "maintenance": 0.92,
      "quit_rent_insurance": 0.09
     }
@@ -96057,21 +94439,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 3,
+    "count": 2,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 3
+     "Mudah": 2
     },
     "rent_median": 2800.0,
-    "size_median": 1200.0,
+    "size_median": 1225.0,
     "rent_psf_median": null,
     "samples": [
-     {
-      "rent": 1799.0,
-      "size": 800.0,
-      "rooms": 2.0,
-      "src": "Mudah"
-     },
      {
       "rent": 2800.0,
       "size": 1250.0,
@@ -96689,7 +95065,7 @@
    "geo_precision": "building",
    "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · Laguna Residences",
    "excluded": null,
-   "rent_method": "listings",
+   "rent_method": null,
    "rent_estimate": null,
    "tenure": "Leasehold",
    "type": "Serviced Residence",
@@ -96717,24 +95093,18 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 4,
+    "count": 3,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 4
+     "Mudah": 3
     },
-    "rent_median": 2049.5,
-    "size_median": 969.0,
+    "rent_median": 2299.0,
+    "size_median": 989.0,
     "rent_psf_median": null,
     "samples": [
      {
       "rent": 1800.0,
       "size": 949.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 1300.0,
-      "size": 850.0,
       "rooms": 3.0,
       "src": "Mudah"
      },
@@ -96752,26 +95122,12 @@
      }
     ]
    },
-   "gross_yield": 6.68,
-   "net_yield": 4.68,
-   "net_costs": {
-    "vacancy_months": 1,
-    "assessment_rate": 0.04,
-    "maint_psf": 0.35,
-    "fixed_rm_yr": 250,
-    "ref_size": 969.0,
-    "ref_value": 367251,
-    "ref_rent": 2049.5,
-    "pts": {
-     "vacancy": 0.557,
-     "assessment": 0.267,
-     "maintenance": 1.108,
-     "quit_rent_insurance": 0.068
-    }
-   },
+   "gross_yield": null,
+   "net_yield": null,
+   "net_costs": null,
    "gross_yield_vs_asking": null,
-   "yield_display": true,
-   "confidence": "medium",
+   "yield_display": false,
+   "confidence": "low",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
@@ -99631,22 +97987,15 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 1,
+    "count": 0,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 1
+     "Mudah": 0
     },
-    "rent_median": 1450.0,
-    "size_median": 1330.0,
+    "rent_median": null,
+    "size_median": null,
     "rent_psf_median": null,
-    "samples": [
-     {
-      "rent": 1450.0,
-      "size": 1330.0,
-      "rooms": 3.0,
-      "src": "Mudah"
-     }
-    ]
+    "samples": []
    },
    "gross_yield": null,
    "net_yield": null,
@@ -99658,13 +98007,9 @@
     {
      "name": "Brickz.my (transacted)",
      "url": "https://www.brickz.my/transactions/residential/selangor/seri-kembangan/excelsa/non-landed/"
-    },
-    {
-     "name": "Mudah.my (rent listings)",
-     "url": "https://www.mudah.my/selangor/apartment-condominium-for-rent?q=excelsa"
     }
    ],
-   "scraped_at": "2026-12-01T16:32+08:00",
+   "scraped_at": null,
    "mudah_searched": true,
    "batch": "kv-2"
   },
@@ -99712,10 +98057,10 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 18,
+    "count": 17,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 18
+     "Mudah": 17
     },
     "rent_median": 1600.0,
     "size_median": 1000.0,
@@ -99743,12 +98088,6 @@
       "rent": 1700.0,
       "size": 1000.0,
       "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 2900.0,
-      "size": 1400.0,
-      "rooms": 3.0,
       "src": "Mudah"
      },
      {
@@ -104121,12 +102460,12 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 20,
+    "count": 19,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 20
+     "Mudah": 19
     },
-    "rent_median": 1250.0,
+    "rent_median": 1300.0,
     "size_median": 800.0,
     "rent_psf_median": null,
     "samples": [
@@ -104176,12 +102515,6 @@
       "rent": 1100.0,
       "size": 650.0,
       "rooms": 2.0,
-      "src": "Mudah"
-     },
-     {
-      "rent": 900.0,
-      "size": 850.0,
-      "rooms": 3.0,
       "src": "Mudah"
      },
      {
@@ -104252,8 +102585,8 @@
      }
     ]
    },
-   "gross_yield": 9.66,
-   "net_yield": 7.62,
+   "gross_yield": 9.86,
+   "net_yield": 7.79,
    "net_costs": {
     "vacancy_months": 1,
     "assessment_rate": 0.04,
@@ -104261,10 +102594,10 @@
     "fixed_rm_yr": 250,
     "ref_size": 800.0,
     "ref_value": 164800,
-    "ref_rent": 1250.0,
+    "ref_rent": 1300.0,
     "pts": {
-     "vacancy": 0.805,
-     "assessment": 0.386,
+     "vacancy": 0.822,
+     "assessment": 0.394,
      "maintenance": 0.699,
      "quit_rent_insurance": 0.152
     }
