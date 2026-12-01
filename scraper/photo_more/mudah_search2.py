@@ -45,6 +45,8 @@ for i, (p, cat) in enumerate(todo):
     url = f"https://www.mudah.my/{region(p)}/{cat}"
     try: html = scrape.fetch(url, params={"q": " ".join(scrape.tokens(re.sub(r'\([^)]*\)', ' ', p['name'])))})
     except Exception as e: print("net", p["id"], type(e).__name__, flush=True); time.sleep(60); continue
+    if html is None:
+        print("HTTP err, not marking done", p["id"], cat, flush=True); time.sleep(45); continue
     if html and re.search(r"cf-chl|challenge-platform|captcha", html, re.I) and "ItemList" not in html:
         blocked += 1; print("CHALLENGE", p["id"], flush=True)
         if blocked >= 3: print("stopping: Mudah challenge"); break
