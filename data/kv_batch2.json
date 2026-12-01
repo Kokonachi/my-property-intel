@@ -4,10 +4,10 @@
  "summary": {
   "projects": 1052,
   "mudah_searched": 1052,
-  "with_rent_ads": 562,
-  "on_map": 580,
-  "yield_display": 303,
-  "shown_on_site": 681,
+  "with_rent_ads": 569,
+  "on_map": 586,
+  "yield_display": 308,
+  "shown_on_site": 687,
   "by_area": {
    "Damansara Perdana": 10,
    "Kepong (Selangor)": 9,
@@ -17,11 +17,10 @@
    "Cheras": 48,
    "Kota Damansara": 11,
    "Wangsa Maju": 16,
-   "Damansara Damai": 9,
+   "Damansara Damai": 10,
    "Bandar Sri Damansara": 5,
    "Serendah": 11,
    "Batu Caves": 6,
-   "Setapak": 32,
    "Bandar Utama": 5,
    "Ulu Kelang": 19,
    "Beranang": 3,
@@ -32,23 +31,24 @@
    "Sunway": 11,
    "Semenyih": 8,
    "Kepong": 13,
-   "Seri Kembangan": 29,
+   "Seri Kembangan": 30,
    "Sentul": 19,
    "Batu Caves (KL)": 5,
    "Tropicana": 4,
-   "Kajang": 24,
-   "Ampang": 45,
+   "Kajang": 25,
+   "Ampang": 46,
    "Bandar Kinrara": 10,
    "Rawang": 6,
+   "Setapak": 31,
    "Jalan Kuching": 9,
-   "Titiwangsa": 2,
-   "Puchong": 36,
+   "Titiwangsa": 3,
+   "Puchong": 37,
    "Sungai Besi": 4,
    "Petaling Jaya": 44,
    "Kapar": 5,
+   "Shah Alam": 25,
    "Jalan Ipoh": 6,
    "Ampang (KL)": 16,
-   "Shah Alam": 24,
    "Setia Alam": 13,
    "Sungai Buloh": 4,
    "Jinjang": 5,
@@ -1824,12 +1824,12 @@
    "brickz_town": "Setapak",
    "region": "kv",
    "state": "kuala-lumpur",
-   "lat": 3.188535,
-   "lng": 101.708349,
-   "on_map": true,
-   "geo_source": "osm",
-   "geo_precision": "building",
-   "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · d'Brightton @ Titiwangsa",
+   "lat": null,
+   "lng": null,
+   "on_map": false,
+   "geo_source": "none",
+   "geo_precision": null,
+   "geo_detail": null,
    "excluded": null,
    "rent_method": null,
    "rent_estimate": null,
@@ -4278,14 +4278,14 @@
    "brickz_town": "Damansara Damai",
    "region": "kv",
    "state": "selangor",
-   "lat": null,
-   "lng": null,
-   "on_map": false,
-   "geo_source": "none",
-   "geo_precision": null,
-   "geo_detail": null,
+   "lat": 3.192098,
+   "lng": 101.595258,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "building",
+   "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · Apartmen Saujana",
    "excluded": null,
-   "rent_method": null,
+   "rent_method": "listings",
    "rent_estimate": null,
    "tenure": "Leasehold",
    "type": "Condo",
@@ -4313,29 +4313,228 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 0,
+    "count": 30,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 0
+     "Mudah": 30
     },
-    "rent_median": null,
-    "size_median": null,
+    "rent_median": 1300.0,
+    "size_median": 1015.0,
     "rent_psf_median": null,
-    "samples": []
+    "samples": [
+     {
+      "rent": 1599.0,
+      "size": 1040.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 900.0,
+      "size": 1055.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1000.0,
+      "size": 1180.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 3800.0,
+      "size": 2850.0,
+      "rooms": 4.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 800.0,
+      "size": 700.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1650.0,
+      "size": 1250.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1700.0,
+      "size": 1290.0,
+      "rooms": 4.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1100.0,
+      "size": 850.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1500.0,
+      "size": 1040.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1300.0,
+      "size": 1250.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1200.0,
+      "size": 1055.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1200.0,
+      "size": 920.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 850.0,
+      "size": 750.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2100.0,
+      "size": 1257.0,
+      "rooms": 4.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1500.0,
+      "size": 1004.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1150.0,
+      "size": 700.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1300.0,
+      "size": 850.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1500.0,
+      "size": 1048.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 800.0,
+      "size": 750.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1000.0,
+      "size": 925.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 850.0,
+      "size": 700.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2100.0,
+      "size": 1257.0,
+      "rooms": 4.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1400.0,
+      "size": 650.0,
+      "rooms": 2.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1100.0,
+      "size": 850.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 3500.0,
+      "size": 1026.0,
+      "rooms": 2.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1500.0,
+      "size": 1048.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1300.0,
+      "size": 915.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 950.0,
+      "size": 850.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 800.0,
+      "size": 680.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1700.0,
+      "size": 1300.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     }
+    ]
    },
-   "gross_yield": null,
-   "net_yield": null,
-   "net_costs": null,
+   "gross_yield": 3.94,
+   "net_yield": 2.64,
+   "net_costs": {
+    "vacancy_months": 1,
+    "assessment_rate": 0.04,
+    "maint_psf": 0.25,
+    "fixed_rm_yr": 250,
+    "ref_size": 1015.0,
+    "ref_value": 406000,
+    "ref_rent": 1300.0,
+    "pts": {
+     "vacancy": 0.328,
+     "assessment": 0.158,
+     "maintenance": 0.75,
+     "quit_rent_insurance": 0.062
+    }
+   },
    "gross_yield_vs_asking": null,
-   "yield_display": false,
-   "confidence": "low",
+   "yield_display": true,
+   "confidence": "high",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
      "url": "https://www.brickz.my/transactions/residential/selangor/damansara-damai/saujana/non-landed/"
+    },
+    {
+     "name": "Mudah.my (rent listings)",
+     "url": "https://www.mudah.my/selangor/apartment-condominium-for-rent?q=saujana"
     }
    ],
-   "scraped_at": null,
+   "scraped_at": "2026-11-25T22:12+08:00",
    "mudah_searched": true,
    "batch": "kv-2"
   },
@@ -11607,14 +11806,14 @@
    "brickz_town": "Shah Alam",
    "region": "kv",
    "state": "selangor",
-   "lat": null,
-   "lng": null,
-   "on_map": false,
-   "geo_source": "none",
-   "geo_precision": null,
-   "geo_detail": null,
+   "lat": 3.015536,
+   "lng": 101.529991,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "building",
+   "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · Taman Sri Kemuning",
    "excluded": null,
-   "rent_method": null,
+   "rent_method": "listings",
    "rent_estimate": null,
    "tenure": "Freehold",
    "type": "Condo",
@@ -11642,29 +11841,120 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 0,
+    "count": 12,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 0
+     "Mudah": 12
     },
-    "rent_median": null,
-    "size_median": null,
+    "rent_median": 975.0,
+    "size_median": 750.0,
     "rent_psf_median": null,
-    "samples": []
+    "samples": [
+     {
+      "rent": 1000.0,
+      "size": 750.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 900.0,
+      "size": 750.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 800.0,
+      "size": 650.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1200.0,
+      "size": 750.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1100.0,
+      "size": 750.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 900.0,
+      "size": 650.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1300.0,
+      "size": 750.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1100.0,
+      "size": 736.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1400.0,
+      "size": 800.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 950.0,
+      "size": 750.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 900.0,
+      "size": 755.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 950.0,
+      "size": 755.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     }
+    ]
    },
-   "gross_yield": null,
-   "net_yield": null,
-   "net_costs": null,
+   "gross_yield": 4.57,
+   "net_yield": 3.07,
+   "net_costs": {
+    "vacancy_months": 1,
+    "assessment_rate": 0.04,
+    "maint_psf": 0.25,
+    "fixed_rm_yr": 250,
+    "ref_size": 750.0,
+    "ref_value": 267750,
+    "ref_rent": 975.0,
+    "pts": {
+     "vacancy": 0.381,
+     "assessment": 0.183,
+     "maintenance": 0.84,
+     "quit_rent_insurance": 0.093
+    }
+   },
    "gross_yield_vs_asking": null,
-   "yield_display": false,
-   "confidence": "low",
+   "yield_display": true,
+   "confidence": "high",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
      "url": "https://www.brickz.my/transactions/residential/selangor/shah-alam/sri-kemuning/non-landed/"
+    },
+    {
+     "name": "Mudah.my (rent listings)",
+     "url": "https://www.mudah.my/selangor/apartment-condominium-for-rent?q=sri+kemuning"
     }
    ],
-   "scraped_at": null,
+   "scraped_at": "2026-11-25T22:45+08:00",
    "mudah_searched": true,
    "batch": "kv-2"
   },
@@ -23294,12 +23584,12 @@
    "brickz_town": "Kajang",
    "region": "kv",
    "state": "selangor",
-   "lat": null,
-   "lng": null,
-   "on_map": false,
-   "geo_source": "none",
-   "geo_precision": null,
-   "geo_detail": null,
+   "lat": 3.015199,
+   "lng": 101.807497,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "estate",
+   "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · Taman Puncak Saujana",
    "excluded": null,
    "rent_method": null,
    "rent_estimate": null,
@@ -38430,15 +38720,22 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 0,
+    "count": 1,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 0
+     "Mudah": 1
     },
-    "rent_median": null,
-    "size_median": null,
+    "rent_median": 1300.0,
+    "size_median": 936.0,
     "rent_psf_median": null,
-    "samples": []
+    "samples": [
+     {
+      "rent": 1300.0,
+      "size": 936.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     }
+    ]
    },
    "gross_yield": null,
    "net_yield": null,
@@ -38450,9 +38747,13 @@
     {
      "name": "Brickz.my (transacted)",
      "url": "https://www.brickz.my/transactions/residential/selangor/cheras/langat-jaya-condominium/non-landed/"
+    },
+    {
+     "name": "Mudah.my (rent listings)",
+     "url": "https://www.mudah.my/selangor/apartment-condominium-for-rent?q=langat+jaya+condominium"
     }
    ],
-   "scraped_at": null,
+   "scraped_at": "2026-11-26T00:38+08:00",
    "mudah_searched": true,
    "batch": "kv-2"
   },
@@ -40837,14 +41138,14 @@
    "brickz_town": "Ampang",
    "region": "kv",
    "state": "selangor",
-   "lat": null,
-   "lng": null,
-   "on_map": false,
-   "geo_source": "none",
-   "geo_precision": null,
-   "geo_detail": null,
+   "lat": 3.127714,
+   "lng": 101.761958,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "building",
+   "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · Sri Pandan Condominium",
    "excluded": null,
-   "rent_method": null,
+   "rent_method": "listings",
    "rent_estimate": null,
    "tenure": "Leasehold",
    "type": "Condo",
@@ -40872,29 +41173,78 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 0,
+    "count": 5,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 0
+     "Mudah": 5
     },
-    "rent_median": null,
-    "size_median": null,
+    "rent_median": 1950.0,
+    "size_median": 978.0,
     "rent_psf_median": null,
-    "samples": []
+    "samples": [
+     {
+      "rent": 2000.0,
+      "size": 978.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1400.0,
+      "size": 907.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1950.0,
+      "size": 978.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2000.0,
+      "size": 978.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1800.0,
+      "size": 980.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     }
+    ]
    },
-   "gross_yield": null,
-   "net_yield": null,
-   "net_costs": null,
+   "gross_yield": 5.92,
+   "net_yield": 4.09,
+   "net_costs": {
+    "vacancy_months": 1,
+    "assessment_rate": 0.04,
+    "maint_psf": 0.35,
+    "fixed_rm_yr": 250,
+    "ref_size": 978.0,
+    "ref_value": 395112,
+    "ref_rent": 1950.0,
+    "pts": {
+     "vacancy": 0.493,
+     "assessment": 0.237,
+     "maintenance": 1.04,
+     "quit_rent_insurance": 0.063
+    }
+   },
    "gross_yield_vs_asking": null,
-   "yield_display": false,
-   "confidence": "low",
+   "yield_display": true,
+   "confidence": "medium",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
      "url": "https://www.brickz.my/transactions/residential/selangor/ampang/sri-pandan/non-landed/"
+    },
+    {
+     "name": "Mudah.my (rent listings)",
+     "url": "https://www.mudah.my/selangor/apartment-condominium-for-rent?q=sri+pandan"
     }
    ],
-   "scraped_at": null,
+   "scraped_at": "2026-11-26T00:55+08:00",
    "mudah_searched": true,
    "batch": "kv-2"
   },
@@ -68812,14 +69162,14 @@
    "brickz_town": "Titiwangsa",
    "region": "kv",
    "state": "kuala-lumpur",
-   "lat": null,
-   "lng": null,
-   "on_map": false,
-   "geo_source": "none",
-   "geo_precision": null,
-   "geo_detail": null,
+   "lat": 3.171335,
+   "lng": 101.696567,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "building",
+   "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · Titiwangsa Sentral",
    "excluded": null,
-   "rent_method": null,
+   "rent_method": "listings",
    "rent_estimate": null,
    "tenure": "Freehold",
    "type": "Serviced Residence",
@@ -68847,29 +69197,156 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 0,
+    "count": 18,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 0
+     "Mudah": 18
     },
-    "rent_median": null,
-    "size_median": null,
+    "rent_median": 2700.0,
+    "size_median": 1100.0,
     "rent_psf_median": null,
-    "samples": []
+    "samples": [
+     {
+      "rent": 2600.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2700.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2700.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2800.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2600.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2700.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2700.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2700.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2499.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2700.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2700.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2700.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2700.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2700.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2700.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2900.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2700.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 2600.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     }
+    ]
    },
-   "gross_yield": null,
-   "net_yield": null,
-   "net_costs": null,
+   "gross_yield": 6.47,
+   "net_yield": 4.7,
+   "net_costs": {
+    "vacancy_months": 1,
+    "assessment_rate": 0.04,
+    "maint_psf": 0.35,
+    "fixed_rm_yr": 250,
+    "ref_size": 1100.0,
+    "ref_value": 500500,
+    "ref_rent": 2700.0,
+    "pts": {
+     "vacancy": 0.539,
+     "assessment": 0.259,
+     "maintenance": 0.923,
+     "quit_rent_insurance": 0.05
+    }
+   },
    "gross_yield_vs_asking": null,
-   "yield_display": false,
-   "confidence": "low",
+   "yield_display": true,
+   "confidence": "medium",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
      "url": "https://www.brickz.my/transactions/residential/kuala-lumpur/titiwangsa/titiwangsa-sentral/non-landed/"
+    },
+    {
+     "name": "Mudah.my (rent listings)",
+     "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=titiwangsa+sentral"
     }
    ],
-   "scraped_at": null,
+   "scraped_at": "2026-12-01T15:08+08:00",
    "mudah_searched": true,
    "batch": "kv-2"
   },
@@ -73993,15 +74470,34 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 0,
+    "count": 3,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 0
+     "Mudah": 3
     },
-    "rent_median": null,
-    "size_median": null,
+    "rent_median": 1300.0,
+    "size_median": 915.0,
     "rent_psf_median": null,
-    "samples": []
+    "samples": [
+     {
+      "rent": 1250.0,
+      "size": 914.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1300.0,
+      "size": 915.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1300.0,
+      "size": 920.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     }
+    ]
    },
    "gross_yield": null,
    "net_yield": null,
@@ -74013,9 +74509,13 @@
     {
      "name": "Brickz.my (transacted)",
      "url": "https://www.brickz.my/transactions/residential/selangor/selayang/saujana-gombak/non-landed/"
+    },
+    {
+     "name": "Mudah.my (rent listings)",
+     "url": "https://www.mudah.my/selangor/apartment-condominium-for-rent?q=saujana+gombak"
     }
    ],
-   "scraped_at": null,
+   "scraped_at": "2026-12-01T15:19+08:00",
    "mudah_searched": true,
    "batch": "kv-2"
   },
@@ -96112,12 +96612,12 @@
    "brickz_town": "Puchong",
    "region": "kv",
    "state": "selangor",
-   "lat": null,
-   "lng": null,
-   "on_map": false,
-   "geo_source": "none",
-   "geo_precision": null,
-   "geo_detail": null,
+   "lat": 2.993536,
+   "lng": 101.637985,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "building",
+   "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · Taman Saujana Puchong",
    "excluded": null,
    "rent_method": null,
    "rent_estimate": null,
@@ -99444,14 +99944,14 @@
    "brickz_town": "Seri Kembangan",
    "region": "kv",
    "state": "selangor",
-   "lat": null,
-   "lng": null,
-   "on_map": false,
-   "geo_source": "none",
-   "geo_precision": null,
-   "geo_detail": null,
+   "lat": 3.032524,
+   "lng": 101.728273,
+   "on_map": true,
+   "geo_source": "osm",
+   "geo_precision": "building",
+   "geo_detail": "OpenStreetMap object whose own name matches the project (Nominatim / Overpass, inside the Brickz town, 2026-11-25) · Desa Saujana",
    "excluded": null,
-   "rent_method": null,
+   "rent_method": "listings",
    "rent_estimate": null,
    "tenure": "Freehold",
    "type": "Condo",
@@ -99479,29 +99979,90 @@
     "count": 0
    },
    "ask_rent": {
-    "count": 0,
+    "count": 7,
     "by_source": {
      "PropertyGuru": 0,
-     "Mudah": 0
+     "Mudah": 7
     },
-    "rent_median": null,
-    "size_median": null,
+    "rent_median": 1100.0,
+    "size_median": 925.0,
     "rent_psf_median": null,
-    "samples": []
+    "samples": [
+     {
+      "rent": 1000.0,
+      "size": 925.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1100.0,
+      "size": 850.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1300.0,
+      "size": 953.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1200.0,
+      "size": 925.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1100.0,
+      "size": 925.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1199.0,
+      "size": 1100.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     },
+     {
+      "rent": 1050.0,
+      "size": 925.0,
+      "rooms": 3.0,
+      "src": "Mudah"
+     }
+    ]
    },
-   "gross_yield": null,
-   "net_yield": null,
-   "net_costs": null,
+   "gross_yield": 4.82,
+   "net_yield": 3.12,
+   "net_costs": {
+    "vacancy_months": 1,
+    "assessment_rate": 0.04,
+    "maint_psf": 0.25,
+    "fixed_rm_yr": 250,
+    "ref_size": 925.0,
+    "ref_value": 273800,
+    "ref_rent": 1100.0,
+    "pts": {
+     "vacancy": 0.402,
+     "assessment": 0.193,
+     "maintenance": 1.014,
+     "quit_rent_insurance": 0.091
+    }
+   },
    "gross_yield_vs_asking": null,
-   "yield_display": false,
-   "confidence": "low",
+   "yield_display": true,
+   "confidence": "medium",
    "sources": [
     {
      "name": "Brickz.my (transacted)",
      "url": "https://www.brickz.my/transactions/residential/selangor/seri-kembangan/desa-saujana/non-landed/"
+    },
+    {
+     "name": "Mudah.my (rent listings)",
+     "url": "https://www.mudah.my/selangor/apartment-condominium-for-rent?q=desa+saujana"
     }
    ],
-   "scraped_at": null,
+   "scraped_at": "2026-12-01T16:33+08:00",
    "mudah_searched": true,
    "batch": "kv-2"
   },
