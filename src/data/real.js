@@ -3,6 +3,7 @@
 import raw from './real_projects.json' with { type: 'json' }
 import klBatch1 from './kl_batch1_site.json' with { type: 'json' }  // scraper/kl_expand.py site (Mudah rents only)
 import kvBatch2 from './kv_batch2_site.json' with { type: 'json' }  // scraper/kv_batch2.py build (Mudah rents, OSM points)
+import kvLanded from './kv_landed_site.json' with { type: 'json' }  // scraper/kv_landed.py build (landed: Mudah house rents, OSM points)
 import photos from './photos.json' with { type: 'json' }
 import strPilot from './str_pilot.json' with { type: 'json' }
 
@@ -25,7 +26,7 @@ export function yieldOf(p, rentMode, metric) {
 }
 
 
-export const REAL = [...raw.projects, ...klBatch1.projects, ...kvBatch2.projects].map((r, i) => {
+export const REAL = [...raw.projects, ...klBatch1.projects, ...kvBatch2.projects, ...kvLanded.projects].map((r, i) => {
   const c = r.net_costs
   const est = r.rent_estimate
   const size = c?.ref_size ?? r.ask_rent.size_median ?? null

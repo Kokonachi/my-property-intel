@@ -327,7 +327,7 @@ def cmd_towns():
 
 
 def radius(p):
-    return 0.10 if p["outer"] else B.RADIUS
+    return 0.13 if p["outer"] else B.RADIUS   # outer Brickz towns (Ijok, Kuala Selangor, ...) span 20+ km
 
 
 OVERPASS_Q = """[out:json][timeout:300];
@@ -355,6 +355,10 @@ def accept(name, g):
     """kv_batch2.accept_geo, plus the estate names after '@' / ',' (e.g. "HAMLET@THE MEADOWS")."""
     if not g:
         return False
+    g = list(g)
+    m = re.match(r"(?i)(taman|tmn|bandar)\s+(.+)", g[3] or "")
+    if m and m.group(1).lower() not in K.toks(name):   # "Taman Alam Perdana" (OSM) is the estate "ALAM PERDANA"
+        g[3] = m.group(2)
     return any(B.accept_geo(v, g) for v in variants(name))
 
 
@@ -395,7 +399,7 @@ def osm_index():
             if lat is None or not t.get("name"):
                 continue
             kind = ("building/" + t["building"]) if "building" in t else ("landuse/" + t["landuse"]) if "landuse" in t else ("place/" + t.get("place", ""))
-            if kind in ("place/village", "place/hamlet"):
+            if kind in ("place/village", "place/hamlet", "place/suburb", "place/quarter"):
                 kind = "place/neighbourhood"   # village-level estates ("Kampung ...") are areas, treated like neighbourhoods
             out.append((lat, lng, kind, t["name"]))
     return out
@@ -442,6 +446,8 @@ def match_ads(p, cards, ref, locs):
         lc = locs.get(it.get("loc") or "")
         if not lc or km(lc, ref) > LOC_KM:
             why["location"] += 1; continue
+        if re.search(r"(?i)condo|apartment|flat|service|soho|studio", it.get("kind") or ""):
+            why["not a house"] += 1; continue
         if title_says_room(it["title"]) or it["price"] < 350 or it["price"] / it["size"] < 0.30 or it["price"] / it["size"] > 15:
             why["room/price"] += 1; continue
         k = it["url"] or (it["title"], it["price"], it["size"])
@@ -475,6 +481,8 @@ def cmd_build():
     ps = landed_projects()
     if "--searched" in sys.argv:   # batch deploys: only estates whose Mudah search is finished
         ps = [p for p in ps if p["id"] in mudah]
+    if "--outer" in sys.argv:      # first batch: the four outer districts only
+        ps = [p for p in ps if p["outer"]]
     # an ad matched by several estates counts only for the one(s) with the most distinctive words
     spec = {}
     for p in ps:
