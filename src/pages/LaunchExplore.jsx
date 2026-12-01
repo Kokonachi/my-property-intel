@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { pinMark, nodataMark } from '../lib/pinMark.js'
 import { MapContainer, Marker, useMap, useMapEvents } from 'react-leaflet'
 import L from '../lib/leaflet-globals.js'
 import { LangToggle, useLang } from '../lib/i18n.jsx'
@@ -18,7 +19,7 @@ function pillIcon(p, y, n = 1) {
   if (y == null) {
     return L.divIcon({
       className: 'ab-pill nodata',
-      html: `<div data-pid="${p.id}" title="No yield"><i></i></div>`,
+      html: `<div data-pid="${p.id}" title="No yield">${nodataMark(p)}</div>`,
       iconSize: [0, 0], iconAnchor: [0, 0],
     })
   }
@@ -26,7 +27,7 @@ function pillIcon(p, y, n = 1) {
   const label = merged ? `${y.toFixed(1)}% · ${n}` : `${y.toFixed(1)}%`
   return L.divIcon({
     className: 'ab-pill' + (merged ? ' merged' : ''),
-    html: `<div data-pid="${p.id}" data-n="${n}"><i style="background:${bandColor(y)}"></i>${label}</div>`,
+    html: `<div data-pid="${p.id}" data-n="${n}">${pinMark(p, bandColor(y))}${label}</div>`,
     iconSize: [0, 0], iconAnchor: [0, 0],
   })
 }

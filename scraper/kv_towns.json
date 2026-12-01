@@ -290,5 +290,125 @@
  "selangor/batang-kali": [
   3.4624,
   101.655
+ ],
+ "selangor/sepang": [
+  2.8009,
+  101.7094
+ ],
+ "selangor/cyberjaya": [
+  2.9339,
+  101.6456
+ ],
+ "selangor/banting": [
+  2.8028,
+  101.4957
+ ],
+ "selangor/jenjarom": [
+  2.8766,
+  101.4988
+ ],
+ "selangor/tanjong-duabelas": [
+  2.9123,
+  101.5167
+ ],
+ "selangor/teluk-panglima-garang": [
+  2.9172,
+  101.4744
+ ],
+ "selangor/tanjong-sepat": [
+  2.6599,
+  101.5629
+ ],
+ "selangor/kuala-selangor": [
+  3.3621,
+  101.3456
+ ],
+ "selangor/tanjong-karang": [
+  3.4249,
+  101.1765
+ ],
+ "selangor/bestari-jaya": [
+  3.378,
+  101.4102
+ ],
+ "selangor/jeram": [
+  3.2264,
+  101.3151
+ ],
+ "selangor/ujong-permatang": [
+  3.3788,
+  101.2508
+ ],
+ "selangor/sabak-bernam": [
+  3.6871,
+  101.0581
+ ],
+ "selangor/sungai-besar": [
+  3.6777,
+  100.988
+ ],
+ "selangor/bagan-nakhoda-omar": [
+  3.7784,
+  100.8829
+ ],
+ "selangor/kuala-kubu-bharu": [
+  3.5633,
+  101.6607
+ ],
+ "selangor/ulu-yam": [
+  3.433,
+  101.6576
+ ],
+ "selangor/kalumpang": [
+  3.6374,
+  101.5721
+ ],
+ "selangor/kerling": [
+  3.5911,
+  101.6049
+ ],
+ "selangor/rasa": [
+  3.5003,
+  101.6341
+ ],
+ "selangor/batu-arang": [
+  3.3188,
+  101.4721
+ ],
+ "selangor/bandar-bukit-raja": [
+  3.0694,
+  101.4699
+ ],
+ "selangor/bandar-kota-raja": [
+  3.032,
+  101.4757
+ ],
+ "kuala-lumpur/seputeh": [
+  3.1137,
+  101.6814
+ ],
+ "kuala-lumpur/taman-desa": [
+  3.1031,
+  101.685
+ ],
+ "kuala-lumpur/kuchai-lama": [
+  3.0894,
+  101.6847
+ ],
+ "kuala-lumpur/country-heights-damansara": [
+  3.1781,
+  101.6312
+ ],
+ "kuala-lumpur/brickfields": [
+  3.1289,
+  101.6846
+ ],
+ "kuala-lumpur/bukit-kiara": [
+  3.1404,
+  101.6449
+ ],
+ "kuala-lumpur/sunway-spk": [
+  3.1916,
+  101.6313
  ]
 }

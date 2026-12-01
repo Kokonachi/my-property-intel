@@ -65,6 +65,8 @@ input[type=range] { accent-color: #2563eb; }
   padding: 5px; gap: 0; background: #fff;
   box-shadow: 0 0 0 1px rgba(15,23,42,.12), 0 1px 4px rgba(15,23,42,.18);
 }
+.ab-pill > div > i.hm, .ab-pill.nodata > div > i.hm { width: auto; height: auto; border: 0; border-radius: 0; background: none !important; display: inline-flex; }
+.ab-pill > div > i.hm svg { display: block; }
 .ab-pill.nodata > div > i { width: 10px; height: 10px; border-radius: 999px; background: transparent !important; border: 2px solid #64748b; }
 .chip-fade {
   pointer-events: none;
