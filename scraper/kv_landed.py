@@ -28,6 +28,7 @@ Usage:
   kv_landed.py overpass   # one Overpass query: named residential areas, all of Selangor + KL (cache)
   kv_landed.py geo        # Nominatim per estate (resumable)
   kv_landed.py osm        # offline Overpass match for estates still without a point
+  kv_landed.py geofill    # landed rematch + Photon / Nominatim (resumable; --dry to preview)
   kv_landed.py build      # -> data/kv_landed.json + src/data/kv_landed_site.json
 """
 import json, math, re, sys, time, html as htmlmod, collections
@@ -351,15 +352,366 @@ def cmd_overpass():
     print("elements", len(r.json()["elements"]))
 
 
-def accept(name, g):
-    """kv_batch2.accept_geo, plus the estate names after '@' / ',' (e.g. "HAMLET@THE MEADOWS")."""
+# ---------------- landed pin matching ----------------
+# Synonyms so "Serenia City" can match "Bandar Serenia", "Tmn" = "Taman", etc.
+_SYN = {"city": "bandar", "tmn": "taman", "kg": "kampung", "kampong": "kampung",
+        "sri": "seri", "baharu": "baru", "gardens": "garden", "residences": "residence",
+        "residensi": "residence"}
+_PREFIX = {"taman", "bandar", "desa", "kampung", "perumahan", "the", "township"}
+_OK_EXTRA = {"phase", "fasa", "seksyen", "section", "lbs", "eco"} | _PREFIX
+# A leftover of only these words is too common to accept a looser OSM name.
+_WEAK = {"jaya", "indah", "permai", "damai", "utama", "baru", "park", "garden", "alam",
+         "impian", "sentosa", "perdana", "mutiara", "mesra", "emas", "bestari", "mewah",
+         "bukit", "mas", "idaman", "bayu", "desa", "raya", "sentral", "height", "heights",
+         "hills", "residence", "residences", "garden", "gardens", "park", "pelabuhan", "port"}
+_NOT_POI = re.compile(
+    r"(?i)\b(petron|shell|caltex|petronas|petrol|tesco|giant|aeon|apartment|apartmen|"
+    r"kondominium|condominium|flat|pangsapuri)\b")
+_BAD_KIND_EXTRA = {"commercial", "retail", "industrial", "warehouse", "office", "hotel"}
+
+
+def _norm_toks(s):
+    return [_SYN.get(t, t) for t in K.toks(s)]
+
+
+# Optional trailing suffixes stripped on both sides ("Lucky Garden" = "Taman Lucky")
+# Not "desa"/"taman": those are part of names like "Taman Orkid Desa".
+_SUFFIX = {"garden", "gardens", "park", "township", "bandar"}
+
+
+def _strip_prefix(toks):
+    toks = list(toks)
+    while toks and toks[0] in _PREFIX:
+        toks.pop(0)
+    while len(toks) > 1 and toks[-1] in _SUFFIX:
+        toks.pop()
+    return toks
+
+
+def estate_toks(name):
+    return _strip_prefix(_norm_toks(search_name(name)))
+
+
+def _kind_ok(kind, osm_name, proj_name):
+    if not kind:
+        return False
+    if kind.startswith("place/") and kind.split("/", 1)[1] in (
+            "neighbourhood", "suburb", "quarter", "village", "hamlet", "locality"):
+        return True
+    if kind.startswith("landuse/residential"):
+        return True
+    if kind.startswith("building/"):
+        b = kind.split("/", 1)[1]
+        if b in B.BAD_BUILDING or b in _BAD_KIND_EXTRA:
+            return False
+        return True
+    return False
+
+
+def accept_landed(name, g, town_en=None):
+    """Accept an OSM / Photon / Nominatim hit only when the object's own name matches the
+    estate and the pin is not a school, station, petrol station or apartment block.
+    Does not require the estate to start with Taman/Desa/Bandar (Alam Impian, Serenia City).
+    Never uses a town-centre coordinate as a fallback."""
+    if not g or not g[3]:
+        return False
+    kind, osm = g[2], g[3]
+    if kind in ("place/village", "place/hamlet", "place/suburb", "place/quarter", "place/locality"):
+        kind = "place/neighbourhood"
+        g = [g[0], g[1], kind, osm]
+    if not _kind_ok(kind, osm, name):
+        return False
+    if B.NOT_HOME.search(osm) or B.STATION_CODE.match(osm):
+        return False
+    if _NOT_POI.search(osm) and not _NOT_POI.search(name):
+        return False
+    for v in variants(name) + [name]:
+        if _tokens_match(v, osm, town_en):
+            return True
+    return False
+
+
+def _leading_prefix(s):
+    toks = _norm_toks(s)
+    return toks[0] if toks and toks[0] in _PREFIX else None
+
+
+def _tokens_match(proj, osm, town_en):
+    raw_pt, ot = estate_toks(proj), _strip_prefix(_norm_toks(osm))
+    if not raw_pt or not ot:
+        return False
+    pt = list(raw_pt)
+    town = set(_norm_toks(town_en or ""))
+    # "Taman Velox Rawang" in Rawang may match "Taman Velox"; only a trailing town, never a mid-name drop
+    if town and pt and pt[-1] in town:
+        cut = list(pt)
+        while cut and cut[-1] in town:
+            cut.pop()
+        if cut and any(t not in _WEAK and not t.isdigit() for t in cut):
+            pt = cut
+    # Setia Alam precincts are mapped in OSM as "Impian 4", "Indah 9", "Damai 14"
+    town_l = " ".join(_norm_toks(town_en or ""))
+    if town_l == "setia alam" and pt and pt[0] == "setia" and len(pt) >= 2 and pt[1] in {"impian", "indah", "damai"}:
+        pt = pt[1:]
+    ps, os_ = set(pt), set(ot)
+    pn, on = {t for t in pt if t.isdigit()}, {t for t in ot if t.isdigit()}
+    if pn and on and pn != on:          # "Setia Impian 4" is not "Impian 8"
+        return False
+    missing = ps - os_
+    # parent township may omit the phase number only when the rest of the name is the same
+    # and still has a distinctive word ("Taman Pelangi Semenyih 2" → "Taman Pelangi Semenyih",
+    # but "Setia Indah 9" is not the generic "Taman Indah")
+    # Compare the unstripped name so "Setia Indah 9" is not a parent of "Taman Indah"
+    raw_rest = set(t for t in raw_pt if not t.isdigit())
+    osm_rest = set(t for t in ot if not t.isdigit())
+    if missing <= pn and raw_rest == osm_rest:
+        missing = set()
+    if missing:
+        return False
+    extra = os_ - ps - _OK_EXTRA - on
+    if extra:
+        return False
+    # "Bangsar Park" / "Kepong Garden" must not collapse to the town itself
+    raw = set(_norm_toks(search_name(proj)))
+    extra_qual = {t for t in raw if t not in town and t not in _PREFIX and not t.isdigit()}
+    if town and set(t for t in pt if not t.isdigit()) <= town and extra_qual:
+        return False
+    distinctive = [t for t in pt if t not in _WEAK and not t.isdigit()]
+    if not distinctive:
+        # "Taman Jaya" / "Taman Indah": leftover and the leading prefix must both agree
+        a = [t for t in pt if not t.isdigit()]
+        b = [t for t in ot if not t.isdigit()]
+        if a != b or _leading_prefix(proj) not in (None, _leading_prefix(osm)):
+            return False
+    return True
+
+
+def accept(name, g, town_en=None):
+    """Landed name match, then the older condo accept_geo (with Taman/Bandar stripped from the
+    OSM name) so every pin already on the map still counts."""
     if not g:
         return False
     g = list(g)
-    m = re.match(r"(?i)(taman|tmn|bandar)\s+(.+)", g[3] or "")
-    if m and m.group(1).lower() not in K.toks(name):   # "Taman Alam Perdana" (OSM) is the estate "ALAM PERDANA"
-        g[3] = m.group(2)
+    if accept_landed(name, g, town_en):
+        return True
+    m = re.match(r"(?i)(taman|tmn|bandar)\\s+(.+)", g[3] or "")
+    if m and m.group(1).lower() not in K.toks(name):
+        g = [g[0], g[1], g[2], m.group(2)]
     return any(B.accept_geo(v, g) for v in variants(name))
+
+
+def in_town(g, p, c):
+    return bool(c and g and math.dist(g[:2], c) <= radius(p))
+
+
+def pick_hit(name, hits, p, c, town_en):
+    """Prefer an exact name + residential landuse; leave the estate unmapped when several
+    equally good hits are more than ~900 m apart."""
+    ok = [h for h in hits if in_town(h, p, c) and accept_landed(name, list(h), town_en)]
+    if not ok:
+        return None
+
+    def exact(h):
+        return estate_toks(name) == _strip_prefix(_norm_toks(h[3]))
+
+    pool = [h for h in ok if exact(h)] or ok
+    pref = [h for h in pool if (h[2] or "").startswith("landuse/residential")] or \
+           [h for h in pool if (h[2] or "").startswith("place/")] or pool
+    if max(math.dist(a[:2], b[:2]) for a in pref for b in pref) > 0.008:
+        return None
+    return min(pref, key=lambda h: (
+        0 if exact(h) else 1,
+        0 if (h[2] or "").startswith("landuse/residential") else 1,
+        math.dist(h[:2], c)))
+
+
+def query_names(p, town_en, district):
+    """A few name variants, with Taman/Bandar/Desa prefixes and town / district qualifiers."""
+    base = []
+    for v in variants(p["name"].title())[:3]:
+        if v and v.lower() not in {x.lower() for x in base}:
+            base.append(v)
+    n0 = search_name(p["name"]).title()
+    if n0 and not re.match(r"(?i)(taman|tmn|bandar|desa|kampung|kampong)\\b", n0):
+        for pref in ("Taman", "Bandar", "Desa"):
+            base.append(f"{pref} {n0}")
+    if re.search(r"(?i)\\bcity\\b", n0):
+        stem = re.sub(r"(?i)\\bcity\\b", "", n0).strip()
+        if stem:
+            base += [stem, f"Bandar {stem}"]
+    st = "Selangor" if p["state"] == "selangor" else "Kuala Lumpur"
+    out = []
+    for n in base:
+        for q in (n, f"{n}, {town_en}", f"{n}, {town_en}, {st}"):
+            if district and q == n:
+                out.append(f"{n}, {district}")
+            if q not in out:
+                out.append(q)
+    # cap: first raw name, prefixed forms, then qualified (enough for one estate)
+    seen, slim = set(), []
+    for q in out:
+        k = q.lower()
+        if k not in seen:
+            seen.add(k); slim.append(q)
+    return slim[:8]
+
+
+def photon_hits(q, c):
+    scrape.DELAY["photon.komoot.io"] = 1.5
+    try:
+        js = scrape.fetch("https://photon.komoot.io/api/", kind="json",
+                          params={"q": q, "lat": c[0], "lon": c[1], "limit": 8}) or {}
+    except Exception as e:
+        print(f"  photon error {q!r}: {type(e).__name__}", flush=True)
+        time.sleep(15)
+        return []
+    out = []
+    for f in js.get("features", []):
+        pr = f.get("properties") or {}
+        if pr.get("countrycode") != "MY":
+            continue
+        lng, lat = f["geometry"]["coordinates"]
+        key, val = pr.get("osm_key") or "", pr.get("osm_value") or ""
+        if key == "place":
+            kind = "place/neighbourhood" if val in (
+                "neighbourhood", "suburb", "quarter", "village", "hamlet", "locality") else f"place/{val}"
+        elif key == "landuse":
+            kind = f"landuse/{val}"
+        elif key == "building":
+            kind = f"building/{val or 'yes'}"
+        else:
+            continue
+        nm = pr.get("name") or ""
+        if nm:
+            out.append([round(float(lat), 6), round(float(lng), 6), kind, nm])
+    return out
+
+
+def nominatim_hits(q, c, rad):
+    vb = f"{c[1] - rad},{c[0] + rad},{c[1] + rad},{c[0] - rad}"
+    out = []
+    try:
+        for h in B.nominatim(q, viewbox=vb, bounded=1):
+            nm = (h.get("namedetails") or {}).get("name") or h.get("name") or h.get("display_name", "").split(",")[0]
+            cat, typ = h.get("category") or "", h.get("type") or ""
+            kind = f"{cat}/{typ}"
+            if typ in ("village", "hamlet", "suburb", "quarter", "locality"):
+                kind = "place/neighbourhood"
+            out.append([round(float(h["lat"]), 6), round(float(h["lon"]), 6), kind, nm])
+    except Exception as e:
+        print(f"  nominatim error {q!r}: {type(e).__name__}", flush=True)
+        time.sleep(15)
+    return out
+
+
+def geofill_priority(ps, geo):
+    """Yield-but-unmapped first, then Sepang/Cyberjaya/Dengkil, then the rest by transactions."""
+    def key(p):
+        g = geo.get(p["id"])
+        mapped = accept(p["name"], g, town_info(p["state"], p["town_slug"])[1] if town_info(p["state"], p["town_slug"]) else None)
+        if mapped:
+            return (9, 0)
+        sep = p["town_slug"] in ("sepang", "cyberjaya", "dengkil") or "serenia" in p["name"].lower()
+        # yield is on the built file; use mudah ads + tx as a stand-in when building from source
+        return (0 if sep else 1, -p["tx_count"])
+    return [p for p in sorted(ps, key=key)]
+
+
+def cmd_geofill():
+    """Rematch the Overpass extract with landed accept, then Photon + Nominatim for the rest.
+    Resumable: writes kv_landed_geo.json as it goes. --dry prints hits and writes nothing."""
+    dry = "--dry" in sys.argv
+    geo = json.loads(GEO_FP.read_text()) if GEO_FP.exists() else {}
+    idx = osm_index()
+    ps = landed_projects()
+    added = amb = already = 0
+    todo_api = []
+    for p in ps:
+        info = town_info(p["state"], p["town_slug"])
+        if not info:
+            continue
+        aid, en, zh, c = info
+        if accept(p["name"], geo.get(p["id"]), en) and in_town(geo.get(p["id"]), p, c):
+            already += 1
+            continue
+        if not c:
+            todo_api.append(p); continue
+        rad = radius(p)
+        nearby = [h for h in idx if abs(h[0] - c[0]) <= rad and abs(h[1] - c[1]) <= rad]
+        h = pick_hit(p["name"], nearby, p, c, en)
+        if h:
+            rec = [round(h[0], 6), round(h[1], 6), h[2], h[3]]
+            if not dry:
+                geo[p["id"]] = rec
+            added += 1
+            print(f"  osm {p['name']} [{p['town_slug']}] -> {h[3]} ({h[2]} {h[0]:.4f},{h[1]:.4f})", flush=True)
+        else:
+            # count ambiguity separately when accept matched more than one far-apart hit
+            hits = [x for x in nearby if in_town(x, p, c) and accept_landed(p["name"], list(x), en)]
+            if hits:
+                amb += 1
+                print(f"  amb {p['name']} [{p['town_slug']}]: " +
+                      "; ".join(f"{x[3]} ({x[0]:.4f},{x[1]:.4f})" for x in hits[:4]), flush=True)
+            else:
+                todo_api.append(p)
+    if not dry and added:
+        GEO_FP.write_text(json.dumps(geo, ensure_ascii=False, indent=0))
+    print(f"overpass rematch: {added} new, {amb} ambiguous, {already} already mapped, {len(todo_api)} still open", flush=True)
+    if dry:
+        print("dry run: stopping before Photon / Nominatim")
+        return
+
+    # priority: yield-but-unmapped and Sepang / Cyberjaya / Serenia, then high transaction counts
+    yielded = set()
+    if OUT.exists():
+        yielded = {x["id"] for x in json.loads(OUT.read_text())["projects"] if x.get("yield_display")}
+    def prio(p):
+        sep = p["town_slug"] in ("sepang", "cyberjaya", "dengkil") or "serenia" in p["name"].lower()
+        yld = p["id"] in yielded
+        return (0 if (sep or yld) else 1, 0 if sep else 1, -p["tx_count"])
+    todo_api.sort(key=prio)
+    # keep the session to a deployable batch: stop API work after --limit or 12 minutes
+    limit = None
+    if "--limit" in sys.argv:
+        limit = int(sys.argv[sys.argv.index("--limit") + 1])
+    t_api = time.time()
+    api_added = 0
+    for i, p in enumerate(todo_api):
+        if limit is not None and i >= limit:
+            print(f"  api limit {limit} reached", flush=True); break
+        if time.time() - t_api > 12 * 60:
+            print("  api 12-minute budget reached; remaining estates next run", flush=True); break
+        aid, en, zh, c = town_info(p["state"], p["town_slug"])
+        if not c:
+            continue
+        if accept(p["name"], geo.get(p["id"]), en) and in_town(geo.get(p["id"]), p, c):
+            continue
+        rad = radius(p)
+        got = None
+        qs = query_names(p, en, p.get("district"))
+        # Photon first (own rate budget), then Nominatim, first accepted hit wins
+        for q in qs[:4]:
+            hits = photon_hits(q, c)
+            got = pick_hit(p["name"], hits, p, c, en)
+            if got:
+                src = "photon"; break
+        if not got:
+            for q in qs[:3]:
+                hits = nominatim_hits(q, c, rad)
+                got = pick_hit(p["name"], hits, p, c, en)
+                if got:
+                    src = "nominatim"; break
+        if got:
+            geo[p["id"]] = [round(got[0], 6), round(got[1], 6), got[2], got[3]]
+            api_added += 1
+            print(f"  {src} {p['name']} [{p['town_slug']}] -> {got[3]} ({got[2]} {got[0]:.4f},{got[1]:.4f})", flush=True)
+        if i % 5 == 0 or i == len(todo_api) - 1:
+            GEO_FP.write_text(json.dumps(geo, ensure_ascii=False, indent=0))
+            print(f"  api {i + 1}/{len(todo_api)} added {api_added}", flush=True)
+    GEO_FP.write_text(json.dumps(geo, ensure_ascii=False, indent=0))
+    print(f"geofill api: {api_added} new; geo hits {sum(1 for v in geo.values() if v)} of {len(geo)}")
+
+
 
 
 def geocode(p, c):
@@ -410,13 +762,16 @@ def cmd_osm():
     idx = osm_index()
     added = amb = 0
     for p in landed_projects():
-        if accept(p["name"], geo.get(p["id"])):
+        en_c = town_info(p["state"], p["town_slug"])
+        if not en_c:
             continue
-        c = town_info(p["state"], p["town_slug"])[3]
+        if accept(p["name"], geo.get(p["id"]), en_c[1]):
+            continue
+        c = en_c[3]
         if not c:
             continue
         rad = radius(p)
-        hits = [h for h in idx if abs(h[0] - c[0]) <= rad and abs(h[1] - c[1]) <= rad and math.dist(h[:2], c) <= rad and accept(p["name"], list(h))]
+        hits = [h for h in idx if abs(h[0] - c[0]) <= rad and abs(h[1] - c[1]) <= rad and math.dist(h[:2], c) <= rad and accept(p["name"], list(h), en_c[1])]
         if not hits:
             continue
         pref = [h for h in hits if not h[2].startswith("place/")] or hits
@@ -494,7 +849,7 @@ def cmd_build():
     matched, best = {}, {}
     for p in ps:
         aid, en, zh, c = town_info(p["state"], p["town_slug"])
-        g = geo.get(p["id"]) if accept(p["name"], geo.get(p["id"])) else None
+        g = geo.get(p["id"]) if accept(p["name"], geo.get(p["id"]), en) else None
         ref = g[:2] if g else c
         m = mudah.get(p["id"]) or {}
         ads, why = (match_ads(p, m.get("cards", []), ref, locs) if ref and spec[p["id"]] else ([], collections.Counter()))
@@ -551,4 +906,4 @@ GEO_DETAIL = "OpenStreetMap object whose own name matches the estate (Nominatim 
 
 if __name__ == "__main__":
     {"towns": cmd_towns, "mudah": cmd_mudah, "locs": cmd_locs, "overpass": cmd_overpass, "geo": cmd_geo,
-     "osm": cmd_osm, "build": cmd_build}[sys.argv[1]]()
+     "osm": cmd_osm, "geofill": cmd_geofill, "build": cmd_build}[sys.argv[1]]()
