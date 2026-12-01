@@ -10,9 +10,12 @@ from mudah_screen_labels import LABS, KIND
 
 HERE = Path(__file__).resolve().parent
 RAW = Path("/workspace/mpi-photos-work/mudah_raw")
-W = Path("/workspace/mpi-photos-work/mudah2_sheets")
+W = Path("/workspace/mpi-photos-work/mudah2_sheets_final")
 W.mkdir(parents=True, exist_ok=True)
 C = json.loads((HERE / "mudah2_cand.snap.json").read_text())
+PH = set(json.loads((HERE.parents[1] / "src/data/photos.json").read_text()))
+C = {k:v for k,v in C.items() if k not in PH}
+print("candidates without photo", len(C), flush=True)
 P = {}
 for f in ["real_projects.json", "kl_batch1_site.json", "kv_batch2_site.json", "kv_landed_site.json"]:
     d = json.loads((HERE.parents[1] / "src/data" / f).read_text())
