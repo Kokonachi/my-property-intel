@@ -214,5 +214,81 @@
  "selangor/sungai-long": [
   3.0401,
   101.7883
+ ],
+ "kuala-lumpur/desa-pandan": [
+  3.1483,
+  101.7381
+ ],
+ "kuala-lumpur/titiwangsa": [
+  3.1746,
+  101.6964
+ ],
+ "kuala-lumpur/puchong": [
+  3.064,
+  101.6498
+ ],
+ "kuala-lumpur/bukit-tunku": [
+  3.1704,
+  101.679
+ ],
+ "selangor/pandamaran": [
+  3.0092,
+  101.4164
+ ],
+ "selangor/saujana": [
+  3.1064,
+  101.5703
+ ],
+ "selangor/ulu-langat": [
+  3.0833,
+  101.8333
+ ],
+ "selangor/beranang": [
+  2.8746,
+  101.872
+ ],
+ "selangor/bandar-kota-kemuning": [
+  3.0049,
+  101.536
+ ],
+ "selangor/ulu-bernam": [
+  3.6704,
+  101.5222
+ ],
+ "selangor/gombak": [
+  3.3,
+  101.7
+ ],
+ "selangor/glenmarie": [
+  3.0959,
+  101.5904
+ ],
+ "selangor/sungai-penchala": [
+  3.1156,
+  101.6288
+ ],
+ "selangor/saujana-utama": [
+  3.1997,
+  101.4847
+ ],
+ "selangor/port-klang": [
+  2.9997,
+  101.3914
+ ],
+ "selangor/ijok": [
+  3.3139,
+  101.4166
+ ],
+ "selangor/pasir-panjang": [
+  3.5658,
+  101.0754
+ ],
+ "selangor/dengkil": [
+  2.868,
+  101.6756
+ ],
+ "selangor/batang-kali": [
+  3.4624,
+  101.655
  ]
 }

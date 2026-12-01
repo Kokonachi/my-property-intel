@@ -94,6 +94,26 @@ TOWNS = {
     ("selangor", "bandar-utama"): ("bu", "Bandar Utama", "万达镇"),
     ("selangor", "mutiara-damansara"): ("mutiara", "Mutiara Damansara", "Mutiara Damansara"),
     ("selangor", "sungai-long"): ("sglong", "Sungai Long", "双溪龙"),
+    # 2026-12-01: every remaining Brickz KL / Selangor town with >= 1 non-landed project at >= B2_MIN_TX transactions
+    ("kuala-lumpur", "desa-pandan"): ("desapandan", "Desa Pandan", "Desa Pandan"),
+    ("kuala-lumpur", "titiwangsa"): ("titiwangsa", "Titiwangsa", "蒂蒂旺沙"),
+    ("kuala-lumpur", "puchong"): ("puchong", "Puchong", "蒲种"),
+    ("kuala-lumpur", "bukit-tunku"): ("bukittunku", "Bukit Tunku", "武吉东姑"),
+    ("selangor", "pandamaran"): ("pandamaran", "Pandamaran", "班达马兰"),
+    ("selangor", "saujana"): ("saujana", "Saujana", "Saujana"),
+    ("selangor", "ulu-langat"): ("hululangat", "Hulu Langat", "乌鲁冷岳"),
+    ("selangor", "beranang"): ("beranang", "Beranang", "武来岸"),
+    ("selangor", "bandar-kota-kemuning"): ("kotakemuning", "Kota Kemuning", "Kota Kemuning"),
+    ("selangor", "ulu-bernam"): ("ulubernam", "Ulu Bernam", "Ulu Bernam"),
+    ("selangor", "gombak"): ("gombak", "Gombak", "鹅唛"),
+    ("selangor", "glenmarie"): ("glenmarie", "Glenmarie", "Glenmarie"),
+    ("selangor", "sungai-penchala"): ("sgpenchala", "Sungai Penchala", "Sungai Penchala"),
+    ("selangor", "saujana-utama"): ("saujanautama", "Saujana Utama", "Saujana Utama"),
+    ("selangor", "port-klang"): ("portklang", "Port Klang", "巴生港口"),
+    ("selangor", "ijok"): ("ijok", "Ijok", "Ijok"),
+    ("selangor", "pasir-panjang"): ("pasirpanjang", "Pasir Panjang", "Pasir Panjang"),
+    ("selangor", "dengkil"): ("dengkil", "Dengkil", "龙溪"),
+    ("selangor", "batang-kali"): ("batangkali", "Batang Kali", "峇冬加里"),
 }
 RADIUS = 0.07   # degrees (~7.8 km) around the geocoded town centre; generous because Brickz towns are broad
 
@@ -176,7 +196,17 @@ def centre(st, ts):
 def mudah_raw(name, region):
     """First Mudah results page for the project name; returns (items|None, status). Cached by scrape.fetch."""
     url = f"https://www.mudah.my/{region}/apartment-condominium-for-rent"
-    html = scrape.fetch(url, params={"q": " ".join(scrape.tokens(name))})
+    html = None
+    for attempt in range(3):   # a slow/dropped response (curl timeout) is retried twice with backoff, then skipped
+        try:
+            html = scrape.fetch(url, params={"q": " ".join(scrape.tokens(name))})
+            break
+        except Exception as e:   # curl_cffi Timeout / ConnectionError etc.; HTTP status codes are handled in fetch
+            wait = 60 * 2 ** attempt
+            print(f"  network error on {name} (try {attempt + 1}/3): {type(e).__name__}: {str(e)[:120]}; waiting {wait}s", flush=True)
+            time.sleep(wait)
+    else:
+        return None, "network_error"
     if html is None:
         return None, "http_error"
     if re.search(r"cf-chl|challenge-platform|captcha", html, re.I) and "ItemList" not in html:
@@ -263,6 +293,9 @@ def cmd_mudah():
         items, status = mudah_raw(p["name"], p["state"])
         if status == "challenge":
             print("challenge page: stopping (not retried)", flush=True); break
+        if status == "network_error":   # not stored: a later re-run searches it again
+            print(f"  skipped {p['name']} after 3 network errors", flush=True)
+            i += 1; continue
         if status != "ok":
             strikes += 1
             if strikes >= 3:

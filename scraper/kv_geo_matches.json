@@ -4519,5 +4519,759 @@
 101.783963,
 "landuse/residential",
 "Mahkota Garden"
+],
+"real-harmoni-eco-majestic": [
+2.902249,
+101.846276,
+"landuse/residential",
+"Pangsapuri Harmoni"
+],
+"real-eco-majestic": [
+2.904689,
+101.83965,
+"landuse/residential",
+"Eco Majestic"
+],
+"real-setia-sky-residence": null,
+"real-baiduri": null,
+"real-pangsapuri-kemuning-idaman": null,
+"real-paramount-utropolis": null,
+"real-bungaraya": null,
+"real-seri-bestari": null,
+"real-residensi-miyu-tropicana-harapan": [
+3.129618,
+101.630322,
+"landuse/residential",
+"Tropicana Miyu"
+],
+"real-penaga": [
+3.245374,
+101.682392,
+"landuse/residential",
+"Taman Raintree (Kondominium Semarak / Penaga)"
+],
+"real-taman-ampang-mewah": null,
+"real-alora-mediterranean-apartment-sri-muda": null,
+"real-seksyen-19-s-alam-jalan-cankul19-3-19-15": null,
+"real-seksyen-18-shah-alam-jalan-18-3-18-47": null,
+"real-de-cemara-bandar-setia-laam": null,
+"real-residensi-setia-impian": null,
+"real-melawati-hillside": null,
+"real-platinum-lake-pv21": null,
+"real-taman-miharja-fasa-2": null,
+"real-medan-mega-melati-m3-residency": [
+3.133949,
+101.737356,
+"building/apartments",
+"M3"
+],
+"real-sri-cempaka": null,
+"real-pkns-flat-seksyen-6": null,
+"real-iris": [
+3.210406,
+101.480941,
+"landuse/residential",
+"Iris Apartment"
+],
+"real-pangsapuri-rebana-bandar-bukit-raja": null,
+"real-vina-versatile-homes": null,
+"real-perdana-park": null,
+"real-de-bayu-setia-alam": null,
+"real-dataran-otomobil": null,
+"real-sri-cempaka-pusat-bandar-puchong": null,
+"real-tuai-barat-residence-setia-alam": null,
+"real-batu-caves-centrepoint": null,
+"real-dahlia": [
+3.134512,
+101.752144,
+"place/neighbourhood",
+"Dahlia Apartments"
+],
+"real-menara-vista-petaling": null,
+"real-residensi-unggul-first-residence": null,
+"real-bukit-kuda": null,
+"real-h20-ara-damansara": null,
+"real-pandan-court": null,
+"real-sterling": [
+3.101122,
+101.591287,
+"landuse/residential",
+"Sterling@PJ Condominium"
+],
+"real-skyz-residence-kondo-bandar-puchong-jaya": null,
+"real-taman-bahtera": [
+3.67356,
+101.53231,
+"amenity/bus_station",
+"Hentian Taman Bahtera (TB)"
+],
+"real-gravit8": [
+2.981985,
+101.44321,
+"leisure/park",
+"Lake Park @ Gravit8"
+],
+"real-indah-alam-subang-andaman": [
+3.017524,
+101.555425,
+"place/neighbourhood",
+"Taman Alam Indah"
+],
+"real-bandar-tasik-puteri": null,
+"real-springville": null,
+"real-denai-impian-lagoon-suite-condo": null,
+"real-residensi-bukit-idaman": null,
+"real-taman-desa-ablelink": null,
+"real-kiambang": [
+3.081191,
+101.492306,
+"building/yes",
+"Dewan Kiambang"
+],
+"real-rmh-pangsa-bandar-bukit-tinggi-1": null,
+"real-emerald-9-cheras": null,
+"real-seri-kembangan": [
+3.42262,
+101.568492,
+"landuse/residential",
+"Apartment Seri Kembangan"
+],
+"real-ativo-suites-damansara-avenue": null,
+"real-bandar-sungai-long-residensi-alstonia": null,
+"real-ken-damansara-ii": null,
+"real-pacific-star": null,
+"real-seri-ixora": null,
+"real-menara-u": null,
+"real-dadimur-flat": null,
+"real-seksyen-17-shah-alam-jalan-7-1-2-17-24-26": null,
+"real-taman-setia-balakong": null,
+"real-pangsapuri-selangorku-sri-temenggung": [
+3.253225,
+101.69036,
+"building/apartments",
+"Pangsapuri Selangorku Seri Temenggung"
+],
+"real-taman-koperasi-maju-jaya": null,
+"real-setapak-ria": [
+3.194147,
+101.71382,
+"landuse/residential",
+"Setapak Ria Condominium"
+],
+"real-lake-ville-residence": null,
+"real-sentul-utama": [
+3.175885,
+101.691033,
+"amenity/school",
+"SMK Sentul Utama"
+],
+"real-rica-residence-sentul": null,
+"real-platinum-hill-pv6": null,
+"real-rancangan-perumahan-sentul-fasa-3": null,
+"real-pertama-residency": null,
+"real-plaza-metro-prima": [
+3.212682,
+101.637964,
+"landuse/retail",
+"Plaza Metro Prima"
+],
+"real-taman-puchong-permai-jalan-permai-1-1-1-19": null,
+"real-cempaka": [
+3.036843,
+101.574456,
+"building/apartments",
+"Cempaka"
+],
+"real-kondo-menara-d-sara-bandar-baru-sri-d-sara": null,
+"real-puchong-permai-jalan-2-1-2-18": null,
+"real-kenaria": null,
+"real-pangsapuri-seri-perantau": null,
+"real-melodi-perdana-alam-perdana": [
+3.257545,
+101.449041,
+"landuse/residential",
+"Apartment Alam Perdana"
+],
+"real-nuri": null,
+"real-palma-perak-puteri-seksyen-6-kota-damansara": null,
+"real-selayang-point": [
+3.240887,
+101.649791,
+"landuse/residential",
+"Selayang Point"
+],
+"real-pangsapuri-perdana-seksyen-13-shah-alam": null,
+"real-pjs-2-taman-medan-jaya-jalan-2-1-2-5": null,
+"real-rajawali": null,
+"real-bandar-sungai-long-forest-green-park": null,
+"real-v-residensi": null,
+"real-pangsapuri-sri-ayu-bandar-putera": null,
+"real-pangsapuri-trifolis-bandar-bukit-tinggi": null,
+"real-168-park-selayang": null,
+"real-prima-sixteen-seksyen-16-pj": null,
+"real-tiara-parkhomes": null,
+"real-taman-selayang-makmur": null,
+"real-neo-damansara-pju-8-d-sara-perdana": null,
+"real-klang-regency-condominium": null,
+"real-emporis-sekysen-3-kota-damansara": null,
+"real-residensi-damai-meriah-the-zizz": null,
+"real-pelangi-indah-condominium": [
+3.197669,
+101.677035,
+"landuse/residential",
+"Kondominium Pelangi Indah"
+],
+"real-eco-sky": [
+3.218898,
+101.671185,
+"landuse/retail",
+"Eco Sky Commercial Building"
+],
+"real-sri-duta-i-dan-ii": null,
+"real-bennington-residense": null,
+"real-lakepark": [
+3.239746,
+101.664095,
+"landuse/residential",
+"LakePark Residence (Residensi 1 Utara)"
+],
+"real-platinum-hill-pv3": null,
+"real-platinum-lake-pv12": null,
+"real-platinum-hill-condominium-pv2": null,
+"real-edgewood-residence": null,
+"real-rc-residence-jalan-razak-mansion": null,
+"real-cheras-ria": [
+3.103051,
+101.751713,
+"landuse/residential",
+"Cheras Ria"
+],
+"real-titiwangsa-sentral": [
+3.171335,
+101.696567,
+"landuse/residential",
+"Titiwangsa Sentral"
+],
+"real-salak-south-garden-taman-salak-selatan": [
+3.08244,
+101.695541,
+"place/neighbourhood",
+"Taman Salak Selatan"
+],
+"real-pelangi-magna": null,
+"real-baiduri-block-g": null,
+"real-kasturi": [
+3.03899,
+101.767689,
+"place/neighbourhood",
+"Taman Kasturi"
+],
+"real-tropika-apartment": [
+3.006786,
+101.429043,
+"landuse/residential",
+"Tropika Apartment"
+],
+"real-one-residence-sekinchan-perdana": [
+3.506433,
+101.100531,
+"landuse/residential",
+"One Residence @ Sekinchan"
+],
+"real-citra": [
+2.996505,
+101.787239,
+"landuse/retail",
+"Plaza Citra Kajang"
+],
+"real-impian-seri-setia": null,
+"real-bandar-parklands": null,
+"real-sierra-residency": null,
+"real-hijauan-saujana-u2": null,
+"real-taman-impian-indah": null,
+"real-residensi-embun-damai": null,
+"real-bayu": [
+3.179521,
+101.539005,
+"landuse/residential",
+"Bayu"
+],
+"real-p-puri-dahlia-taman-subang-perdana": null,
+"real-paradesa-tropica": null,
+"real-cheras-perdana-block-a-b-c": null,
+"real-zeva-residence-seri-kembangan": null,
+"real-edu-sentral": null,
+"real-parkland-residence": [
+3.041219,
+101.772132,
+"landuse/residential",
+"B11 Parkland Residence"
+],
+"real-saujana-gombak": null,
+"real-seksyen-4-bandar-baru-bangi": null,
+"real-seksyen-16-shah-alam-jalan-dawai-16-2": null,
+"real-resilion-residence-residensi-rimbunan": null,
+"real-taman-industri-pusat-bandar-puchong": [
+3.01043,
+101.618857,
+"landuse/industrial",
+"Taman Industri Pusat Bandar Puchong"
+],
+"real-20trees": null,
+"real-gems-residences-ioi-resort": null,
+"real-taman-pinggiran-delima": [
+3.122198,
+101.809276,
+"place/neighbourhood",
+"Taman Pinggiran Delima"
+],
+"real-residensi-xtreme-meridian-astoria": [
+3.162592,
+101.747747,
+"landuse/residential",
+"Astoria Ampang"
+],
+"real-sri-tanjung": [
+3.061472,
+101.625614,
+"landuse/residential",
+"Apartment Sri Tanjung"
+],
+"real-sentrovue": null,
+"real-hijau-ria-apartment": null,
+"real-pangsa-murni-titiwangsa": null,
+"real-rumah-pangsa-cheras": null,
+"real-sentul-utama-flat": [
+3.194396,
+101.698618,
+"landuse/residential",
+"Flat Sentul Utama"
+],
+"real-seri-duta-i": null,
+"real-prima-midah-heights": null,
+"real-platinum-lake-pv20": null,
+"real-platinum-lake-pv10": null,
+"real-iringan-hijau": null,
+"real-residensi-berlian-setapak-2": null,
+"real-desa-tasek-fasa-1a": null,
+"real-bukit-mas-apartment": null,
+"real-plaza-sinar": null,
+"real-desa-pandan-flat-block-a": null,
+"real-g-residence": [
+3.149516,
+101.736714,
+"landuse/residential",
+"G Residence"
+],
+"real-flexus-signature": null,
+"real-delima-j": [
+3.151399,
+101.736993,
+"landuse/residential",
+"Delima J Desa Pandan"
+],
+"real-sri-cendekia": null,
+"real-taman-sri-kenari": null,
+"real-pangsapuri-sri-nervillia-kota-kemuning": null,
+"real-taman-sentosa-dynasty": null,
+"real-taman-sentosa-jaya": null,
+"real-pangsapuri-damai-taman-sri-muda": null,
+"real-mas-kipark-damansara": null,
+"real-residensi-permata-melawati": null,
+"real-gugusan-dedap": null,
+"real-kasturi-idaman-seksyen-8-kota-damansara": null,
+"real-kemuncak-shah-alam": null,
+"real-pangsapuri-perepat-permai": null,
+"real-nautica-lake-suites": null,
+"real-residensi-geo": null,
+"real-yolo-signatures-suites": null,
+"real-kampung-lindungan-pjs-6": null,
+"real-subang-impian": null,
+"real-pangsapuri-pelangi-court": null,
+"real-nadayu-28-residen-kondominium": null,
+"real-pangsapuri-arista-bandar-parklands": null,
+"real-taman-subang-perdana-jalan-dinar-u3-f": null,
+"real-sri-ampang": [
+3.124385,
+101.715608,
+"railway/light_rail",
+"Ampang and Sri Petaling Lines"
+],
+"real-sri-nervillia": null,
+"real-seri-nilam": null,
+"real-taman-bukit-segar-emas-cheras-hartamas": null,
+"real-pangsapuri-selangorku-seruni": null,
+"real-bandar-baru-kundang": null,
+"real-taman-perkasa": [
+3.102604,
+101.798395,
+"place/neighbourhood",
+"Taman Perkasa"
+],
+"real-suria-residence": [
+3.06521,
+101.786915,
+"place/neighbourhood",
+"Suria Residence"
+],
+"real-flat-pkns-ss8-ss3-petaling-jaya": null,
+"real-taman-petaling-utama-jalan-1-21-1-25": null,
+"real-mawar-prima-beruntung": null,
+"real-taman-petaling-utama-jalan-pjs-1-52": null,
+"real-taman-bukit-kenangan": null,
+"real-amaya-saujana": [
+3.108118,
+101.581077,
+"landuse/residential",
+"Amaya Saujana"
+],
+"real-residensi-panorama-kelana-jaya": null,
+"real-pangsapuri-selangorku-cendana": null,
+"real-birchwood-court": null,
+"real-julia": [
+3.266139,
+101.671673,
+"landuse/residential",
+"Apartment Julia"
+],
+"real-kipark-selayang": null,
+"real-lake-view": null,
+"real-mewah-court": [
+3.141929,
+101.762091,
+"landuse/residential",
+"Mewah Court"
+],
+"real-taman-chi-liung-4": null,
+"real-residensi-anggerik-wira": [
+3.113029,
+101.829149,
+"landuse/residential",
+"Residensi Anggerik Wira"
+],
+"real-bukit-hatamas": [
+3.095639,
+101.766351,
+"place/neighbourhood",
+"Taman Bukit Hatamas 3"
+],
+"real-ayuman-suites-gombak": [
+3.234365,
+101.714745,
+"landuse/residential",
+"Ayuman Suites"
+],
+"real-akasia-apartment": null,
+"real-1-harmonis": [
+3.234368,
+101.71582,
+"landuse/residential",
+"1 Harmonis"
+],
+"real-cloud-view-tower": null,
+"real-the-orion": [
+3.169163,
+101.710495,
+"landuse/residential",
+"The Orion Condominium"
+],
+"real-sri-pangkor": [
+3.192197,
+101.692588,
+"landuse/residential",
+"Perumahan Awam Sri Pangkor"
+],
+"real-taman-cheras-yulek-heights": [
+3.101036,
+101.744795,
+"place/neighbourhood",
+"Taman Cheras"
+],
+"real-nest-2-residence": null,
+"real-taman-setapak-jaya-baru": null,
+"real-residensi-peel-una-peel": null,
+"real-the-court-central-residence": null,
+"real-seri-cendekia": null,
+"real-platinum-lake-pv15": null,
+"real-desa-tasek-fasa-6b": null,
+"real-pangsapuri-sri-malaysia": null,
+"real-putra-villa-kondominium": [
+3.228585,
+101.7257,
+"landuse/residential",
+"Kondominium Putra Villa"
+],
+"real-platinium-lake-condominium-pv20": null,
+"real-pangsapuri-bandaraya-gombak": null,
+"real-desa-view-tower": null,
+"real-shamelin-bistari-condominium": null,
+"real-residensi-legenda": null,
+"real-okid": null,
+"real-orchis": null,
+"real-seri-akasia-taman-puchong-prima": null,
+"real-impian-indah": [
+3.249706,
+101.566612,
+"landuse/residential",
+"Impian Indah"
+],
+"real-maple-residence": null,
+"real-e-park-residences": null,
+"real-rosewood-lilywood-court": null,
+"real-t-parkland": null,
+"real-pangsapuri-samudera": null,
+"real-nadayu-62": null,
+"real-pangsapuri-azaria-bandar-parklands": null,
+"real-rawang-perdana-fasa-5": null,
+"real-p-puri-jasmin-jalan-pluto-bandar-pggiran-sbg": null,
+"real-bandar-bukit-puchong": null,
+"real-vistaria-apartment": [
+3.001747,
+101.600697,
+"landuse/residential",
+"Vistaria Apartment"
+],
+"real-p-puri-spectrum-pjs-10-subang-indah": null,
+"real-pyramid-tower": [
+3.072265,
+101.608363,
+"tourism/hotel",
+"Sunway Pyramid Hotel"
+],
+"real-bandar-armada-putra": null,
+"real-the-pulse-residence": [
+3.024657,
+101.621047,
+"landuse/construction",
+"The Pulse Residence"
+],
+"real-glen-court": [
+3.037865,
+101.789842,
+"landuse/residential",
+"Glen Court (Blok C & D)"
+],
+"real-280-park-homes-condominium-puchong-prima": null,
+"real-dahlia-cempaka": null,
+"real-setia-walk-pusat-bandar-puchong": [
+3.033237,
+101.61608,
+"railway/station",
+"SP25 Pusat Bandar Puchong"
+],
+"real-sutera-pines": null,
+"real-greenfield-residence-pjs-8": null,
+"real-knox-wawasan-geo-bukit-rimau": null,
+"real-seri-ros-2": null,
+"real-azure-residence-sapphire-ss7": null,
+"real-sfera-residency": null,
+"real-suria-putra-bukit-rahman-putra": null,
+"real-putra-indah-condominium": [
+3.047471,
+101.700802,
+"landuse/residential",
+"Putra Indah Condominium"
+],
+"real-red-ruby-2": null,
+"real-villa-kemansah": null,
+"real-pangsapuri-aranda-kota-kemuning": null,
+"real-pjs-5-jalan-5-2a-5-18": null,
+"real-the-view-serai-saujana": [
+3.109322,
+101.574119,
+"building/apartments",
+"The View @ Serai Saujana"
+],
+"real-cempaka-taman-gombak-permai": null,
+"real-taman-setia-rawang": [
+3.303817,
+101.598866,
+"place/neighbourhood",
+"Taman Setia Rawang"
+],
+"real-seri-proton": null,
+"real-taman-saujana-jati-p-l-10333": null,
+"real-puri-aiyu-kondominium-seksyen-22-shah-alam": null,
+"real-pangsapuri-kristal-height": null,
+"real-pangsapuri-randa": null,
+"real-jaya-one": [
+3.117135,
+101.635029,
+"landuse/retail",
+"Jaya One"
+],
+"real-manja-court-pjs-3": null,
+"real-seksyen-20-s-alam-jalan-20-16-20-17": null,
+"real-midlands-city": [
+2.944933,
+101.863627,
+"landuse/construction",
+"Midlands City"
+],
+"real-palm-terrace": null,
+"real-pesona": [
+3.057278,
+101.803871,
+"landuse/residential",
+"Puri Pesona Apartment"
+],
+"real-ceria": [
+3.050018,
+101.656238,
+"landuse/residential",
+"Apartment Seri Ceria 2"
+],
+"real-8-kinrara": [
+3.049895,
+101.645362,
+"building/residential",
+"8 Kinrara"
+],
+"real-ten-kinrara-residence": null,
+"real-denai-128-habitus": null,
+"real-taman-industri-lembah-jaya": null,
+"real-intan": [
+3.138095,
+101.782996,
+"place/neighbourhood",
+"Taman Seri Intan"
+],
+"real-block-rps": null,
+"real-desa-288": null,
+"real-taman-cheras-mas": null,
+"real-kasawari": null,
+"real-tiara-imperio-bangi": null,
+"real-residensi-mutiara-kajang": [
+2.956347,
+101.79547,
+"landuse/residential",
+"Residensi Mutiara"
+],
+"real-vista-sungai-ramal": null,
+"real-ria-apartment-genting-highlands": null,
+"real-green-villa": null,
+"real-seksyen-15-bandar-baru-bangi": null,
+"real-so-sofitel-kuala-lumpur-residences": null,
+"real-the-park-sky-residence": null,
+"real-residensi-allevia": null,
+"real-park-regent-desa-parkcity": null,
+"real-sentral-suite": null,
+"real-residensi-22-mont-kiara": null,
+"real-the-westside-three": null,
+"real-fraser-place-lot-163": null,
+"real-the-sentral-residences": [
+3.136965,
+101.689908,
+"building/apartments",
+"The Sentral Residences"
+],
+"real-pangsapuri-aria": null,
+"real-the-park-residences-1": null,
+"real-residen-simbar-trx": null,
+"real-residensi-sefina": null,
+"real-residensi-akson": null,
+"real-residensi-kuchai-damai": [
+3.086293,
+101.690803,
+"landuse/residential",
+"Spring Avenue Residensi Kuchai Damai"
+],
+"real-verve-suites-kl-south": null,
+"real-the-westside-two": null,
+"real-menara-city-one": null,
+"real-establishment-bangsar-menara-teguh-bangsar": null,
+"real-tiara-mutiara-the-crown": null,
+"real-savanna": [
+3.056456,
+101.687541,
+"landuse/residential",
+"Savanna Bukit Jalil Condominium"
+],
+"real-desa-pantai-flat": null,
+"real-gembira-residen": null,
+"real-kiara-9-residency": null,
+"real-aurora-sovo-bukit-jalil": null,
+"real-idaman-residence": [
+3.156614,
+101.708512,
+"building/yes",
+"Idaman Residence @ KLCC"
+],
+"real-richmond": [
+3.173173,
+101.650885,
+"landuse/residential",
+"The Richmond Mont Kiara"
+],
+"real-ramada-one-bukit-ceylon": [
+3.146528,
+101.700529,
+"tourism/hotel",
+"Ramada Encore"
+],
+"real-vogue-suites-one": null,
+"real-zehn-bukit-pantai": null,
+"real-6-ceylon": null,
+"real-danau-impian-dan-danau-idaman": null,
+"real-residensi-vivo": null,
+"real-paraiso-the-earth": [
+3.047616,
+101.671816,
+"office/company",
+"Paraiso Residence Bukit Jalil"
+],
+"real-swiss-garden-residences": [
+3.143818,
+101.705235,
+"tourism/apartment",
+"Swiss Garden Residences"
+],
+"real-the-st-regis-kuala-lumpur": [
+3.136635,
+101.688758,
+"tourism/hotel",
+"The St. Regis Kuala Lumpur"
+],
+"real-bistari-lavendar": null,
+"real-my-habitat": null,
+"real-taman-ltat-bukit-jalil": null,
+"real-skyluxe": null,
+"real-residensi-park-hill": null,
+"real-tong-fatt-building": null,
+"real-seputih-permai": null,
+"real-iris-apartment": null,
+"real-k-residence-avenue-k": [
+3.159453,
+101.713598,
+"building/retail",
+"Avenue K"
+],
+"real-kondominium-pantai-estet": null,
+"real-ppr-kerinchi-lembah-pantai": null,
+"real-10-semantan-semantan-avenue": null,
+"real-rumah-pangsa-jalan-loke-yew": null,
+"real-flat-dbkl-jalan-hang-tuah": null,
+"real-the-panorama": [
+3.160873,
+101.714333,
+"landuse/residential",
+"The Panorama KLCC"
+],
+"real-pkns-kampung-baru": null,
+"real-bintang-fairlane-residences": [
+3.145033,
+101.71268,
+"tourism/hotel",
+"Bintang Fairlane Residences"
+],
+"real-residensi-andes-ria": null,
+"real-secoya": null,
+"real-palmyra-bangsar": null,
+"real-i-zen-kiara-ii": null,
+"real-damansara-villa": [
+3.149836,
+101.669527,
+"landuse/residential",
+"Damansara Villa"
 ]
 }
