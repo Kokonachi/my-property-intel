@@ -383,7 +383,7 @@ def cmd_geo():
     print(f"geo: {len(jobs)} jobs, {len(todo)} to do", flush=True)
     for i, (pid, name, st, c) in enumerate(todo):
         g = geocode_project(name, st, c, extra=extra)
-        if g or not extra:
+        if (extra and accept_geo(name, g)) or (not extra and (g or pid not in geo)):   # never replace a point with a worse one
             geo[pid] = g
         if i % 10 == 0 or i == len(todo) - 1:
             GEO_FP.write_text(json.dumps(geo, ensure_ascii=False, indent=0))
