@@ -1631,7 +1631,12 @@
 "landuse/residential",
 "Saujana Perdana"
 ],
-"real-sungai-buloh-country-resort-landed": null,
+"real-sungai-buloh-country-resort-landed": [
+3.197613,
+101.483501,
+"landuse/residential",
+"Sungai Buloh Country Resort"
+],
 "real-simfoni-perdana-lbs-alam-perdana-landed": null,
 "real-eristana-seri-pristana-landed": [
 3.213684,
@@ -1641,7 +1646,12 @@
 ],
 "real-peninsula-park-eco-symphony-residence-landed": null,
 "real-taman-gading-jaya-p-l-994-landed": null,
-"real-taman-pantai-sepang-putra-landed": null,
+"real-taman-pantai-sepang-putra-landed": [
+2.627829,
+101.700474,
+"landuse/residential",
+"Pantai Sepang Putra"
+],
 "real-taman-seri-indah-landed": null,
 "real-taman-bayan-nuri-p-l-3618-landed": null,
 "real-taman-serendah-landed": null,
@@ -1725,7 +1735,12 @@
 "real-perumahan-ladang-tennamaram-landed": null,
 "real-taman-kilauan-tun-sambathan-landed": null,
 "real-taman-ria-emas-landed": null,
-"real-bandar-bukit-raja-landed": null,
+"real-bandar-bukit-raja-landed": [
+3.093789,
+101.440399,
+"landuse/residential",
+"Bandar Bukit Raja"
+],
 "real-bukit-sentosa-landed": [
 3.402964,
 101.559265,
@@ -1738,11 +1753,31 @@
 "place/neighbourhood",
 "Alam Impian"
 ],
-"real-pulau-indah-landed": null,
-"real-bukit-beruntung-landed": null,
+"real-pulau-indah-landed": [
+2.94011,
+101.327292,
+"place/neighbourhood",
+"Pulau Indah"
+],
+"real-bukit-beruntung-landed": [
+3.424334,
+101.556708,
+"place/neighbourhood",
+"Bukit Beruntung"
+],
 "real-elmina-west-landed": null,
-"real-taman-bunga-raya-landed": null,
-"real-bandar-tasik-puteri-landed": null,
+"real-taman-bunga-raya-landed": [
+3.441,
+101.550519,
+"place/neighbourhood",
+"Taman Bunga Raya"
+],
+"real-bandar-tasik-puteri-landed": [
+3.285419,
+101.473797,
+"place/neighbourhood",
+"Bandar Tasik Puteri"
+],
 "real-kirana-gamuda-gardens-landed": null,
 "real-bandar-country-homes-landed": [
 3.329102,
@@ -1767,7 +1802,12 @@
 "Bandar Utama"
 ],
 "real-taman-sri-gombak-landed": null,
-"real-bandar-putera-2-landed": null,
+"real-bandar-putera-2-landed": [
+2.968774,
+101.509438,
+"landuse/residential",
+"Bandar Putera 2"
+],
 "real-damansara-heights-bukit-damansara-landed": null,
 "real-bandar-botanic-landed": [
 2.988148,
@@ -1775,7 +1815,12 @@
 "place/neighbourhood",
 "Bandar Botanic"
 ],
-"real-kota-kemuning-landed": null,
+"real-kota-kemuning-landed": [
+3.004898,
+101.53598,
+"place/neighbourhood",
+"Kota Kemuning"
+],
 "real-taman-tun-dr-ismail-landed": [
 3.150808,
 101.624919,
@@ -1801,7 +1846,12 @@
 "Bandar Utama Batang Kali"
 ],
 "real-kota-bayuemas-landed": null,
-"real-seksyen-29-shah-alam-landed": null,
+"real-seksyen-29-shah-alam-landed": [
+2.966731,
+101.553519,
+"place/neighbourhood",
+"Seksyen 29"
+],
 "real-serene-heights-landed": [
 2.921346,
 101.815077,
@@ -1835,7 +1885,12 @@
 ],
 "real-bandar-baru-sri-petaling-landed": null,
 "real-bandar-sungai-buaya-landed": null,
-"real-kampung-melayu-subang-landed": null,
+"real-kampung-melayu-subang-landed": [
+3.154798,
+101.529313,
+"landuse/residential",
+"Kampung Melayu Subang"
+],
 "real-bandar-sungai-long-landed": [
 3.042768,
 101.798713,
@@ -1955,7 +2010,12 @@
 "Taman Cheras Perdana"
 ],
 "real-bandar-manjalara-landed": null,
-"real-taman-desa-landed": null,
+"real-taman-desa-landed": [
+3.103064,
+101.685021,
+"place/neighbourhood",
+"Taman Desa"
+],
 "real-taman-lestari-puchong-landed": null,
 "real-alam-damai-landed": [
 3.065256,
@@ -1972,7 +2032,12 @@
 ],
 "real-bangsar-baru-landed": null,
 "real-bandar-nusa-rhu-landed": null,
-"real-seksyen-27-shah-alam-landed": null,
+"real-seksyen-27-shah-alam-landed": [
+3.013958,
+101.561976,
+"place/neighbourhood",
+"Seksyen 27"
+],
 "real-seksyen-7-shah-alam-landed": [
 3.074676,
 101.486928,
@@ -2008,7 +2073,12 @@
 "Taman Desa Kencana"
 ],
 "real-bandar-metro-puchong-landed": null,
-"real-bandar-puteri-bangi-landed": null,
+"real-bandar-puteri-bangi-landed": [
+2.87675,
+101.791502,
+"landuse/residential",
+"Bandar Puteri Bangi"
+],
 "real-seksyen-5-landed": [
 3.101261,
 101.654335,
@@ -2027,7 +2097,12 @@
 "real-bandar-sultan-sulaiman-landed": null,
 "real-taman-tasik-semenyih-landed": null,
 "real-cahaya-alam-landed": null,
-"real-taman-setapak-setapak-garden-landed": null,
+"real-taman-setapak-setapak-garden-landed": [
+3.207882,
+101.70945,
+"landuse/residential",
+"Taman Setapak"
+],
 "real-taman-setiawangsa-landed": [
 3.179667,
 101.739505,
@@ -2073,7 +2148,12 @@
 "Mutiara Damansara"
 ],
 "real-off-jalan-telok-gadong-landed": null,
-"real-prima-beruntung-landed": null,
+"real-prima-beruntung-landed": [
+3.404397,
+101.541316,
+"place/neighbourhood",
+"Prima Beruntung"
+],
 "real-taman-selayang-mutiara-landed": null,
 "real-seksyen-5-kota-damansara-landed": null,
 "real-taman-cheras-jaya-landed": [
@@ -2129,7 +2209,12 @@
 ],
 "real-taman-tasik-prima-landed": null,
 "real-bk-5-perumahan-kinrara-landed": null,
-"real-desa-setapak-landed": null,
+"real-desa-setapak-landed": [
+3.207882,
+101.70945,
+"landuse/residential",
+"Taman Setapak"
+],
 "real-setia-indah-9-landed": null,
 "real-taman-pandamaran-permai-kota-pendamar-landed": null,
 "real-taman-rawang-perdana-landed": null,
@@ -2140,7 +2225,12 @@
 "Taman Bukit Rawang Jaya"
 ],
 "real-lake-field-meadows-glades-landed": null,
-"real-bandar-bestari-canary-garden-landed": null,
+"real-bandar-bestari-canary-garden-landed": [
+2.958731,
+101.46144,
+"landuse/residential",
+"Bandar Bestari"
+],
 "real-bukit-rimau-landed": null,
 "real-taman-mewah-jaya-landed": null,
 "real-taman-johan-setia-landed": null,
@@ -2151,7 +2241,12 @@
 "place/neighbourhood",
 "Taman Seri Keramat"
 ],
-"real-taman-cheras-yulek-heights-landed": null,
+"real-taman-cheras-yulek-heights-landed": [
+3.101161,
+101.744958,
+"landuse/residential",
+"Taman Cheras"
+],
 "real-taman-prima-saujana-landed": null,
 "real-taman-antara-gapi-landed": [
 3.423275,
@@ -2206,7 +2301,12 @@
 "landuse/residential",
 "Indah 12"
 ],
-"real-setia-eco-templer-landed": null,
+"real-setia-eco-templer-landed": [
+3.296194,
+101.642481,
+"landuse/residential",
+"Setia Eco Templer"
+],
 "real-taman-bukit-rahman-putra-landed": [
 3.220295,
 101.555224,
@@ -2267,7 +2367,12 @@
 "Kampung Selayang Baru"
 ],
 "real-taman-menara-maju-landed": null,
-"real-subang-bestari-landed": null,
+"real-subang-bestari-landed": [
+3.176603,
+101.5434,
+"landuse/residential",
+"Subang Bestari"
+],
 "real-taman-sri-sentosa-landed": null,
 "real-bangsar-park-landed": null,
 "real-setapak-jaya-landed": [
@@ -2309,7 +2414,12 @@
 "real-taman-sari-landed": null,
 "real-taman-kapar-indah-landed": null,
 "real-taman-sri-jelok-landed": null,
-"real-kampung-nelayan-telok-gong-landed": null,
+"real-kampung-nelayan-telok-gong-landed": [
+2.965587,
+101.390213,
+"place/neighbourhood",
+"Kampung Nelayan Telok Gong"
+],
 "real-taman-sri-subang-pjs-10-landed": null,
 "real-taman-bringin-landed": null,
 "real-bandar-baru-wangsa-maju-landed": null,
@@ -2353,7 +2463,12 @@
 "real-seksyen-21-28-bandar-klang-landed": null,
 "real-taman-cempakasari-landed": null,
 "real-taman-bayu-tinggi-landed": null,
-"real-lembah-beringin-landed": null,
+"real-lembah-beringin-landed": [
+3.579147,
+101.532875,
+"place/neighbourhood",
+"Lembah Beringin"
+],
 "real-taman-harmoni-p-l-6880-landed": null,
 "real-taman-seri-rantau-landed": null,
 "real-bandar-teknologi-landed": [
@@ -2398,7 +2513,12 @@
 "landuse/residential",
 "Amverton Hills"
 ],
-"real-amansiara-landed": null,
+"real-amansiara-landed": [
+3.273242,
+101.648933,
+"landuse/residential",
+"Taman Amansiara"
+],
 "real-ss26-taman-mayang-jaya-landed": null,
 "real-ss24-taman-megah-landed": null,
 "real-taman-akasia-semenyih-landed": null,
@@ -2444,7 +2564,12 @@
 "place/neighbourhood",
 "Pinggiran Batu Caves"
 ],
-"real-bandar-armada-putra-landed": null,
+"real-bandar-armada-putra-landed": [
+2.979762,
+101.347926,
+"place/neighbourhood",
+"Bandar Armada Putra"
+],
 "real-taman-selaseh-landed": [
 3.230444,
 101.69685,
@@ -2553,8 +2678,18 @@
 "Seksyen 2"
 ],
 "real-cahaya-spk-landed": null,
-"real-tasik-biru-landed": null,
-"real-taman-ttdi-grove-landed": null,
+"real-tasik-biru-landed": [
+3.247805,
+101.522397,
+"landuse/residential",
+"Taman Tasik Biru"
+],
+"real-taman-ttdi-grove-landed": [
+2.997191,
+101.81272,
+"landuse/residential",
+"TTDI Grove"
+],
 "real-seksyen-4-landed": [
 3.093408,
 101.643562,
@@ -2727,7 +2862,12 @@
 "landuse/residential",
 "Ampang Saujana"
 ],
-"real-alam-budiman-landed": null,
+"real-alam-budiman-landed": [
+3.142762,
+101.479735,
+"landuse/residential",
+"Taman Alam Budiman"
+],
 "real-bukit-gita-bayu-landed": null,
 "real-lembah-keramat-au5c-au5d-landed": null,
 "real-taman-damai-utama-landed": [
@@ -2738,7 +2878,12 @@
 ],
 "real-taman-kien-leong-kim-chuan-landed": null,
 "real-taman-sri-ampang-landed": null,
-"real-kampong-melayu-sri-kundang-landed": null,
+"real-kampong-melayu-sri-kundang-landed": [
+3.256926,
+101.526229,
+"landuse/residential",
+"Kampung Melayu Sri Kundang"
+],
 "real-impian-indah-landed": [
 3.249706,
 101.566612,
@@ -2758,7 +2903,12 @@
 "landuse/residential",
 "Aman Putri"
 ],
-"real-taman-setia-landed": null,
+"real-taman-setia-landed": [
+2.975818,
+101.482444,
+"place/neighbourhood",
+"Taman Setia"
+],
 "real-bandar-pinggiran-subang-landed": [
 3.159791,
 101.549091,
@@ -2811,7 +2961,12 @@
 "real-taman-palm-grove-landed": null,
 "real-bk-6-perumahan-kinrara-landed": null,
 "real-taman-mutiara-kundang-landed": null,
-"real-taman-matang-jaya-landed": null,
+"real-taman-matang-jaya-landed": [
+3.243144,
+101.568951,
+"landuse/residential",
+"Taman Matang Jaya"
+],
 "real-taman-regensi-rawang-landed": null,
 "real-taman-subang-perdana-landed": [
 3.151945,
@@ -2819,8 +2974,18 @@
 "place/neighbourhood",
 "Subang Perdana"
 ],
-"real-taman-sri-buloh-landed": null,
-"real-taman-tropicana-cheras-landed": null,
+"real-taman-sri-buloh-landed": [
+3.202098,
+101.542317,
+"landuse/residential",
+"Taman Sri Buloh"
+],
+"real-taman-tropicana-cheras-landed": [
+3.027936,
+101.787114,
+"landuse/residential",
+"Tropicana Cheras"
+],
 "real-taman-cheras-mas-landed": null,
 "real-setia-impian-8-landed": [
 3.104632,
@@ -2848,7 +3013,12 @@
 "place/neighbourhood",
 "Seksyen 4"
 ],
-"real-seksyen-28-shah-alam-landed": null,
+"real-seksyen-28-shah-alam-landed": [
+3.005385,
+101.56679,
+"place/neighbourhood",
+"Seksyen 28"
+],
 "real-ampang-jaya-landed": [
 3.160429,
 101.760312,
@@ -2905,11 +3075,21 @@
 "real-rumah-murah-batu-belah-landed": null,
 "real-subang-heights-landed": null,
 "real-taman-ulu-bernam-baru-landed": null,
-"real-taman-emas-landed": null,
+"real-taman-emas-landed": [
+3.135033,
+101.392789,
+"place/neighbourhood",
+"Taman Emas"
+],
 "real-camellia-residence-bandar-tasik-kesuma-landed": null,
 "real-taman-harmoni-indah-landed": null,
 "real-andari-townvilla-1-gardenville-landed": null,
-"real-sunway-cheras-landed": null,
+"real-sunway-cheras-landed": [
+3.082633,
+101.767204,
+"landuse/residential",
+"Sunway Cheras"
+],
 "real-ss9-petaling-jaya-landed": null,
 "real-taman-tenera-semenyih-landed": null,
 "real-taman-bukit-mutiara-landed": [
@@ -2951,7 +3131,12 @@
 "real-taman-pasir-mas-landed": null,
 "real-taman-subang-baru-landed": null,
 "real-taman-bukit-tengku-landed": null,
-"real-gombak-setia-landed": null,
+"real-gombak-setia-landed": [
+3.218472,
+101.717762,
+"landuse/residential",
+"Gombak Setia"
+],
 "real-bukit-wangsa-mas-landed": null,
 "real-taman-sentul-jaya-landed": null,
 "real-salak-south-low-cost-housing-landed": null,
@@ -2969,7 +3154,12 @@
 "place/neighbourhood",
 "Taman United"
 ],
-"real-desa-puteri-landed": null,
+"real-desa-puteri-landed": [
+3.283981,
+101.505433,
+"landuse/residential",
+"Desa Puteri"
+],
 "real-off-jalan-teluk-pulai-landed": null,
 "real-serena-residence-rawang-landed": null,
 "real-serenia-garden-landed": null,
@@ -3010,7 +3200,12 @@
 "real-bandar-baru-kundang-landed": null,
 "real-taman-bukit-sungai-long-landed": null,
 "real-kampong-baru-hulu-kelang-kampung-kuala-ampang-landed": null,
-"real-glenmarie-cove-landed": null,
+"real-glenmarie-cove-landed": [
+2.978012,
+101.410991,
+"landuse/residential",
+"Glenmarie Cove"
+],
 "real-setia-impian-2-landed": [
 3.096668,
 101.448272,
@@ -3060,7 +3255,12 @@
 "landuse/residential",
 "Taman Rawang Jaya"
 ],
-"real-templer-saujana-landed": null,
+"real-templer-saujana-landed": [
+3.283891,
+101.639923,
+"landuse/residential",
+"Taman Templer Saujana"
+],
 "real-taman-juara-landed": null,
 "real-taman-saujana-landed": [
 3.012875,
@@ -3089,7 +3289,12 @@
 "place/neighbourhood",
 "Taman Sri Aman"
 ],
-"real-taman-perwira-taman-setia-gombak-landed": null,
+"real-taman-perwira-taman-setia-gombak-landed": [
+3.223604,
+101.715308,
+"place/neighbourhood",
+"Taman Perwira"
+],
 "real-taman-impian-indah-landed": null,
 "real-taman-damai-impian-2-landed": [
 3.047758,
@@ -3111,8 +3316,18 @@
 ],
 "real-s1-residences-landed": null,
 "real-taman-semanja-kajang-landed": null,
-"real-bandar-baru-klang-landed": null,
-"real-budiman-valley-landed": null,
+"real-bandar-baru-klang-landed": [
+3.061517,
+101.467061,
+"landuse/residential",
+"Bandar Baru Klang"
+],
+"real-budiman-valley-landed": [
+3.18387,
+101.457743,
+"landuse/residential",
+"Budiman Valley"
+],
 "real-kampong-wira-damai-landed": null,
 "real-kampong-laksamana-landed": [
 3.2469,
