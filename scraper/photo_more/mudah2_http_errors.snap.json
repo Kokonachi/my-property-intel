@@ -1,0 +1,54 @@
+[
+ {
+  "event": "-> HTTP 429",
+  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=sky+suites+klcc"
+ },
+ {
+  "event": "-> HTTP 429",
+  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=le+yuan+residence"
+ },
+ {
+  "event": "net real-residensi-astrea-mont-kiara Timeout",
+  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=residensi+astrea+mont+kiara"
+ },
+ {
+  "event": "-> HTTP 429",
+  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=kiaramas+danai"
+ },
+ {
+  "event": "-> HTTP 429",
+  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=tiffani+kiara"
+ },
+ {
+  "event": "-> HTTP 429",
+  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=kiaramas+ayuria"
+ },
+ {
+  "event": "-> HTTP 429",
+  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=menara+belfield"
+ },
+ {
+  "event": "-> HTTP 429",
+  "url": "https://www.mudah.my/selangor/apartment-condominium-for-rent?q=seri+maya"
+ },
+ {
+  "event": "-> HTTP 429",
+  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=twins+damansara+heights"
+ },
+ {
+  "event": "-> HTTP 429",
+  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=mont+kiara+aman"
+ },
+ {
+  "event": "-> HTTP 429",
+  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=regalia+residence"
+ },
+ {
+  "event": "-> HTTP 429",
+  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=robson+condominium"
+ },
+ {
+  "event": "-> HTTP 429",
+  "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=nadia+parkfront"
+ }
+]
