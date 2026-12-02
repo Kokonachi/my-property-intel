@@ -8,6 +8,8 @@ import ProjectPhoto from '../components/ProjectPhoto.jsx'
 import { Logo } from '../components/ui.jsx'
 import { REAL, REAL_META, realAreaStats, yieldOf, rentSampleN, isThinSample, RANK_MIN_SAMPLES } from '../data/real.js'
 import ClusterGroup from '../components/ClusterGroup.jsx'
+import DistrictLayer from '../components/DistrictLayer.jsx'
+import { REGION_BOUNDS } from '../lib/districts.js'
 import Basemap from '../components/Basemap.jsx'
 import { useLang, LangToggle } from '../lib/i18n.jsx'
 import { NavTabs } from '../components/AppNav.jsx'
@@ -102,8 +104,9 @@ function MapEvents({ onMove, onClick }) {
     // Fixed zoom (not fit-all-points): a full-KV fit zooms out past Putrajaya and
     // plants the KLCC cluster on the large “Kuala Lumpur” label. 11.75 + this centre
     // keeps Subang/KL inside the pane with a little edge margin.
+    // Region-trial: open on the whole KL + Selangor view (district polygons); zoom in for pins.
     const isM = map.getContainer().clientWidth < 768
-    map.setView(isM ? [3.108, 101.662] : [3.102, 101.652], isM ? 12 : 11.75, { animate: false })
+    map.fitBounds(REGION_BOUNDS, { animate: false, paddingTopLeft: [8, isM ? 56 : 16], paddingBottomRight: [8, isM ? 150 : 16] })
     onMove(map.getBounds())
     window.__map = map
   }, [])
@@ -449,6 +452,7 @@ export default function MapPage() {
         )
       })}
       {basemap === 'map' && <KlHaloLabel enabled />}
+      <DistrictLayer />
       <ClusterGroup ref={clusterRef}>
         {filtered.filter(onMapOk).map(p => (
           <Marker key={p.id} position={[p.lat, p.lng]} icon={pillIcon(p, yieldOf(p, rentMode, metric), activeId === p.id)}
