@@ -5,7 +5,11 @@ import { yieldBand } from '../data/properties.js'
 import { DISTRICTS, DISTRICT_NAMES, SUBAREAS, DISTRICT_ZOOM_MAX, SUB_ZOOM_MAX } from '../lib/districts.js'
 import { useLang } from '../lib/i18n.jsx'
 
-const NEUTRAL = '#cbd5e1'
+// One fill for every district and sub-area: a near-transparent grey, same colour throughout.
+// Yield colour is only on the big % number (legend bands); fewer than 3 yields stay as "—".
+const FILL = '#64748b'
+const FILL_OPACITY = 0.1
+const STROKE = '#64748b'
 if (typeof window !== 'undefined') { window.__districts = DISTRICTS; window.__subareas = SUBAREAS }
 
 // Pixel size of a degree span at zoom z (Web Mercator, 256 px tiles); lat spans stretch by 1/cos(lat).
@@ -13,7 +17,7 @@ const pxLng = (deg, z) => (deg * 256 * 2 ** z) / 360
 const pxLat = (deg, z) => pxLng(deg, z) / Math.cos((3.1 * Math.PI) / 180)
 
 /** Three levels by zoom: 10 districts (low) → parliament-constituency sub-areas (mid) → the existing pins (high).
- *  Each area is filled by its average gross yield, name + big % in the middle; fewer than 3 yields = neutral fill and "—".
+ *  Every area uses the same near-transparent fill; the name and a big coloured % sit in the middle (or "—" if fewer than 3 yields).
  *  Pins/clusters are hidden (CSS class on the map container) except at high zoom. Tapping drills down one level. */
 export default function DistrictLayer() {
   const map = useMap()
@@ -58,14 +62,11 @@ export default function DistrictLayer() {
   const sLabels = useMemo(() => SUBAREAS.map(a => ({ a, icon: mk(a.code, lang === 'zh' ? a.zh : a.name, a.shown) })), [lang])
 
   if (level === 'pins' || !ready) return null
-  const sty = (val, weight) => {
-    const c = val == null ? NEUTRAL : yieldBand(val).color
-    return { color: val == null ? '#94a3b8' : c, weight, fillColor: c, fillOpacity: val == null ? 0.28 : 0.42 }
-  }
+  const sty = weight => ({ color: STROKE, weight, opacity: 0.55, fillColor: FILL, fillOpacity: FILL_OPACITY })
   if (level === 'district') return (
     <>
       {DISTRICTS.map(d => (
-        <Polygon key={d.name} positions={d.latlngs} pane="districtPoly" pathOptions={sty(d.shown, 2)}
+        <Polygon key={d.name} positions={d.latlngs} pane="districtPoly" pathOptions={sty(1.25)}
           eventHandlers={{ click: e => { L.DomEvent.stopPropagation(e); onDistrict(d) } }} />
       ))}
       {dLabels.map(({ d, icon }) => <Marker key={d.name + lang} position={d.label} icon={icon} pane="districtLabel" interactive={false} keyboard={false} />)}
@@ -76,7 +77,7 @@ export default function DistrictLayer() {
   return (
     <>
       {SUBAREAS.map(a => (
-        <Polygon key={a.code} positions={a.latlngs} pane="districtPoly" pathOptions={sty(a.shown, 1.5)}
+        <Polygon key={a.code} positions={a.latlngs} pane="districtPoly" pathOptions={sty(1)}
           eventHandlers={{ click: e => { L.DomEvent.stopPropagation(e); onSub(a) } }} />
       ))}
       {sLabels.filter(({ a }) => fits(a)).map(({ a, icon }) => <Marker key={a.code + lang} position={a.label} icon={icon} pane="districtLabel" interactive={false} keyboard={false} />)}
