@@ -13,7 +13,7 @@ ZH = {"Sabak Bernam": "沙白安南", "Sungai Besar": "双溪比沙", "Hulu Sela
       "Hulu Langat": "乌鲁冷岳", "Bangi": "万宜", "Puchong": "蒲种", "Subang": "梳邦", "Petaling Jaya": "八打灵再也",
       "Damansara": "白沙罗", "Sungai Buloh": "双溪毛糯", "Shah Alam": "莎阿南", "Kapar": "加埔", "Klang": "巴生",
       "Kota Raja": "哥打拉惹", "Kuala Langat": "瓜拉冷岳", "Sepang": "雪邦", "Kepong": "甲洞", "Batu": "峇都",
-      "Wangsa Maju": "旺沙玛朱", "Segambut": "实兆远", "Setiawangsa": "蒂蒂旺沙", "Titiwangsa": "蒂蒂旺沙北",
+      "Wangsa Maju": "旺沙玛朱", "Segambut": "泗岩沫", "Setiawangsa": "蒂蒂旺沙", "Titiwangsa": "蒂蒂旺沙北",
       "Bukit Bintang": "武吉免登", "Lembah Pantai": "班底谷", "Seputeh": "士布爹", "Cheras": "蕉赖",
       "Bandar Tun Razak": "敦拉萨镇", "Putrajaya": "布城"}
 # Titiwangsa / Setiawangsa share a stem in Chinese; keep them distinguishable
