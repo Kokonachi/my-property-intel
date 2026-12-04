@@ -80,7 +80,7 @@ def area(r):
 
 # Label anchors only (never shapes): the pole of inaccessibility sits too close to KL for the three districts around it,
 # so their labels are nudged to another point that is still inside the same district (asserted below).
-LABEL_OVERRIDE = {"Petaling": (3.12, 101.46), "Klang": (3.015, 101.40), "Gombak": (3.36, 101.72), "Hulu Langat": (3.05, 101.76), "Kuala Lumpur": (3.155, 101.72)}
+LABEL_OVERRIDE = {"Petaling": (3.17, 101.47), "Klang": (3.00, 101.40), "Gombak": (3.36, 101.72), "Hulu Langat": (3.00, 101.76), "Kuala Lumpur": (3.155, 101.72), "Sepang": (2.70, 101.70), "Kuala Langat": (2.85, 101.52)}
 
 src = json.loads(SRC.read_text())
 out = {"source": "OpenStreetMap administrative boundaries (Nominatim), same polygons used to validate estate pins in scraper/kv_landed.py; simplified ~44 m", "districts": {}}

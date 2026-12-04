@@ -19,6 +19,9 @@ ZH = {"Sabak Bernam": "沙白安南", "Sungai Besar": "双溪比沙", "Hulu Sela
 # Titiwangsa / Setiawangsa share a stem in Chinese; keep them distinguishable
 ZH["Setiawangsa"] = "斯迪亚旺沙"; ZH["Titiwangsa"] = "蒂蒂旺沙"
 
+# Label anchors only (never shapes): nudged to a point still inside the same constituency so mid-zoom English names do not overlap.
+LABEL_OVERRIDE = {"Lembah Pantai": (3.12, 101.65), "Bukit Bintang": (3.13, 101.70)}
+
 def pip(x, y, ring):
     ins = False; j = len(ring) - 1
     for i in range(len(ring)):
@@ -65,6 +68,8 @@ for f in src["features"]:
         if area(rings[0]) < 2e-5: continue
         sp.append(rings)
     big = max(sp, key=lambda q: area(q[0])); lx, ly = label_pt(big)
+    if name in LABEL_OVERRIDE:
+        ly, lx = LABEL_OVERRIDE[name]
     out["areas"][code] = {"name": name, "zh": ZH[name], "state": p["state"], "label": [round(ly, 4), round(lx, 4)], "polys": sp}
     print(code, name, len(sp), [round(ly, 3), round(lx, 3)])
 OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
