@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { Polygon, Marker, useMap } from 'react-leaflet'
 import L from '../lib/leaflet-globals.js'
 import { yieldBand } from '../data/properties.js'
@@ -16,6 +16,25 @@ if (typeof window !== 'undefined') { window.__districts = DISTRICTS; window.__su
 const pxLng = (deg, z) => (deg * 256 * 2 ** z) / 360
 const pxLat = (deg, z) => pxLng(deg, z) / Math.cos((3.1 * Math.PI) / 180)
 
+function measureLabel(name, valText) {
+  const c = measureLabel.ctx || (measureLabel.ctx = document.createElement('canvas').getContext('2d'))
+  const family = typeof document !== 'undefined' ? (getComputedStyle(document.body).fontFamily || 'sans-serif') : 'sans-serif'
+  c.font = `700 12px ${family}`
+  const nw = c.measureText(name).width
+  c.font = `900 21px ${family}`
+  const vw = c.measureText(valText).width
+  return { w: Math.max(nw, vw) + 16, h: 48 } // +16 for the white stroke
+}
+function labelInView(map, latlng, name, valText) {
+  const p = map.latLngToContainerPoint(latlng)
+  const size = map.getSize()
+  const { w, h } = measureLabel(name, valText)
+  const isM = size.x < 768
+  const pad = { l: 8, r: 8, t: isM ? 112 : 16, b: isM ? 200 : 16 }
+  return p.x - w / 2 >= pad.l && p.x + w / 2 <= size.x - pad.r && p.y - h / 2 >= pad.t && p.y + h / 2 <= size.y - pad.b
+}
+
+
 /** Three levels by zoom: 10 districts (low) → parliament-constituency sub-areas (mid) → the existing pins (high).
  *  Every area uses the same near-transparent fill; the name and a big coloured % sit in the middle (or "—" if fewer than 3 yields).
  *  Pins/clusters are hidden (CSS class on the map container) except at high zoom. Tapping drills down one level. */
@@ -23,9 +42,10 @@ export default function DistrictLayer({ onSelect, onLevel }) {
   const map = useMap()
   const { lang } = useLang()
   const [z, setZ] = useState(map.getZoom() ?? 99)
+  const [view, setView] = useState(0) // increment on move/zoom so label visibility is re-checked
   const [ready, setReady] = useState(!!map.getPane('districtPoly'))
   useEffect(() => {
-    const upd = () => setZ(map.getZoom() ?? 99)
+    const upd = () => { setZ(map.getZoom() ?? 99); setView(v => v + 1) }
     map.on('zoomend', upd)
     map.on('moveend', upd)
     if (!map.getPane('districtPoly')) {
@@ -43,6 +63,35 @@ export default function DistrictLayer({ onSelect, onLevel }) {
     return () => map.getContainer().classList.remove('district-mode')
   }, [map, level])
   useEffect(() => { onLevel?.(level) }, [level])
+  // Hide any label whose actual box is not fully inside the visible map (re-checked on pan/zoom).
+  useLayoutEffect(() => {
+    if (!ready || level === 'pins') return
+    let cancelled = false
+    const apply = () => {
+      if (cancelled) return
+      const pane = map.getPane('districtLabel')
+      if (!pane) return
+      const size = map.getSize()
+      const origin = map.getContainer().getBoundingClientRect()
+      const isM = size.x < 768
+      const pad = { l: 8, r: 8, t: isM ? 112 : 16, b: isM ? 200 : 16 } // 200 clears the legend + sheet peek
+      pane.querySelectorAll('.district-label').forEach(el => {
+        const dl = el.querySelector('.dl')
+        if (!dl) return
+        const r = dl.getBoundingClientRect()
+        const left = r.left - origin.left, right = r.right - origin.left
+        const top = r.top - origin.top, bottom = r.bottom - origin.top
+        const ok = r.width > 1 && left >= pad.l && right <= size.x - pad.r && top >= pad.t && bottom <= size.y - pad.b
+        el.style.visibility = ok ? 'visible' : 'hidden'
+      })
+    }
+    apply()
+    const t0 = setTimeout(apply, 0)
+    const t1 = setTimeout(apply, 50)
+    const t2 = setTimeout(apply, 200)
+    const id = requestAnimationFrame(() => requestAnimationFrame(apply))
+    return () => { cancelled = true; clearTimeout(t0); clearTimeout(t1); clearTimeout(t2); cancelAnimationFrame(id) }
+  }, [map, level, lang, view, ready, z])
 
   const flyTo = (latlngs, minZ, maxZ) => {
     const b = L.latLngBounds(latlngs.flat(2))
@@ -59,10 +108,11 @@ export default function DistrictLayer({ onSelect, onLevel }) {
     const html = `<div class="dl"><div class="dl-name">${name}</div><div class="dl-val" style="color:${col}">${val == null ? '—' : val.toFixed(1) + '%'}</div></div>`
     return L.divIcon({ className: 'district-label', html, iconSize: [0, 0] })
   }
-  const dLabels = useMemo(() => DISTRICTS.map(d => ({ d, icon: mk(d.name, lang === 'zh' ? DISTRICT_NAMES[d.name].zh : DISTRICT_NAMES[d.name].en, d.shown) })), [lang])
-  const sLabels = useMemo(() => SUBAREAS.map(a => ({ a, icon: mk(a.code, lang === 'zh' ? a.zh : a.name, a.shown) })), [lang])
+  const dLabels = useMemo(() => DISTRICTS.map(d => { const name = lang === 'zh' ? DISTRICT_NAMES[d.name].zh : DISTRICT_NAMES[d.name].en; const valText = d.shown == null ? '—' : d.shown.toFixed(1) + '%'; return { d, name, valText, icon: mk(d.name, name, d.shown) } }), [lang])
+  const sLabels = useMemo(() => SUBAREAS.map(a => { const name = lang === 'zh' ? a.zh : a.name; const valText = a.shown == null ? '—' : a.shown.toFixed(1) + '%'; return { a, name, valText, icon: mk(a.code, name, a.shown) } }), [lang])
 
   if (level === 'pins' || !ready) return null
+  void view
   const sty = weight => ({ color: STROKE, weight, opacity: 0.55, fillColor: FILL, fillOpacity: FILL_OPACITY })
   if (level === 'district') return (
     <>
@@ -70,18 +120,19 @@ export default function DistrictLayer({ onSelect, onLevel }) {
         <Polygon key={d.name} positions={d.latlngs} pane="districtPoly" pathOptions={sty(1.25)}
           eventHandlers={{ click: e => { L.DomEvent.stopPropagation(e); onDistrict(d) } }} />
       ))}
-      {dLabels.map(({ d, icon }) => <Marker key={d.name + lang} position={d.label} icon={icon} pane="districtLabel" interactive={false} keyboard={false} />)}
+      {dLabels.filter(({ d, name, valText }) => labelInView(map, d.label, name, valText)).map(({ d, icon }) => <Marker key={d.name + lang} position={d.label} icon={icon} pane="districtLabel" interactive={false} keyboard={false} />)}
     </>
   )
   // mid level: skip labels whose area is too small to hold them at this zoom (the fill stays)
   const fits = a => pxLng(a.spanLng, z) >= 54 && pxLat(a.spanLat, z) >= 38
+  void view // re-render on pan
   return (
     <>
       {SUBAREAS.map(a => (
         <Polygon key={a.code} positions={a.latlngs} pane="districtPoly" pathOptions={sty(1)}
           eventHandlers={{ click: e => { L.DomEvent.stopPropagation(e); onSub(a) } }} />
       ))}
-      {sLabels.filter(({ a }) => fits(a)).map(({ a, icon }) => <Marker key={a.code + lang} position={a.label} icon={icon} pane="districtLabel" interactive={false} keyboard={false} />)}
+      {sLabels.filter(({ a, name, valText }) => fits(a) && labelInView(map, a.label, name, valText)).map(({ a, icon }) => <Marker key={a.code + lang} position={a.label} icon={icon} pane="districtLabel" interactive={false} keyboard={false} />)}
     </>
   )
 }

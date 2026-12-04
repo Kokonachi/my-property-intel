@@ -302,9 +302,18 @@ export default function MapPage() {
   const [snap, setSnap] = useState('peek')
   // Region filter for the list (set by tapping a district / sub-area; cleared by zooming back out to the whole-region view).
   const [region, setRegion] = useState(null)
-  const onRegionLevel = useCallback(level => { if (level === 'district') setRegion(null) }, [])
-  const { t, L: tl } = useLang()
   const mapRef = useRef(null)
+  const onRegionLevel = useCallback(level => { if (level === 'district') setRegion(null) }, [])
+  const clearRegion = useCallback(() => {
+    setRegion(null)
+    // Immediately list the whole region, then fly the map to match (default view ~zoom 8.75).
+    setBounds(L.latLngBounds(REGION_BOUNDS))
+    const map = mapRef.current
+    if (!map?.fitBounds) return
+    const isM = map.getContainer().clientWidth < 768
+    map.fitBounds(REGION_BOUNDS, { animate: true, paddingTopLeft: [8, isM ? 56 : 16], paddingBottomRight: [8, isM ? 150 : 16] })
+  }, [])
+  const { t, L: tl } = useLang()
   const clusterRef = useRef(null)
   const markerRefs = useRef({})
   const isMobile = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
@@ -546,7 +555,7 @@ export default function MapPage() {
           </div>
         </div>
 
-        {isMobile && <BottomSheet count={listed.length} avg={avg} metric={metric} snap={snap} setSnap={setSnap} region={regionName(region)} onClearRegion={() => setRegion(null)}>
+        {isMobile && <BottomSheet count={listed.length} avg={avg} metric={metric} snap={snap} setSnap={setSnap} region={regionName(region)} onClearRegion={clearRegion}>
           {snap !== 'peek' && (
             <div className="relative mb-3 -mx-1">
               <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">{chips}</div>
