@@ -9,7 +9,7 @@ import { Logo } from '../components/ui.jsx'
 import { REAL, REAL_META, realAreaStats, yieldOf, rentSampleN, isThinSample, RANK_MIN_SAMPLES } from '../data/real.js'
 import ClusterGroup from '../components/ClusterGroup.jsx'
 import DistrictLayer from '../components/DistrictLayer.jsx'
-import { REGION_BOUNDS } from '../lib/districts.js'
+import { REGION_BOUNDS, inRegion, regionName } from '../lib/districts.js'
 import Basemap from '../components/Basemap.jsx'
 import { useLang, LangToggle } from '../lib/i18n.jsx'
 import { NavTabs } from '../components/AppNav.jsx'
@@ -239,8 +239,8 @@ function PeekCard({ p, metric, rentMode, onClose }) {
   )
 }
 
-function BottomSheet({ count, avg, metric, children, snap, setSnap }) {
-  const { t } = useLang()
+function BottomSheet({ count, avg, metric, children, snap, setSnap, region = null, onClearRegion }) {
+  const { t, L: tl } = useLang()
   const ref = useRef(null)
   const drag = useRef(null)
   const vh = () => (window.visualViewport?.height || window.innerHeight || 800)
@@ -265,7 +265,15 @@ function BottomSheet({ count, avg, metric, children, snap, setSnap }) {
       style={{ top: y, maxHeight: '100dvh', transition: dy == null ? 'top .28s cubic-bezier(.2,.8,.2,1)' : 'none' }}>
       <div className="pt-2 pb-3 touch-none cursor-grab select-none" onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} data-testid="sheet-handle">
         <div className="mx-auto w-10 h-1.5 rounded-full bg-slate-300" />
-        <div className="text-center mt-2 font-semibold text-[15px] text-slate-900">{t(`${count} 个楼盘`, `${count} projects`)}</div>
+        <div className="flex items-center justify-center gap-2 mt-2">
+          {region && (
+            <button type="button" data-testid="region-chip" onPointerDown={e => e.stopPropagation()} onClick={onClearRegion}
+              className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 text-white pl-3 pr-2 py-0.5 text-[13px] font-semibold">
+              {tl(region)}<span aria-hidden="true" className="text-[15px] leading-none opacity-80">×</span>
+            </button>
+          )}
+          <div className="font-semibold text-[15px] text-slate-900">{t(`${count} 个楼盘`, `${count} projects`)}</div>
+        </div>
         <div className="text-center text-[12px] text-slate-600">{metric === 'gross' ? t('平均毛回报', 'Avg gross yield') : t('平均净回报', 'Avg net yield')} {avg.toFixed(2)}% · {hint}</div>
       </div>
       <div className={`flex-1 min-h-0 px-4 pb-6 ${snap === 'peek' ? 'overflow-hidden' : 'overflow-y-auto'}`}>{children}</div>
@@ -292,6 +300,9 @@ export default function MapPage() {
   const [basemap, setBasemap] = useState('map')
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [snap, setSnap] = useState('peek')
+  // Region filter for the list (set by tapping a district / sub-area; cleared by zooming back out to the whole-region view).
+  const [region, setRegion] = useState(null)
+  const onRegionLevel = useCallback(level => { if (level === 'district') setRegion(null) }, [])
   const { t, L: tl } = useLang()
   const mapRef = useRef(null)
   const clusterRef = useRef(null)
@@ -315,7 +326,8 @@ export default function MapPage() {
     return list.sort(cmp)
   }, [q, minYield, types, tenure, price, sort, metric, rentMode])
 
-  const listed = useMemo(() => (inView && bounds ? filtered.filter(p => onMapOk(p) && bounds.contains([p.lat, p.lng])) : filtered), [filtered, inView, bounds])
+  // A selected region replaces the "in map view" restriction, so panning inside it keeps the same list.
+  const listed = useMemo(() => (region ? filtered.filter(p => inRegion(p, region)) : inView && bounds ? filtered.filter(p => onMapOk(p) && bounds.contains([p.lat, p.lng])) : filtered), [filtered, inView, bounds, region])
   const withY = listed.filter(p => yieldOf(p, rentMode, metric) != null)
   const noY = listed.filter(p => yieldOf(p, rentMode, metric) == null)
   // Yield rankings only use projects with enough rent ads; thin ones are listed after, flagged.
@@ -452,7 +464,7 @@ export default function MapPage() {
         )
       })}
       {basemap === 'map' && <KlHaloLabel enabled />}
-      <DistrictLayer />
+      <DistrictLayer onSelect={setRegion} onLevel={onRegionLevel} />
       <ClusterGroup ref={clusterRef}>
         {filtered.filter(onMapOk).map(p => (
           <Marker key={p.id} position={[p.lat, p.lng]} icon={pillIcon(p, yieldOf(p, rentMode, metric), activeId === p.id)}
@@ -534,7 +546,7 @@ export default function MapPage() {
           </div>
         </div>
 
-        {isMobile && <BottomSheet count={listed.length} avg={avg} metric={metric} snap={snap} setSnap={setSnap}>
+        {isMobile && <BottomSheet count={listed.length} avg={avg} metric={metric} snap={snap} setSnap={setSnap} region={regionName(region)} onClearRegion={() => setRegion(null)}>
           {snap !== 'peek' && (
             <div className="relative mb-3 -mx-1">
               <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">{chips}</div>

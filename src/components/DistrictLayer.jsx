@@ -19,7 +19,7 @@ const pxLat = (deg, z) => pxLng(deg, z) / Math.cos((3.1 * Math.PI) / 180)
 /** Three levels by zoom: 10 districts (low) → parliament-constituency sub-areas (mid) → the existing pins (high).
  *  Every area uses the same near-transparent fill; the name and a big coloured % sit in the middle (or "—" if fewer than 3 yields).
  *  Pins/clusters are hidden (CSS class on the map container) except at high zoom. Tapping drills down one level. */
-export default function DistrictLayer() {
+export default function DistrictLayer({ onSelect, onLevel }) {
   const map = useMap()
   const { lang } = useLang()
   const [z, setZ] = useState(map.getZoom() ?? 99)
@@ -42,6 +42,7 @@ export default function DistrictLayer() {
     map.getContainer().classList.toggle('district-mode', level !== 'pins')
     return () => map.getContainer().classList.remove('district-mode')
   }, [map, level])
+  useEffect(() => { onLevel?.(level) }, [level])
 
   const flyTo = (latlngs, minZ, maxZ) => {
     const b = L.latLngBounds(latlngs.flat(2))
@@ -50,8 +51,8 @@ export default function DistrictLayer() {
     map.flyTo(b.getCenter(), Math.min(Math.max(fit, minZ), maxZ), { duration: 0.7 })
   }
   // district → mid level (sub-areas show), sub-area → pins
-  const onDistrict = d => flyTo(d.latlngs, DISTRICT_ZOOM_MAX + 0.25, SUB_ZOOM_MAX - 0.25)
-  const onSub = a => flyTo(a.latlngs, SUB_ZOOM_MAX + 0.5, 15)
+  const onDistrict = d => { onSelect?.({ level: 'district', key: d.name }); flyTo(d.latlngs, DISTRICT_ZOOM_MAX + 0.25, SUB_ZOOM_MAX - 0.25) }
+  const onSub = a => { onSelect?.({ level: 'sub', key: a.code }); flyTo(a.latlngs, SUB_ZOOM_MAX + 0.5, 15) }
 
   const mk = (key, name, val) => {
     const col = val == null ? '#64748b' : yieldBand(val).color

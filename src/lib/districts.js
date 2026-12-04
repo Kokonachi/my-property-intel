@@ -57,6 +57,7 @@ export const SUB_ZOOM_MAX = 12           // [10.25, 12): constituency sub-areas;
 // Mid level: parliament constituencies (DOSM). Each project is assigned by point-in-polygon.
 const subList = Object.entries(subData.areas).map(([code, a]) => ({ code, ...a }))
 const subOf = (lat, lng) => subList.find(a => a.polys.some(poly => inPoly(lng, lat, poly)))?.code ?? null
+const DISTRICT_BY_PROJECT = new Map(REAL.filter(p => p.lat != null && p.lng != null).map(p => [p.id, districtOf(p.lat, p.lng)]))
 const SUB_BY_PROJECT = new Map(REAL.filter(p => p.lat != null && p.lng != null).map(p => [p.id, subOf(p.lat, p.lng)]))
 export const SUBAREAS = subList.map(a => {
   const ps = REAL.filter(p => SUB_BY_PROJECT.get(p.id) === a.code)
@@ -80,3 +81,15 @@ export const REGION_BOUNDS = (() => {
   const lat = pts.map(p => p[0]), lng = pts.map(p => p[1])
   return [[Math.min(...lat), Math.min(...lng)], [Math.max(...lat), Math.max(...lng)]]
 })()
+
+// Region filter for the list: sel = { level: 'district', key: <district name> } | { level: 'sub', key: <constituency code> }
+export function inRegion(p, sel) {
+  if (!sel) return true
+  return (sel.level === 'district' ? DISTRICT_BY_PROJECT.get(p.id) : SUB_BY_PROJECT.get(p.id)) === sel.key
+}
+export function regionName(sel) {
+  if (!sel) return null
+  if (sel.level === 'district') return DISTRICT_NAMES[sel.key] || { zh: sel.key, en: sel.key }
+  const a = SUBAREAS.find(x => x.code === sel.key)
+  return a ? { zh: a.zh, en: a.name } : { zh: sel.key, en: sel.key }
+}
