@@ -26,7 +26,7 @@ export function AppNav({ active, end, below, tabBar = false }) {
         <div className="hidden sm:block"><NavTabs active={active} /></div>
         <div className="flex-1 min-w-0" />
         {end}
-        <GoalToggle />
+        <div className={tabBar ? 'max-md:hidden' : ''}><GoalToggle /></div>
         <LangToggle />
       </div>
       <div className={`sm:hidden px-4 pb-2 ${tabBar ? 'hidden' : ''}`}>

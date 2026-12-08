@@ -12,6 +12,8 @@ import { LoanPctControl, LoanRateYears, LtvCompare } from '../components/LtvVerd
 import QuotePrice, { typKey, defaultTypKey, useQuoteOverrides } from '../components/QuotePrice.jsx'
 import { useLoanAssumptions } from '../lib/loanAssumptions.js'
 import { trustOf, cashOf, TRUST } from '../lib/beginner.js'
+import { useMode } from '../lib/mode.js'
+import { ModeSwitch } from '../components/Beginner.jsx'
 import { yieldBand } from '../data/properties.js'
 
 const cashText = n => { const v = Math.round(n); const b = `RM${Math.abs(v).toLocaleString('en-MY')}`; return v > 0 ? `+${b}` : v < 0 ? `−${b}` : b }
@@ -320,6 +322,10 @@ export default function RealDetailPage({ p }) {
       : null
   const setQuotePrice = n => quote.setPrice(quoteKey, n)
   const [tab, setTab] = useState('overview')
+  const { pro } = useMode()
+  // Simple mode: one screen only (no tabs); Pro keeps the tab the visitor was on.
+  const view = pro ? tab : 'overview'
+  const [nearOpen, setNearOpen] = useState(false)
   // Hero number = the cash-flow card's number (same unit, price and loan); confidence from sample size.
   const { loan } = useLoanAssumptions()
   const trust = trustOf(p)
@@ -327,6 +333,9 @@ export default function RealDetailPage({ p }) {
   // While the card is on the yield's own unit and price, quote the project's net yield (same method as gross) so the
   // header and the card show one number; a user-picked unit or price gets its own figure.
   const sameBasis = useYieldBasis && quote.prices[quoteKey] == null
+  // Simple mode's one button: the 3 same-area projects (enough rent ads) with the best monthly result at this loan.
+  const nearby = inArea.filter(x => x.id !== p.id && x.gross != null && !x.excluded && !isThinSample(x))
+    .map(x => ({ x, v: cashOf(x, loan) })).filter(o => o.v).sort((a, b) => b.v.cash - a.v.cash).slice(0, 3)
 
   const txCount = p.tx?.count || 0
   const facts = [
@@ -357,25 +366,27 @@ export default function RealDetailPage({ p }) {
           </div>
         </div>
         <div className="text-[12px] text-slate-600 text-right leading-tight whitespace-nowrap shrink-0">{t('更新', 'Updated')} {UPDATED}</div>
+        <ModeSwitch />
         <LangToggle />
       </header>
 
       <header className="md:hidden sticky top-0 z-50 h-14 bg-white/95 backdrop-blur flex items-center gap-2 px-3">
         <a href="#/map" aria-label={t('返回地图', 'Back to map')} className="shrink-0 h-10 w-10 rounded-full border border-slate-200 bg-white grid place-items-center text-[18px] text-slate-700" data-testid="back">←</a>
         <div className="min-w-0 flex-1 text-center font-semibold text-[15px] text-slate-900 truncate" data-testid="sticky-name">{p.name}</div>
-        <LangToggle className="shrink-0" />
+        <ModeSwitch className="!shadow-none" />
+        <LangToggle className="shrink-0 !shadow-none" />
       </header>
 
       <div className="flex-1 flex min-h-0 relative md:overflow-hidden">
       <main className="w-full md:w-[55%] md:overflow-y-auto max-w-2xl mx-auto md:max-w-none md:mx-0 px-3 sm:px-5 py-3 sm:py-5 md:px-6 md:py-5 space-y-3">
         <a href="#/map" className="hidden md:inline-flex shrink-0 rounded-full border border-slate-200 bg-white px-3 h-8 items-center text-[13px] font-medium text-slate-700" data-testid="back-desktop">← {t('返回地图', 'Back to map')}</a>
-        <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-1 px-1" role="tablist" data-testid="detail-tabs">
+        {pro && <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-1 px-1" role="tablist" data-testid="detail-tabs">
           {[['overview', t('概览', 'Overview')], ['details', t('楼盘资料', 'Property details')], ['calc', t('怎么算的', 'How it works')]].map(([k, l]) => (
             <button key={k} type="button" role="tab" aria-selected={tab === k} data-testid={`tab-${k}`} onClick={() => setTab(k)}
               className={`shrink-0 h-9 px-4 rounded-full text-[14px] font-medium whitespace-nowrap border ${tab === k ? 'border-slate-900 border-2 text-slate-900 bg-white' : 'border-slate-200 bg-white text-slate-700'}`}>{l}</button>
           ))}
-        </div>
-        {tab === 'overview' && (
+        </div>}
+        {view === 'overview' && (
           <>
             <section className="rounded-2xl bg-white overflow-hidden ring-1 ring-slate-200/80">
               <ProjectPhoto p={p} hero className={p.photo ? 'h-52 sm:h-72 w-full' : 'h-24 sm:h-32 w-full'} />
@@ -391,7 +402,7 @@ export default function RealDetailPage({ p }) {
               <button type="button" onClick={() => setTab('calc')} className="mt-2 inline-flex items-center gap-1.5 text-[14px] text-slate-700" data-testid="trust-pill" data-trust={trust.level}>
                 <i className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: TRUST[trust.level].dot }} />
                 <span className="font-medium">{t(TRUST[trust.level].zh, TRUST[trust.level].en)}</span>
-                <span className="text-slate-400 text-[12px]">· {trust.estimated ? t('租金按同区估算', 'rent estimated from the area') : t(`${trust.nRent} 则租盘 · ${trust.nTx} 宗成交`, `${trust.nRent} rent ads · ${trust.nTx} sales`)}</span>
+                {pro && <span className="text-slate-400 text-[12px]">· {trust.estimated ? t('租金按同区估算', 'rent estimated from the area') : t(`${trust.nRent} 则租盘 · ${trust.nTx} 宗成交`, `${trust.nRent} rent ads · ${trust.nTx} sales`)}</span>}
               </button>
               {heroV ? (
                 <>
@@ -400,19 +411,33 @@ export default function RealDetailPage({ p }) {
                   </div>
                   <div className={`mt-1.5 text-[14px] font-medium ${heroV.cash >= 0 ? 'text-[#176b45]' : 'text-[#9f1239]'}`} data-testid="hero-cash-word">{heroV.cash >= 0 ? t('每月净赚', 'You gain each month') : t('每月要自己补贴', 'You top up each month')}</div>
                   {trust.level === 'low' && <div className="mt-1 text-[12px] text-amber-700" data-testid="low-trust-note">{t('数据少，实际可能差很多', 'Little data: the real figure could differ a lot')}</div>}
-                  <div className="mt-3 flex justify-center"><LoanPctControl variant="compact" /></div>
+                  {pro
+                    ? <div className="mt-3 flex justify-center"><LoanPctControl variant="compact" /></div>
+                    : <div className="mt-1 text-[12px] text-slate-500" data-testid="hero-loan-line">{t(`按贷款 ${loan.ltv}%`, `At ${loan.ltv}% loan`)}</div>}
                 </>
               ) : (
                 <div className="mt-2 text-[28px] font-bold text-slate-400" data-testid="hero-cash-none">—<div className="text-[13px] font-medium mt-1">{p.excluded ? t('不计算：附近没有住宅出租市场', 'Not calculated: no residential rental market here') : t('暂无租金数据，算不出来', 'No rent data yet')}</div></div>
               )}
-              <button type="button" data-testid="primary-cta" onClick={() => document.getElementById('peers')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              <button type="button" data-testid="primary-cta" aria-expanded={pro ? undefined : nearOpen}
+                onClick={() => (pro ? document.getElementById('peers')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) : setNearOpen(o => !o))}
                 className="mt-4 w-full h-12 rounded-xl bg-blue-600 text-white text-[15px] font-semibold">{t('比较附近的楼盘', 'Compare nearby projects')}</button>
+              {!pro && nearOpen && (
+                <div className="mt-3 text-left divide-y divide-slate-100 rounded-xl ring-1 ring-slate-200" data-testid="simple-nearby">
+                  {nearby.length ? nearby.map(({ x, v }) => (
+                    <a key={x.id} href={`#/property/${x.id}`} className="flex items-center gap-2 px-3 py-2.5">
+                      <i className="shrink-0 w-2.5 h-2.5 rounded-full inline-block" style={{ background: TRUST[trustOf(x).level].dot }} />
+                      <span className="min-w-0 flex-1 text-[14px] text-slate-900 truncate">{x.name}</span>
+                      <span className={`shrink-0 text-[17px] font-bold tabular-nums ${v.cash >= 0 ? 'text-[#176b45]' : 'text-[#9f1239]'}`}>{cashText(v.cash)}<span className="text-[12px] font-semibold">{t('/月', '/mo')}</span></span>
+                    </a>
+                  )) : <div className="px-3 py-3 text-[13px] text-slate-500">{t('附近没有数据够多的楼盘', 'No nearby projects with enough data')}</div>}
+                </div>
+              )}
               <p className="mt-2 text-[11px] text-slate-500" data-testid="advice-note">{t('按网上叫租估算，不是投资建议', 'Based on asking rents online · not investment advice')}</p>
             </section>
           </>
         )}
 
-        {tab === 'details' && (
+        {view === 'details' && (
           <section className="rounded-2xl bg-white ring-1 ring-slate-200/80 p-4 sm:p-5" data-testid="details-card">
             <h1 className="text-[20px] font-semibold text-slate-900 leading-tight" data-testid="prop-name-details">{p.name}</h1>
             <p className="mt-1 text-[13px] text-slate-500">{metaLine}</p>
@@ -467,7 +492,7 @@ export default function RealDetailPage({ p }) {
           </section>
         )}
 
-        {tab === 'calc' && !p.excluded && calcPrice > 0 && calcRent > 0 && (
+        {view === 'calc' && !p.excluded && calcPrice > 0 && calcRent > 0 && (
           <section className="rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)]" data-testid="mortgage-vs-rent">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -485,7 +510,7 @@ export default function RealDetailPage({ p }) {
           </section>
         )}
 
-        {tab === 'details' && buckets.length > 0 && (
+        {view === 'details' && buckets.length > 0 && (
           <section className="rounded-2xl bg-white overflow-hidden ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)]" data-testid="unit-compare">
             <div className="px-4 pt-4 pb-2">
               <h2 className="text-[15px] font-semibold text-slate-900">{t('按户型', 'By unit type')}</h2>
@@ -561,7 +586,24 @@ export default function RealDetailPage({ p }) {
           </section>
         )}
 
-        {tab === 'overview' && (
+        {pro && view === 'overview' && !p.excluded && p.gross != null && (
+          <section className="rounded-2xl bg-white ring-1 ring-slate-200/80 p-4" data-testid="pro-keyfacts">
+            <div className="grid grid-cols-3 gap-3">
+              <div><div className="text-[11px] text-slate-500">{t('毛回报', 'Gross yield')}</div><div className="text-[20px] font-bold tabular-nums" style={{ color: yieldBand(p.gross).color }}>{p.gross.toFixed(2)}%</div></div>
+              <div><div className="text-[11px] text-slate-500">{t('净回报', 'Net yield')}</div><div className="text-[20px] font-bold tabular-nums text-slate-900">{p.net != null ? `${p.net.toFixed(2)}%` : '—'}</div></div>
+              <div><div className="text-[11px] text-slate-500">{t('成交 psf', 'Sold psf')}</div><div className="text-[20px] font-bold tabular-nums text-slate-900">{p.tx?.psf_median ? `RM${Math.round(p.tx.psf_median).toLocaleString('en-MY')}` : '—'}</div></div>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-1.5 text-[12px] text-slate-700">
+              <span className="rounded-full bg-slate-100 px-2.5 py-1">{tenure}</span>
+              <span className="rounded-full bg-slate-100 px-2.5 py-1">{t(`${trust.nRent} 则租盘`, `${trust.nRent} rent ads`)}</span>
+              <span className="rounded-full bg-slate-100 px-2.5 py-1">{t(`${trust.nTx} 宗成交`, `${trust.nTx} sales`)}</span>
+              {p.rent ? <span className="rounded-full bg-slate-100 px-2.5 py-1">{t('中位租金', 'Median rent')} {fmtRM(p.rent)}</span> : null}
+            </div>
+            {sentence && <p className="mt-2.5 text-[13px] text-slate-700" data-testid="pro-vs-area">{sentence}</p>}
+          </section>
+        )}
+
+        {pro && view === 'overview' && (
         <section id="peers" className="scroll-mt-16 rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)]">
           <h2 className="text-[15px] font-semibold text-slate-900">{t(`${p.area_zh}其他楼盘`, `Other projects in ${p.area_en}`)}</h2>
           <p className="mt-0.5 text-[12px] text-slate-500">{t(`按回报排，租盘少于 ${RANK_MIN_SAMPLES} 则的不排`, `By yield; under ${RANK_MIN_SAMPLES} rent ads not ranked`)}</p>
@@ -617,7 +659,7 @@ export default function RealDetailPage({ p }) {
         </section>
         )}
 
-        {tab === 'calc' && (
+        {view === 'calc' && (
         <details open className="rounded-2xl bg-white ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)] group" data-testid="how-calculated">
           <summary className="cursor-pointer list-none px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-[15px] font-semibold text-slate-900">
             <span>{t('怎么计算 / 数据', 'How we calculate / Data')}</span>
@@ -697,7 +739,7 @@ export default function RealDetailPage({ p }) {
           </div>
         </details>
         )}
-      <Footer />
+      {pro && <Footer />}
       </main>
         {isDesktop && p.lat != null && p.lng != null && (
           <div className="hidden md:block flex-1 relative p-4 pl-0" data-testid="detail-sidemap">

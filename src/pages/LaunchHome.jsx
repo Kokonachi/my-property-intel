@@ -11,7 +11,8 @@ import { FirstBuyerNote, GoalPrompt, RentPrompt, LoansControl } from '../compone
 import { useHolder, GOALS } from '../lib/holderProfile.js'
 import { CompareTiles, EntryFacts, BuyVsRent } from '../components/CompareTiles.jsx'
 import { CompareTable } from '../components/CompareTable.jsx'
-import { TabBar, LoanSheet } from '../components/Beginner.jsx'
+import { TabBar, LoanSheet, ModeSwitch } from '../components/Beginner.jsx'
+import { useMode } from '../lib/mode.js'
 
 function ScoreMark({ score }) {
   const { t } = useLang()
@@ -47,6 +48,7 @@ function PremiumTag({ psf, area }) {
 
 function RankCard({ p, s, goal }) {
   const { t } = useLang()
+  const { pro } = useMode()
   const { holder } = useHolder()
   const y = s.yields
   const photo = p.render?.card || p.render?.pin || p.render?.src
@@ -75,11 +77,11 @@ function RankCard({ p, s, goal }) {
                 {s.typ?.size ? <span className="text-slate-400 font-normal"> · {s.typ.size.toLocaleString()} sqft</span> : null}
               </div>
               <div className="mt-1 flex flex-wrap gap-1">
-                <PremiumTag psf={s.psf} area={area} />
+                {pro && <PremiumTag psf={s.psf} area={area} />}
                 {p.expected_completion_year ? <span className="inline-flex items-center rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600">{t(`${p.expected_completion_year} 年交房`, `Ready ${p.expected_completion_year}`)}</span> : null}
               </div>
             </div>
-            {!home && <ScoreMark score={s.score} />}
+            {!home && pro && <ScoreMark score={s.score} />}
           </div>
           {home && entry ? <EntryFacts entry={entry} inst={inst} className="mt-1.5" /> : null}
         </div>
@@ -101,6 +103,7 @@ export default function LaunchHome() {
   const { goal, holder } = useHolder()
   const [compareOpen, setCompareOpen] = useState(false)
   const [loanOpen, setLoanOpen] = useState(false)
+  const { pro } = useMode()
   const home = goal === GOALS.home
   const rows = rankedLaunches(LAUNCHES, { rate: loan.rate, years: loan.years, ltv: loan.ltv, sortBy: home ? 'entry' : 'score' })
   const areaN = REAL.filter(p => p.area === 'bss').length
@@ -108,33 +111,33 @@ export default function LaunchHome() {
 
   return (
     <div className="min-h-full bg-[#f6f7f8] flex flex-col" data-testid="launch-home" data-goal={goal || 'none'}>
-      <AppNav active="launches" tabBar />
+      <AppNav active="launches" tabBar end={<ModeSwitch className="!shadow-none" />} />
 
       <main className="flex-1 max-w-xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 max-md:pb-20 space-y-2.5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-[17px] font-semibold text-slate-900 tracking-tight">{t('孟沙南新楼盘', 'New launches in Bangsar South')}</h1>
-            <p className="mt-0.5 text-[12px] text-slate-500 leading-snug" data-testid="scope-line">
+            {pro && <p className="mt-0.5 text-[12px] text-slate-500 leading-snug" data-testid="scope-line">
               {t(`收录 ${LAUNCHES.length} 个新盘，拿同区已建成楼盘做对照：二手成交中位 RM${area.medianPsf} psf（${area.n} 个楼盘）。`,
                 `${LAUNCHES.length} launches, checked against completed projects nearby: resale median RM${area.medianPsf} psf (${area.n} projects).`)}
-            </p>
+            </p>}
           </div>
           {home && <FirstBuyerNote compact />}
         </div>
 
-        <GoalPrompt />
+        {pro && <GoalPrompt />}
 
-        <section className="rounded-2xl bg-white p-2.5 ring-1 ring-slate-200/80 space-y-2" data-testid="assumptions">
+        {pro && <section className="rounded-2xl bg-white p-2.5 ring-1 ring-slate-200/80 space-y-2" data-testid="assumptions">
           <LoanPctControl variant="header" className="rounded-xl bg-slate-50 border border-slate-200/80 px-2 py-1" />
           <LoansControl className="px-1" />
           {home && <RentPrompt compact />}
-        </section>
+        </section>}
 
         <div className="flex flex-col gap-2.5">
           {rows.map(({ p, s }) => <RankCard key={p.id} p={p} s={s} goal={goal} />)}
         </div>
 
-        {rows.length >= 2 && (
+        {pro && rows.length >= 2 && (
           <button type="button" data-testid="compare-all" onClick={() => setCompareOpen(true)}
             className="w-full h-11 rounded-full bg-slate-900 text-white text-[14px] font-medium">
             {t(`并排对比这 ${rows.length} 个新盘`, `Compare these ${rows.length} side by side`)}

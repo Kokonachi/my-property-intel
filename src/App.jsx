@@ -4,6 +4,8 @@ import RealDetailPage from './pages/RealDetailPage.jsx'
 import LaunchHome from './pages/LaunchHome.jsx'
 import LaunchExplore from './pages/LaunchExplore.jsx'
 import LaunchDetail from './pages/LaunchDetail.jsx'
+import DistrictCards from './pages/DistrictCards.jsx'
+import { OPENING } from './lib/opening.js'
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
 
@@ -25,7 +27,8 @@ export default function App() {
   const isLaunches = hash === '#/launches' || hash.startsWith('#/launches?')
   useEffect(() => { window.scrollTo(0, 0) }, [hash])
 
-  let page = <MapPage />
+  const isStart = hash === '#/start' || ((hash === '#/' || hash === '#') && OPENING === 'cards')
+  let page = isStart ? <DistrictCards /> : <MapPage />
   if (property) {
     const id = decodeURIComponent(property[1])
     const rp = realById(id)
