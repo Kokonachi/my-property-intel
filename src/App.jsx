@@ -22,10 +22,10 @@ export default function App() {
   const property = hash.match(/^#\/property\/([^/?]+)/)
   const launch = hash.match(/^#\/launch\/([^/?]+)/)
   const explore = hash.match(/^#\/explore(?:\/([^/?]+))?\/?$/)
-  const isMap = hash === '#/map' || hash.startsWith('#/map?')
+  const isLaunches = hash === '#/launches' || hash.startsWith('#/launches?')
   useEffect(() => { window.scrollTo(0, 0) }, [hash])
 
-  let page = <LaunchHome />
+  let page = <MapPage />
   if (property) {
     const id = decodeURIComponent(property[1])
     const rp = realById(id)
@@ -35,12 +35,12 @@ export default function App() {
     const id = decodeURIComponent(launch[1])
     const p = launchById(id)
     if (p) page = <LaunchDetail key={p.id} p={p} />
-    else { window.location.replace('#/'); return null }
+    else { window.location.replace('#/launches'); return null }
   } else if (explore) {
     const id = explore[1] ? decodeURIComponent(explore[1]) : null
     page = <LaunchExplore focusId={id} />
-  } else if (isMap) {
-    page = <MapPage />
+  } else if (isLaunches) {
+    page = <LaunchHome />
   }
   return (
     <>

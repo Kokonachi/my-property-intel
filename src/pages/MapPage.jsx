@@ -15,6 +15,20 @@ import { useLang, LangToggle } from '../lib/i18n.jsx'
 import { NavTabs } from '../components/AppNav.jsx'
 import { LAUNCHES } from '../data/launches.js'
 import { LaunchMarkers, LaunchCard } from '../components/LaunchPins.jsx'
+import { TabBar, LoanSheet, LoansChoice } from '../components/Beginner.jsx'
+import { useHolder } from '../lib/holderProfile.js'
+import { useLoanAssumptions } from '../lib/loanAssumptions.js'
+import { trustOf, cashOf, areaStats, TRUST } from '../lib/beginner.js'
+import { DISTRICT_ZOOM_MAX } from '../lib/districts.js'
+import { houseSvg, isLanded } from '../lib/pinMark.js'
+
+// Mobile chrome sizes (px): tab bar, top bar (search + legend row), sheet peek heights.
+const TAB_H = 56
+const TOP_PAD = 104
+const PEEK_REGION = 130
+const PEEK_ASK = 136
+const cashText = n => { const v = Math.round(n); const b = `RM${Math.abs(v).toLocaleString('en-MY')}`; return v > 0 ? `+${b}` : v < 0 ? `−${b}` : b }
+const pct0 = v => `${Math.round(v * 100)}%`
 
 /** Pill switch (no checkmark): used for on/off layer options. */
 function Switch({ on, onChange, testid }) {
@@ -102,22 +116,22 @@ function pillIcon(p, y, active) {
     })
   }
   return L.divIcon({
-    className: 'ab-pill' + (active ? ' active' : ''),
-    html: `<div data-pid="${p.id}">${pinMark(p, bandColor(y))}${y.toFixed(1)}%</div>`,
+    className: 'ab-pill rf-tag' + (active ? ' active' : ''),
+    html: `<div data-pid="${p.id}" style="--c:${bandColor(y)}">${isLanded(p) ? `<i class="hm">${houseSvg('#fff')}</i>` : ''}${y.toFixed(1)}%</div>`,
     iconSize: [0, 0], iconAnchor: [0, 0],
   })
 }
 
 function MapEvents({ onMove, onClick }) {
-  const map = useMapEvents({ moveend: () => onMove(map.getBounds()), click: () => onClick() })
+  const map = useMapEvents({ moveend: () => onMove(map.getBounds(), map.getZoom()), click: () => onClick() })
   useEffect(() => {
     // Fixed zoom (not fit-all-points): a full-KV fit zooms out past Putrajaya and
     // plants the KLCC cluster on the large “Kuala Lumpur” label. 11.75 + this centre
     // keeps Subang/KL inside the pane with a little edge margin.
     // Region-trial: open on the whole KL + Selangor view (district polygons); zoom in for pins.
     const isM = map.getContainer().clientWidth < 768
-    map.fitBounds(REGION_BOUNDS, { animate: false, paddingTopLeft: [8, isM ? 56 : 16], paddingBottomRight: [8, isM ? 150 : 16] })
-    onMove(map.getBounds())
+    map.fitBounds(REGION_BOUNDS, { animate: false, paddingTopLeft: [8, isM ? TOP_PAD : 16], paddingBottomRight: [8, isM ? TAB_H + PEEK_REGION + 8 : 16] })
+    onMove(map.getBounds(), map.getZoom())
     window.__map = map
   }, [])
   return null
@@ -216,47 +230,85 @@ function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact })
 
 function PeekCard({ p, metric, rentMode, onClose }) {
   const { t, L: tl } = useLang()
-  const grossY = yieldOf(p, rentMode, 'gross')
-  const netY = yieldOf(p, rentMode, 'net')
+  const { loan } = useLoanAssumptions()
   const noYield = yieldOf(p, rentMode, metric) == null
+  const v = noYield ? null : cashOf(p, loan)
+  const tr = trustOf(p)
   return (
     <div className="relative bg-white rounded-2xl shadow-[0_8px_28px_rgba(15,23,42,.28)] overflow-hidden flex" data-testid="peek-card">
       <button onClick={onClose} aria-label="close" className="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-white/95 shadow text-slate-700 text-sm">✕</button>
       <a href={`#/property/${p.id}`} className="flex w-full">
         {p.photo
-          ? <ProjectPhoto p={p} compact className="w-[38%] shrink-0 min-h-[136px]" />
+          ? <ProjectPhoto p={p} compact className="w-[34%] shrink-0 min-h-[128px]" />
           : <ProjectPhoto p={p} compact strip className="w-1.5 self-stretch" />}
         <div className="p-3 min-w-0 flex-1">
           <div className="font-semibold text-slate-900 text-[15px] leading-tight pr-7 truncate">{p.name}</div>
-          <div className="text-[12px] text-slate-600 truncate">{tl({ zh: p.area_zh, en: p.area_en })} · {tl(TYPE_LABEL[p.type])}</div>
-          {noYield ? (
-            <div className="text-[12px] text-slate-700 mt-2">{noYieldText(p, rentMode, t)}</div>
+          <div className="text-[12px] text-slate-500 truncate">{tl({ zh: p.area_zh, en: p.area_en })} · {tl(TYPE_LABEL[p.type])}</div>
+          {noYield || !v ? (
+            <div className="text-[13px] text-slate-600 mt-2">{noYieldText(p, rentMode, t)}</div>
           ) : (
             <>
-              <div className="text-[13px] mt-1.5 text-slate-800"><b>{p.price ? fmtRMk(p.price) : '—'}</b> <span className="text-slate-600">· {t('成交', 'Transacted')} {p.psf ? `RM${Number(p.psf).toLocaleString('en-MY')} psf` : ''}</span></div>
-              <div className="text-[13px] text-slate-800">{t('租金', 'Rent')} <b>{p.rent ? fmtRM(p.rent) : '—'}</b>{t('/月', '/mo')}</div>
-              <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[12px]">
-                <span className="font-bold" style={{ color: bandColor(grossY) }}>{pct(grossY)} <span className="font-normal text-slate-600">{t('毛回报', 'Gross')}</span></span>
-                <span className="font-bold" style={{ color: bandColor(netY) }}>{pct(netY)} <span className="font-normal text-slate-600">{t('净回报', 'Net')}</span></span>
+              <div className={`mt-1 text-[24px] font-bold tabular-nums leading-tight ${v.cash >= 0 ? 'text-[#176b45]' : 'text-[#9f1239]'}`} data-testid="peek-cash">
+                {cashText(v.cash)}<span className="text-[13px] font-semibold">{t('/月', '/mo')}</span>
               </div>
-              <SampleBadge p={p} />
+              <div className="text-[12px] text-slate-500">{t(`出租后每月 · 贷款 ${loan.ltv}%`, `Each month if let · ${loan.ltv}% loan`)}</div>
+              <div className="mt-1 inline-flex items-center gap-1.5 text-[12px] text-slate-700" data-testid="peek-trust">
+                <i className="w-2 h-2 rounded-full inline-block" style={{ background: TRUST[tr.level].dot }} />{t(TRUST[tr.level].zh, TRUST[tr.level].en)}
+              </div>
             </>
           )}
-          <div className="text-[12px] font-semibold text-blue-700 mt-1.5">{t('查看详情 →', 'View details →')}</div>
+          <div className="text-[13px] font-semibold text-blue-700 mt-1">{t('查看详情 →', 'View details →')}</div>
         </div>
       </a>
     </div>
   )
 }
 
-function BottomSheet({ count, avg, metric, children, snap, setSnap, region = null, onClearRegion }) {
-  const { t, L: tl } = useLang()
+/** Trulia "What locals say"-style rows: icon, big % pill, plain label, bar. */
+function AreaRows({ st, loan }) {
+  const { t } = useLang()
+  if (!st.n) return <p className="text-[13px] text-slate-500 mb-4" data-testid="area-stats-empty">{t('这里还没有租金数据。', 'No rent data here yet.')}</p>
+  const rows = [
+    { k: 'earn', v: st.earnShare, color: '#176b45', icon: 'coin', zh: '每月能赚钱的楼盘', en: 'Projects that earn each month' },
+    { k: 'ge5', v: st.ge5Share, color: '#16a34a', icon: 'up', zh: '回报 5% 以上的楼盘', en: 'Projects yielding 5% or more' },
+    { k: 'avg', v: st.avg / 100, txt: `${st.avg.toFixed(1)}%`, bar: Math.min(1, st.avg / 8), color: yieldBand(st.avg).color, icon: 'pct', zh: '平均回报（一年租金 ÷ 房价）', en: 'Average yield (a year of rent ÷ price)' },
+    { k: 'trust', v: st.trustShare, color: TRUST[st.level].dot, icon: 'dot', zh: '数据够多的楼盘', en: 'Projects with enough data' },
+  ]
+  const Icon = ({ k }) => (
+    <span className="shrink-0 w-9 h-9 rounded-full bg-slate-100 grid place-items-center text-slate-700">
+      {k === 'coin' && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5v9M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4" /></svg>}
+      {k === 'up' && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m4 16 5-5 4 3 7-7" /><path d="M15 7h5v5" /></svg>}
+      {k === 'pct' && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M5 19 19 5" /><circle cx="7" cy="7" r="2.5" /><circle cx="17" cy="17" r="2.5" /></svg>}
+      {k === 'dot' && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-4" /></svg>}
+    </span>
+  )
+  return (
+    <section className="mb-4" data-testid="area-stats">
+      <h3 className="text-[15px] font-semibold text-slate-900">{t('这一区的数字', 'This area in numbers')}</h3>
+      <div className="mt-1 divide-y divide-slate-100">
+        {rows.map(r => (
+          <div key={r.k} className="flex items-center gap-3 py-2.5" data-testid={`area-row-${r.k}`}>
+            <Icon k={r.icon} />
+            <span className="shrink-0 min-w-[62px] h-8 px-2.5 rounded-full grid place-items-center text-white text-[15px] font-bold tabular-nums" style={{ background: r.color }}>{r.txt || pct0(r.v)}</span>
+            <div className="min-w-0 flex-1">
+              <div className="text-[14px] text-slate-800 leading-tight">{t(r.zh, r.en)}</div>
+              <div className="mt-1.5 h-1.5 rounded-full bg-slate-100 overflow-hidden"><div className="h-full rounded-full" style={{ width: `${Math.round((r.bar ?? r.v) * 100)}%`, background: r.color }} /></div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="mt-1 text-[11px] text-slate-500">{t(`按贷款 ${loan.ltv}%、利率 ${loan.rate}%、${loan.years} 年算。只算有租金数据的 ${st.n} 个楼盘，另 ${st.total - st.n} 个没算。“数据够多”= 至少 4 则租盘和 5 宗成交。`, `At ${loan.ltv}% loan, ${loan.rate}% rate, ${loan.years} years. Only the ${st.n} projects with rent data count; ${st.total - st.n} others don't. "Enough data" = at least 4 rent ads and 5 sales.`)}</p>
+    </section>
+  )
+}
+
+function BottomSheet({ head, children, snap, setSnap, peekH }) {
   const ref = useRef(null)
   const drag = useRef(null)
   const vh = () => (window.visualViewport?.height || window.innerHeight || 800)
   const [H, setH] = useState(vh)
   useEffect(() => { const f = () => setH(vh()); f(); window.addEventListener('resize', f); window.visualViewport?.addEventListener('resize', f); return () => { window.removeEventListener('resize', f); window.visualViewport?.removeEventListener('resize', f) } }, [])
-  const pos = { peek: H - 92, half: Math.round(H * 0.45), full: 72 }
+  const pos = { peek: H - TAB_H - peekH, half: Math.round(H * 0.4), full: 64 }
   const [dy, setDy] = useState(null)
   const y = dy ?? pos[snap]
   const start = e => { drag.current = { y0: e.clientY, base: pos[snap], moved: false }; e.currentTarget.setPointerCapture?.(e.pointerId) }
@@ -268,24 +320,14 @@ function BottomSheet({ count, avg, metric, children, snap, setSnap, region = nul
     else setSnap(Object.entries(pos).sort((a, b) => Math.abs(a[1] - cur) - Math.abs(b[1] - cur))[0][0])
     drag.current = null; setDy(null)
   }
-  const hint = snap === 'peek' ? t('上拉查看列表', 'Pull up for list') : t('下拉回地图', 'Pull down for map')
   return (
     <div ref={ref} data-testid="sheet" data-snap={snap}
-      className="md:hidden fixed left-0 right-0 bottom-0 z-[1050] overflow-x-hidden bg-white rounded-t-3xl shadow-[0_-6px_24px_rgba(15,23,42,.18)] flex flex-col"
-      style={{ top: y, maxHeight: '100dvh', transition: dy == null ? 'top .28s cubic-bezier(.2,.8,.2,1)' : 'none' }}>
-      <div className="pt-2 pb-3 touch-none cursor-grab select-none" onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} data-testid="sheet-handle">
+      className="md:hidden fixed left-0 right-0 z-[1050] overflow-x-hidden bg-white rounded-t-3xl shadow-[0_-6px_24px_rgba(15,23,42,.18)] flex flex-col"
+      style={{ top: y, bottom: TAB_H, transition: dy == null ? 'top .28s cubic-bezier(.2,.8,.2,1)' : 'none' }}>
+      <div className="pt-2 pb-2 touch-none cursor-grab select-none" onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} data-testid="sheet-handle">
         <div className="mx-auto w-10 h-1.5 rounded-full bg-slate-300" />
-        <div className="flex items-center justify-center gap-2 mt-2">
-          {region && (
-            <button type="button" data-testid="region-chip" onPointerDown={e => e.stopPropagation()} onClick={onClearRegion}
-              className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 text-white pl-3 pr-2 py-0.5 text-[13px] font-semibold">
-              {tl(region)}<span aria-hidden="true" className="text-[15px] leading-none opacity-80">×</span>
-            </button>
-          )}
-          <div className="font-semibold text-[15px] text-slate-900">{t(`${count} 个楼盘`, `${count} projects`)}</div>
-        </div>
-        <div className="text-center text-[12px] text-slate-600">{metric === 'gross' ? t('平均毛回报', 'Avg gross yield') : t('平均净回报', 'Avg net yield')} {avg.toFixed(2)}% · {hint}</div>
       </div>
+      <div className="px-4 pb-3">{head}</div>
       <div className={`flex-1 min-h-0 px-4 pb-6 ${snap === 'peek' ? 'overflow-hidden' : 'overflow-y-auto'}`}>{children}</div>
     </div>
   )
@@ -312,6 +354,10 @@ export default function MapPage() {
   const [snap, setSnap] = useState('peek')
   // Region filter for the list (set by tapping a district / sub-area; cleared by zooming back out to the whole-region view).
   const [region, setRegion] = useState(null)
+  const [zoom, setZoom] = useState(null)
+  const [loanOpen, setLoanOpen] = useState(false)
+  const { holder } = useHolder()
+  const { loan } = useLoanAssumptions()
   const mapRef = useRef(null)
   const onRegionLevel = useCallback(level => { if (level === 'district') setRegion(null) }, [])
   const clearRegion = useCallback(() => {
@@ -321,7 +367,7 @@ export default function MapPage() {
     const map = mapRef.current
     if (!map?.fitBounds) return
     const isM = map.getContainer().clientWidth < 768
-    map.fitBounds(REGION_BOUNDS, { animate: true, paddingTopLeft: [8, isM ? 56 : 16], paddingBottomRight: [8, isM ? 150 : 16] })
+    map.fitBounds(REGION_BOUNDS, { animate: true, paddingTopLeft: [8, isM ? TOP_PAD : 16], paddingBottomRight: [8, isM ? TAB_H + PEEK_REGION + 8 : 16] })
   }, [])
   const { t, L: tl } = useLang()
   const clusterRef = useRef(null)
@@ -362,13 +408,19 @@ export default function MapPage() {
   const thinY = withY.filter(p => isThinSample(p))
   const avg = withY.length ? withY.reduce((s, p) => s + yieldOf(p, rentMode, metric), 0) / withY.length : 0
   const sel = selected ? ALL.find(p => p.id === selected) : null
+  // Area summary uses every project on the map in the region (or view), whatever the list filters are.
+  const areaBase = useMemo(() => ALL.filter(p => onMapOk(p) && (region ? inRegion(p, region) : bounds ? bounds.contains([p.lat, p.lng]) : true)), [region, bounds])
+  const st = useMemo(() => areaStats(areaBase, loan), [areaBase, loan])
+  const asking = !holder.loansAnswered
+  const peekH = asking ? PEEK_ASK : PEEK_REGION
+  const regionTitle = region ? tl(regionName(region)) : (zoom != null && zoom < DISTRICT_ZOOM_MAX ? t('吉隆坡和雪兰莪', 'KL & Selangor') : t('地图范围内', 'In this map view'))
   const activeId = hover || selected
   const groupNoYield = sort === 'yd' || sort === 'ya'
 
   const toggleType = typ => setTypes(ts => (ts.includes(typ) ? ts.filter(x => x !== typ) : [...ts, typ]))
   const reset = () => { setQ(''); setMinYield(0); setTypes([]); setTenure('all'); setPrice('all') }
   const nFilters = (minYield > 0) + (types.length > 0) + (tenure !== 'all') + (price !== 'all')
-  const onMove = useCallback(b => setBounds(b), [])
+  const onMove = useCallback((b, z) => { setBounds(b); if (z != null) setZoom(z) }, [])
   useEffect(() => {
     for (const p of ALL) { const m = markerRefs.current[p.id]; if (m) m.options.yieldVal = yieldOf(p, rentMode, metric) ?? undefined }
     clusterRef.current?.refreshClusters()
@@ -433,12 +485,12 @@ export default function MapPage() {
           {t('只列地图范围内的', 'List only what the map shows')}
         </div>
       </div>
-      <div className="absolute right-3 top-3 max-md:top-[7.75rem] z-[660] flex flex-col items-end gap-2">
+      <div className="absolute right-3 top-3 max-md:top-[60px] z-[660] flex flex-col items-end gap-2">
         <div className="relative">
           <button onClick={() => setLayersOpen(o => !o)} data-testid="layers-btn" aria-expanded={layersOpen}
-            className={`flex items-center gap-1.5 rounded-full shadow-[0_3px_12px_rgba(15,23,42,.18)] px-2.5 sm:px-3 h-9 text-[12px] font-semibold max-w-[200px] ${layersOpen ? 'bg-slate-900 text-white' : 'bg-white text-slate-800'}`}>
+            aria-label={t('图层', 'Layers')} className={`flex items-center gap-1.5 rounded-full shadow-[0_3px_12px_rgba(15,23,42,.18)] max-md:w-9 max-md:justify-center px-2.5 sm:px-3 h-9 text-[12px] font-semibold max-w-[200px] ${layersOpen ? 'bg-slate-900 text-white' : 'bg-white text-slate-800'}`}>
             <svg width="16" height="16" className="shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></svg>
-            <span className="truncate">{t('图层：', 'Layers: ')}{metricLabel}</span>
+            <span className="truncate max-md:hidden">{t('图层：', 'Layers: ')}{metricLabel}</span>
           </button>
           {layersOpen && (
             <div className="absolute right-0 top-11 w-[236px] bg-white rounded-2xl shadow-[0_10px_30px_rgba(15,23,42,.25)] p-3 space-y-3 text-[13px]" data-testid="layers-panel">
@@ -467,10 +519,10 @@ export default function MapPage() {
           <button className="w-9 h-9 text-lg hover:bg-slate-100 border-t border-slate-100" onClick={() => mapRef.current?.zoomOut()} aria-label="zoom out">−</button>
         </div>
       </div>
-      <div className="absolute left-3 bottom-3 max-md:bottom-[118px] z-[640] bg-white/95 rounded-xl shadow px-2.5 py-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-slate-600 max-w-[calc(100%-1.5rem)]" data-testid="legend">
+      <div className="absolute left-3 bottom-3 max-md:bottom-auto max-md:top-[60px] z-[640] bg-white/95 rounded-full md:rounded-xl shadow px-3 md:px-2.5 py-1.5 max-md:h-9 flex flex-wrap items-center gap-x-2.5 md:gap-x-2 gap-y-1 text-[12px] text-slate-700 md:text-slate-600 max-w-[calc(100%-1.5rem)] max-md:max-w-[calc(100%-4.5rem)] max-md:flex-nowrap" data-testid="legend">
         {BANDS.map(b => <span key={b.key} className="flex items-center gap-1"><i className="w-2 h-2 rounded-full inline-block" style={{ background: b.color }} />{b.label}</span>)}
-        <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full inline-block bg-white border-2 border-slate-500" />{t('暂无回报', 'No yield')}</span>
-        <span className="flex items-center gap-1" data-testid="legend-landed"><HouseGlyph />{t('有地', 'Landed')}</span>
+        <span className="max-md:hidden flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full inline-block bg-white border-2 border-slate-500" />{t('暂无回报', 'No yield')}</span>
+        <span className="max-md:hidden flex items-center gap-1" data-testid="legend-landed"><HouseGlyph />{t('有地', 'Landed')}</span>
         <span className="flex items-center gap-1.5 font-semibold text-slate-800"><span className="nl-legend-pin" aria-hidden="true" />{t('新盘', 'New')}</span>
         <span className="hidden md:inline border-l border-slate-200 pl-2 font-semibold text-slate-700">{metricLabel}</span>
       </div>
@@ -491,7 +543,7 @@ export default function MapPage() {
         )
       })}
       {basemap === 'map' && <KlHaloLabel enabled />}
-      <DistrictLayer onSelect={setRegion} onLevel={onRegionLevel} />
+      <DistrictLayer onSelect={r => { setRegion(r); setSelected(null); setSnap('peek') }} onLevel={onRegionLevel} selected={region} padT={TOP_PAD} padB={TAB_H + peekH + 8} />
       <ClusterGroup ref={clusterRef}>
         {filtered.filter(onMapOk).map(p => (
           <Marker key={p.id} position={[p.lat, p.lng]} icon={pillIcon(p, yieldOf(p, rentMode, metric), activeId === p.id)}
@@ -543,7 +595,7 @@ export default function MapPage() {
             {map}
             {mapControls}
             {(sel || selectedLaunch) && (
-              <div className="absolute z-[700] left-3 right-3 md:left-auto md:right-4 md:w-[380px] bottom-3 max-md:bottom-[118px]">
+              <div className="absolute z-[1060] left-3 right-3 md:left-auto md:right-4 md:w-[380px] bottom-3 max-md:fixed max-md:bottom-[66px]">
                 {selectedLaunch ? (
                   <div className="relative" data-testid="launch-peek">
                     <button onClick={() => setSelectedLaunch(null)} aria-label="close" className="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-white/95 shadow text-slate-700 text-sm">✕</button>
@@ -556,24 +608,47 @@ export default function MapPage() {
             )}
           </div>
 
-          <div className="md:hidden absolute top-0 left-0 right-0 z-[800] pt-3 px-3 space-y-2 pointer-events-none">
+          <div className="md:hidden absolute top-0 left-0 right-0 z-[800] pt-3 px-3 pointer-events-none">
             <div className="flex items-center gap-2 pointer-events-auto">
-              <a href="#/" className="shrink-0 flex items-center justify-center rounded-full bg-white/95 shadow px-2.5 h-10 text-[12px] font-semibold text-slate-800">{t('新楼盘', 'Launches')}</a>
-              <a href="#/map" className="shrink-0 flex items-center gap-1 rounded-full bg-slate-900 text-white shadow pl-0.5 pr-2 h-10">
-                <span className="h-9 w-9 rounded-full bg-blue-600 text-white grid place-items-center font-black text-xs">MY</span>
-                <span className="text-[12px] font-semibold leading-tight">{t('地图', 'Map')}</span>
-              </a>
               <div className="flex-1 min-w-0">{searchBar}</div>
               <LangToggle className="h-10" />
-            </div>
-            <div className="relative pointer-events-auto -mr-3">
-              <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">{chips}</div>
-              <div className="chip-fade chip-fade-map" />
             </div>
           </div>
         </div>
 
-        {isMobile && <BottomSheet count={listed.length} avg={avg} metric={metric} snap={snap} setSnap={setSnap} region={regionName(region)} onClearRegion={clearRegion}>
+        {isMobile && !(sel || selectedLaunch) && <BottomSheet snap={snap} setSnap={setSnap} peekH={peekH} head={asking ? (
+          <div data-testid="loans-question" onPointerDown={e => e.stopPropagation()}><LoansChoice /></div>
+        ) : (
+          <div data-testid="region-card">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-[19px] font-bold text-slate-900 leading-tight truncate" data-testid="region-title">{regionTitle}</div>
+                <div className="mt-0.5 text-[12px] text-slate-500 truncate" data-testid="region-sub">{t(`按贷款 ${loan.ltv}% · ${st.n} 个楼盘有租金数据`, `At ${loan.ltv}% loan · ${st.n} projects with rent data`)}</div>
+              </div>
+              {region && <button type="button" data-testid="region-clear" onClick={clearRegion} aria-label={t('清除区域', 'Clear area')} className="shrink-0 w-8 h-8 rounded-full bg-slate-100 text-slate-700 text-[15px]">✕</button>}
+            </div>
+            <div className="mt-2.5 -mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar" onPointerDown={e => e.stopPropagation()} data-testid="region-chips">
+              {st.n ? (<>
+                <button type="button" onClick={() => setSnap('half')} className="shrink-0 h-10 pl-1.5 pr-3 rounded-full border border-slate-200 inline-flex items-center gap-1.5 text-[13px] text-slate-700" data-testid="chip-earn">
+                  <span className="h-7 min-w-7 px-1.5 rounded-full grid place-items-center text-white text-[13px] font-bold" style={{ background: '#176b45' }}>{pct0(st.earnShare)}</span>{t('每月能赚钱', 'earn monthly')}
+                </button>
+                <button type="button" onClick={() => setSnap('half')} className="shrink-0 h-10 px-3 rounded-full border border-slate-200 inline-flex items-center gap-1.5 text-[13px] text-slate-700" data-testid="chip-avg">
+                  {t('平均回报', 'Avg yield')}<b className="text-[16px] tabular-nums" style={{ color: yieldBand(st.avg).color }}>{st.avg.toFixed(1)}%</b>
+                </button>
+                <button type="button" onClick={() => setSnap('half')} className="shrink-0 h-10 px-3 rounded-full border border-slate-200 inline-flex items-center gap-1.5 text-[13px] text-slate-700" data-testid="chip-trust">
+                  <i className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: TRUST[st.level].dot }} />{t(TRUST[st.level].zh, TRUST[st.level].en)}
+                </button>
+                <button type="button" onClick={() => setSnap('half')} className="shrink-0 h-10 px-3 rounded-full border border-slate-200 inline-flex items-center gap-1.5 text-[13px] text-slate-700" data-testid="chip-count">
+                  {t(`${st.total} 个楼盘`, `${st.total} projects`)}
+                </button>
+              </>) : (
+                <span className="h-10 px-3 rounded-full border border-slate-200 inline-flex items-center text-[13px] text-slate-500">{t(`${st.total} 个楼盘 · 暂无租金数据`, `${st.total} projects · no rent data yet`)}</span>
+              )}
+            </div>
+          </div>
+        )}>
+          {!asking && <>
+          <AreaRows st={st} loan={loan} />
           {snap !== 'peek' && (
             <div className="relative mb-3 -mx-1">
               <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">{chips}</div>
@@ -581,13 +656,16 @@ export default function MapPage() {
             </div>
           )}
           <div className="flex items-center justify-between mb-3">
+            <div className="text-[15px] font-semibold text-slate-900" data-testid="list-count">{t(`${listed.length} 个楼盘`, `${listed.length} projects`)}</div>
             <select value={sort} onChange={e => setSort(e.target.value)} className="rounded-full border border-slate-300 px-3 py-1.5 text-[13px] bg-white" aria-label="sort">
               {SORTS.map(s => <option key={s.id} value={s.id}>{tl(s)}</option>)}
             </select>
-            <button className="text-[13px] underline" onClick={() => setSnap('peek')}>🗺 {t('地图', 'Map')}</button>
           </div>
           {listBody(true)}
+          </>}
         </BottomSheet>}
+        <TabBar active="map" onLoan={() => setLoanOpen(true)} />
+        {loanOpen && <LoanSheet onClose={() => setLoanOpen(false)} />}
       </div>
 
       {filtersOpen && (

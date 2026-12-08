@@ -11,6 +11,7 @@ import { FirstBuyerNote, GoalPrompt, RentPrompt, LoansControl } from '../compone
 import { useHolder, GOALS } from '../lib/holderProfile.js'
 import { CompareTiles, EntryFacts, BuyVsRent } from '../components/CompareTiles.jsx'
 import { CompareTable } from '../components/CompareTable.jsx'
+import { TabBar, LoanSheet } from '../components/Beginner.jsx'
 
 function ScoreMark({ score }) {
   const { t } = useLang()
@@ -99,6 +100,7 @@ export default function LaunchHome() {
   const { loan } = useLoanAssumptions()
   const { goal, holder } = useHolder()
   const [compareOpen, setCompareOpen] = useState(false)
+  const [loanOpen, setLoanOpen] = useState(false)
   const home = goal === GOALS.home
   const rows = rankedLaunches(LAUNCHES, { rate: loan.rate, years: loan.years, ltv: loan.ltv, sortBy: home ? 'entry' : 'score' })
   const areaN = REAL.filter(p => p.area === 'bss').length
@@ -108,7 +110,7 @@ export default function LaunchHome() {
     <div className="min-h-full bg-[#f6f7f8] flex flex-col" data-testid="launch-home" data-goal={goal || 'none'}>
       <AppNav active="launches" />
 
-      <main className="flex-1 max-w-xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 space-y-2.5">
+      <main className="flex-1 max-w-xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 max-md:pb-20 space-y-2.5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-[17px] font-semibold text-slate-900 tracking-tight">{t('孟沙南新楼盘', 'New launches in Bangsar South')}</h1>
@@ -138,13 +140,15 @@ export default function LaunchHome() {
             {t(`并排对比这 ${rows.length} 个新盘`, `Compare these ${rows.length} side by side`)}
           </button>
         )}
-        <a href="#/map" className="block text-center text-[13px] font-medium text-slate-600 hover:text-slate-900 py-1" data-testid="to-map">
+        <a href="#/" className="block text-center text-[13px] font-medium text-slate-600 hover:text-slate-900 py-1" data-testid="to-map">
           {t(`看同区 ${areaN} 个已建成楼盘的租金回报 →`, `See yields at ${areaN} completed projects nearby →`)}
         </a>
       </main>
       {compareOpen && (
         <CompareTable items={rows} onClose={() => setCompareOpen(false)} />
       )}
+      <TabBar active="launches" onLoan={() => setLoanOpen(true)} />
+      {loanOpen && <LoanSheet onClose={() => setLoanOpen(false)} />}
     </div>
   )
 }

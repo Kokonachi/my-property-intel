@@ -242,3 +242,29 @@ details[data-testid=loan-assumptions-fold] > summary::-webkit-details-marker { d
 .district-label .dl-name { font-size: 12px; font-weight: 700; color: #0f172a; }
 .district-label .dl-val { font-size: 21px; font-weight: 900; margin-top: 1px; }
 .district-label .dl-name, .district-label .dl-val { -webkit-text-stroke: 4px rgba(255,255,255,.92); paint-order: stroke fill; text-shadow: 0 0 3px #fff; }
+
+/* Redfin-style filled price tags: band colour, white number, pointer at the exact spot */
+.ab-pill.rf-tag > div {
+  background: var(--c); color: #fff; gap: 3px; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 800;
+  transform: translate(-50%, calc(-100% - 6px)); box-shadow: 0 1px 4px rgba(15,23,42,.35); text-shadow: 0 1px 1px rgba(15,23,42,.18);
+}
+.ab-pill.rf-tag > div::after {
+  content: ''; position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%);
+  border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid var(--c);
+}
+.ab-pill.rf-tag > div:hover, .ab-pill.rf-tag.active > div { background: #0f172a; color: #fff; transform: translate(-50%, calc(-100% - 6px)) scale(1.1); }
+.ab-pill.rf-tag > div:hover::after, .ab-pill.rf-tag.active > div::after { border-top-color: #0f172a; }
+@media (max-width: 767px) { .leaflet-bottom { bottom: 188px; } }
+.yield-cluster.rf-cluster > div {
+  height: 38px; border-radius: 10px; border: 2px solid #fff; background: var(--c); color: #fff;
+  box-shadow: 0 2px 6px rgba(15,23,42,.35);
+}
+.yield-cluster.rf-cluster > div::after {
+  content: ''; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%);
+  border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid #fff;
+}
+.yield-cluster.rf-cluster b { font-size: 14px; font-weight: 800; }
+.yield-cluster.rf-cluster span { font-size: 10px; color: #fff; opacity: .9; margin-top: 1px; filter: none; font-weight: 700; }
+.yield-cluster.rf-cluster.nodata > div { background: #fff; color: #475569; border-color: #94a3b8; }
+.yield-cluster.rf-cluster.nodata span { color: #475569; }
+.yield-cluster.rf-cluster.nodata > div::after { border-top-color: #94a3b8; }

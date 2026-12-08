@@ -90,7 +90,7 @@ export default function LaunchHub() {
 
       <div className="absolute top-0 left-0 right-0 z-[800] pt-3 px-3 pointer-events-none">
         <div className="flex items-center gap-2 pointer-events-auto">
-          <a href="#/" className="shrink-0 flex items-center gap-2 rounded-full bg-white/95 shadow pl-0.5 pr-3 h-10" aria-label={t('马来西亚房地产智能平台', 'Malaysia Property Intelligence')}>
+          <a href="#/launches" className="shrink-0 flex items-center gap-2 rounded-full bg-white/95 shadow pl-0.5 pr-3 h-10" aria-label={t('马来西亚房地产智能平台', 'Malaysia Property Intelligence')}>
             <span className="h-9 w-9 rounded-full bg-blue-600 text-white grid place-items-center font-black text-xs">MY</span>
             <span className="hidden sm:block text-[13px] font-bold text-slate-900 pr-1">{t('新楼盘', 'New launches')}</span>
           </a>

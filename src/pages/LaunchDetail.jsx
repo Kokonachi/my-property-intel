@@ -375,7 +375,7 @@ export default function LaunchDetail({ p }) {
       <AppNav active="launches" />
       <main className="flex-1 max-w-2xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 space-y-3">
         <div className="flex flex-wrap items-center gap-3 text-[13px] font-medium text-slate-600">
-          <a href="#/" className="hover:text-slate-900">{t('← 全部新楼盘', '← All new launches')}</a>
+          <a href="#/launches" className="hover:text-slate-900">{t('← 全部新楼盘', '← All new launches')}</a>
           <a href={`#/explore/${p.id}`} className="hover:text-slate-900">{t('在地图上看', 'See on the map')}</a>
         </div>
 

@@ -49,6 +49,7 @@ export function ltvCapFor(loans) {
 const defaultState = () => ({
   goal: null,
   loans: 0,
+  loansAnswered: false,
   currentRent: null,
   salary: null,
 })
@@ -73,6 +74,7 @@ function readStored() {
     return {
       goal,
       loans,
+      loansAnswered: o.loansAnswered != null ? !!o.loansAnswered : (o.count != null || (Number(o.loans) || 0) > 0),
       currentRent: moneyOrNull(o.currentRent),
       salary: moneyOrNull(o.salary),
     }
@@ -110,7 +112,7 @@ export function setGoal(goal) {
 export function setLoans(n) {
   const loans = clampLoans(n)
   const prevCap = ltvCapFor(state.loans)
-  state = { ...state, loans }
+  state = { ...state, loans, loansAnswered: true }
   persist()
   const cap = ltvCapFor(loans)
   const loan = getLoanAssumptions()

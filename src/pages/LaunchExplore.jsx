@@ -108,7 +108,7 @@ export default function LaunchExplore({ focusId }) {
 
       <div className="absolute top-0 left-0 right-0 z-[900] pt-3 px-3 pointer-events-none" data-testid="explore-chrome">
         <div className="flex items-center gap-2 pointer-events-auto">
-          <a href="#/" data-testid="back-home" className="shrink-0 flex items-center gap-1.5 rounded-full bg-white/95 shadow pl-2 pr-3 h-10 text-[13px] font-bold text-slate-900">
+          <a href="#/launches" data-testid="back-home" className="shrink-0 flex items-center gap-1.5 rounded-full bg-white/95 shadow pl-2 pr-3 h-10 text-[13px] font-bold text-slate-900">
             <span aria-hidden="true">←</span>
             {t('新楼盘', 'New launches')}
           </a>

@@ -11,14 +11,14 @@ function iconCreate(cluster) {
   const avg = ys.length ? ys.reduce((s, v) => s + v, 0) / ys.length : null
   const color = avg == null ? '#64748b' : yieldBand(avg).color
   const n = ms.length
-  const size = n < 5 ? 40 : n < 15 ? 46 : 54
+  // Redfin-style tag: the area's average yield big, the number of projects small; pointer at the centroid.
+  const w = n < 10 ? 52 : n < 100 ? 58 : 64
   return L.divIcon({
-    className: 'yield-cluster',
-    iconSize: [size, size],
-    // Sit above the centroid so the KLCC cluster does not cover the city name.
-    iconAnchor: [size / 2, size + 8],
-    html: `<div style="--c:${color};width:${size}px;height:${size}px" data-cluster="${n}">
-      <b>${n}</b><span>${avg == null ? '—' : avg.toFixed(1) + '%'}</span></div>`,
+    className: 'yield-cluster rf-cluster' + (avg == null ? ' nodata' : ''),
+    iconSize: [w, 38],
+    iconAnchor: [w / 2, 44],
+    html: `<div style="--c:${color};width:${w}px" data-cluster="${n}">
+      <b>${avg == null ? '—' : avg.toFixed(1) + '%'}</b><span>${n}</span></div>`,
   })
 }
 

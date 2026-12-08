@@ -25,12 +25,12 @@ function measureLabel(name, valText) {
   const vw = c.measureText(valText).width
   return { w: Math.max(nw, vw) + 16, h: 48 } // +16 for the white stroke
 }
-function labelInView(map, latlng, name, valText) {
+function labelInView(map, latlng, name, valText, padT = 112, padB = 200) {
   const p = map.latLngToContainerPoint(latlng)
   const size = map.getSize()
   const { w, h } = measureLabel(name, valText)
   const isM = size.x < 768
-  const pad = { l: 8, r: 8, t: isM ? 112 : 16, b: isM ? 200 : 16 }
+  const pad = { l: 8, r: 8, t: isM ? padT : 16, b: isM ? padB : 16 }
   return p.x - w / 2 >= pad.l && p.x + w / 2 <= size.x - pad.r && p.y - h / 2 >= pad.t && p.y + h / 2 <= size.y - pad.b
 }
 
@@ -38,7 +38,7 @@ function labelInView(map, latlng, name, valText) {
 /** Three levels by zoom: 10 districts (low) → parliament-constituency sub-areas (mid) → the existing pins (high).
  *  Every area uses the same near-transparent fill; the name and a big coloured % sit in the middle (or "—" if fewer than 3 yields).
  *  Pins/clusters are hidden (CSS class on the map container) except at high zoom. Tapping drills down one level. */
-export default function DistrictLayer({ onSelect, onLevel }) {
+export default function DistrictLayer({ onSelect, onLevel, selected = null, padT = 112, padB = 200 }) {
   const map = useMap()
   const { lang } = useLang()
   const [z, setZ] = useState(map.getZoom() ?? 99)
@@ -74,7 +74,7 @@ export default function DistrictLayer({ onSelect, onLevel }) {
       const size = map.getSize()
       const origin = map.getContainer().getBoundingClientRect()
       const isM = size.x < 768
-      const pad = { l: 8, r: 8, t: isM ? 112 : 16, b: isM ? 200 : 16 } // 200 clears the legend + sheet peek
+      const pad = { l: 8, r: 8, t: isM ? padT : 16, b: isM ? padB : 16 } // clears the top bar + sheet peek + tab bar
       pane.querySelectorAll('.district-label').forEach(el => {
         const dl = el.querySelector('.dl')
         if (!dl) return
@@ -91,13 +91,17 @@ export default function DistrictLayer({ onSelect, onLevel }) {
     const t2 = setTimeout(apply, 200)
     const id = requestAnimationFrame(() => requestAnimationFrame(apply))
     return () => { cancelled = true; clearTimeout(t0); clearTimeout(t1); clearTimeout(t2); cancelAnimationFrame(id) }
-  }, [map, level, lang, view, ready, z])
+  }, [map, level, lang, view, ready, z, padT, padB])
 
   const flyTo = (latlngs, minZ, maxZ) => {
     const b = L.latLngBounds(latlngs.flat(2))
     const isM = map.getContainer().clientWidth < 768
-    const fit = map.getBoundsZoom(b, false, L.point(24, isM ? 80 : 24))
-    map.flyTo(b.getCenter(), Math.min(Math.max(fit, minZ), maxZ), { duration: 0.7 })
+    const fit = map.getBoundsZoom(b, false, L.point(24, isM ? padT + padB : 24))
+    const zz = Math.min(Math.max(fit, minZ), maxZ)
+    // Centre the area in the part of the map not covered by the top bar / bottom card.
+    const shift = isM ? (padB - padT) / 2 : 0
+    const c = map.unproject(map.project(b.getCenter(), zz).add([0, shift]), zz)
+    map.flyTo(c, zz, { duration: 0.7 })
   }
   // district → mid level (sub-areas show), sub-area → pins
   const onDistrict = d => { onSelect?.({ level: 'district', key: d.name }); flyTo(d.latlngs, DISTRICT_ZOOM_MAX + 0.25, SUB_ZOOM_MAX - 0.25) }
@@ -111,16 +115,21 @@ export default function DistrictLayer({ onSelect, onLevel }) {
   const dLabels = useMemo(() => DISTRICTS.map(d => { const name = lang === 'zh' ? DISTRICT_NAMES[d.name].zh : DISTRICT_NAMES[d.name].en; const valText = d.shown == null ? '—' : d.shown.toFixed(1) + '%'; return { d, name, valText, icon: mk(d.name, name, d.shown) } }), [lang])
   const sLabels = useMemo(() => SUBAREAS.map(a => { const name = lang === 'zh' ? a.zh : a.name; const valText = a.shown == null ? '—' : a.shown.toFixed(1) + '%'; return { a, name, valText, icon: mk(a.code, name, a.shown) } }), [lang])
 
-  if (level === 'pins' || !ready) return null
+  // Selected area: navy outline (Trulia "explore the area"), drawn at every level; the fill never changes.
+  const selShape = !selected ? null : selected.level === 'district' ? DISTRICTS.find(d => d.name === selected.key)?.latlngs : SUBAREAS.find(a => a.code === selected.key)?.latlngs
+  const outline = selShape && ready ? <Polygon key={`sel-${selected.key}`} positions={selShape} pane="districtPoly" interactive={false} pathOptions={{ color: '#1e3a8a', weight: 3, opacity: 0.95, fill: false }} /> : null
+  if (!ready) return null
+  if (level === 'pins') return outline
   void view
   const sty = weight => ({ color: STROKE, weight, opacity: 0.55, fillColor: FILL, fillOpacity: FILL_OPACITY })
   if (level === 'district') return (
     <>
+      {outline}
       {DISTRICTS.map(d => (
         <Polygon key={d.name} positions={d.latlngs} pane="districtPoly" pathOptions={sty(1.25)}
           eventHandlers={{ click: e => { L.DomEvent.stopPropagation(e); onDistrict(d) } }} />
       ))}
-      {dLabels.filter(({ d, name, valText }) => labelInView(map, d.label, name, valText)).map(({ d, icon }) => <Marker key={d.name + lang} position={d.label} icon={icon} pane="districtLabel" interactive={false} keyboard={false} />)}
+      {dLabels.filter(({ d, name, valText }) => labelInView(map, d.label, name, valText, padT, padB)).map(({ d, icon }) => <Marker key={d.name + lang} position={d.label} icon={icon} pane="districtLabel" interactive={false} keyboard={false} />)}
     </>
   )
   // mid level: skip labels whose area is too small to hold them at this zoom (the fill stays)
@@ -128,11 +137,12 @@ export default function DistrictLayer({ onSelect, onLevel }) {
   void view // re-render on pan
   return (
     <>
+      {outline}
       {SUBAREAS.map(a => (
         <Polygon key={a.code} positions={a.latlngs} pane="districtPoly" pathOptions={sty(1)}
           eventHandlers={{ click: e => { L.DomEvent.stopPropagation(e); onSub(a) } }} />
       ))}
-      {sLabels.filter(({ a, name, valText }) => fits(a) && labelInView(map, a.label, name, valText)).map(({ a, icon }) => <Marker key={a.code + lang} position={a.label} icon={icon} pane="districtLabel" interactive={false} keyboard={false} />)}
+      {sLabels.filter(({ a, name, valText }) => fits(a) && labelInView(map, a.label, name, valText, padT, padB)).map(({ a, icon }) => <Marker key={a.code + lang} position={a.label} icon={icon} pane="districtLabel" interactive={false} keyboard={false} />)}
     </>
   )
 }
