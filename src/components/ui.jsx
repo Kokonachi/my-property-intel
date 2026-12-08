@@ -6,8 +6,11 @@ export function Logo({ compact = false }) {
     <a href="#/" className="flex items-center gap-2 min-w-0">
       <div className="h-8 w-8 shrink-0 rounded-xl bg-blue-600 text-white grid place-items-center font-black text-sm">MY</div>
       <div className="leading-tight min-w-0">
-        <div className={`font-bold text-slate-900 text-sm sm:text-base truncate ${compact ? 'max-sm:max-w-[11.5rem]' : ''}`}>{t('马来西亚房地产智能平台', 'Malaysia Property Intelligence')}</div>
-        <div className="text-[12px] text-slate-600 truncate">{t('新楼盘 · 租金回报', 'New launches · rental yield')}</div>
+        <div className="font-bold text-slate-900 text-sm sm:text-base whitespace-nowrap">
+          {compact ? <span className="sm:hidden">{t('马来西亚房产', 'MY Property')}</span> : null}
+          <span className={compact ? 'max-sm:hidden' : ''}>{t('马来西亚房地产智能平台', 'Malaysia Property Intelligence')}</span>
+        </div>
+        <div className="text-[12px] text-slate-600 whitespace-nowrap">{compact ? <span className="sm:hidden">{t('回报 · 新楼盘', 'Yields · launches')}</span> : null}<span className={compact ? 'max-sm:hidden' : ''}>{t('新楼盘 · 租金回报', 'New launches · rental yield')}</span></div>
       </div>
     </a>
   )

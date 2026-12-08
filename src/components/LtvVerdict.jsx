@@ -145,7 +145,7 @@ export function LtvRows(props) {
 }
 
 /** Detail-page bars: rent vs (holding costs + instalment) at the current loan %, headline = net monthly cash flow. */
-export function LtvCompare({ price, rentMo, maintMo, fixedRmYr, hideTitle = false }) {
+export function LtvCompare({ price, rentMo, maintMo, fixedRmYr, hideTitle = false, netYield = null }) {
   const { t } = useLang()
   const { loan, v } = useCurrentVerdict({ price, rentMo, maintMo, fixedRmYr })
   if (!v || !rentMo) return null
@@ -175,7 +175,7 @@ export function LtvCompare({ price, rentMo, maintMo, fixedRmYr, hideTitle = fals
           t={t}
         />
       </div>
-      <HoldBreakdown v={v} t={t} />
+      <HoldBreakdown v={v} t={t} netYield={netYield} rate={loan.rate} />
       <div className="mt-2 text-[12px] text-slate-600 tabular-nums">
         {t(`首付 RM${Math.round(v.down).toLocaleString('en-MY')}（该价格的 ${100 - loan.ltv}%）`,
           `Down payment RM${Math.round(v.down).toLocaleString('en-MY')} (${100 - loan.ltv}% of this price)`)}

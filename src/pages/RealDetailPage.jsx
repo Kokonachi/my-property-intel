@@ -314,6 +314,9 @@ export default function RealDetailPage({ p }) {
       ? [roomsLabel(selectedRow.rooms, t), selectedRow.size ? `${Math.round(selectedRow.size).toLocaleString('en-MY')} sqft` : null].filter(Boolean).join(' · ')
       : null
   const setQuotePrice = n => quote.setPrice(quoteKey, n)
+  // While the card is on the yield's own unit and price, quote the project's net yield (same method as gross) so the
+  // header and the card show one number; a user-picked unit or price gets its own figure.
+  const sameBasis = useYieldBasis && quote.prices[quoteKey] == null
 
   const txCount = p.tx?.count || 0
   const facts = [
@@ -427,7 +430,7 @@ export default function RealDetailPage({ p }) {
             </div>
             <LoanPctControl variant="full" className="mt-2.5 rounded-xl bg-slate-50 border border-slate-200/80 px-2 py-1" />
             <LoanRateYears />
-            <LtvCompare price={calcPrice} rentMo={calcRent} maintMo={calcMaint} fixedRmYr={p.net_costs?.fixed_rm_yr} hideTitle />
+            <LtvCompare price={calcPrice} rentMo={calcRent} maintMo={calcMaint} fixedRmYr={p.net_costs?.fixed_rm_yr} hideTitle netYield={sameBasis ? p.net : null} />
           </section>
         )}
 

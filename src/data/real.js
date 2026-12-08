@@ -26,7 +26,23 @@ export function yieldOf(p, rentMode, metric) {
 }
 
 
+// Ids must be unique: two different Brickz records can share a project name (e.g. Residensi Vivo in Old Klang Road
+// and in KL City Centre). A repeated id breaks React list keys (stale rows out of sort order) and detail routing,
+// so a repeat gets its Brickz town appended.
+const seenIds = new Set()
+const slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const uniqueId = r => {
+  let id = r.id
+  if (seenIds.has(id)) id = `${r.id}-${slug(r.brickz_town || r.area_en) || 'b'}`
+  let k = 2
+  while (seenIds.has(id)) id = `${r.id}-${k++}`
+  seenIds.add(id)
+  return id
+}
+
 export const REAL = [...raw.projects, ...klBatch1.projects, ...kvBatch2.projects, ...kvLanded.projects].map((r, i) => {
+  const id = uniqueId(r)
+  const own = id === r.id  // photo / STR data are keyed by the original id; never share them with a renamed repeat
   const c = r.net_costs
   const est = r.rent_estimate
   const size = c?.ref_size ?? r.ask_rent.size_median ?? null
@@ -38,12 +54,13 @@ export const REAL = [...raw.projects, ...klBatch1.projects, ...kvBatch2.projects
   const rooms = r.ask_rent.samples.map(s => s.rooms).filter(Boolean).sort((a, b) => a - b)
   return {
     ...r,
+    id,
     name: r.name.replace(/^Kl\b/, 'KL'),
     real: true,
     price, rent, psf, size, maint, otherCosts,
     gross: r.gross_yield, net: r.net_yield,
-    photo: photos[r.id] || null,
-    str: STR_BY_ID[r.id] || null,
+    photo: (own && photos[r.id]) || null,
+    str: (own && STR_BY_ID[r.id]) || null,
     beds: rooms.length ? rooms[Math.floor(rooms.length / 2)] : null,
     seed: 1000 + i,
   }

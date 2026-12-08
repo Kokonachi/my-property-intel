@@ -107,8 +107,11 @@ export function CompareTiles({ inst, currentRent, rentMo, cash, v = null, compac
 }
 
 /** One line of holding costs, the principal share of the instalment, and a negative-leverage warning. */
-export function HoldBreakdown({ v, t, className = '' }) {
+export function HoldBreakdown({ v, t, className = '', netYield = null, rate = null }) {
   if (!v?.hold) return null
+  // A page that already shows a net yield passes it in, so the warning quotes the same number (computed once).
+  const ny = netYield ?? v.netYield
+  const negLev = netYield != null && rate != null ? netYield < Number(rate) : v.negativeLeverage
   const h = v.hold
   const r = n => fmtRM(Math.round(n))
   return (
@@ -127,11 +130,11 @@ export function HoldBreakdown({ v, t, className = '' }) {
           )}
         </div>
       )}
-      {v.negativeLeverage && (
+      {negLev && (
         <div className="font-medium text-[#9f1239]" data-testid="negative-leverage">
           {t(
-            `净回报 ${v.netYield.toFixed(2)}% 低于贷款利率：借得越多，每月倒贴越多（不计升值）。`,
-            `Net yield ${v.netYield.toFixed(2)}% is below the loan rate: the more you borrow, the more you top up each month (before any capital gain).`,
+            `净回报 ${ny.toFixed(2)}% 低于贷款利率：借得越多，每月倒贴越多（不计升值）。`,
+            `Net yield ${ny.toFixed(2)}% is below the loan rate: the more you borrow, the more you top up each month (before any capital gain).`,
           )}
         </div>
       )}

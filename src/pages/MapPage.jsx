@@ -16,6 +16,16 @@ import { NavTabs } from '../components/AppNav.jsx'
 import { LAUNCHES } from '../data/launches.js'
 import { LaunchMarkers, LaunchCard } from '../components/LaunchPins.jsx'
 
+/** Pill switch (no checkmark): used for on/off layer options. */
+function Switch({ on, onChange, testid }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} data-testid={testid} onClick={() => onChange(!on)}
+      className={`relative shrink-0 w-10 h-6 rounded-full transition ${on ? 'bg-slate-900' : 'bg-slate-300'}`}>
+      <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${on ? 'left-[18px]' : 'left-0.5'}`} />
+    </button>
+  )
+}
+
 const ALL = REAL
 const onMapOk = p => p.lat != null && p.lng != null
 const pct = v => (v == null ? '—' : `${v.toFixed(1)}%`)
@@ -169,7 +179,7 @@ function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact })
             <SampleBadge p={p} />
           </div>
           <div>
-            <div className="text-[12px] text-slate-700 truncate">{t('成交', 'Transacted')} {p.psf ? `RM${Number(p.psf).toLocaleString('en-MY')} psf` : priceTxt} · {p.rent ? `${t('租', 'Rent')} ${fmtRM(p.rent)}${t('/月', '/mo')}` : ''}</div>
+            <div className="text-[12px] text-slate-700 truncate">{t('成交 ', '')}{p.psf ? `RM${Number(p.psf).toLocaleString('en-MY')} psf` : priceTxt} · {p.rent ? `${t('租', 'rent')} ${fmtRM(p.rent)}${t('/月', '/mo')}` : ''}</div>
             <div className="mt-0.5 text-[12px] font-semibold" style={{ color: bandColor(netY) }}>{pct(netY)} <span className="font-normal text-slate-600">{t('净回报', 'Net yield')}</span></div>
             {related && <div className="text-[12px] text-slate-600 truncate">{related}</div>}
           </div>
@@ -330,8 +340,16 @@ export default function MapPage() {
       if (s && !(p.name.toLowerCase().includes(s) || p.area_en.toLowerCase().includes(s) || p.area_zh.includes(s))) return false
       return true
     })
-    const yv = p => yieldOf(p, rentMode, metric) ?? -1
-    const cmp = { yd: (a, b) => yv(b) - yv(a), ya: (a, b) => yv(a) - yv(b), pa: (a, b) => (a.price ?? 1e12) - (b.price ?? 1e12), psf: (a, b) => (a.psf ?? 1e9) - (b.psf ?? 1e9) }[sort]
+    // Missing values always sort last, whichever direction (a -1 stand-in put no-yield rows first in "low → high").
+    const by = (f, dir) => (a, b) => {
+      const x = f(a), y = f(b)
+      if (x == null && y == null) return 0
+      if (x == null) return 1
+      if (y == null) return -1
+      return dir * (x - y)
+    }
+    const yv = p => yieldOf(p, rentMode, metric)
+    const cmp = { yd: by(yv, -1), ya: by(yv, 1), pa: by(p => p.price, 1), psf: by(p => p.psf, 1) }[sort]
     return list.sort(cmp)
   }, [q, minYield, types, tenure, price, sort, metric, rentMode])
 
@@ -355,15 +373,15 @@ export default function MapPage() {
     for (const p of ALL) { const m = markerRefs.current[p.id]; if (m) m.options.yieldVal = yieldOf(p, rentMode, metric) ?? undefined }
     clusterRef.current?.refreshClusters()
   }, [metric, rentMode, filtered])
-  const chip = on => `shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-[13px] border transition ${on ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-300 text-slate-700 hover:border-slate-900'}`
+  const chip = (on, tight) => `shrink-0 whitespace-nowrap ${tight ? 'px-3' : 'px-3.5'} py-1.5 rounded-full text-[13px] border transition ${on ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-300 text-slate-700 hover:border-slate-900'}`
 
   const chips = (
     <>
       <button className={chip(nFilters > 0) + ' inline-flex items-center gap-1.5'} onClick={() => setFiltersOpen(true)} data-testid="filters-btn">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M2 4h12M4 8h8M6 12h4" /></svg>{t('筛选', 'Filters')}{nFilters ? ` · ${nFilters}` : ''}
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M2 4h12M4 8h8M6 12h4" /></svg>{t('筛选', 'Filter')}{nFilters ? ` ${nFilters}` : ''}
       </button>
-      {[[4, '≥ 4%'], [5, '≥ 5%'], [6, '≥ 6%']].map(([v, l]) => (
-        <button key={v} className={chip(minYield === v)} onClick={() => setMinYield(m => (m === v ? 0 : v))}>{t('回报', 'Yield')} {l}</button>
+      {[[4, '≥4%'], [5, '≥5%'], [6, '≥6%']].map(([v, l]) => (
+        <button key={v} className={chip(minYield === v, true)} onClick={() => setMinYield(m => (m === v ? 0 : v))}>{t('回报', 'Yield')}{l}</button>
       ))}
       {Object.entries(TYPE_LABEL).map(([k, v]) => (
         <button key={k} className={chip(types.includes(k)) + (k === 'Landed' ? ' inline-flex items-center gap-1' : '')} onClick={() => toggleType(k)}>{k === 'Landed' && <HouseGlyph color="currentColor" />}{tl(v)}</button>
@@ -375,7 +393,7 @@ export default function MapPage() {
   const searchBar = (
     <div className="flex items-center gap-2 rounded-full bg-white border border-slate-200 shadow-[0_3px_12px_rgba(15,23,42,.12)] pl-4 pr-1.5 py-1.5 w-full">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0f172a" strokeWidth="2"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg>
-      <input value={q} onChange={e => setQ(e.target.value)} placeholder={t('搜索楼盘或地区', 'Search project or area')} className="flex-1 min-w-0 bg-transparent text-sm outline-none py-1" data-testid="search" />
+      <input value={q} onChange={e => setQ(e.target.value)} placeholder={t('搜索楼盘或地区', 'Search')} aria-label={t('搜索楼盘或地区', 'Search project or area')} className="flex-1 min-w-0 bg-transparent text-sm outline-none py-1" data-testid="search" />
     </div>
   )
 
@@ -410,10 +428,10 @@ export default function MapPage() {
   const mapControls = (
     <>
       <div className="hidden md:block absolute top-3 left-1/2 -translate-x-1/2 z-[650]">
-        <label className="flex items-center gap-2 bg-white rounded-full shadow-[0_3px_12px_rgba(15,23,42,.18)] px-3.5 py-2 text-[13px] font-medium text-slate-800 cursor-pointer whitespace-nowrap">
-          <input type="checkbox" checked={inView} onChange={e => setInView(e.target.checked)} className="accent-slate-900 w-4 h-4" />
-          {t('移动地图时搜索', 'Search as I move the map')}
-        </label>
+        <div className="flex items-center gap-2 bg-white rounded-full shadow-[0_3px_12px_rgba(15,23,42,.18)] px-3.5 py-2 text-[13px] font-medium text-slate-800 whitespace-nowrap">
+          <Switch on={inView} onChange={setInView} testid="inview-switch-desktop" />
+          {t('只列地图范围内的', 'List only what the map shows')}
+        </div>
       </div>
       <div className="absolute right-3 top-3 max-md:top-[7.75rem] z-[660] flex flex-col items-end gap-2">
         <div className="relative">
@@ -433,14 +451,14 @@ export default function MapPage() {
                   </div>
                 </div>
               ))}
-              <label className="flex items-center justify-between gap-2 cursor-pointer" data-testid="heat-toggle">
-                <span>{t('区域平均回报（热度圈）', 'Area average (heat circles)')}</span>
-                <input type="checkbox" checked={heat} onChange={e => setHeat(e.target.checked)} className="accent-slate-900 w-4 h-4" />
-              </label>
-              <label className="flex items-center justify-between gap-2 cursor-pointer" data-testid="search-as-move">
-                <span>{t('移动地图时搜索', 'Search as I move the map')}</span>
-                <input type="checkbox" checked={inView} onChange={e => setInView(e.target.checked)} className="accent-slate-900 w-4 h-4" />
-              </label>
+              <div className="flex items-center justify-between gap-2" data-testid="heat-toggle">
+                <span>{t('区域平均回报圈', 'Area average circles')}</span>
+                <Switch on={heat} onChange={setHeat} testid="heat-switch" />
+              </div>
+              <div className="flex items-center justify-between gap-2" data-testid="search-as-move">
+                <span>{t('只列地图范围内的', 'List only what the map shows')}</span>
+                <Switch on={inView} onChange={setInView} testid="inview-switch" />
+              </div>
             </div>
           )}
         </div>
@@ -585,7 +603,7 @@ export default function MapPage() {
             <div><div className="text-sm mb-2">{t('价格', 'Price')}</div><div className="flex flex-wrap gap-2">{PRICE_RANGES.map(r => <button key={r.id} className={chip(price === r.id)} onClick={() => setPrice(r.id)}>{tl(r)}</button>)}</div></div>
             <div className="flex justify-between pt-2 border-t border-slate-100">
               <button className="underline text-sm" onClick={reset}>{t('清除', 'Clear all')}</button>
-              <button className="rounded-xl bg-slate-900 text-white px-5 py-2.5 text-sm font-semibold" onClick={() => setFiltersOpen(false)}>{t(`显示 ${filtered.length} 个楼盘`, `Show ${filtered.length} projects`)}</button>
+              <button className="rounded-xl bg-slate-900 text-white px-5 py-2.5 text-sm font-semibold" onClick={() => setFiltersOpen(false)}>{t(`显示 ${listed.length} 个楼盘`, `Show ${listed.length} projects`)}</button>
             </div>
           </div>
         </div>
