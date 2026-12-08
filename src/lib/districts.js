@@ -93,3 +93,8 @@ export function regionName(sel) {
   const a = SUBAREAS.find(x => x.code === sel.key)
   return a ? { zh: a.zh, en: a.name } : { zh: sel.key, en: sel.key }
 }
+
+/** Where a project sits: its district and sub-area (null when it has no coordinates / lies outside). */
+export function projectRegion(p) {
+  return { district: DISTRICT_BY_PROJECT.get(p.id) ?? null, sub: SUB_BY_PROJECT.get(p.id) ?? null }
+}

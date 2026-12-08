@@ -254,7 +254,7 @@ details[data-testid=loan-assumptions-fold] > summary::-webkit-details-marker { d
 }
 .ab-pill.rf-tag > div:hover, .ab-pill.rf-tag.active > div { background: #0f172a; color: #fff; transform: translate(-50%, calc(-100% - 6px)) scale(1.1); }
 .ab-pill.rf-tag > div:hover::after, .ab-pill.rf-tag.active > div::after { border-top-color: #0f172a; }
-@media (max-width: 767px) { .leaflet-bottom { bottom: 184px; } }
+@media (max-width: 767px) { .leaflet-bottom { bottom: calc(56px + var(--peek-h, 132px) + 12px); } }
 .yield-cluster.rf-cluster > div {
   height: 38px; border-radius: 10px; border: 2px solid #fff; background: var(--c); color: #fff;
   box-shadow: 0 2px 6px rgba(15,23,42,.35);

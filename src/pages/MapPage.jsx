@@ -20,7 +20,7 @@ import { useMode } from '../lib/mode.js'
 import { useHolder } from '../lib/holderProfile.js'
 import { useLoanAssumptions } from '../lib/loanAssumptions.js'
 import { trustOf, cashOf, areaStats, TRUST } from '../lib/beginner.js'
-import { DISTRICT_ZOOM_MAX, DISTRICTS } from '../lib/districts.js'
+import { DISTRICT_ZOOM_MAX, SUB_ZOOM_MAX, DISTRICTS, SUBAREAS } from '../lib/districts.js'
 import { houseSvg, isLanded } from '../lib/pinMark.js'
 
 // Mobile chrome sizes (px): tab bar, top bar (search + legend row), sheet peek heights.
@@ -135,7 +135,15 @@ function MapEvents({ onMove, onClick, onFocus }) {
     // #/map?d=<district> (from the opening card screen): open on that district, its area card showing.
     const dk = new URLSearchParams((window.location.hash.split('?')[1]) || '').get('d')
     const dist = dk ? DISTRICTS.find(d => d.name === dk) : null
-    if (dist) {
+    // #/map?s=<sub-area code>&d=<district> (card matched a sub-area): open on that sub-area with pins.
+    const sk = new URLSearchParams((window.location.hash.split('?')[1]) || '').get('s')
+    const sub = sk ? SUBAREAS.find(a => a.code === sk) : null
+    const subParent = sub ? (dist ? dist.name : sub.district) : null
+    if (sub && subParent) {
+      map.fitBounds(L.latLngBounds(sub.latlngs.flat(2)), { animate: false, paddingTopLeft: [16, isM ? TOP_PAD : 16], paddingBottomRight: [16, isM ? TAB_H + PEEK_PRO + 8 : 16] })
+      if (map.getZoom() < SUB_ZOOM_MAX) map.setZoom(SUB_ZOOM_MAX, { animate: false })
+      onFocus?.({ level: 'district', key: subParent })
+    } else if (dist) {
       map.fitBounds(L.latLngBounds(dist.latlngs.flat(2)), { animate: false, paddingTopLeft: [16, isM ? TOP_PAD : 16], paddingBottomRight: [16, isM ? TAB_H + PEEK_PRO + 8 : 16] })
       if (map.getZoom() < DISTRICT_ZOOM_MAX + 0.25) map.setZoom(DISTRICT_ZOOM_MAX + 0.25, { animate: false })
       onFocus?.({ level: 'district', key: dist.name })
@@ -341,7 +349,7 @@ function BottomSheet({ head, children, snap, setSnap, peekH, locked = false }) {
     <div ref={ref} data-testid="sheet" data-snap={snap}
       className="md:hidden fixed left-0 right-0 z-[1050] overflow-x-hidden bg-white rounded-t-3xl shadow-[0_-6px_24px_rgba(15,23,42,.18)] flex flex-col"
       style={{ top: y, bottom: TAB_H, transition: dy == null ? 'top .28s cubic-bezier(.2,.8,.2,1)' : 'none' }}>
-      {locked ? <div className="h-4" /> : <div className="pt-2 pb-2 touch-none cursor-grab select-none" onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} data-testid="sheet-handle">
+      {locked ? <div className="h-7" /> : <div className="pt-2 pb-2 touch-none cursor-grab select-none" onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} data-testid="sheet-handle">
         <div className="mx-auto w-10 h-1.5 rounded-full bg-slate-300" />
       </div>}
       <div className="px-4 pb-3">{head}</div>
@@ -584,7 +592,7 @@ export default function MapPage() {
     : t(`${listed.length} / 共 ${REAL.length} 个楼盘`, `${listed.length} / ${REAL.length} projects`)
 
   return (
-    <div className="h-full flex flex-col bg-white">
+    <div className="h-full flex flex-col bg-white" style={{ '--peek-h': `${(sel || selectedLaunch) ? PEEK_REGION : peekH}px` }}>
       <header className="hidden md:flex h-[72px] shrink-0 items-center gap-4 px-6 border-b border-slate-200 bg-white z-[1100] relative">
         <Logo />
         <NavTabs active="map" />
