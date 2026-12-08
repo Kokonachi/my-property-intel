@@ -28,14 +28,15 @@ export default function DistrictCards() {
   return (
     <div className="min-h-full bg-[#f6f7f8] pb-20" data-testid="district-cards">
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 h-14 px-3 flex items-center gap-2">
-        <div className="min-w-0 flex-1 font-bold text-[17px] text-slate-900 truncate">{t('选一个地区', 'Pick an area')}</div>
+        <div className="min-w-0 flex-1 font-bold text-[17px] text-slate-900 truncate">{holder.loansAnswered ? t('选一个地区', 'Pick an area') : t('先回答一个问题', 'One quick question')}</div>
         <ModeSwitch className="!shadow-none" />
         <LangToggle className="!shadow-none" />
       </header>
       <main className="max-w-xl mx-auto px-3 py-3 space-y-2.5">
-        {!holder.loansAnswered && (
-          <section className="rounded-2xl bg-white ring-1 ring-slate-200/80 p-4" data-testid="loans-question"><LoansChoice /></section>
-        )}
+        {!holder.loansAnswered ? (
+          // One question first; the cards appear as soon as it is answered.
+          <section className="rounded-2xl bg-white ring-1 ring-slate-200/80 p-4 mt-6" data-testid="loans-question"><LoansChoice /></section>
+        ) : <>
         <a href="#/map" data-testid="see-all-map" className="flex items-center justify-between rounded-2xl bg-slate-900 text-white px-4 h-14">
           <span className="text-[16px] font-semibold">{t('看全部地图', 'See the whole map')}</span>
           <span aria-hidden="true" className="text-[20px]">→</span>
@@ -74,6 +75,7 @@ export default function DistrictCards() {
             </a>
           )
         })}
+        </>}
       </main>
       <TabBar active="map" onLoan={() => setLoanOpen(true)} />
       {loanOpen && <LoanSheet onClose={() => setLoanOpen(false)} />}

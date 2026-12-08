@@ -5,7 +5,7 @@ import LaunchHome from './pages/LaunchHome.jsx'
 import LaunchExplore from './pages/LaunchExplore.jsx'
 import LaunchDetail from './pages/LaunchDetail.jsx'
 import DistrictCards from './pages/DistrictCards.jsx'
-import { OPENING } from './lib/opening.js'
+import { getMode } from './lib/mode.js'
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
 
@@ -27,7 +27,10 @@ export default function App() {
   const isLaunches = hash === '#/launches' || hash.startsWith('#/launches?')
   useEffect(() => { window.scrollTo(0, 0) }, [hash])
 
-  const isStart = hash === '#/start' || ((hash === '#/' || hash === '#') && OPENING === 'cards')
+  // Home: Simple mode opens on the district cards, Pro on the map. Decided once per page load, so flipping the
+  // mode switch re-renders the current screen in place instead of jumping. #/start and #/map always reach each.
+  const [homeMode] = useState(getMode)
+  const isStart = hash === '#/start' || ((hash === '#/' || hash === '#') && homeMode !== 'pro')
   let page = isStart ? <DistrictCards /> : <MapPage />
   if (property) {
     const id = decodeURIComponent(property[1])

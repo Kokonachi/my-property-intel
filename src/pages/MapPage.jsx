@@ -26,7 +26,7 @@ import { houseSvg, isLanded } from '../lib/pinMark.js'
 // Mobile chrome sizes (px): tab bar, top bar (search + legend row), sheet peek heights.
 const TAB_H = 56
 const TOP_PAD = 104
-const PEEK_REGION = 126 // simple: title + two big numbers
+const PEEK_REGION = 132 // simple: title + two big numbers
 const PEEK_PRO = 178 // pro: title + line + 2x2 chips
 const PEEK_ASK = 136
 const cashText = n => { const v = Math.round(n); const b = `RM${Math.abs(v).toLocaleString('en-MY')}`; return v > 0 ? `+${b}` : v < 0 ? `−${b}` : b }
@@ -653,7 +653,7 @@ export default function MapPage() {
                 <div className="mt-2 grid grid-cols-2 gap-2" data-testid="region-big">
                   <div className="rounded-2xl bg-slate-50 px-3 py-2" data-testid="big-earn">
                     <div className="text-[30px] font-bold leading-none tabular-nums text-[#176b45]">{pct0(st.earnShare)}</div>
-                    <div className="mt-1 text-[12px] text-slate-600 leading-tight">{t(`楼盘每月能赚钱 · 贷款 ${loan.ltv}%`, `of projects earn monthly · ${loan.ltv}% loan`)}</div>
+                    <div className="mt-1 text-[12px] text-slate-600 leading-tight">{t(`楼盘每月能赚钱 · 贷款 ${loan.ltv}%`, `earn monthly · ${loan.ltv}% loan`)}</div>
                   </div>
                   <div className="rounded-2xl bg-slate-50 px-3 py-2" data-testid="big-avg">
                     <div className="text-[30px] font-bold leading-none tabular-nums" style={{ color: yieldBand(st.avg).color }}>{st.avg.toFixed(1)}%</div>
