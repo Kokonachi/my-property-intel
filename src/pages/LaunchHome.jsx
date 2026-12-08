@@ -108,7 +108,7 @@ export default function LaunchHome() {
 
   return (
     <div className="min-h-full bg-[#f6f7f8] flex flex-col" data-testid="launch-home" data-goal={goal || 'none'}>
-      <AppNav active="launches" />
+      <AppNav active="launches" tabBar />
 
       <main className="flex-1 max-w-xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 max-md:pb-20 space-y-2.5">
         <div className="flex items-start justify-between gap-3">

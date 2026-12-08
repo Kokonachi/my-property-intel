@@ -370,7 +370,7 @@ export default function RealDetailPage({ p }) {
       <main className="w-full md:w-[55%] md:overflow-y-auto max-w-2xl mx-auto md:max-w-none md:mx-0 px-3 sm:px-5 py-3 sm:py-5 md:px-6 md:py-5 space-y-3">
         <a href="#/map" className="hidden md:inline-flex shrink-0 rounded-full border border-slate-200 bg-white px-3 h-8 items-center text-[13px] font-medium text-slate-700" data-testid="back-desktop">← {t('返回地图', 'Back to map')}</a>
         <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-1 px-1" role="tablist" data-testid="detail-tabs">
-          {[['overview', t('概览', 'Overview')], ['details', t('楼盘资料', 'Property details')], ['calc', t('怎么算的', 'How it adds up')]].map(([k, l]) => (
+          {[['overview', t('概览', 'Overview')], ['details', t('楼盘资料', 'Property details')], ['calc', t('怎么算的', 'How it works')]].map(([k, l]) => (
             <button key={k} type="button" role="tab" aria-selected={tab === k} data-testid={`tab-${k}`} onClick={() => setTab(k)}
               className={`shrink-0 h-9 px-4 rounded-full text-[14px] font-medium whitespace-nowrap border ${tab === k ? 'border-slate-900 border-2 text-slate-900 bg-white' : 'border-slate-200 bg-white text-slate-700'}`}>{l}</button>
           ))}
