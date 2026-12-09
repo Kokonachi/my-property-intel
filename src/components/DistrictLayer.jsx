@@ -114,11 +114,23 @@ export default function DistrictLayer({ onSelect, onLevel, selected = null, padT
   const dLabels = useMemo(() => DISTRICTS.map(d => { const name = lang === 'zh' ? DISTRICT_NAMES[d.name].zh : DISTRICT_NAMES[d.name].en; const valText = d.shown == null ? '—' : d.shown.toFixed(1) + '%'; return { d, name, valText, icon: mk(d.name, name) } }), [lang])
   const sLabels = useMemo(() => SUBAREAS.map(a => { const name = lang === 'zh' ? a.zh : a.name; const valText = a.shown == null ? '—' : a.shown.toFixed(1) + '%'; return { a, name, valText, icon: mk(a.code, name) } }), [lang])
 
-  // Selected area: navy outline (Trulia "explore the area"), drawn at every level; the fill never changes.
+  // Selected area: subtle darker slate outline, drawn at every level; the fill never changes.
   const selShape = !selected ? null : selected.level === 'district' ? DISTRICTS.find(d => d.name === selected.key)?.latlngs : SUBAREAS.find(a => a.code === selected.key)?.latlngs
-  const outline = selShape && ready ? <Polygon key={`sel-${selected.key}`} positions={selShape} pane="districtPoly" interactive={false} pathOptions={{ color: '#1e3a8a', weight: 3, opacity: 0.95, fill: false }} /> : null
+  // Selected area: a slightly darker slate line, not the old thick navy — boundaries should stay quiet.
+  const outline = selShape && ready ? <Polygon key={`sel-${selected.key}`} positions={selShape} pane="districtPoly" interactive={false} pathOptions={{ color: '#334155', weight: 1.75, opacity: 0.6, fill: false }} /> : null
   if (!ready) return null
-  if (level === 'pins') return outline
+  if (level === 'pins') return (
+    <>
+      {/* Pin zoom: keep the area divisions as quiet thin lines (districts solid, sub-areas dashed), under the price tags. No area names here. */}
+      {DISTRICTS.map(d => (
+        <Polygon key={`pd-${d.name}`} positions={d.latlngs} pane="districtPoly" interactive={false} pathOptions={{ color: '#475569', weight: 1.1, opacity: 0.45, fill: false }} />
+      ))}
+      {SUBAREAS.map(a => (
+        <Polygon key={`ps-${a.code}`} positions={a.latlngs} pane="districtPoly" interactive={false} pathOptions={{ color: '#64748b', weight: 0.9, opacity: 0.5, dashArray: '4 4', fill: false }} />
+      ))}
+      {outline}
+    </>
+  )
   void view
   const sty = weight => ({ color: STROKE, weight, opacity: 0.55, fillColor: FILL, fillOpacity: FILL_OPACITY })
   if (level === 'district') return (

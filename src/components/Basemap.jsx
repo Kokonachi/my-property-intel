@@ -79,7 +79,18 @@ export default function Basemap({ kind = 'map', hideShields = false }) {
     const reset = () => { if (ac) { ac._attributions = {}; ac.addAttribution(attr) } }
     reset()
     const t = setTimeout(reset, 1500)
-    return () => { clearTimeout(t); layers.forEach(l => { (l._klTimers || []).forEach(clearTimeout); map.removeLayer(l) }); if (ac) { ac._attributions = {}; ac._update() } }
+    // The plugin adds the TileJSON attribution on the GL map's "load" event, which can be after 1.5 s on a slow
+    // connection — that is how the line ended up twice. Re-own the list whenever the GL style loads or changes.
+    const hooked = new WeakSet()
+    const hookAttr = () => {
+      const glMap = layers[0]?.getMaplibreMap?.()
+      if (!glMap || hooked.has(glMap)) return !!glMap
+      hooked.add(glMap)
+      glMap.on('load', reset); glMap.on('styledata', reset)
+      return true
+    }
+    const a1 = hookAttr() ? null : setTimeout(hookAttr, 400)
+    return () => { clearTimeout(t); if (a1) clearTimeout(a1); layers.forEach(l => { (l._klTimers || []).forEach(clearTimeout); map.removeLayer(l) }); if (ac) { ac._attributions = {}; ac._update() } }
   }, [kind, map, hideShields])
   return null
 }
