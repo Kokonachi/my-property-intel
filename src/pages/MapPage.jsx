@@ -546,7 +546,7 @@ export default function MapPage() {
           <button className="w-9 h-9 text-lg hover:bg-slate-100 border-t border-slate-100" onClick={() => mapRef.current?.zoomOut()} aria-label="zoom out">−</button>
         </div>
       </div>
-      <div className="absolute left-3 bottom-3 max-md:bottom-auto max-md:top-[60px] z-[640] bg-white/95 rounded-full md:rounded-xl shadow px-3 md:px-2.5 py-1.5 max-md:h-9 flex flex-wrap items-center gap-x-2.5 md:gap-x-2 gap-y-1 text-[12px] text-slate-700 md:text-slate-600 max-w-[calc(100%-1.5rem)] max-md:max-w-[calc(100%-4.5rem)] max-md:flex-nowrap" data-testid="legend">
+      <div className="absolute left-3 bottom-3 max-md:bottom-auto max-md:top-[60px] z-[640] bg-white/95 rounded-full md:rounded-xl shadow px-3 md:px-2.5 py-1.5 max-md:h-9 flex flex-wrap items-center gap-x-2.5 md:gap-x-2 gap-y-1 text-[12px] text-slate-700 md:text-slate-600 max-w-[calc(100%-1.5rem)] max-md:max-w-[calc(100%-4.5rem)] max-md:flex-nowrap" data-testid="legend" hidden={zoom == null || zoom < SUB_ZOOM_MAX}>
         {BANDS.map(b => <span key={b.key} className="flex items-center gap-1"><i className="w-2 h-2 rounded-full inline-block" style={{ background: b.color }} />{b.label}</span>)}
         <span className="max-md:hidden flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full inline-block bg-white border-2 border-slate-500" />{t('暂无回报', 'No yield')}</span>
         <span className="max-md:hidden flex items-center gap-1" data-testid="legend-landed"><HouseGlyph />{t('有地', 'Landed')}</span>

@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { Polygon, Marker, useMap } from 'react-leaflet'
 import L from '../lib/leaflet-globals.js'
-import { yieldBand } from '../data/properties.js'
 import { DISTRICTS, DISTRICT_NAMES, SUBAREAS, DISTRICT_ZOOM_MAX, SUB_ZOOM_MAX } from '../lib/districts.js'
 import { useLang } from '../lib/i18n.jsx'
 
@@ -21,9 +20,8 @@ function measureLabel(name, valText) {
   const family = typeof document !== 'undefined' ? (getComputedStyle(document.body).fontFamily || 'sans-serif') : 'sans-serif'
   c.font = `700 12px ${family}`
   const nw = c.measureText(name).width
-  c.font = `900 21px ${family}`
-  const vw = c.measureText(valText).width
-  return { w: Math.max(nw, vw) + 16, h: 48 } // +16 for the white stroke
+  void valText // labels show the name only (no % at district / sub-area level)
+  return { w: nw + 16, h: 22 } // +16 for the white stroke
 }
 function labelInView(map, latlng, name, valText, padT = 112, padB = 200) {
   const p = map.latLngToContainerPoint(latlng)
@@ -107,13 +105,14 @@ export default function DistrictLayer({ onSelect, onLevel, selected = null, padT
   const onDistrict = d => { onSelect?.({ level: 'district', key: d.name }); flyTo(d.latlngs, DISTRICT_ZOOM_MAX + 0.25, SUB_ZOOM_MAX - 0.25) }
   const onSub = a => { onSelect?.({ level: 'sub', key: a.code }); flyTo(a.latlngs, SUB_ZOOM_MAX + 0.5, 15) }
 
-  const mk = (key, name, val) => {
-    const col = val == null ? '#64748b' : yieldBand(val).color
-    const html = `<div class="dl"><div class="dl-name">${name}</div><div class="dl-val" style="color:${col}">${val == null ? '—' : val.toFixed(1) + '%'}</div></div>`
+  // On-map area labels: name only. The user found the district / sub-area % on the map not meaningful;
+  // percentages stay on the pins and in the bottom cards.
+  const mk = (key, name) => {
+    const html = `<div class="dl"><div class="dl-name">${name}</div></div>`
     return L.divIcon({ className: 'district-label', html, iconSize: [0, 0] })
   }
-  const dLabels = useMemo(() => DISTRICTS.map(d => { const name = lang === 'zh' ? DISTRICT_NAMES[d.name].zh : DISTRICT_NAMES[d.name].en; const valText = d.shown == null ? '—' : d.shown.toFixed(1) + '%'; return { d, name, valText, icon: mk(d.name, name, d.shown) } }), [lang])
-  const sLabels = useMemo(() => SUBAREAS.map(a => { const name = lang === 'zh' ? a.zh : a.name; const valText = a.shown == null ? '—' : a.shown.toFixed(1) + '%'; return { a, name, valText, icon: mk(a.code, name, a.shown) } }), [lang])
+  const dLabels = useMemo(() => DISTRICTS.map(d => { const name = lang === 'zh' ? DISTRICT_NAMES[d.name].zh : DISTRICT_NAMES[d.name].en; const valText = d.shown == null ? '—' : d.shown.toFixed(1) + '%'; return { d, name, valText, icon: mk(d.name, name) } }), [lang])
+  const sLabels = useMemo(() => SUBAREAS.map(a => { const name = lang === 'zh' ? a.zh : a.name; const valText = a.shown == null ? '—' : a.shown.toFixed(1) + '%'; return { a, name, valText, icon: mk(a.code, name) } }), [lang])
 
   // Selected area: navy outline (Trulia "explore the area"), drawn at every level; the fill never changes.
   const selShape = !selected ? null : selected.level === 'district' ? DISTRICTS.find(d => d.name === selected.key)?.latlngs : SUBAREAS.find(a => a.code === selected.key)?.latlngs
