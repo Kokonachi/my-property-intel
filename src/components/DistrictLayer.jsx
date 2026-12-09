@@ -3,6 +3,7 @@ import { Polygon, Marker, useMap } from 'react-leaflet'
 import L from '../lib/leaflet-globals.js'
 import { DISTRICTS, DISTRICT_NAMES, SUBAREAS, DISTRICT_ZOOM_MAX, SUB_ZOOM_MAX } from '../lib/districts.js'
 import { useLang } from '../lib/i18n.jsx'
+import { placeLabels } from '../lib/labelPlace.js'
 
 // One fill for every district and sub-area: a near-transparent grey, same colour throughout.
 // Yield colour is only on the big % number (legend bands); fewer than 3 yields stay as "—".
@@ -33,6 +34,31 @@ function labelInView(map, latlng, name, valText, padT = 112, padB = 200) {
 }
 
 
+// Label shapes to try, best first: one line at 12px, one line at 11px, two lines at 11px, two lines at 10px.
+function splitTwo(name) {
+  const words = name.split(/\s+/)
+  if (words.length < 2) return null
+  let best = null
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ')
+    const m = Math.max(a.length, b.length)
+    if (!best || m < best.m) best = { m, lines: [a, b] }
+  }
+  return best.lines
+}
+function labelVariants(name) {
+  const c = measureLabel.ctx || (measureLabel.ctx = document.createElement('canvas').getContext('2d'))
+  const family = typeof document !== 'undefined' ? (getComputedStyle(document.body).fontFamily || 'sans-serif') : 'sans-serif'
+  const w = (lines, fs) => { c.font = `700 ${fs}px ${family}`; return Math.max(...lines.map(l => c.measureText(l).width)) + 8 }
+  const two = splitTwo(name)
+  const out = [{ lines: [name], fs: 12 }]
+  out.push({ lines: [name], fs: 11 })
+  if (two) out.push({ lines: two, fs: 11 })
+  if (two) out.push({ lines: two, fs: 10 })
+  return out.map(v => ({ ...v, w: w(v.lines, v.fs), h: v.lines.length * v.fs * 1.1 + 4 }))
+}
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]))
+
 /** Three levels by zoom: 10 districts (low) → parliament-constituency sub-areas (mid) → the existing pins (high).
  *  Every area uses the same near-transparent fill; the name and a big coloured % sit in the middle (or "—" if fewer than 3 yields).
  *  Pins/clusters are hidden (CSS class on the map container) except at high zoom. Tapping drills down one level. */
@@ -58,7 +84,8 @@ export default function DistrictLayer({ onSelect, onLevel, selected = null, padT
   const level = z < DISTRICT_ZOOM_MAX ? 'district' : z < SUB_ZOOM_MAX ? 'sub' : 'pins'
   useEffect(() => {
     map.getContainer().classList.toggle('district-mode', level !== 'pins')
-    return () => map.getContainer().classList.remove('district-mode')
+    window.dispatchEvent(new CustomEvent('mpi-hide-places', { detail: level !== 'pins' }))
+    return () => { map.getContainer().classList.remove('district-mode'); window.dispatchEvent(new CustomEvent('mpi-hide-places', { detail: false })) }
   }, [map, level])
   useEffect(() => { onLevel?.(level) }, [level])
   // Hide any label whose actual box is not fully inside the visible map (re-checked on pan/zoom).
@@ -107,12 +134,31 @@ export default function DistrictLayer({ onSelect, onLevel, selected = null, padT
 
   // On-map area labels: name only. The user found the district / sub-area % on the map not meaningful;
   // percentages stay on the pins and in the bottom cards.
-  const mk = (key, name) => {
-    const html = `<div class="dl"><div class="dl-name">${name}</div></div>`
+  const mk = (key, name, v) => {
+    const vv = v || { lines: [name], fs: 12 }
+    const html = `<div class="dl"><div class="dl-name" style="font-size:${vv.fs}px">${vv.lines.map(esc).join('<br>')}</div></div>`
     return L.divIcon({ className: 'district-label', html, iconSize: [0, 0] })
   }
   const dLabels = useMemo(() => DISTRICTS.map(d => { const name = lang === 'zh' ? DISTRICT_NAMES[d.name].zh : DISTRICT_NAMES[d.name].en; const valText = d.shown == null ? '—' : d.shown.toFixed(1) + '%'; return { d, name, valText, icon: mk(d.name, name) } }), [lang])
   const sLabels = useMemo(() => SUBAREAS.map(a => { const name = lang === 'zh' ? a.zh : a.name; const valText = a.shown == null ? '—' : a.shown.toFixed(1) + '%'; return { a, name, valText, icon: mk(a.code, name) } }), [lang])
+
+  // Place each label inside the part of its area that is visible on screen (pole of inaccessibility of the visible
+  // part), trying smaller / two-line variants before giving up, and avoiding other labels. Recomputed on pan/zoom.
+  const place = (items, keyOf, shapeOf) => {
+    void view
+    if (!ready) return []
+    const size = map.getSize()
+    const isM = size.x < 768
+    const rect = { l: 6, r: size.x - 6, t: (isM ? padT : 16) - 4, b: size.y - (isM ? padB : 16) + 4 }
+    const areas = items.map(it => ({ key: keyOf(it), latlngs: shapeOf(it), variants: labelVariants(it.name) }))
+    const res = placeLabels(map, areas, rect)
+    return items.filter(it => res.has(keyOf(it))).map(it => {
+      const r = res.get(keyOf(it))
+      return { key: keyOf(it), pos: r.latlng, icon: mk(keyOf(it), it.name, areas.find(a => a.key === keyOf(it)).variants[r.variant]) }
+    })
+  }
+  const dPlaced = useMemo(() => (level === 'district' ? place(dLabels, it => it.d.name, it => it.d.latlngs) : []), [dLabels, level, view, z, ready, padT, padB, lang])
+  const sPlaced = useMemo(() => (level === 'sub' ? place(sLabels, it => it.a.code, it => it.a.latlngs) : []), [sLabels, level, view, z, ready, padT, padB, lang])
 
   // Selected area: subtle darker slate outline, drawn at every level; the fill never changes.
   const selShape = !selected ? null : selected.level === 'district' ? DISTRICTS.find(d => d.name === selected.key)?.latlngs : SUBAREAS.find(a => a.code === selected.key)?.latlngs
@@ -140,7 +186,7 @@ export default function DistrictLayer({ onSelect, onLevel, selected = null, padT
         <Polygon key={d.name} positions={d.latlngs} pane="districtPoly" pathOptions={sty(1.25)}
           eventHandlers={{ click: e => { L.DomEvent.stopPropagation(e); onDistrict(d) } }} />
       ))}
-      {dLabels.filter(({ d, name, valText }) => labelInView(map, d.label, name, valText, padT, padB)).map(({ d, icon }) => <Marker key={d.name + lang} position={d.label} icon={icon} pane="districtLabel" interactive={false} keyboard={false} />)}
+      {dPlaced.map(({ key, pos, icon }) => <Marker key={key + lang} position={pos} icon={icon} pane="districtLabel" interactive={false} keyboard={false} />)}
     </>
   )
   // mid level: skip labels whose area is too small to hold them at this zoom (the fill stays)
@@ -153,7 +199,7 @@ export default function DistrictLayer({ onSelect, onLevel, selected = null, padT
         <Polygon key={a.code} positions={a.latlngs} pane="districtPoly" pathOptions={sty(1)}
           eventHandlers={{ click: e => { L.DomEvent.stopPropagation(e); onSub(a) } }} />
       ))}
-      {sLabels.filter(({ a, name, valText }) => fits(a) && labelInView(map, a.label, name, valText, padT, padB)).map(({ a, icon }) => <Marker key={a.code + lang} position={a.label} icon={icon} pane="districtLabel" interactive={false} keyboard={false} />)}
+      {sPlaced.map(({ key, pos, icon }) => <Marker key={key + lang} position={pos} icon={icon} pane="districtLabel" interactive={false} keyboard={false} />)}
     </>
   )
 }

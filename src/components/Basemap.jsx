@@ -43,6 +43,16 @@ function hideRoadShields(glMap) {
   } catch (e) { /* style may still be swapping */ }
 }
 
+// Basemap place names (Petaling Jaya, Ampang Jaya, Seri Kembangan, Kampung …) look like our own area labels.
+// At the district / sub-area levels, where we draw every area's name, hide them so there is one set of names.
+const PLACE_LAYERS = ['label_other', 'label_village', 'label_town', 'label_state', 'label_city', 'label_city_capital']
+function setPlaceLabels(glMap, hide) {
+  if (!glMap) return
+  for (const id of PLACE_LAYERS) {
+    try { if (glMap.getLayer(id)) glMap.setLayoutProperty(id, 'visibility', hide ? 'none' : 'visible') } catch (e) { /* style swapping */ }
+  }
+}
+
 export default function Basemap({ kind = 'map', hideShields = false }) {
 
   const map = useMap()
@@ -60,7 +70,9 @@ export default function Basemap({ kind = 'map', hideShields = false }) {
         const apply = () => {
           hideKualaLumpurLabel(glMap)
           if (hideShields) hideRoadShields(glMap)
+          setPlaceLabels(glMap, !!window.__mpiHidePlaces)
         }
+        glMap.on?.('styledata', () => setPlaceLabels(glMap, !!window.__mpiHidePlaces))
         if (glMap.isStyleLoaded?.()) apply()
         else glMap.once?.('load', apply)
         return true
@@ -90,7 +102,9 @@ export default function Basemap({ kind = 'map', hideShields = false }) {
       return true
     }
     const a1 = hookAttr() ? null : setTimeout(hookAttr, 400)
-    return () => { clearTimeout(t); if (a1) clearTimeout(a1); layers.forEach(l => { (l._klTimers || []).forEach(clearTimeout); map.removeLayer(l) }); if (ac) { ac._attributions = {}; ac._update() } }
+    const onPlaces = e => { window.__mpiHidePlaces = !!e.detail; setPlaceLabels(layers[0]?.getMaplibreMap?.(), !!e.detail) }
+    window.addEventListener('mpi-hide-places', onPlaces)
+    return () => { window.removeEventListener('mpi-hide-places', onPlaces); clearTimeout(t); if (a1) clearTimeout(a1); layers.forEach(l => { (l._klTimers || []).forEach(clearTimeout); map.removeLayer(l) }); if (ac) { ac._attributions = {}; ac._update() } }
   }, [kind, map, hideShields])
   return null
 }
