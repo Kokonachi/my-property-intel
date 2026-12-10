@@ -22,17 +22,6 @@ const pct = v => (v == null ? '—' : `${v.toFixed(2)}%`)
 const UPDATED = (REAL_META.generated_at || '2026-11-15').slice(0, 10)
 const rm = v => 'RM ' + Math.round(v).toLocaleString('en-MY')
 
-const GATEWAY = {
-  'real-kl-gateway': 'KL Gateway',
-  'real-kuala-lumpur-gateway': 'Kuala Lumpur Gateway',
-  'real-kuala-lumpur-gateway-menara-suezcap': 'Menara Suezcap',
-}
-function gatewayNote(id, t) {
-  if (!(id in GATEWAY)) return null
-  const others = Object.entries(GATEWAY).filter(([k]) => k !== id).map(([, n]) => n).join(' / ')
-  return t(`同一片区还有 ${others}（Brickz 分项记录，价格与成交不同，未合并）`, `Same precinct: also ${others} (separate Brickz records with different prices — not merged)`)
-}
-
 function displaySources(sources) {
   const order = [
     { test: /brickz/i, name: 'Brickz.my' },
@@ -298,7 +287,6 @@ export default function RealDetailPage({ p }) {
   const mortPrice = p.net_costs?.ref_value || p.price
   const mortRent = p.net_costs?.ref_rent || p.rent
   const mortMaint = p.net_costs ? (p.net_costs.maint_psf || 0) * (p.net_costs.ref_size || 0) : (p.maint || 0)
-  const gw = gatewayNote(p.id, t)
 
   const quote = useQuoteOverrides(p.id)
   const fallbackKey = defaultTypKey(buckets, p)
@@ -441,7 +429,6 @@ export default function RealDetailPage({ p }) {
           <section className="rounded-2xl bg-white ring-1 ring-slate-200/80 p-4 sm:p-5" data-testid="details-card">
             <h1 className="text-[20px] font-semibold text-slate-900 leading-tight" data-testid="prop-name-details">{p.name}</h1>
             <p className="mt-1 text-[13px] text-slate-500">{metaLine}</p>
-            {gw && <p className="mt-1 text-[12px] text-slate-500" data-testid="related-precinct">{gw}</p>}
             {p.excluded && (
               <div className="mt-3 rounded-xl bg-slate-100 text-slate-700 text-[12px] p-3" data-testid="excluded">
                 {t('已排除，不计算回报率：工业园地段，PropertyGuru/Mudah 上没有住宅出租市场。', 'Excluded from yield: industrial plot with no residential rental market on PropertyGuru/Mudah.')}

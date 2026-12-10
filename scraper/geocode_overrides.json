@@ -139,17 +139,13 @@
  },
  "real-kuala-lumpur-gateway": {
   "name": "Kuala Lumpur Gateway",
-  "lat": 3.1136,
-  "lng": 101.663023,
-  "source": "manual: Google Maps place 'KL Gateway Mall', 2 Jalan Kerinchi, 59200 (KL Gateway Residences sit on the mall podium); checked 2026-11-25",
-  "verified": true
+  "source": "merged: same development as KL Gateway (KL Gateway Residences, 2 Jalan Kerinchi); Brickz lists it under a separate name. Dropped on output so a re-scrape does not split it again.",
+  "merged_into": "real-kl-gateway"
  },
  "real-kuala-lumpur-gateway-menara-suezcap": {
   "name": "Kuala Lumpur Gateway (Menara Suezcap)",
-  "lat": 3.1136,
-  "lng": 101.663023,
-  "source": "manual: Google Maps place 'KL Gateway Mall', 2 Jalan Kerinchi, 59200 (KL Gateway Residences sit on the mall podium); checked 2026-11-25",
-  "verified": true
+  "source": "merged: same development as KL Gateway (KL Gateway Residences, 2 Jalan Kerinchi); Brickz lists it under a separate name. Dropped on output so a re-scrape does not split it again.",
+  "merged_into": "real-kl-gateway"
  },
  "real-pkns-17-kampung-kerinchi": {
   "name": "Pkns 17 Kampung Kerinchi",

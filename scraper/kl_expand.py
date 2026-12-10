@@ -305,6 +305,8 @@ def cmd_build():
         if not geo and o and math.dist(o[:2], c) <= radius:
             geo, geo_src, precision = o[:2], "osm", "building"
         ov = overrides.get(pid)
+        if ov and ov.get("merged_into"):
+            ov = overrides.get(ov["merged_into"])   # duplicate Brickz record merged into another project
         if ov and not ov.get("hide") and (ov.get("verified") or not geo):
             geo, geo_src, precision = [ov["lat"], ov["lng"]], "override", "building" if ov.get("verified") else "approx"
         same = first_by_condo.get(m.get("condo_id")) if m.get("condo_id") else None

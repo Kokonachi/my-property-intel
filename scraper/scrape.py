@@ -404,6 +404,9 @@ def build(area_key, max_projects, brickz_pages):
             sales = [x for x in sales if 0.6 <= x["price"] / x["size"] / p["tx_psf_median"] <= 1.8]
         pid = "real-" + slug(p["name"]) + ("-landed" if is_landed and full else "")
         ovr = OVERRIDES.get(pid)
+        if ovr and ovr.get("merged_into"):
+            log(f"   merged into {ovr['merged_into']}: skipped")
+            continue
         hidden = bool(ovr and ovr.get("hide"))
         if ovr and not hidden:
             geo, geo_note = [ovr["lat"], ovr["lng"]], "override"

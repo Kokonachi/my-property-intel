@@ -9,6 +9,11 @@ import { useMode } from './lib/mode.js'
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
 
+const MERGED_IDS = {
+  'real-kuala-lumpur-gateway': 'real-kl-gateway',
+  'real-kuala-lumpur-gateway-menara-suezcap': 'real-kl-gateway',
+}
+
 function useHash() {
   const [h, setH] = useState(window.location.hash || '#/')
   useEffect(() => {
@@ -35,7 +40,9 @@ export default function App() {
   const isStart = hash === '#/start' || ((hash === '#/' || hash === '#') && mode !== 'pro')
   let page = isStart ? <DistrictCards /> : <MapPage />
   if (property) {
-    const id = decodeURIComponent(property[1])
+    let id = decodeURIComponent(property[1])
+    // Brickz records merged into KL Gateway: old links open the merged KL Gateway page.
+    if (MERGED_IDS[id]) { id = MERGED_IDS[id]; window.history.replaceState(null, '', `#/property/${id}`) }
     const rp = realById(id)
     if (rp) page = <RealDetailPage key={rp.id} p={rp} />
     else { window.location.replace('#/'); return null }

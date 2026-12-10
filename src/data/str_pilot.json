@@ -592,34 +592,6 @@
       },
       "lt_rent_used": 3000.0
     },
-    "real-kuala-lumpur-gateway": {
-      "id": "real-kuala-lumpur-gateway",
-      "name": "Kuala Lumpur Gateway",
-      "area": "bss",
-      "area_zh": "孟沙南",
-      "area_en": "Bangsar South",
-      "n": 0,
-      "occ": 0.55,
-      "occ_source": "assumed",
-      "long_term_gross": 5.93,
-      "long_term_net": 4.59,
-      "status": "insufficient",
-      "listings": []
-    },
-    "real-kuala-lumpur-gateway-menara-suezcap": {
-      "id": "real-kuala-lumpur-gateway-menara-suezcap",
-      "name": "Kuala Lumpur Gateway (Menara Suezcap)",
-      "area": "bss",
-      "area_zh": "孟沙南",
-      "area_en": "Bangsar South",
-      "n": 0,
-      "occ": 0.55,
-      "occ_source": "assumed",
-      "long_term_gross": 6.52,
-      "long_term_net": 5.05,
-      "status": "insufficient",
-      "listings": []
-    },
     "real-pkns-17-kampung-kerinchi": {
       "id": "real-pkns-17-kampung-kerinchi",
       "name": "Pkns 17 Kampung Kerinchi",

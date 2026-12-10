@@ -55,19 +55,6 @@ const PRICE_RANGES = [
 const SORTS = [
   { id: 'yd', zh: '回报率 高→低', en: 'Yield: high → low' }, { id: 'ya', zh: '回报率 低→高', en: 'Yield: low → high' }, { id: 'pa', zh: '价格 低→高', en: 'Price: low → high' }, { id: 'psf', zh: '每平方尺 低→高', en: 'PSF: low → high' },
 ]
-const GATEWAY_IDS = ['real-kl-gateway', 'real-kuala-lumpur-gateway', 'real-kuala-lumpur-gateway-menara-suezcap']
-const GATEWAY_NAMES = {
-  'real-kl-gateway': 'KL Gateway',
-  'real-kuala-lumpur-gateway': 'Kuala Lumpur Gateway',
-  'real-kuala-lumpur-gateway-menara-suezcap': 'Menara Suezcap',
-}
-
-function relatedNote(p, t) {
-  if (!GATEWAY_IDS.includes(p.id)) return null
-  const others = GATEWAY_IDS.filter(id => id !== p.id).map(id => GATEWAY_NAMES[id]).join(' / ')
-  return t(`同一片区还有 ${others}（Brickz 分项记录，未合并）`, `Same precinct: also ${others} (separate Brickz records, not merged)`)
-}
-
 function noYieldText(p, rentMode, t) {
   if (rentMode === 'short') {
     if (p.str && p.str.status !== 'ok') return t('短租样本不足，无法计算回报', 'Not enough short-term listings — yield cannot be calculated')
@@ -173,7 +160,6 @@ function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact })
   const netY = yieldOf(p, rentMode, 'net')
   const noYield = yieldOf(p, rentMode, metric) == null
   const nRent = p.rent_estimate ? p.rent_estimate.n : p.ask_rent.count
-  const related = relatedNote(p, t)
   const priceTxt = p.price ? fmtRMk(p.price) : (p.tx?.price_median ? fmtRMk(p.tx.price_median) : '—')
 
   if (noYield) {
@@ -188,7 +174,6 @@ function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact })
           </div>
         </div>
         <div className="text-[12px] text-slate-700 mt-1">{noYieldText(p, rentMode, t)}</div>
-        {related && <div className="text-[12px] text-slate-600 mt-0.5">{related}</div>}
         {!onMapOk(p) && <div className="text-[12px] text-slate-600 mt-0.5">📍 {t('位置待核实，未在地图显示', 'Location unverified — not shown on map')}</div>}
       </a>
     )
@@ -214,7 +199,6 @@ function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact })
           <div>
             <div className="text-[12px] text-slate-700 truncate">{t('成交 ', '')}{p.psf ? `RM${Number(p.psf).toLocaleString('en-MY')} psf` : priceTxt} · {p.rent ? `${t('租', 'rent')} ${fmtRM(p.rent)}${t('/月', '/mo')}` : ''}</div>
             <div className="mt-0.5 text-[12px] font-semibold" style={{ color: bandColor(netY) }}>{pct(netY)} <span className="font-normal text-slate-600">{t('净回报', 'Net yield')}</span></div>
-            {related && <div className="text-[12px] text-slate-600 truncate">{related}</div>}
           </div>
         </div>
       </a>
@@ -239,7 +223,6 @@ function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact })
           {t(`成交 RM${p.psf ? Number(p.psf).toLocaleString('en-MY') : '—'} psf · ${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}`, `Transacted RM${p.psf ? Number(p.psf).toLocaleString('en-MY') : '—'} psf · ${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}`)}
         </div>
         <div className="text-[14px] text-slate-900 mt-0.5"><b>{priceTxt}</b><span className="text-[12px] text-slate-600">{p.size ? t(` 按 ${Number(p.size).toLocaleString('en-MY')} sqft 估值`, ` value at ${Number(p.size).toLocaleString('en-MY')} sqft`) : t(' 典型单位', ' typical unit')}</span> · {t('租', 'Rent')} <b>{p.rent ? fmtRM(p.rent) : '—'}</b>{t('/月', '/mo')}{p.rent_method === 'area_comps' && <span className="text-[12px] text-amber-800"> · {t('区域估算', 'area est.')}</span>}</div>
-        {related && <div className="text-[12px] text-slate-600">{related}</div>}
         {!onMapOk(p) && <div className="text-[12px] text-slate-600">📍 {t('位置待核实，未在地图显示', 'Location unverified — not shown on map')}</div>}
         <div className="mt-1 text-[12px] font-semibold" style={{ color: bandColor(netY) }}>{pct(netY)} <span className="font-normal text-slate-600">{t('净回报', 'Net yield')}</span></div>
       </div>
