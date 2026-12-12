@@ -155,5 +155,25 @@ export function placeLabels(map, areas, rect, minVisiblePx = 900) {
     placed.push(done.b)
     out.set(a.key, { latlng: map.containerPointToLatLng([done.c.x, done.c.y]), variant: done.vi })
   }
+  out.boxes = placed
+  return out
+}
+
+/**
+ * Second-priority labels (basemap place names): a point each, placed only where they fit inside `rect` and hit
+ * nothing already placed (`taken` = boxes from placeLabels). items: [{ key, latlng:[lat,lng], w, h }] best first.
+ * Returns the keys that were placed, as Map key → latlng.
+ */
+export function placePoints(map, items, rect, taken = []) {
+  const placed = [...taken]
+  const out = new Map()
+  for (const it of items) {
+    const p = map.latLngToContainerPoint(it.latlng)
+    const b = boxAt(p, it.w, it.h)
+    if (!inRect(b, rect)) continue
+    if (placed.some(q => overlap(q, b, 4))) continue
+    placed.push(b)
+    out.set(it.key, it.latlng)
+  }
   return out
 }

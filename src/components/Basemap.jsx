@@ -45,7 +45,8 @@ function hideRoadShields(glMap) {
 
 // Basemap place names (Petaling Jaya, Ampang Jaya, Seri Kembangan, Kampung …) look like our own area labels.
 // At the district / sub-area levels, where we draw every area's name, hide them so there is one set of names.
-const PLACE_LAYERS = ['label_other', 'label_village', 'label_town', 'label_state', 'label_city', 'label_city_capital']
+// Also hide the basemap's dotted district / state boundary lines there: they read as area borders we no longer draw.
+const PLACE_LAYERS = ['boundary_3', 'boundary_2', 'boundary_disputed', 'label_other', 'label_village', 'label_town', 'label_state', 'label_city', 'label_city_capital']
 function setPlaceLabels(glMap, hide) {
   if (!glMap) return
   for (const id of PLACE_LAYERS) {
@@ -68,6 +69,8 @@ export default function Basemap({ kind = 'map', hideShields = false }) {
         const glMap = gl.getMaplibreMap?.() || gl._maplibre || gl._glMap
         if (!glMap) return false
         const apply = () => {
+          window.__mpiGl = glMap // DistrictLayer reads the basemap's own place names from it
+          window.dispatchEvent(new CustomEvent('mpi-gl-ready'))
           hideKualaLumpurLabel(glMap)
           if (hideShields) hideRoadShields(glMap)
           setPlaceLabels(glMap, !!window.__mpiHidePlaces)
