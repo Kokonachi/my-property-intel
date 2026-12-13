@@ -170,7 +170,7 @@ function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact })
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <div className="font-semibold text-[15px] text-slate-900 leading-tight truncate">{p.name}</div>
-            <div className="text-[12px] text-slate-600 truncate mt-0.5">{tl({ zh: p.area_zh, en: p.area_en })} · {tl(TYPE_LABEL[p.type])} · {t('成交', 'Transacted')} {priceTxt}</div>
+            <div className="text-[12px] text-slate-600 truncate mt-0.5">{tl({ zh: p.area_zh, en: p.area_en })} · {tl(TYPE_LABEL[p.type])} · {p.value_source?.type === 'iproperty_asking' ? t('叫价', 'Asking') : t('成交', 'Transacted')} {priceTxt}</div>
           </div>
         </div>
         <div className="text-[12px] text-slate-700 mt-1">{noYieldText(p, rentMode, t)}</div>
@@ -591,7 +591,7 @@ export default function MapPage() {
           <div className="flex items-end justify-between mb-4">
             <div>
               <h2 className="text-[20px] font-bold text-slate-900">{countLabel}</h2>
-              <div className="text-[13px] text-slate-600">{metric === 'gross' ? t('平均毛回报', 'Avg gross yield') : t('平均净回报', 'Avg net yield')} <b className="text-slate-900">{avg.toFixed(2)}%</b> · {t('Brickz 成交 + PropertyGuru/Mudah 租盘', 'Brickz transactions + PropertyGuru/Mudah rent ads')}</div>
+              <div className="text-[13px] text-slate-600">{metric === 'gross' ? t('平均毛回报', 'Avg gross yield') : t('平均净回报', 'Avg net yield')} <b className="text-slate-900">{avg.toFixed(2)}%</b> · {t('Brickz 成交 / iProperty 叫价 + PropertyGuru/Mudah 租盘', 'Brickz transactions / iProperty asking + PropertyGuru/Mudah rent ads')}</div>
             </div>
             <select value={sort} onChange={e => setSort(e.target.value)} className="rounded-full border border-slate-300 px-3 py-1.5 text-[13px] bg-white" aria-label="sort">
               {SORTS.map(s => <option key={s.id} value={s.id}>{tl(s)}</option>)}

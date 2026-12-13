@@ -43,7 +43,9 @@ function displaySources(sources) {
 function YieldWorking({ p }) {
   const { t } = useLang()
   const c = p.net_costs, est = p.rent_estimate
-  const S = c.ref_size, V = c.ref_value, R = c.ref_rent, psf = p.tx.psf_median
+  const S = c.ref_size, V = c.ref_value, R = c.ref_rent
+  const ip = p.value_source?.type === 'iproperty_asking'
+  const psf = ip ? Math.round(V / S) : p.tx.psf_median
   const area = { klcc: 'KLCC', bb: 'Bukit Bintang', mk: 'Mont Kiara', bs: 'Bangsar', bss: 'Bangsar South', sj: 'Subang Jaya' }[p.area]
   const maintBasis = p.type === 'Landed' ? t('有地住宅无管理费', 'landed — no strata fee')
     : /flat/i.test(p.brickz_type || '') ? t('组屋/平价公寓假设', 'low-cost flat assumption')
@@ -64,10 +66,12 @@ function YieldWorking({ p }) {
     <section className="pt-3" data-testid="yield-working">
       <h3 className="font-semibold text-slate-900">{t('回报率怎么算', 'How the yield is calculated')}</h3>
       <div className="mt-2 rounded-xl bg-slate-50 p-3 text-[13px] text-slate-700 space-y-1">
-        <div><b>{t('毛回报', 'Gross')} {p.gross.toFixed(2)}%</b> = {est
+        <div><b>{t('毛回报', 'Gross')} {p.gross.toFixed(2)}%</b> = {ip
+          ? t(`同面积月租 ${rm(R)} × 12 ÷ iProperty 叫价 ${rm(V)}（${S.toLocaleString()} sqft）`, `same-size rent ${rm(R)} × 12 ÷ iProperty asking ${rm(V)} (${S.toLocaleString()} sqft)`)
+          : est
           ? t(`区域租金 ${rm(R)} × 12 ÷ 成交中位价 ${rm(V)}`, `area rent ${rm(R)} × 12 ÷ median sale price ${rm(V)}`)
           : t(`${adsPhrase}各自的「月租 × 12 ÷（成交中位 RM${psf} psf × 该单位面积）」取中位数`, `median over ${adsPhrase} of “rent × 12 ÷ (median transacted RM${psf} psf × that ad's size)”`)}</div>
-        {!est && <div className="text-[12px] text-slate-600">{typDiffers
+        {!est && !ip && <div className="text-[12px] text-slate-600">{typDiffers
           ? t(`费用拆解用的代表单位：${S.toLocaleString()} sqft × RM${psf} = 估值 ${rm(V)}，该则月租 ${rm(R)}（本则回报 ${typY.toFixed(2)}%；楼盘毛回报 ${p.gross.toFixed(2)}% 为各则中位数）。以下 RM 金额按此单位计。`,
             `Representative unit for the cost breakdown: ${S.toLocaleString()} sqft × RM${psf} = value ${rm(V)}, this ad’s rent ${rm(R)}/mo (this ad ${typY.toFixed(2)}%; project gross ${p.gross.toFixed(2)}% is the median across ads). RM amounts below are for this unit.`)
           : t(`代表单位（最接近中位回报的一则）：${S.toLocaleString()} sqft × RM${psf} = 估值 ${rm(V)}，月租 ${rm(R)}（以下 RM 金额按此单位计）`, `Representative unit (the ad closest to the median yield): ${S.toLocaleString()} sqft × RM${psf} = value ${rm(V)}, rent ${rm(R)}/mo (RM amounts below are for this unit)`)}</div>}
@@ -459,7 +463,10 @@ export default function RealDetailPage({ p }) {
                     <p className="mt-2 text-[13px] text-slate-600 leading-snug">{sentence}</p>
                     {!est && p.net_costs?.ref_value && p.net_costs?.ref_size ? (
                       <p className="mt-1 text-[12px] text-slate-500 leading-snug tabular-nums" data-testid="value-basis">
-                        {t(
+                        {p.value_source?.type === 'iproperty_asking' ? t(
+                          `回报按 ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft 单位：iProperty 叫价 ${fmtRM(p.net_costs.ref_value)}（同面积最便宜 3 个的中间价）。`,
+                          `Yield is for a ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft unit: iProperty asking price ${fmtRM(p.net_costs.ref_value)} (middle of the 3 cheapest at this size).`,
+                        ) : t(
                           `回报按 ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft 单位计算：成交 RM${p.tx.psf_median?.toLocaleString('en-MY')} psf × 租盘面积 = 估值 ${fmtRM(p.net_costs.ref_value)}${p.tx.price_median && Math.abs(p.tx.price_median - p.net_costs.ref_value) / p.tx.price_median > 0.1 ? `（不是成交中位价 ${fmtRM(p.tx.price_median)}，两者户型大小不同）` : ''}。`,
                           `Yield is for a ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft unit: transacted RM${p.tx.psf_median?.toLocaleString('en-MY')} psf × the rent ads' size = value ${fmtRM(p.net_costs.ref_value)}${p.tx.price_median && Math.abs(p.tx.price_median - p.net_costs.ref_value) / p.tx.price_median > 0.1 ? ` (not the median sale price of ${fmtRM(p.tx.price_median)}, which is for a different unit size)` : ''}.`,
                         )}

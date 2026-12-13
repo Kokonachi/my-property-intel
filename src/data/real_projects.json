@@ -221,21 +221,21 @@
           "Mudah": 4
         }
       },
-      "gross_yield": 5.81,
-      "net_yield": 4.56,
+      "gross_yield": 5.79,
+      "net_yield": 4.5,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
         "ref_size": 1496.0,
-        "ref_value": 1549856,
-        "ref_rent": 7500.0,
+        "ref_value": 1450000,
+        "ref_rent": 7000.0,
         "pts": {
-          "vacancy": 0.484,
+          "vacancy": 0.482,
           "assessment": 0.232,
-          "maintenance": 0.521,
-          "quit_rent_insurance": 0.016
+          "maintenance": 0.557,
+          "quit_rent_insurance": 0.017
         }
       },
       "gross_yield_vs_asking": 5.2,
@@ -259,9 +259,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=pavilion+hilltop"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-pavilion-hilltop-6554?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 1496.0,
+        "n_at_size": 28,
+        "cheapest3": [
+          {
+            "price": 1400000,
+            "sqft": 1496,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/pavilion-hilltop/sale-200462587/"
+          },
+          {
+            "price": 1450000,
+            "sqft": 1496,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/pavilion-hilltop/sale-501025169/"
+          },
+          {
+            "price": 1450000,
+            "sqft": 1496,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/pavilion-hilltop/sale-501976264/"
+          }
+        ],
+        "rent_ads_at_size": 8,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-pavilion-hilltop-6554?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 5.81,
+          "net_yield": 4.56,
+          "ref_size": 1496.0,
+          "ref_value": 1549856,
+          "ref_rent": 7500.0
+        }
+      }
     },
     {
       "id": "real-seni-mont-kiara",
@@ -442,20 +478,20 @@
           "Mudah": 1
         }
       },
-      "gross_yield": 6.09,
-      "net_yield": 4.72,
+      "gross_yield": 6.0,
+      "net_yield": 4.65,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
         "ref_size": 2906.0,
-        "ref_value": 2560186,
+        "ref_value": 2600000,
         "ref_rent": 13000.0,
         "pts": {
-          "vacancy": 0.507,
-          "assessment": 0.244,
-          "maintenance": 0.613,
+          "vacancy": 0.5,
+          "assessment": 0.24,
+          "maintenance": 0.604,
           "quit_rent_insurance": 0.01
         }
       },
@@ -480,9 +516,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=seni+mont+kiara"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-seni-mont-kiara-1890?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 2906.0,
+        "n_at_size": 22,
+        "cheapest3": [
+          {
+            "price": 2600000,
+            "sqft": 2906,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/seni-mont-kiara/sale-501626201/"
+          },
+          {
+            "price": 2600000,
+            "sqft": 2906,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/seni-mont-kiara/sale-101548884/"
+          },
+          {
+            "price": 2600000,
+            "sqft": 2906,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/seni-mont-kiara/sale-108499465/"
+          }
+        ],
+        "rent_ads_at_size": 10,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-seni-mont-kiara-1890?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 6.09,
+          "net_yield": 4.72,
+          "ref_size": 2906.0,
+          "ref_value": 2560186,
+          "ref_rent": 13000.0
+        }
+      }
     },
     {
       "id": "real-kiara-163",
@@ -675,21 +747,21 @@
           "Mudah": 3
         }
       },
-      "gross_yield": 6.31,
-      "net_yield": 5.05,
+      "gross_yield": 5.8,
+      "net_yield": 4.57,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
-        "ref_size": 1236.0,
-        "ref_value": 1426344,
-        "ref_rent": 7500.0,
+        "ref_size": 800.0,
+        "ref_value": 880000,
+        "ref_rent": 4250.0,
         "pts": {
-          "vacancy": 0.526,
-          "assessment": 0.252,
-          "maintenance": 0.468,
-          "quit_rent_insurance": 0.018
+          "vacancy": 0.483,
+          "assessment": 0.232,
+          "maintenance": 0.491,
+          "quit_rent_insurance": 0.028
         }
       },
       "gross_yield_vs_asking": null,
@@ -713,9 +785,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=kiara+163"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-ooak-suites-kiara-163-9221?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 800.0,
+        "n_at_size": 4,
+        "cheapest3": [
+          {
+            "price": 816000,
+            "sqft": 816,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/ooak-suites-kiara-163/sale-502336044/"
+          },
+          {
+            "price": 880000,
+            "sqft": 816,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/ooak-suites-kiara-163/sale-501812687/"
+          },
+          {
+            "price": 1070000,
+            "sqft": 816,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/ooak-suites-kiara-163/sale-502236427/"
+          }
+        ],
+        "rent_ads_at_size": 8,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-ooak-suites-kiara-163-9221?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 6.31,
+          "net_yield": 5.05,
+          "ref_size": 1236.0,
+          "ref_value": 1426344,
+          "ref_rent": 7500.0
+        }
+      }
     },
     {
       "id": "real-residensi-allevia",
@@ -890,21 +998,21 @@
           "Mudah": 0
         }
       },
-      "gross_yield": 6.76,
-      "net_yield": 5.38,
+      "gross_yield": 6.25,
+      "net_yield": 4.97,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
         "ref_size": 1757.0,
-        "ref_value": 1774570,
+        "ref_value": 1920000,
         "ref_rent": 10000.0,
         "pts": {
-          "vacancy": 0.563,
-          "assessment": 0.27,
-          "maintenance": 0.535,
-          "quit_rent_insurance": 0.014
+          "vacancy": 0.521,
+          "assessment": 0.25,
+          "maintenance": 0.494,
+          "quit_rent_insurance": 0.013
         }
       },
       "gross_yield_vs_asking": null,
@@ -928,9 +1036,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=residensi+allevia"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-allevia-16375?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 1757.0,
+        "n_at_size": 23,
+        "cheapest3": [
+          {
+            "price": 1900000,
+            "sqft": 1757,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/allevia/sale-502477323/"
+          },
+          {
+            "price": 1920000,
+            "sqft": 1757,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/allevia/sale-500424870/"
+          },
+          {
+            "price": 1950000,
+            "sqft": 1757,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/allevia/sale-501639094/"
+          }
+        ],
+        "rent_ads_at_size": 18,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-allevia-16375?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 6.76,
+          "net_yield": 5.38,
+          "ref_size": 1757.0,
+          "ref_value": 1774570,
+          "ref_rent": 10000.0
+        }
+      }
     },
     {
       "id": "real-11-mont-kiara-mk11",
@@ -1105,21 +1249,21 @@
           "Mudah": 1
         }
       },
-      "gross_yield": 5.98,
-      "net_yield": 4.68,
+      "gross_yield": 6.0,
+      "net_yield": 4.76,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
-        "ref_size": 3729.0,
-        "ref_value": 3609672,
-        "ref_rent": 18000.0,
+        "ref_size": 2707.0,
+        "ref_value": 2999999,
+        "ref_rent": 15000.0,
         "pts": {
-          "vacancy": 0.498,
-          "assessment": 0.239,
-          "maintenance": 0.558,
-          "quit_rent_insurance": 0.007
+          "vacancy": 0.5,
+          "assessment": 0.24,
+          "maintenance": 0.487,
+          "quit_rent_insurance": 0.008
         }
       },
       "gross_yield_vs_asking": 5.23,
@@ -1143,9 +1287,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=11+mont+kiara+mk11"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-11-mont-kiara-mk11-1874?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 2707.0,
+        "n_at_size": 34,
+        "cheapest3": [
+          {
+            "price": 2980000,
+            "sqft": 2702,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/11-mont-kiara-mk-11/sale-502372537/"
+          },
+          {
+            "price": 2999999,
+            "sqft": 2702,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/11-mont-kiara-mk-11/sale-502479117/"
+          },
+          {
+            "price": 3000000,
+            "sqft": 2702,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/11-mont-kiara-mk-11/sale-502057875/"
+          }
+        ],
+        "rent_ads_at_size": 5,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-11-mont-kiara-mk11-1874?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 5.98,
+          "net_yield": 4.68,
+          "ref_size": 3729.0,
+          "ref_value": 3609672,
+          "ref_rent": 18000.0
+        }
+      }
     },
     {
       "id": "real-28-mont-kiara",
@@ -1338,21 +1518,21 @@
           "Mudah": 3
         }
       },
-      "gross_yield": 6.88,
-      "net_yield": 5.37,
+      "gross_yield": 7.88,
+      "net_yield": 6.2,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
         "ref_size": 2535.0,
-        "ref_value": 2093910,
-        "ref_rent": 12000.0,
+        "ref_value": 1980000,
+        "ref_rent": 13000.0,
         "pts": {
-          "vacancy": 0.573,
-          "assessment": 0.275,
-          "maintenance": 0.654,
-          "quit_rent_insurance": 0.012
+          "vacancy": 0.657,
+          "assessment": 0.315,
+          "maintenance": 0.691,
+          "quit_rent_insurance": 0.013
         }
       },
       "gross_yield_vs_asking": null,
@@ -1376,9 +1556,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=28+mont+kiara"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-28-mont-kiara-mk28-1878?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 2535.0,
+        "n_at_size": 20,
+        "cheapest3": [
+          {
+            "price": 1960000,
+            "sqft": 2535,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/28-mont-kiara-mk-28/sale-102259591/"
+          },
+          {
+            "price": 1980000,
+            "sqft": 2535,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/28-mont-kiara-mk-28/sale-502560744/"
+          },
+          {
+            "price": 1980000,
+            "sqft": 2535,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/28-mont-kiara-mk-28/sale-500718829/"
+          }
+        ],
+        "rent_ads_at_size": 12,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-28-mont-kiara-mk28-1878?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 6.88,
+          "net_yield": 5.37,
+          "ref_size": 2535.0,
+          "ref_value": 2093910,
+          "ref_rent": 12000.0
+        }
+      }
     },
     {
       "id": "real-residensi-22-mont-kiara",
@@ -1559,21 +1775,21 @@
           "Mudah": 1
         }
       },
-      "gross_yield": 5.16,
-      "net_yield": 4.09,
+      "gross_yield": 5.12,
+      "net_yield": 4.08,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
-        "ref_size": 2973.0,
-        "ref_value": 3722196,
-        "ref_rent": 16000.0,
+        "ref_size": 3041.0,
+        "ref_value": 4100000,
+        "ref_rent": 17500.0,
         "pts": {
-          "vacancy": 0.43,
-          "assessment": 0.206,
-          "maintenance": 0.431,
-          "quit_rent_insurance": 0.007
+          "vacancy": 0.427,
+          "assessment": 0.205,
+          "maintenance": 0.401,
+          "quit_rent_insurance": 0.006
         }
       },
       "gross_yield_vs_asking": null,
@@ -1597,9 +1813,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=residensi+22+mont+kiara"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-residensi-22-5891?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 3041.0,
+        "n_at_size": 19,
+        "cheapest3": [
+          {
+            "price": 4000000,
+            "sqft": 3041,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/residensi-22/sale-501400187/"
+          },
+          {
+            "price": 4100000,
+            "sqft": 3061,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/residensi-22/sale-501441338/"
+          },
+          {
+            "price": 4100000,
+            "sqft": 3061,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/residensi-22/sale-502344663/"
+          }
+        ],
+        "rent_ads_at_size": 14,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-residensi-22-5891?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 5.16,
+          "net_yield": 4.09,
+          "ref_size": 2973.0,
+          "ref_value": 3722196,
+          "ref_rent": 16000.0
+        }
+      }
     },
     {
       "id": "real-mont-kiara-palma",
@@ -1781,20 +2033,20 @@
         }
       },
       "gross_yield": 5.16,
-      "net_yield": 3.76,
+      "net_yield": 3.75,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
-        "ref_size": 1205.0,
-        "ref_value": 884470,
-        "ref_rent": 3800.0,
+        "ref_size": 1280.0,
+        "ref_value": 930000,
+        "ref_rent": 4000.0,
         "pts": {
           "vacancy": 0.43,
           "assessment": 0.206,
-          "maintenance": 0.736,
-          "quit_rent_insurance": 0.028
+          "maintenance": 0.743,
+          "quit_rent_insurance": 0.027
         }
       },
       "gross_yield_vs_asking": 8.18,
@@ -1818,9 +2070,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=mont+kiara+palma"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-mont-kiara-palma-601?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 1280.0,
+        "n_at_size": 10,
+        "cheapest3": [
+          {
+            "price": 910000,
+            "sqft": 1280,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/mont-kiara-palma/sale-502150130/"
+          },
+          {
+            "price": 930000,
+            "sqft": 1280,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/mont-kiara-palma/sale-501747809/"
+          },
+          {
+            "price": 950000,
+            "sqft": 1280,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/mont-kiara-palma/sale-501913622/"
+          }
+        ],
+        "rent_ads_at_size": 8,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-mont-kiara-palma-601?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 5.16,
+          "net_yield": 3.76,
+          "ref_size": 1205.0,
+          "ref_value": 884470,
+          "ref_rent": 3800.0
+        }
+      }
     },
     {
       "id": "real-arcoris-residences",
@@ -2089,20 +2377,20 @@
           "Mudah": 0
         }
       },
-      "gross_yield": 7.39,
-      "net_yield": 5.84,
+      "gross_yield": 7.33,
+      "net_yield": 5.79,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
-        "ref_size": 2064.0,
-        "ref_value": 1787424,
+        "ref_size": 2085.0,
+        "ref_value": 1800000,
         "ref_rent": 11000.0,
         "pts": {
-          "vacancy": 0.616,
-          "assessment": 0.296,
-          "maintenance": 0.624,
+          "vacancy": 0.611,
+          "assessment": 0.293,
+          "maintenance": 0.626,
           "quit_rent_insurance": 0.014
         }
       },
@@ -2127,9 +2415,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=trinity+pentamont+mont+kiara"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-trinity-pentamont-9709?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 2085.0,
+        "n_at_size": 56,
+        "cheapest3": [
+          {
+            "price": 1780000,
+            "sqft": 2125,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/trinity-pentamont/sale-501428340/"
+          },
+          {
+            "price": 1800000,
+            "sqft": 2090,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/trinity-pentamont/sale-501189658/"
+          },
+          {
+            "price": 1800000,
+            "sqft": 2125,
+            "url": "https://www.iproperty.com.my/property/mont-kiara/trinity-pentamont/sale-501243669/"
+          }
+        ],
+        "rent_ads_at_size": 19,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-trinity-pentamont-9709?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 7.39,
+          "net_yield": 5.84,
+          "ref_size": 2064.0,
+          "ref_value": 1787424,
+          "ref_rent": 11000.0
+        }
+      }
     },
     {
       "id": "real-pangsapuri-servis-conlay",
@@ -2377,20 +2701,20 @@
           "Mudah": 0
         }
       },
-      "gross_yield": 4.83,
-      "net_yield": 3.84,
+      "gross_yield": 4.5,
+      "net_yield": 3.57,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
         "ref_size": 1070.0,
-        "ref_value": 1537590,
-        "ref_rent": 6200.0,
+        "ref_value": 1600000,
+        "ref_rent": 6000.0,
         "pts": {
-          "vacancy": 0.403,
-          "assessment": 0.193,
-          "maintenance": 0.376,
+          "vacancy": 0.375,
+          "assessment": 0.18,
+          "maintenance": 0.361,
           "quit_rent_insurance": 0.016
         }
       },
@@ -2415,9 +2739,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=the+manor+kl"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-the-manor-8105?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 1070.0,
+        "n_at_size": 10,
+        "cheapest3": [
+          {
+            "price": 1480000,
+            "sqft": 1070,
+            "url": "https://www.iproperty.com.my/property/kl-city-centre/the-manor/sale-35893112/"
+          },
+          {
+            "price": 1600000,
+            "sqft": 1070,
+            "url": "https://www.iproperty.com.my/property/kl-city-centre/the-manor/sale-501245314/"
+          },
+          {
+            "price": 1600000,
+            "sqft": 1070,
+            "url": "https://www.iproperty.com.my/property/kl-city-centre/the-manor/sale-501504106/"
+          }
+        ],
+        "rent_ads_at_size": 7,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-the-manor-8105?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 4.83,
+          "net_yield": 3.84,
+          "ref_size": 1070.0,
+          "ref_value": 1537590,
+          "ref_rent": 6200.0
+        }
+      }
     },
     {
       "id": "real-platinum-suites-the-face-suites",
@@ -2598,21 +2958,21 @@
           "Mudah": 1
         }
       },
-      "gross_yield": 2.9,
-      "net_yield": 2.23,
+      "gross_yield": 6.12,
+      "net_yield": 4.72,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
-        "ref_size": 910.0,
-        "ref_value": 1654380,
-        "ref_rent": 4000.0,
+        "ref_size": 890.0,
+        "ref_value": 780000,
+        "ref_rent": 3975.0,
         "pts": {
-          "vacancy": 0.242,
-          "assessment": 0.116,
-          "maintenance": 0.297,
-          "quit_rent_insurance": 0.015
+          "vacancy": 0.51,
+          "assessment": 0.245,
+          "maintenance": 0.616,
+          "quit_rent_insurance": 0.032
         }
       },
       "gross_yield_vs_asking": null,
@@ -2636,9 +2996,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=platinum+suites+the+face+suites"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-the-face-suites-platinum-suites-2453?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 890.0,
+        "n_at_size": 24,
+        "cheapest3": [
+          {
+            "price": 500000,
+            "sqft": 908,
+            "url": "https://www.iproperty.com.my/property/kl-city-centre/the-face-suites-platinum-suites/sale-42879120/"
+          },
+          {
+            "price": 780000,
+            "sqft": 880,
+            "url": "https://www.iproperty.com.my/property/kl-city-centre/the-face-suites-platinum-suites/sale-501871736/"
+          },
+          {
+            "price": 800000,
+            "sqft": 880,
+            "url": "https://www.iproperty.com.my/property/kl-city-centre/the-face-suites-platinum-suites/sale-502424564/"
+          }
+        ],
+        "rent_ads_at_size": 16,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-the-face-suites-platinum-suites-2453?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 2.9,
+          "net_yield": 2.23,
+          "ref_size": 910.0,
+          "ref_value": 1654380,
+          "ref_rent": 4000.0
+        }
+      }
     },
     {
       "id": "real-residensi-agile-delima",
@@ -3064,21 +3460,21 @@
           "Mudah": 5
         }
       },
-      "gross_yield": 4.29,
-      "net_yield": 3.32,
+      "gross_yield": 5.08,
+      "net_yield": 3.9,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
-        "ref_size": 667.0,
-        "ref_value": 866433,
-        "ref_rent": 3100.0,
+        "ref_size": 722.0,
+        "ref_value": 756000,
+        "ref_rent": 3200.0,
         "pts": {
-          "vacancy": 0.357,
-          "assessment": 0.172,
-          "maintenance": 0.416,
-          "quit_rent_insurance": 0.029
+          "vacancy": 0.423,
+          "assessment": 0.203,
+          "maintenance": 0.516,
+          "quit_rent_insurance": 0.033
         }
       },
       "gross_yield_vs_asking": null,
@@ -3102,9 +3498,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=quill+residence"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-quill-residence-13427?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 722.0,
+        "n_at_size": 11,
+        "cheapest3": [
+          {
+            "price": 666000,
+            "sqft": 732,
+            "url": "https://www.iproperty.com.my/property/kl-city-centre/quill-residence/sale-500444520/"
+          },
+          {
+            "price": 756000,
+            "sqft": 710,
+            "url": "https://www.iproperty.com.my/property/kl-city-centre/quill-residence/sale-106072691/"
+          },
+          {
+            "price": 800000,
+            "sqft": 732,
+            "url": "https://www.iproperty.com.my/property/kl-city-centre/quill-residence/sale-106611749/"
+          }
+        ],
+        "rent_ads_at_size": 17,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-quill-residence-13427?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 4.29,
+          "net_yield": 3.32,
+          "ref_size": 667.0,
+          "ref_value": 866433,
+          "ref_rent": 3100.0
+        }
+      }
     },
     {
       "id": "real-residensi-trx-1-tun-razak-exchange",
@@ -3267,21 +3699,21 @@
           "Mudah": 0
         }
       },
-      "gross_yield": 4.94,
-      "net_yield": 4.09,
+      "gross_yield": 4.4,
+      "net_yield": 3.58,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
-        "ref_size": 850.0,
-        "ref_value": 2023850,
-        "ref_rent": 8500.0,
+        "ref_size": 721.0,
+        "ref_value": 1500000,
+        "ref_rent": 5500.0,
         "pts": {
-          "vacancy": 0.412,
-          "assessment": 0.198,
-          "maintenance": 0.227,
-          "quit_rent_insurance": 0.012
+          "vacancy": 0.367,
+          "assessment": 0.176,
+          "maintenance": 0.26,
+          "quit_rent_insurance": 0.017
         }
       },
       "gross_yield_vs_asking": null,
@@ -3305,9 +3737,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=residensi+trx+1+tun+razak+exchange"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-trx-residences-18014?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 721.0,
+        "n_at_size": 5,
+        "cheapest3": [
+          {
+            "price": 1500000,
+            "sqft": 700,
+            "url": "https://www.iproperty.com.my/property/kl-city-centre/trx-residences/sale-39883359/"
+          },
+          {
+            "price": 1500000,
+            "sqft": 700,
+            "url": "https://www.iproperty.com.my/property/kl-city-centre/trx-residences/sale-502252575/"
+          },
+          {
+            "price": 1500000,
+            "sqft": 700,
+            "url": "https://www.iproperty.com.my/property/kl-city-centre/trx-residences/sale-502278171/"
+          }
+        ],
+        "rent_ads_at_size": 5,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-trx-residences-18014?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 4.94,
+          "net_yield": 4.09,
+          "ref_size": 850.0,
+          "ref_value": 2023850,
+          "ref_rent": 8500.0
+        }
+      }
     },
     {
       "id": "real-oxley-towers",
@@ -3630,21 +4098,21 @@
           "Mudah": 10
         }
       },
-      "gross_yield": 6.15,
-      "net_yield": 4.9,
+      "gross_yield": 6.65,
+      "net_yield": 5.26,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
-        "ref_size": 1119.0,
-        "ref_value": 1267827,
-        "ref_rent": 6500.0,
+        "ref_size": 635.0,
+        "ref_value": 650000,
+        "ref_rent": 3600.0,
         "pts": {
-          "vacancy": 0.513,
-          "assessment": 0.246,
-          "maintenance": 0.477,
-          "quit_rent_insurance": 0.02
+          "vacancy": 0.554,
+          "assessment": 0.266,
+          "maintenance": 0.528,
+          "quit_rent_insurance": 0.038
         }
       },
       "gross_yield_vs_asking": 5.78,
@@ -3668,9 +4136,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=sunway+velocity+two"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-sunway-velocity-two-14103?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 635.0,
+        "n_at_size": 14,
+        "cheapest3": [
+          {
+            "price": 600000,
+            "sqft": 635,
+            "url": "https://www.iproperty.com.my/property/cheras/sunway-velocity-two/sale-502403299/"
+          },
+          {
+            "price": 650000,
+            "sqft": 635,
+            "url": "https://www.iproperty.com.my/property/cheras/sunway-velocity-two/sale-502552396/"
+          },
+          {
+            "price": 650000,
+            "sqft": 635,
+            "url": "https://www.iproperty.com.my/property/cheras/sunway-velocity-two/sale-502185654/"
+          }
+        ],
+        "rent_ads_at_size": 7,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-sunway-velocity-two-14103?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 6.15,
+          "net_yield": 4.9,
+          "ref_size": 1119.0,
+          "ref_value": 1267827,
+          "ref_rent": 6500.0
+        }
+      }
     },
     {
       "id": "real-wisma-infinitum",
@@ -3924,21 +4428,21 @@
           "Mudah": 1
         }
       },
-      "gross_yield": 3.46,
-      "net_yield": 2.74,
+      "gross_yield": 6.0,
+      "net_yield": 4.72,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
         "ref_size": 801.0,
-        "ref_value": 1561149,
-        "ref_rent": 4500.0,
+        "ref_value": 850000,
+        "ref_rent": 4250.0,
         "pts": {
-          "vacancy": 0.288,
-          "assessment": 0.138,
-          "maintenance": 0.277,
-          "quit_rent_insurance": 0.016
+          "vacancy": 0.5,
+          "assessment": 0.24,
+          "maintenance": 0.509,
+          "quit_rent_insurance": 0.029
         }
       },
       "gross_yield_vs_asking": 4.31,
@@ -3962,9 +4466,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=10+stonor"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-10-stonor-8171?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 801.0,
+        "n_at_size": 31,
+        "cheapest3": [
+          {
+            "price": 838888,
+            "sqft": 820,
+            "url": "https://www.iproperty.com.my/property/kl-city-centre/10-stonor/sale-502534011/"
+          },
+          {
+            "price": 850000,
+            "sqft": 801,
+            "url": "https://www.iproperty.com.my/property/kl-city-centre/10-stonor/sale-501878275/"
+          },
+          {
+            "price": 900000,
+            "sqft": 801,
+            "url": "https://www.iproperty.com.my/property/kl-city-centre/10-stonor/sale-500962410/"
+          }
+        ],
+        "rent_ads_at_size": 12,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-10-stonor-8171?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 3.46,
+          "net_yield": 2.74,
+          "ref_size": 801.0,
+          "ref_value": 1561149,
+          "ref_rent": 4500.0
+        }
+      }
     },
     {
       "id": "real-jamnah-view",
@@ -4152,21 +4692,21 @@
           "Mudah": 10
         }
       },
-      "gross_yield": 3.31,
-      "net_yield": 2.55,
+      "gross_yield": 5.82,
+      "net_yield": 4.54,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
-        "ref_size": 790.0,
-        "ref_value": 1301130,
-        "ref_rent": 3500.0,
+        "ref_size": 657.0,
+        "ref_value": 680000,
+        "ref_rent": 3300.0,
         "pts": {
-          "vacancy": 0.276,
-          "assessment": 0.132,
-          "maintenance": 0.328,
-          "quit_rent_insurance": 0.019
+          "vacancy": 0.485,
+          "assessment": 0.233,
+          "maintenance": 0.522,
+          "quit_rent_insurance": 0.037
         }
       },
       "gross_yield_vs_asking": 4.11,
@@ -4183,9 +4723,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=kl+eco+city"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-vogue-suites-one-8267?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 657.0,
+        "n_at_size": 3,
+        "cheapest3": [
+          {
+            "price": 680000,
+            "sqft": 657,
+            "url": "https://www.iproperty.com.my/property/kl-eco-city/vogue-suites-one/sale-502332432/"
+          },
+          {
+            "price": 680000,
+            "sqft": 657,
+            "url": "https://www.iproperty.com.my/property/kl-eco-city/vogue-suites-one/sale-502269830/"
+          },
+          {
+            "price": 688000,
+            "sqft": 650,
+            "url": "https://www.iproperty.com.my/property/kl-eco-city/vogue-suites-one/sale-501205984/"
+          }
+        ],
+        "rent_ads_at_size": 3,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-vogue-suites-one-8267?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 3.31,
+          "net_yield": 2.55,
+          "ref_size": 790.0,
+          "ref_value": 1301130,
+          "ref_rent": 3500.0
+        }
+      }
     },
     {
       "id": "real-residensi-38-bangsar",
@@ -4366,21 +4942,21 @@
           "Mudah": 1
         }
       },
-      "gross_yield": 4.75,
-      "net_yield": 3.72,
+      "gross_yield": 6.89,
+      "net_yield": 5.41,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.45,
         "fixed_rm_yr": 250,
-        "ref_size": 580.0,
-        "ref_value": 756900,
-        "ref_rent": 2999.0,
+        "ref_size": 581.0,
+        "ref_value": 540000,
+        "ref_rent": 3100.0,
         "pts": {
-          "vacancy": 0.396,
-          "assessment": 0.19,
-          "maintenance": 0.414,
-          "quit_rent_insurance": 0.033
+          "vacancy": 0.574,
+          "assessment": 0.276,
+          "maintenance": 0.581,
+          "quit_rent_insurance": 0.046
         }
       },
       "gross_yield_vs_asking": null,
@@ -4404,9 +4980,45 @@
         {
           "name": "Mudah.my (sale listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-sale?q=residensi+38+bangsar"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-residensi-38-bangsar-15072?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 581.0,
+        "n_at_size": 7,
+        "cheapest3": [
+          {
+            "price": 520000,
+            "sqft": 580,
+            "url": "https://www.iproperty.com.my/property/bangsar/residensi-38-bangsar/sale-60569927/"
+          },
+          {
+            "price": 540000,
+            "sqft": 580,
+            "url": "https://www.iproperty.com.my/property/bangsar/residensi-38-bangsar/sale-502410099/"
+          },
+          {
+            "price": 540000,
+            "sqft": 580,
+            "url": "https://www.iproperty.com.my/property/bangsar/residensi-38-bangsar/sale-501178463/"
+          }
+        ],
+        "rent_ads_at_size": 8,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-residensi-38-bangsar-15072?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 4.75,
+          "net_yield": 3.72,
+          "ref_size": 580.0,
+          "ref_value": 756900,
+          "ref_rent": 2999.0
+        }
+      }
     },
     {
       "id": "real-bangsar-permai",
@@ -4709,21 +5321,21 @@
           "Mudah": 5
         }
       },
-      "gross_yield": 5.29,
-      "net_yield": 4.24,
+      "gross_yield": 7.01,
+      "net_yield": 5.62,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.35,
         "fixed_rm_yr": 250,
         "ref_size": 495.0,
-        "ref_value": 590040,
+        "ref_value": 445000,
         "ref_rent": 2600.0,
         "pts": {
-          "vacancy": 0.441,
-          "assessment": 0.212,
-          "maintenance": 0.352,
-          "quit_rent_insurance": 0.042
+          "vacancy": 0.584,
+          "assessment": 0.28,
+          "maintenance": 0.467,
+          "quit_rent_insurance": 0.056
         }
       },
       "gross_yield_vs_asking": null,
@@ -4743,9 +5355,45 @@
         {
           "name": "Mudah.my (rent listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=laurel+residence"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-laurel-residence-17871?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 495.0,
+        "n_at_size": 57,
+        "cheapest3": [
+          {
+            "price": 443000,
+            "sqft": 495,
+            "url": "https://www.iproperty.com.my/property/kampung-kerinchi-bangsar-south/laurel-residence/sale-502579549/"
+          },
+          {
+            "price": 445000,
+            "sqft": 495,
+            "url": "https://www.iproperty.com.my/property/kampung-kerinchi-bangsar-south/laurel-residence/sale-502579532/"
+          },
+          {
+            "price": 448000,
+            "sqft": 495,
+            "url": "https://www.iproperty.com.my/property/kampung-kerinchi-bangsar-south/laurel-residence/sale-502573249/"
+          }
+        ],
+        "rent_ads_at_size": 4,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-laurel-residence-17871?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 5.29,
+          "net_yield": 4.24,
+          "ref_size": 495.0,
+          "ref_value": 590040,
+          "ref_rent": 2600.0
+        }
+      }
     },
     {
       "id": "real-southlink",
@@ -4992,21 +5640,21 @@
           "Mudah": 6
         }
       },
-      "gross_yield": 6.2,
-      "net_yield": 4.97,
+      "gross_yield": 6.25,
+      "net_yield": 4.99,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.35,
         "fixed_rm_yr": 250,
-        "ref_size": 721.0,
-        "ref_value": 697207,
-        "ref_rent": 3600.0,
+        "ref_size": 495.0,
+        "ref_value": 480000,
+        "ref_rent": 2500.0,
         "pts": {
-          "vacancy": 0.517,
-          "assessment": 0.248,
-          "maintenance": 0.434,
-          "quit_rent_insurance": 0.036
+          "vacancy": 0.521,
+          "assessment": 0.25,
+          "maintenance": 0.433,
+          "quit_rent_insurance": 0.052
         }
       },
       "gross_yield_vs_asking": null,
@@ -5026,9 +5674,45 @@
         {
           "name": "Mudah.my (rent listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=southlink"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-southlink-8399?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 495.0,
+        "n_at_size": 42,
+        "cheapest3": [
+          {
+            "price": 480000,
+            "sqft": 495,
+            "url": "https://www.iproperty.com.my/property/kampung-kerinchi-bangsar-south/southlink/sale-502564617/"
+          },
+          {
+            "price": 480000,
+            "sqft": 495,
+            "url": "https://www.iproperty.com.my/property/kampung-kerinchi-bangsar-south/southlink/sale-502181201/"
+          },
+          {
+            "price": 480000,
+            "sqft": 495,
+            "url": "https://www.iproperty.com.my/property/kampung-kerinchi-bangsar-south/southlink/sale-502524017/"
+          }
+        ],
+        "rent_ads_at_size": 16,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-southlink-8399?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 6.2,
+          "net_yield": 4.97,
+          "ref_size": 721.0,
+          "ref_value": 697207,
+          "ref_rent": 3600.0
+        }
+      }
     },
     {
       "id": "real-the-park-residences-1",
@@ -5323,21 +6007,21 @@
           "Mudah": 0
         }
       },
-      "gross_yield": 5.15,
-      "net_yield": 4.06,
+      "gross_yield": 5.73,
+      "net_yield": 4.52,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.35,
         "fixed_rm_yr": 250,
-        "ref_size": 823.0,
-        "ref_value": 815593,
-        "ref_rent": 3500.0,
+        "ref_size": 861.0,
+        "ref_value": 775000,
+        "ref_rent": 3700.0,
         "pts": {
-          "vacancy": 0.429,
-          "assessment": 0.206,
-          "maintenance": 0.424,
-          "quit_rent_insurance": 0.031
+          "vacancy": 0.478,
+          "assessment": 0.229,
+          "maintenance": 0.467,
+          "quit_rent_insurance": 0.032
         }
       },
       "gross_yield_vs_asking": null,
@@ -5359,9 +6043,45 @@
         {
           "name": "Mudah.my (rent listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=residensi+era+novum"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-novum-7847?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 861.0,
+        "n_at_size": 9,
+        "cheapest3": [
+          {
+            "price": 775000,
+            "sqft": 881,
+            "url": "https://www.iproperty.com.my/property/kampung-kerinchi-bangsar-south/novum/sale-502570309/"
+          },
+          {
+            "price": 775000,
+            "sqft": 881,
+            "url": "https://www.iproperty.com.my/property/kampung-kerinchi-bangsar-south/novum/sale-502446793/"
+          },
+          {
+            "price": 775000,
+            "sqft": 881,
+            "url": "https://www.iproperty.com.my/property/kampung-kerinchi-bangsar-south/novum/sale-502391052/"
+          }
+        ],
+        "rent_ads_at_size": 8,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-novum-7847?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 5.15,
+          "net_yield": 4.06,
+          "ref_size": 823.0,
+          "ref_value": 815593,
+          "ref_rent": 3500.0
+        }
+      }
     },
     {
       "id": "real-southview-residence",
@@ -6120,21 +6840,21 @@
           "Mudah": 14
         }
       },
-      "gross_yield": 5.94,
-      "net_yield": 4.62,
+      "gross_yield": 5.54,
+      "net_yield": 4.28,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.35,
         "fixed_rm_yr": 250,
-        "ref_size": 899.0,
-        "ref_value": 680543,
-        "ref_rent": 3400.0,
+        "ref_size": 830.0,
+        "ref_value": 650000,
+        "ref_rent": 3000.0,
         "pts": {
-          "vacancy": 0.495,
-          "assessment": 0.238,
-          "maintenance": 0.555,
-          "quit_rent_insurance": 0.037
+          "vacancy": 0.462,
+          "assessment": 0.222,
+          "maintenance": 0.536,
+          "quit_rent_insurance": 0.038
         }
       },
       "gross_yield_vs_asking": null,
@@ -6154,9 +6874,45 @@
         {
           "name": "Mudah.my (rent listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=kl+gateway"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-kl-gateway-residences-8093?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 830.0,
+        "n_at_size": 10,
+        "cheapest3": [
+          {
+            "price": 640000,
+            "sqft": 824,
+            "url": "https://www.iproperty.com.my/property/kampung-kerinchi-bangsar-south/kl-gateway-residences/sale-502406199/"
+          },
+          {
+            "price": 650000,
+            "sqft": 835,
+            "url": "https://www.iproperty.com.my/property/kampung-kerinchi-bangsar-south/kl-gateway-residences/sale-502083002/"
+          },
+          {
+            "price": 680000,
+            "sqft": 846,
+            "url": "https://www.iproperty.com.my/property/kampung-kerinchi-bangsar-south/kl-gateway-residences/sale-502457689/"
+          }
+        ],
+        "rent_ads_at_size": 8,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-kl-gateway-residences-8093?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 5.94,
+          "net_yield": 4.62,
+          "ref_size": 899.0,
+          "ref_value": 680543,
+          "ref_rent": 3400.0
+        }
+      }
     },
     {
       "id": "real-pkns-17-kampung-kerinchi",
@@ -6388,20 +7144,20 @@
           "Mudah": 3
         }
       },
-      "gross_yield": 6.42,
-      "net_yield": 4.92,
+      "gross_yield": 6.33,
+      "net_yield": 4.83,
       "net_costs": {
         "vacancy_months": 1,
         "assessment_rate": 0.04,
         "maint_psf": 0.35,
         "fixed_rm_yr": 250,
         "ref_size": 861.0,
-        "ref_value": 542430,
-        "ref_rent": 2900.0,
+        "ref_value": 540000,
+        "ref_rent": 2850.0,
         "pts": {
-          "vacancy": 0.535,
-          "assessment": 0.257,
-          "maintenance": 0.667,
+          "vacancy": 0.527,
+          "assessment": 0.253,
+          "maintenance": 0.67,
           "quit_rent_insurance": 0.046
         }
       },
@@ -6415,9 +7171,45 @@
         {
           "name": "Mudah.my (rent listings)",
           "url": "https://www.mudah.my/kuala-lumpur/apartment-condominium-for-rent?q=camellia+serviced+suites"
+        },
+        {
+          "name": "iProperty (asking prices)",
+          "url": "https://www.iproperty.com.my/property-for-sale/at-camellia-serviced-suites-1689?sort=price&order=asc"
         }
       ],
-      "scraped_at": "2026-11-15T07:54+08:00"
+      "scraped_at": "2026-11-15T07:54+08:00",
+      "value_source": {
+        "type": "iproperty_asking",
+        "date": "2026-12-13",
+        "size": 861.0,
+        "n_at_size": 9,
+        "cheapest3": [
+          {
+            "price": 520000,
+            "sqft": 861,
+            "url": "https://www.iproperty.com.my/property/kampung-kerinchi-bangsar-south/camellia-serviced-suites/sale-501980274/"
+          },
+          {
+            "price": 540000,
+            "sqft": 861,
+            "url": "https://www.iproperty.com.my/property/kampung-kerinchi-bangsar-south/camellia-serviced-suites/sale-108078721/"
+          },
+          {
+            "price": 550000,
+            "sqft": 861,
+            "url": "https://www.iproperty.com.my/property/kampung-kerinchi-bangsar-south/camellia-serviced-suites/sale-502067822/"
+          }
+        ],
+        "rent_ads_at_size": 2,
+        "url": "https://www.iproperty.com.my/property-for-sale/at-camellia-serviced-suites-1689?sort=price&order=asc",
+        "previous_brickz": {
+          "gross_yield": 6.42,
+          "net_yield": 4.92,
+          "ref_size": 861.0,
+          "ref_value": 542430,
+          "ref_rent": 2900.0
+        }
+      }
     },
     {
       "id": "real-putra-heights-landed",

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Consistency checks on src/data/real_projects.json (run after scraper/run.sh; exits 1 on failure).
+- iProperty-valued KL projects (value_source.type == 'iproperty_asking'): gross = same-size median rent x 12 / ref_value
 - gross = median over rent ads of rent×12 ÷ (Brickz median psf × that ad's size)   (landed estimate: rent×12 ÷ median price)
 - net   = gross − vacancy − assessment − maintenance − quit rent/insurance, all on the same value basis (±0.01)
 - PropertyGuru / Mudah source links must search for the project's own name."""
@@ -12,7 +13,9 @@ for p in P:
     if g is None:
         if n is not None: bad.append((p['id'], 'net without gross'))
         continue
-    if p.get('rent_estimate'):
+    if (p.get('value_source') or {}).get('type') == 'iproperty_asking':  # same-size rent median x 12 / iProperty asking value
+        exp = c['ref_rent'] * 12 / c['ref_value'] * 100
+    elif p.get('rent_estimate'):
         exp = p['rent_estimate']['rent'] * 12 / p['tx']['price_median'] * 100
     else:
         exp = st.median([s['rent'] * 12 / (p['tx']['psf_median'] * s['size']) * 100 for s in p['ask_rent']['samples']]) if p['ask_rent']['count'] <= 40 else None
