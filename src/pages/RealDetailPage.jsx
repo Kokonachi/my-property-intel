@@ -27,6 +27,7 @@ function displaySources(sources) {
     { test: /brickz/i, name: 'Brickz.my' },
     { test: /propertyguru/i, name: 'PropertyGuru' },
     { test: /mudah/i, name: 'Mudah.my' },
+    { test: /iproperty/i, name: 'iProperty' },
   ]
   const out = []
   const seen = new Set()
@@ -662,9 +663,9 @@ export default function RealDetailPage({ p }) {
           </summary>
           <div className="px-4 sm:px-5 pb-5 border-t border-slate-100 space-y-4">
             <p className="pt-3 text-[12px] text-slate-500" data-testid="scrape-date">
-              {t(`数据更新于 ${UPDATED} · ${locTxt}`, `Updated ${UPDATED} · ${locTxt}`)}
+              {t(`数据更新于 ${UPDATED}${p.value_source?.date ? ` · iProperty 叫价 ${p.value_source.date}` : ''} · ${locTxt}`, `Updated ${UPDATED}${p.value_source?.date ? ` · iProperty asking ${p.value_source.date}` : ''} · ${locTxt}`)}
             </p>
-            {yieldMismatch && (
+            {yieldMismatch && p.value_source?.type !== 'iproperty_asking' && (
               <p className="text-[12px] text-slate-600" data-testid="yield-method-note">
                 {t(`毛回报是各则整套出租广告「月租 × 12 ÷（成交中位 psf × 该广告面积）」的中位数，不是中位租金 ÷ 中位面积（按中位数相除约为 ${impliedFromMedians.toFixed(2)}%）。`,
                   `Gross yield is the median of each whole-unit ad’s rent × 12 ÷ (transacted psf × that ad’s size), not median rent ÷ median size (that quotient is about ${impliedFromMedians.toFixed(2)}%).`)}
@@ -711,7 +712,7 @@ export default function RealDetailPage({ p }) {
                 </div>
               ) : <div className="text-sm text-slate-600 mt-2">{p.excluded ? t('已排除，没有住宅出租市场。', 'Excluded — no residential rental market.') : t('此楼盘暂未在 PropertyGuru / Mudah 找到可匹配的出租广告。', 'No matching rent ads found on PropertyGuru / Mudah for this project.')}</div>}
               {samples.length > 2 ? (
-                <p className="text-[12px] text-slate-500 mt-2">{t(`每个点 = 一则整套出租广告（蓝 PropertyGuru ${p.ask_rent.by_source?.PropertyGuru ?? 0} 条，橙 Mudah ${p.ask_rent.by_source?.Mudah ?? 0} 条）。回报率 = 每则租金 ×12 ÷（成交中位 psf × 该单位面积），再取中位数。`, `Each dot is one whole-unit ad (blue PropertyGuru ${p.ask_rent.by_source?.PropertyGuru ?? 0}, orange Mudah ${p.ask_rent.by_source?.Mudah ?? 0}); yield = rent ×12 ÷ (transacted psf × that unit's size), median across ads.`)}</p>
+                <p className="text-[12px] text-slate-500 mt-2">{t(`每个点 = 一则整套出租广告（蓝 PropertyGuru ${p.ask_rent.by_source?.PropertyGuru ?? 0} 条，橙 Mudah ${p.ask_rent.by_source?.Mudah ?? 0} 条）。${p.value_source?.type === 'iproperty_asking' ? '回报率 = 同面积租金中位 ×12 ÷ iProperty 叫价。' : '回报率 = 每则租金 ×12 ÷（成交中位 psf × 该单位面积），再取中位数。'}`, `Each dot is one whole-unit ad (blue PropertyGuru ${p.ask_rent.by_source?.PropertyGuru ?? 0}, orange Mudah ${p.ask_rent.by_source?.Mudah ?? 0}); ${p.value_source?.type === 'iproperty_asking' ? 'yield = same-size median rent ×12 ÷ iProperty asking price.' : "yield = rent ×12 ÷ (transacted psf × that unit's size), median across ads."}`)}</p>
               ) : est ? (
                 <p className="text-[12px] text-slate-500 mt-2">{t('有地住宅：取 Mudah 上同区同类型（排屋/半独立/独立）出租广告的中位数，回报率 = 中位租金 ×12 ÷ Brickz 成交中位价。', 'Landed: median of Mudah rent ads for the same house type in the area; yield = median rent ×12 ÷ Brickz median sale price.')}</p>
               ) : null}
@@ -728,7 +729,9 @@ export default function RealDetailPage({ p }) {
                 <div>{t('成交宗数', 'Transactions')}: {p.tx.count}</div>
                 <div>{t(`出租 ${nRent} · 出售广告 ${p.ask_sale.count}`, `Rent ${nRent} · Sale ads ${p.ask_sale.count}`)}</div>
               </div>
-              <p className="text-[12px] text-slate-500 mt-3">{t('叫租不等于实际成交租金；成交价来自已登记交易的中位数。试抓数据，不构成投资建议。', 'Asking rents ≠ achieved rents; prices are medians of registered transactions. Pilot data, not investment advice.')}</p>
+              <p className="text-[12px] text-slate-500 mt-3">{p.value_source?.type === 'iproperty_asking'
+                ? t('叫租不等于实际成交租金；房价用 iProperty 叫价，不是成交价。试抓数据，不构成投资建议。', 'Asking rents ≠ achieved rents; the price is an iProperty asking price, not a sale. Pilot data, not investment advice.')
+                : t('叫租不等于实际成交租金；成交价来自已登记交易的中位数。试抓数据，不构成投资建议。', 'Asking rents ≠ achieved rents; prices are medians of registered transactions. Pilot data, not investment advice.')}</p>
             </section>
           </div>
         </details>
