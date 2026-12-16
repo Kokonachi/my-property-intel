@@ -72,9 +72,15 @@ function CollisionResolver() {
     const pane = map.getPane('markerPane')
     const mo = pane ? new MutationObserver(run) : null
     mo?.observe(pane, { childList: true })
+    // React re-applies each marker's className after a re-render (e.g. opening a launch), which strips
+    // collide-dot / hidden state without adding or removing nodes. Watch class changes made by others.
+    const ca = pane ? new MutationObserver(ms => {
+      if (ms.some(m => !m.target.dataset.colSig || m.target.dataset.colSig !== m.target.className)) run()
+    }) : null
+    ca?.observe(pane, { attributes: true, attributeFilter: ['class'], subtree: true })
     const stopObstacles = watchMapObstacles(run)
     map.on('moveend zoomend resize viewreset', run)
-    return () => { cancelAnimationFrame(raf); mo?.disconnect(); stopObstacles(); map.off('moveend zoomend resize viewreset', run) }
+    return () => { cancelAnimationFrame(raf); mo?.disconnect(); ca?.disconnect(); stopObstacles(); map.off('moveend zoomend resize viewreset', run) }
   })
   return null
 }
@@ -148,7 +154,7 @@ export default function LaunchExplore({ focusId }) {
         <LaunchMarkers launches={LAUNCHES} selectedId={sel} onSelect={select} />
       </MapContainer>
 
-      <div data-map-obstacle className="absolute top-0 left-0 right-0 z-[900] pt-3 px-3 pointer-events-none" data-testid="explore-chrome">
+      <div data-map-obstacle data-map-band className="absolute top-0 left-0 right-0 z-[900] pt-3 px-3 pointer-events-none" data-testid="explore-chrome">
         <div className="flex items-center gap-2 pointer-events-auto">
           <a href="#/launches" data-testid="back-home" className="shrink-0 flex items-center gap-1.5 rounded-full bg-white/95 shadow pl-2 pr-3 h-10 text-[13px] font-bold text-slate-900">
             <span aria-hidden="true">←</span>

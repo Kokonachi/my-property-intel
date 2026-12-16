@@ -73,7 +73,8 @@ export function resolveMapCollisions(map, { priority } = {}) {
     if (cs.display === 'none' || cs.visibility === 'hidden') return
     const kids = [...el.children]
     const spacer = k => !k.textContent.trim() && !k.children.length
-    if (el.classList.contains('pointer-events-none') || kids.some(spacer)) {
+    // data-map-band: the whole row (including gaps between buttons) is one obstacle
+    if (!el.hasAttribute('data-map-band') && (el.classList.contains('pointer-events-none') || kids.some(spacer))) {
       for (const k of kids) if (!spacer(k)) addObstacle(k)
       return
     }
@@ -125,6 +126,8 @@ export function resolveMapCollisions(map, { priority } = {}) {
     kept.push(r)
     dotRects.push({ it, r })
   }
+  // remember the class list we leave behind, so a later React class rewrite can be detected
+  for (const it of items) it.icon.dataset.colSig = it.icon.className
   // no-data dots that sit on a kept pill (or launch pin) are hidden so they don't cover a number
   const keptPills = labelled.filter(it => it.kept).map(it => it.r)
   for (const d of dots) {

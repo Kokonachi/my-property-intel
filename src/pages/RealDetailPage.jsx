@@ -41,6 +41,9 @@ function displaySources(sources) {
   return out
 }
 
+// word joiners keep a place name (e.g. 孟沙南) from breaking across lines
+const keepTogether = s => String(s ?? '').split('').join('\u2060')
+
 function YieldWorking({ p }) {
   const { t } = useLang()
   const c = p.net_costs, est = p.rent_estimate
@@ -54,7 +57,7 @@ function YieldWorking({ p }) {
   const maintBasis = p.type === 'Landed' ? t('有地住宅无管理费', 'landed — no strata fee')
     : /flat/i.test(p.brickz_type || '') ? t('组屋/平价公寓假设', 'low-cost flat assumption')
     : (p.brickz_type || '').toLowerCase() === 'apartment' ? t('旧式公寓假设', 'older apartment assumption')
-    : t(`${area} 公寓/服务式公寓假设`, `${area} condo / serviced-residence assumption`)
+    : t(`${keepTogether(area)} 公寓/服务式公寓假设`, `${area} condo / serviced-residence assumption`)
   const nAds = p.ask_rent.count
   const adsPhrase = t(`${nAds} 则租盘`, nAds === 1 ? '1 rent ad' : `${nAds} rent ads`)
   const typY = S && V && R ? R * 12 / V * 100 : null

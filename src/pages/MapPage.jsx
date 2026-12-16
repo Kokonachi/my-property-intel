@@ -126,9 +126,14 @@ function CollisionResolver() {
     const pane = map.getPane('markerPane')
     const mo = pane ? new MutationObserver(run) : null
     mo?.observe(pane, { childList: true, subtree: true })
+    // React can re-apply a marker's className after a re-render, stripping collide-dot without adding nodes
+    const ca = pane ? new MutationObserver(ms => {
+      if (ms.some(m => !m.target.dataset.colSig || m.target.dataset.colSig !== m.target.className)) run()
+    }) : null
+    ca?.observe(pane, { attributes: true, attributeFilter: ['class'], subtree: true })
     const stopObstacles = watchMapObstacles(run)
     map.on('moveend zoomend resize viewreset animationend', run)
-    return () => { cancelAnimationFrame(raf); mo?.disconnect(); stopObstacles(); map.off('moveend zoomend resize viewreset animationend', run) }
+    return () => { cancelAnimationFrame(raf); mo?.disconnect(); ca?.disconnect(); stopObstacles(); map.off('moveend zoomend resize viewreset animationend', run) }
   })
   return null
 }
