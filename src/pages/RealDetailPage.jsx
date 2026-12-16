@@ -339,7 +339,7 @@ export default function RealDetailPage({ p }) {
         : t('成交中位价', 'Median sale'),
       value: fmtRM(p.tx.price_median),
     } : null,
-    p.tx.psf_median ? { label: t('成交 psf', 'Transacted psf'), value: `RM ${p.tx.psf_median.toLocaleString('en-MY')}` } : null,
+    p.tx.psf_median && p.value_source?.type !== 'iproperty_asking' ? { label: t('成交 psf', 'Transacted psf'), value: `RM ${p.tx.psf_median.toLocaleString('en-MY')}` } : null,
     p.ask_sale?.psf_median ? { label: t('叫价 psf', 'Asking psf'), value: `RM ${p.ask_sale.psf_median.toLocaleString('en-MY')}` } : null,
   ].filter(Boolean)
 
@@ -583,10 +583,10 @@ export default function RealDetailPage({ p }) {
 
         {pro && view === 'overview' && !p.excluded && p.gross != null && (
           <section className="rounded-2xl bg-white ring-1 ring-slate-200/80 p-4" data-testid="pro-keyfacts">
-            <div className="grid grid-cols-3 gap-3">
+            <div className={`grid gap-3 ${p.value_source?.type === 'iproperty_asking' ? 'grid-cols-2' : 'grid-cols-3'}`}>
               <div><div className="text-[11px] text-slate-500">{t('毛回报', 'Gross yield')}</div><div className="text-[20px] font-bold tabular-nums" style={{ color: yieldBand(p.gross).color }}>{p.gross.toFixed(2)}%</div></div>
               <div><div className="text-[11px] text-slate-500">{t('净回报', 'Net yield')}</div><div className="text-[20px] font-bold tabular-nums text-slate-900">{p.net != null ? `${p.net.toFixed(2)}%` : '—'}</div></div>
-              <div><div className="text-[11px] text-slate-500">{t('成交 psf', 'Sold psf')}</div><div className="text-[20px] font-bold tabular-nums text-slate-900">{p.tx?.psf_median ? `RM${Math.round(p.tx.psf_median).toLocaleString('en-MY')}` : '—'}</div></div>
+              {p.value_source?.type !== 'iproperty_asking' && <div><div className="text-[11px] text-slate-500">{t('成交 psf', 'Sold psf')}</div><div className="text-[20px] font-bold tabular-nums text-slate-900">{p.tx?.psf_median ? `RM${Math.round(p.tx.psf_median).toLocaleString('en-MY')}` : '—'}</div></div>}
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5 text-[12px] text-slate-700">
               <span className="rounded-full bg-slate-100 px-2.5 py-1">{tenure}</span>
@@ -637,7 +637,7 @@ export default function RealDetailPage({ p }) {
                     <tr key={x.id} className={`border-t border-slate-100 ${me ? 'bg-slate-50' : ''}`}>
                       <td className="py-2 text-slate-400 tabular-nums">{x.rank ?? '–'}</td>
                       <td>{me ? <span className="font-medium text-slate-900">{x.name}</span> : <a className="text-slate-800 hover:text-slate-950" href={`#/property/${x.id}`}>{x.name}</a>}</td>
-                      <td className="text-right px-2 whitespace-nowrap tabular-nums">{x.tx.psf_median ? `RM${x.tx.psf_median.toLocaleString('en-MY')}` : '—'}</td>
+                      <td className="text-right px-2 whitespace-nowrap tabular-nums">{x.value_source?.type === 'iproperty_asking' ? '' : x.tx.psf_median ? `RM${x.tx.psf_median.toLocaleString('en-MY')}` : '—'}</td>
                       <td className="text-right px-2 whitespace-nowrap tabular-nums">{x.rent ? fmtRM(x.rent) : '—'}</td>
                       <td className="text-right font-semibold tabular-nums">{pct(x.gross)}{x.gross != null && isThinSample(x) ? <span className="block text-[10px] font-normal text-amber-700">{t(`仅 ${rentSampleN(x)} 则租盘`, `${rentSampleN(x)} rent ad${rentSampleN(x) === 1 ? '' : 's'}`)}</span> : null}</td>
                     </tr>

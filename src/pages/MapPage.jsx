@@ -197,7 +197,7 @@ function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact })
             <SampleBadge p={p} />
           </div>
           <div>
-            <div className="text-[12px] text-slate-700 truncate">{t('成交 ', '')}{p.psf ? `RM${Number(p.psf).toLocaleString('en-MY')} psf` : priceTxt} · {p.rent ? `${t('租', 'rent')} ${fmtRM(p.rent)}${t('/月', '/mo')}` : ''}</div>
+            <div className="text-[12px] text-slate-700 truncate">{p.value_source?.type !== 'iproperty_asking' && <>{t('成交 ', '')}{p.psf ? `RM${Number(p.psf).toLocaleString('en-MY')} psf` : priceTxt} · </>}{p.rent ? `${t('租', 'rent')} ${fmtRM(p.rent)}${t('/月', '/mo')}` : ''}</div>
             <div className="mt-0.5 text-[12px] font-semibold" style={{ color: bandColor(netY) }}>{pct(netY)} <span className="font-normal text-slate-600">{t('净回报', 'Net yield')}</span></div>
           </div>
         </div>
@@ -220,7 +220,7 @@ function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact })
         <div className="text-[12px] text-slate-600 truncate">{tl({ zh: p.area_zh, en: p.area_en })} · {tl(TYPE_LABEL[p.type])} · {p.tenure === 'Freehold' ? t('永久地契', 'Freehold') : t('租赁地契', 'Leasehold')}</div>
         <SampleBadge p={p} />
         <div className="text-[12px] text-slate-600 truncate">
-          {t(`成交 RM${p.psf ? Number(p.psf).toLocaleString('en-MY') : '—'} psf · ${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}`, `Transacted RM${p.psf ? Number(p.psf).toLocaleString('en-MY') : '—'} psf · ${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}`)}
+          {p.value_source?.type === 'iproperty_asking' ? `${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}` : t(`成交 RM${p.psf ? Number(p.psf).toLocaleString('en-MY') : '—'} psf · ${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}`, `Transacted RM${p.psf ? Number(p.psf).toLocaleString('en-MY') : '—'} psf · ${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}`)}
         </div>
         <div className="text-[14px] text-slate-900 mt-0.5"><b>{priceTxt}</b><span className="text-[12px] text-slate-600">{p.size ? t(` 按 ${Number(p.size).toLocaleString('en-MY')} sqft 估值`, ` value at ${Number(p.size).toLocaleString('en-MY')} sqft`) : t(' 典型单位', ' typical unit')}</span> · {t('租', 'Rent')} <b>{p.rent ? fmtRM(p.rent) : '—'}</b>{t('/月', '/mo')}{p.rent_method === 'area_comps' && <span className="text-[12px] text-amber-800"> · {t('区域估算', 'area est.')}</span>}</div>
         {!onMapOk(p) && <div className="text-[12px] text-slate-600">📍 {t('位置待核实，未在地图显示', 'Location unverified — not shown on map')}</div>}
