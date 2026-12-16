@@ -48,7 +48,7 @@ export default function LaunchPanel({ p, onClose }) {
   return (
     <aside
       data-testid="launch-panel"
-      className="launch-panel pointer-events-auto flex flex-col overflow-hidden"
+      data-map-obstacle className="launch-panel pointer-events-auto flex flex-col overflow-hidden"
       onClick={e => e.stopPropagation()}
       onMouseDown={e => e.stopPropagation()}
       onTouchStart={e => e.stopPropagation()}

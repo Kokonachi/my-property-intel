@@ -65,6 +65,27 @@ export function resolveMapCollisions(map, { priority } = {}) {
   }
   for (const it of items) if (it.off) hide(it)
 
+  // Floating controls over the map (top search/toggle row, legend, layers button, bottom sheet, launch panel...)
+  // are obstacles: a label whose box overlaps one collapses to a dot; a dot that would sit under one is hidden.
+  const obstacles = []
+  const addObstacle = el => {
+    const cs = getComputedStyle(el)
+    if (cs.display === 'none' || cs.visibility === 'hidden') return
+    const kids = [...el.children]
+    const spacer = k => !k.textContent.trim() && !k.children.length
+    if (el.classList.contains('pointer-events-none') || kids.some(spacer)) {
+      for (const k of kids) if (!spacer(k)) addObstacle(k)
+      return
+    }
+    const r = el.getBoundingClientRect()
+    if (r.width < 1 || r.height < 1) return
+    const o = { l: r.left - wr.left, r: r.right - wr.left, t: r.top - wr.top, b: r.bottom - wr.top }
+    if (o.r < 0 || o.l > W || o.b < 0 || o.t > H) return
+    obstacles.push(o)
+  }
+  for (const el of document.querySelectorAll('[data-map-obstacle]')) addObstacle(el)
+  const under = r => obstacles.some(o => overlaps(r, o))
+
   const pins = [...wrap.querySelectorAll('.leaflet-marker-icon.nl-pin')]
     .filter(e => getComputedStyle(e).visibility !== 'hidden')
     .map(e => rectOf(e.firstElementChild || e))
@@ -84,6 +105,7 @@ export function resolveMapCollisions(map, { priority } = {}) {
     const r = it.r
     const clipped = r.l < 0 || r.r > W || r.t < 0 || r.b > H
     const hit = clipped
+      || under(r)
       || pins.some(p => overlaps(r, p))
       || kept.some(k => overlaps(r, k))
     if (!hit) { kept.push(r); it.kept = true; continue }
@@ -95,6 +117,7 @@ export function resolveMapCollisions(map, { priority } = {}) {
   for (const it of collapsed) {
     const r = rectOf(it.inner)
     const bad = r.l < 0 || r.r > W || r.t < 0 || r.b > H
+      || under(r)
       || pins.some(p => overlaps(r, p))
       || kept.some(k => overlaps(r, k))
       || dotRects.some(d => !d.gone && overlaps(r, d.r))
@@ -105,6 +128,28 @@ export function resolveMapCollisions(map, { priority } = {}) {
   // no-data dots that sit on a kept pill (or launch pin) are hidden so they don't cover a number
   const keptPills = labelled.filter(it => it.kept).map(it => it.r)
   for (const d of dots) {
-    if (pins.some(p => overlaps(d.r, p)) || keptPills.some(k => overlaps(d.r, k))) hide(d.it)
+    if (under(d.r) || pins.some(p => overlaps(d.r, p)) || keptPills.some(k => overlaps(d.r, k))) hide(d.it)
+  }
+}
+
+/**
+ * Re-run collisions when a floating control moves or resizes (e.g. the bottom sheet changing height or
+ * being dragged, the layers panel opening, the launch panel opening). Event-driven, no polling.
+ */
+export function watchMapObstacles(run) {
+  const els = [...document.querySelectorAll('[data-map-obstacle]')]
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(run) : null
+  const mo = new MutationObserver(run)
+  for (const el of els) {
+    ro?.observe(el)
+    mo.observe(el, { attributes: true, attributeFilter: ['style', 'class', 'hidden', 'data-snap'] })
+    el.addEventListener('transitionend', run)
+  }
+  const onDrag = () => run()
+  document.addEventListener('pointermove', onDrag, { passive: true })
+  return () => {
+    ro?.disconnect(); mo.disconnect()
+    for (const el of els) el.removeEventListener('transitionend', run)
+    document.removeEventListener('pointermove', onDrag)
   }
 }

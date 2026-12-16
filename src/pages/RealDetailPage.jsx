@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
 import { REAL, REAL_META, isThinSample, rentSampleN, RANK_MIN_SAMPLES } from '../data/real.js'
-import { TYPE_LABEL, fmtRM, fmtRMk } from '../data/properties.js'
+import { TYPE_LABEL, fmtRM, fmtRMk, AREAS } from '../data/properties.js'
 import { Footer, Logo } from '../components/ui.jsx'
 import ProjectPhoto from '../components/ProjectPhoto.jsx'
 import { useLang, LangToggle } from '../lib/i18n.jsx'
@@ -47,7 +47,10 @@ function YieldWorking({ p }) {
   const S = c.ref_size, V = c.ref_value, R = c.ref_rent
   const ip = p.value_source?.type === 'iproperty_asking'
   const psf = ip ? Math.round(V / S) : p.tx.psf_median
-  const area = { klcc: 'KLCC', bb: 'Bukit Bintang', mk: 'Mont Kiara', bs: 'Bangsar', bss: 'Bangsar South', sj: 'Subang Jaya' }[p.area]
+  const areaEn = { klcc: 'KLCC', bb: 'Bukit Bintang', mk: 'Mont Kiara', bs: 'Bangsar', bss: 'Bangsar South', sj: 'Subang Jaya' }[p.area]
+  // zh: use the area's Chinese name when the app has one; otherwise keep the English name
+  const areaZhName = AREAS.find(a => a.id === p.area)?.zh
+  const area = t(areaZhName && areaZhName !== areaEn ? areaZhName : areaEn, areaEn)
   const maintBasis = p.type === 'Landed' ? t('有地住宅无管理费', 'landed — no strata fee')
     : /flat/i.test(p.brickz_type || '') ? t('组屋/平价公寓假设', 'low-cost flat assumption')
     : (p.brickz_type || '').toLowerCase() === 'apartment' ? t('旧式公寓假设', 'older apartment assumption')
@@ -86,7 +89,7 @@ function YieldWorking({ p }) {
         ))}
         <div className="py-2 flex items-center justify-between font-semibold text-slate-900"><span>{t('净回报（估）', 'Net yield (est.)')}</span><span className="tabular-nums" data-testid="net-total">{p.net.toFixed(2)}%</span></div>
       </div>
-      <p className="text-[12px] text-slate-500 mt-1">{t('管理费、空置、门牌税、地税和保险均为估算假设（参考：DBKL / MBSJ 住宅门牌税率 4%；Bangsar South 公寓管理费约 RM0.33–0.35 psf；梳邦公寓约 RM0.30–0.45 psf），实际以管理处账单为准。扣减以「点」计算，与毛回报同一估值基准。',
+      <p className="text-[12px] text-slate-500 mt-1">{t('管理费、空置、门牌税、地税和保险均为估算假设（参考：DBKL / MBSJ 住宅门牌税率 4%；孟沙南公寓管理费约 RM0.33–0.35 psf；梳邦公寓约 RM0.30–0.45 psf），实际以管理处账单为准。扣减以「点」计算，与毛回报同一估值基准。',
         'Maintenance, vacancy, assessment, quit rent and insurance are estimated assumptions (refs: DBKL / MBSJ residential assessment rate 4%; Bangsar South condos ≈ RM0.33–0.35 psf; Subang condos ≈ RM0.30–0.45 psf) — check the actual management bill. Deductions are in percentage points on the same value basis as gross.')}</p>
     </section>
   )

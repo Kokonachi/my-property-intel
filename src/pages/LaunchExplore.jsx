@@ -10,7 +10,7 @@ import Basemap from '../components/Basemap.jsx'
 import { LaunchMarkers, LaunchLegend } from '../components/LaunchPins.jsx'
 import LaunchPanel from '../components/LaunchPanel.jsx'
 import { placeYieldMarkers, mergeYieldMarkers } from '../lib/markerClearance.js'
-import { resolveMapCollisions } from '../lib/mapCollisions.js'
+import { resolveMapCollisions, watchMapObstacles } from '../lib/mapCollisions.js'
 import { trustOf } from '../lib/beginner.js'
 import { fitExploreMap } from '../lib/exploreFit.js'
 
@@ -72,8 +72,9 @@ function CollisionResolver() {
     const pane = map.getPane('markerPane')
     const mo = pane ? new MutationObserver(run) : null
     mo?.observe(pane, { childList: true })
+    const stopObstacles = watchMapObstacles(run)
     map.on('moveend zoomend resize viewreset', run)
-    return () => { cancelAnimationFrame(raf); mo?.disconnect(); map.off('moveend zoomend resize viewreset', run) }
+    return () => { cancelAnimationFrame(raf); mo?.disconnect(); stopObstacles(); map.off('moveend zoomend resize viewreset', run) }
   })
   return null
 }
@@ -147,7 +148,7 @@ export default function LaunchExplore({ focusId }) {
         <LaunchMarkers launches={LAUNCHES} selectedId={sel} onSelect={select} />
       </MapContainer>
 
-      <div className="absolute top-0 left-0 right-0 z-[900] pt-3 px-3 pointer-events-none" data-testid="explore-chrome">
+      <div data-map-obstacle className="absolute top-0 left-0 right-0 z-[900] pt-3 px-3 pointer-events-none" data-testid="explore-chrome">
         <div className="flex items-center gap-2 pointer-events-auto">
           <a href="#/launches" data-testid="back-home" className="shrink-0 flex items-center gap-1.5 rounded-full bg-white/95 shadow pl-2 pr-3 h-10 text-[13px] font-bold text-slate-900">
             <span aria-hidden="true">←</span>
@@ -164,7 +165,7 @@ export default function LaunchExplore({ focusId }) {
       </div>
 
       {!selected && (
-        <div className="absolute left-3 z-[1001] bottom-[max(12px,env(safe-area-inset-bottom))]">
+        <div data-map-obstacle className="absolute left-3 z-[1001] bottom-[max(12px,env(safe-area-inset-bottom))]">
           <LaunchLegend />
         </div>
       )}

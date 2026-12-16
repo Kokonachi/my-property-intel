@@ -8,7 +8,7 @@ import ProjectPhoto from '../components/ProjectPhoto.jsx'
 import { Logo } from '../components/ui.jsx'
 import { REAL, REAL_META, realAreaStats, yieldOf, rentSampleN, isThinSample, RANK_MIN_SAMPLES } from '../data/real.js'
 import ClusterGroup from '../components/ClusterGroup.jsx'
-import { resolveMapCollisions } from '../lib/mapCollisions.js'
+import { resolveMapCollisions, watchMapObstacles } from '../lib/mapCollisions.js'
 import DistrictLayer from '../components/DistrictLayer.jsx'
 import { REGION_BOUNDS, inRegion, regionName } from '../lib/districts.js'
 import Basemap from '../components/Basemap.jsx'
@@ -126,8 +126,9 @@ function CollisionResolver() {
     const pane = map.getPane('markerPane')
     const mo = pane ? new MutationObserver(run) : null
     mo?.observe(pane, { childList: true, subtree: true })
+    const stopObstacles = watchMapObstacles(run)
     map.on('moveend zoomend resize viewreset animationend', run)
-    return () => { cancelAnimationFrame(raf); mo?.disconnect(); map.off('moveend zoomend resize viewreset animationend', run) }
+    return () => { cancelAnimationFrame(raf); mo?.disconnect(); stopObstacles(); map.off('moveend zoomend resize viewreset animationend', run) }
   })
   return null
 }
@@ -364,7 +365,7 @@ function BottomSheet({ head, children, snap, setSnap, peekH, locked = false }) {
     drag.current = null; setDy(null)
   }
   return (
-    <div ref={ref} data-testid="sheet" data-snap={snap}
+    <div ref={ref} data-map-obstacle data-testid="sheet" data-snap={snap}
       className="md:hidden fixed left-0 right-0 z-[1050] overflow-x-hidden bg-white rounded-t-3xl shadow-[0_-6px_24px_rgba(15,23,42,.18)] flex flex-col"
       style={{ top: y, bottom: TAB_H, transition: dy == null ? 'top .28s cubic-bezier(.2,.8,.2,1)' : 'none' }}>
       {locked ? <div className="h-7" /> : <div className="pt-2 pb-2 touch-none cursor-grab select-none" onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} data-testid="sheet-handle">
@@ -532,13 +533,13 @@ export default function MapPage() {
       </div>
       <div className="absolute right-3 top-3 max-md:top-[60px] z-[660] flex flex-col items-end gap-2">
         <div className={`relative ${pro ? '' : 'max-md:hidden'}`}>
-          <button onClick={() => setLayersOpen(o => !o)} data-testid="layers-btn" aria-expanded={layersOpen}
+          <button data-map-obstacle onClick={() => setLayersOpen(o => !o)} data-testid="layers-btn" aria-expanded={layersOpen}
             aria-label={t('图层', 'Layers')} className={`flex items-center gap-1.5 rounded-full shadow-[0_3px_12px_rgba(15,23,42,.18)] max-md:w-9 max-md:justify-center px-2.5 sm:px-3 h-9 text-[12px] font-semibold max-w-[200px] ${layersOpen ? 'bg-slate-900 text-white' : 'bg-white text-slate-800'}`}>
             <svg width="16" height="16" className="shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></svg>
             <span className="truncate max-md:hidden">{t('图层：', 'Layers: ')}{metricLabel}</span>
           </button>
           {layersOpen && (
-            <div className="absolute right-0 top-11 w-[236px] bg-white rounded-2xl shadow-[0_10px_30px_rgba(15,23,42,.25)] p-3 space-y-3 text-[13px]" data-testid="layers-panel">
+            <div data-map-obstacle className="absolute right-0 top-11 w-[236px] bg-white rounded-2xl shadow-[0_10px_30px_rgba(15,23,42,.25)] p-3 space-y-3 text-[13px]" data-testid="layers-panel">
               {[[t('底图', 'Base map'), 'basemap-toggle', [['map', t('地图', 'Map')], ['sat', t('卫星', 'Satellite')]], basemap, setBasemap],
                 [t('回报率', 'Yield shown'), 'metric-toggle', [['gross', t('毛回报', 'Gross yield')], ['net', t('净回报', 'Net yield')]], metric, setMetric]].map(([title, tid, opts, val, set]) => (
                 <div key={tid}>
@@ -564,7 +565,7 @@ export default function MapPage() {
           <button className="w-9 h-9 text-lg hover:bg-slate-100 border-t border-slate-100" onClick={() => mapRef.current?.zoomOut()} aria-label="zoom out">−</button>
         </div>
       </div>
-      <div className="absolute left-3 bottom-3 max-md:bottom-auto max-md:top-[60px] z-[640] bg-white/95 rounded-full md:rounded-xl shadow px-3 md:px-2.5 py-1.5 max-md:h-9 flex flex-wrap items-center gap-x-2.5 md:gap-x-2 gap-y-1 text-[12px] text-slate-700 md:text-slate-600 max-w-[calc(100%-1.5rem)] max-md:max-w-[calc(100%-4.5rem)] max-md:flex-nowrap" data-testid="legend" hidden={zoom == null || zoom < SUB_ZOOM_MAX}>
+      <div data-map-obstacle className="absolute left-3 bottom-3 max-md:bottom-auto max-md:top-[60px] z-[640] bg-white/95 rounded-full md:rounded-xl shadow px-3 md:px-2.5 py-1.5 max-md:h-9 flex flex-wrap items-center gap-x-2.5 md:gap-x-2 gap-y-1 text-[12px] text-slate-700 md:text-slate-600 max-w-[calc(100%-1.5rem)] max-md:max-w-[calc(100%-4.5rem)] max-md:flex-nowrap" data-testid="legend" hidden={zoom == null || zoom < SUB_ZOOM_MAX}>
         {BANDS.map(b => <span key={b.key} className="flex items-center gap-1"><i className="w-2 h-2 rounded-full inline-block" style={{ background: b.color }} />{b.label}</span>)}
         <span className="max-md:hidden flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full inline-block bg-white border-2 border-slate-500" />{t('暂无回报', 'No yield')}</span>
         <span className="max-md:hidden flex items-center gap-1" data-testid="legend-landed"><HouseGlyph />{t('有地', 'Landed')}</span>
@@ -642,7 +643,7 @@ export default function MapPage() {
             {map}
             {mapControls}
             {(sel || selectedLaunch) && (
-              <div className="absolute z-[1060] left-3 right-3 md:left-auto md:right-4 md:w-[380px] bottom-3 max-md:fixed max-md:bottom-[66px]">
+              <div data-map-obstacle className="absolute z-[1060] left-3 right-3 md:left-auto md:right-4 md:w-[380px] bottom-3 max-md:fixed max-md:bottom-[66px]">
                 {selectedLaunch ? (
                   <div className="relative" data-testid="launch-peek">
                     <button onClick={() => setSelectedLaunch(null)} aria-label="close" className="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-white/95 shadow text-slate-700 text-sm">✕</button>
@@ -655,7 +656,7 @@ export default function MapPage() {
             )}
           </div>
 
-          <div className="md:hidden absolute top-0 left-0 right-0 z-[800] pt-3 px-3 pointer-events-none">
+          <div data-map-obstacle className="md:hidden absolute top-0 left-0 right-0 z-[800] pt-3 px-3 pointer-events-none">
             <div className="flex items-center gap-2 pointer-events-auto">
               <div className="flex-1 min-w-0">{searchBar}</div>
               <ModeSwitch />
