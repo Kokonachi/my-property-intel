@@ -207,7 +207,8 @@ function DataConfidence({ p, nRent }) {
   const [open, setOpen] = useState(false)
   const nTx = p.tx?.count || 0
   const rentBit = t(`${nRent} 则租盘`, nRent === 1 ? '1 rent ad' : `${nRent} rent ads`)
-  const saleBit = t(`${nTx} 宗成交`, nTx === 1 ? '1 sale' : `${nTx} sales`)
+  const ip = p.value_source?.type === 'iproperty_asking'
+  const saleBit = ip ? '' : ` · ${t(`${nTx} 宗成交`, nTx === 1 ? '1 sale' : `${nTx} sales`)}`
   const level = p.confidence
   const head = level === 'high'
     ? t('数据较足', 'Solid data')
@@ -231,7 +232,7 @@ function DataConfidence({ p, nRent }) {
         className="inline-flex items-center gap-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-medium px-2 py-0.5"
         title={note}
       >
-        <span>{head} · {rentBit} · {saleBit}</span>
+        <span>{head} · {rentBit}{saleBit}</span>
         <span className="text-slate-400 text-[10px] leading-none" aria-hidden="true">{open ? '▴' : 'i'}</span>
       </button>
       {open && (
@@ -415,7 +416,9 @@ export default function RealDetailPage({ p }) {
               <button type="button" onClick={() => setTab('calc')} className="mt-2 inline-flex items-center gap-1.5 text-[14px] text-slate-700" data-testid="trust-pill" data-trust={trust.level}>
                 <i className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: TRUST[trust.level].dot }} />
                 <span className="font-medium">{t(TRUST[trust.level].zh, TRUST[trust.level].en)}</span>
-                {pro && <span className="text-slate-400 text-[12px]">· {trust.estimated ? t('租金按同区估算', 'rent estimated from the area') : t(`${trust.nRent} 则租盘 · ${trust.nTx} 宗成交`, `${trust.nRent} rent ads · ${trust.nTx} sales`)}</span>}
+                {pro && <span className="text-slate-400 text-[12px]">· {trust.estimated ? t('租金按同区估算', 'rent estimated from the area') : p.value_source?.type === 'iproperty_asking'
+                    ? t(`${trust.nRent} 则租盘`, trust.nRent === 1 ? '1 rent ad' : `${trust.nRent} rent ads`)
+                    : t(`${trust.nRent} 则租盘 · ${trust.nTx} 宗成交`, `${trust.nRent} rent ads · ${trust.nTx} sales`)}</span>}
               </button>
               {heroV ? (
                 <>
@@ -539,8 +542,8 @@ export default function RealDetailPage({ p }) {
                 return (
                 <div
                   key={i}
-                  role="button"
-                  tabIndex={0}
+                  role={row.value ? 'button' : undefined}
+                  tabIndex={row.value ? 0 : undefined}
                   onClick={() => { if (row.value) quote.setSelected(key) }}
                   onKeyDown={e => { if (row.value && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); quote.setSelected(key) } }}
                   data-testid="unit-row"
@@ -550,7 +553,7 @@ export default function RealDetailPage({ p }) {
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <div className="font-medium text-slate-900">{[roomsLabel(row.rooms, t), row.size ? `${Math.round(row.size).toLocaleString('en-MY')} sqft` : null].filter(Boolean).join(' · ') || '—'}</div>
-                    <div className="shrink-0 font-semibold tabular-nums text-slate-900" data-testid="unit-gross">{gross == null ? '—' : `${gross.toFixed(2)}%`}</div>
+                    <div className="shrink-0 font-semibold tabular-nums text-slate-900" data-testid="unit-gross">{gross == null ? (ip ? '' : '—') : `${gross.toFixed(2)}%`}</div>
                   </div>
                   <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[12px] tabular-nums text-slate-600">
                     <span>{fmtRM(row.rent)}{t('/月', '/mo')}</span>
@@ -585,13 +588,13 @@ export default function RealDetailPage({ p }) {
                       data-testid="unit-row"
                       data-typ={key}
                       data-selected={selected ? 'true' : 'false'}
-                      className={`border-t border-slate-100 cursor-pointer ${selected ? 'bg-slate-100' : 'hover:bg-slate-50/70'}`}
+                      className={`border-t border-slate-100 ${row.value ? 'cursor-pointer' : ''} ${selected ? 'bg-slate-100' : 'hover:bg-slate-50/70'}`}
                     >
                       <td className="py-2 pl-4 text-slate-800 font-medium">{[roomsLabel(row.rooms, t), row.size ? `${Math.round(row.size).toLocaleString('en-MY')} sqft` : null].filter(Boolean).join(' · ') || '—'}</td>
                       <td className="py-2 text-slate-600 tabular-nums">{row.n}</td>
                       <td className="py-2 text-slate-800 tabular-nums">{fmtRM(row.rent)}{t('/月', '/mo')}</td>
-                      <td className="py-2 text-slate-800 tabular-nums">{price ? <QuotePrice compact value={price} market={row.value} onChange={n => quote.setPrice(key, n)} data-testid="unit-price" /> : '—'}</td>
-                      <td className="py-2 pr-4 text-right font-semibold tabular-nums text-slate-900" data-testid="unit-gross">{gross == null ? '—' : `${gross.toFixed(2)}%`}</td>
+                      <td className="py-2 text-slate-800 tabular-nums">{price ? <QuotePrice compact value={price} market={row.value} onChange={n => quote.setPrice(key, n)} data-testid="unit-price" /> : (ip ? '' : '—')}</td>
+                      <td className="py-2 pr-4 text-right font-semibold tabular-nums text-slate-900" data-testid="unit-gross">{gross == null ? (ip ? '' : '—') : `${gross.toFixed(2)}%`}</td>
                     </tr>
                     )
                   })}
@@ -693,7 +696,8 @@ export default function RealDetailPage({ p }) {
             )}
             {(rentUnitBits.length || rentRange || txUnitBits.length || p.tx.psf_q || ip) && (
               <div className="text-[12px] text-slate-600 space-y-1">
-                {rentRange || rentUnitBits.length ? <div>{t('租金样本面积', 'Rent sample size')}: {rentRange || rentUnitBits.join(' · ')}</div> : null}
+                {ip && p.net_costs?.ref_rent ? <div data-testid="rent-used">{t(`计算用月租（同面积 ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft）`, `Rent used (same size, ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft)`)}: {fmtRM(p.net_costs.ref_rent)}{t('/月', '/mo')}</div>
+                  : rentRange || rentUnitBits.length ? <div>{t('租金样本面积', 'Rent sample size')}: {rentRange || rentUnitBits.join(' · ')}</div> : null}
                 {!ip && txUnitBits.length ? <div>{t('成交推算面积', 'Inferred sale size')}: {txUnitBits.join(' · ')}</div> : null}
                 {ip ? <div>{t(`iProperty 同面积挂牌 ${p.value_source.n_at_size} 则，最便宜 3 个：${p.value_source.cheapest3.map(x => fmtRM(x.price)).join(' / ')}（${p.value_source.date}）`, `iProperty listings at this size: ${p.value_source.n_at_size}; 3 cheapest: ${p.value_source.cheapest3.map(x => fmtRM(x.price)).join(' / ')} (${p.value_source.date})`)}</div> : null}
                 {!ip && p.tx.psf_q && p.tx.psf_q[0] !== p.tx.psf_q[1] ? <div>{t(`成交 psf 四分位 RM${p.tx.psf_q[0]}–${p.tx.psf_q[1]}`, `Transacted psf IQR RM${p.tx.psf_q[0]}–${p.tx.psf_q[1]}`)}</div> : null}
@@ -747,7 +751,7 @@ export default function RealDetailPage({ p }) {
                 ))}
               </ul>
               <div className="text-[12px] text-slate-500 mt-3 space-y-0.5">
-                <div>{t('成交宗数', 'Transactions')}: {p.tx.count}</div>
+                {p.value_source?.type !== 'iproperty_asking' && <div>{t('成交宗数', 'Transactions')}: {p.tx.count}</div>}
                 <div>{t(`出租 ${nRent} · 出售广告 ${p.ask_sale.count}`, `Rent ${nRent} · Sale ads ${p.ask_sale.count}`)}</div>
               </div>
               <p className="text-[12px] text-slate-500 mt-3">{p.value_source?.type === 'iproperty_asking'

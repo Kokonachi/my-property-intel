@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { pinMark, nodataMark } from '../lib/pinMark.js'
 import { MapContainer, Marker, useMap, useMapEvents } from 'react-leaflet'
 import L from '../lib/leaflet-globals.js'
@@ -37,9 +37,38 @@ function ClickDeselect({ onClick }) {
   return null
 }
 
+/** Edge pins: if a pill's own location is on screen but the pill is cut by the left/right edge, slide the pill inward. */
+function keepEdgePillsVisible(map) {
+  const wrap = map.getContainer()
+  const W = wrap.clientWidth
+  const wl = wrap.getBoundingClientRect().left
+  const GAP = 4
+  for (const icon of wrap.querySelectorAll('.leaflet-marker-icon.ab-pill')) {
+    const d = icon.firstElementChild
+    if (!d) continue
+    if (d.dataset.edgeDx) { d.style.marginLeft = ''; delete d.dataset.edgeDx }
+    const ax = icon.getBoundingClientRect().left - wl
+    if (ax < 0 || ax > W) continue
+    const r = d.getBoundingClientRect()
+    let dx = 0
+    if (r.left - wl < GAP) dx = GAP - (r.left - wl)
+    else if (r.right - wl > W - GAP) dx = (W - GAP) - (r.right - wl)
+    if (dx) { d.style.marginLeft = `${Math.round(dx)}px`; d.dataset.edgeDx = '1' }
+  }
+}
+
 function ClearedYieldMarkers({ launches }) {
   const map = useMap()
   const [, setTick] = useState(0)
+  useLayoutEffect(() => {
+    // Leaflet adds and positions markers outside React's commit and at times we cannot hook reliably,
+    // so re-check on a light interval (only edge pills are touched) and after each pan/zoom.
+    const run = () => keepEdgePillsVisible(map)
+    run()
+    const iv = setInterval(run, 400)
+    map.on('moveend zoomend resize', run)
+    return () => { clearInterval(iv); map.off('moveend zoomend resize', run) }
+  }, [map])
   useEffect(() => {
     const upd = () => setTick(n => n + 1)
     map.on('zoomend', upd)
