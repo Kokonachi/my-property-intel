@@ -286,3 +286,9 @@ details[data-testid=loan-assumptions-fold] > summary::-webkit-details-marker { d
   margin: 0 auto;
 }
 .yield-cluster.collide-dot > div > b, .yield-cluster.collide-dot > div > span, .yield-cluster.collide-dot > div::after { display: none; }
+
+/* Launch panel open (mobile): the map attribution sits at the panel's right edge and shows through /
+   beside the translucent panel as a cut-off "tors". Hide it only while the panel is open; it returns when closed. */
+@media (max-width: 767px) {
+  .explore-map:has(.launch-dock) .leaflet-control-attribution { display: none; }
+}
