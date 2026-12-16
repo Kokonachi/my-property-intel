@@ -79,9 +79,9 @@ function YieldWorking({ p }) {
           ? t(`区域租金 ${rm(R)} × 12 ÷ 成交中位价 ${rm(V)}`, `area rent ${rm(R)} × 12 ÷ median sale price ${rm(V)}`)
           : t(`${adsPhrase}各自的「月租 × 12 ÷（成交中位 RM${psf} psf × 该单位面积）」取中位数`, `median over ${adsPhrase} of “rent × 12 ÷ (median transacted RM${psf} psf × that ad's size)”`)}</div>
         {!est && !ip && <div className="text-[12px] text-slate-600">{typDiffers
-          ? t(`费用拆解用的代表单位：${S.toLocaleString()} sqft × RM${psf} = 估值 ${rm(V)}，该则月租 ${rm(R)}（本则回报 ${typY.toFixed(2)}%；楼盘毛回报 ${p.gross.toFixed(2)}% 为各则中位数）。以下 RM 金额按此单位计。`,
+          ? t(`费用拆解用的代表单位：${S.toLocaleString()} sqft × RM${psf} = ${keepTogether('估值')} ${rm(V)}，该则月租 ${rm(R)}（本则回报 ${typY.toFixed(2)}%；楼盘毛回报 ${p.gross.toFixed(2)}% 为各则中位数）。以下 RM 金额按此单位计。`,
             `Representative unit for the cost breakdown: ${S.toLocaleString()} sqft × RM${psf} = value ${rm(V)}, this ad’s rent ${rm(R)}/mo (this ad ${typY.toFixed(2)}%; project gross ${p.gross.toFixed(2)}% is the median across ads). RM amounts below are for this unit.`)
-          : t(`代表单位（最接近中位回报的一则）：${S.toLocaleString()} sqft × RM${psf} = 估值 ${rm(V)}，月租 ${rm(R)}（以下 RM 金额按此单位计）`, `Representative unit (the ad closest to the median yield): ${S.toLocaleString()} sqft × RM${psf} = value ${rm(V)}, rent ${rm(R)}/mo (RM amounts below are for this unit)`)}</div>}
+          : t(`代表单位（最接近中位回报的一则）：${S.toLocaleString()} sqft × RM${psf} = ${keepTogether('估值')} ${rm(V)}，月租 ${rm(R)}（以下 RM 金额按此单位计）`, `Representative unit (the ad closest to the median yield): ${S.toLocaleString()} sqft × RM${psf} = value ${rm(V)}, rent ${rm(R)}/mo (RM amounts below are for this unit)`)}</div>}
       </div>
       <div className="mt-3 divide-y divide-slate-100 text-[13px]">
         {rows.map(([label, formula, amt, pts]) => (
@@ -362,7 +362,7 @@ export default function RealDetailPage({ p }) {
     !ip && p.rent ? { label: t('中位租金', 'Median rent'), value: `${fmtRM(p.rent)}${t('/月', '/mo')}` } : null,
     !ip && p.tx.price_median ? {
       label: txCount
-        ? t(`成交中位价 · ${txCount} 宗`, txCount === 1 ? 'Median sale · 1 sale' : `Median sale · ${txCount} sales`)
+        ? t(`成交中位价 · ${txCount} 宗`, `Median sale · ${txCount}`)
         : t('成交中位价', 'Median sale'),
       value: fmtRM(p.tx.price_median),
     } : null,
@@ -497,7 +497,7 @@ export default function RealDetailPage({ p }) {
                           `回报按 ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft 单位：iProperty 叫价 ${fmtRM(p.net_costs.ref_value)}（同面积最便宜 3 个的中间价）。`,
                           `Yield is for a ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft unit: iProperty asking price ${fmtRM(p.net_costs.ref_value)} (middle of the 3 cheapest at this size).`,
                         ) : t(
-                          `回报按 ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft 单位计算：成交 RM${p.tx.psf_median?.toLocaleString('en-MY')} psf × 租盘面积 = 估值 ${fmtRM(p.net_costs.ref_value)}${p.tx.price_median && Math.abs(p.tx.price_median - p.net_costs.ref_value) / p.tx.price_median > 0.1 ? `（不是成交中位价 ${fmtRM(p.tx.price_median)}，两者户型大小不同）` : ''}。`,
+                          `回报按 ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft 单位计算：成交 RM${p.tx.psf_median?.toLocaleString('en-MY')} psf × 租盘面积 = ${keepTogether('估值')} ${fmtRM(p.net_costs.ref_value)}${p.tx.price_median && Math.abs(p.tx.price_median - p.net_costs.ref_value) / p.tx.price_median > 0.1 ? `（不是成交中位价 ${fmtRM(p.tx.price_median)}，两者户型大小不同）` : ''}。`,
                           `Yield is for a ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft unit: transacted RM${p.tx.psf_median?.toLocaleString('en-MY')} psf × the rent ads' size = value ${fmtRM(p.net_costs.ref_value)}${p.tx.price_median && Math.abs(p.tx.price_median - p.net_costs.ref_value) / p.tx.price_median > 0.1 ? ` (not the median sale price of ${fmtRM(p.tx.price_median)}, which is for a different unit size)` : ''}.`,
                         )}
                       </p>

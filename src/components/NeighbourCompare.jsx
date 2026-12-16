@@ -121,7 +121,7 @@ function RiskRow({ risks, t, L }) {
   if (!risks.length) return null
   return (
     <div data-testid="risk-list">
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-0.5 no-scrollbar">
+      <div className="-mx-4 flex flex-wrap gap-2 px-4 pb-0.5">
         {risks.map(r => {
           const high = r.level === 'high'
           const on = open === r.id

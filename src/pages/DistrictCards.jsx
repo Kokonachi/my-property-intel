@@ -35,11 +35,13 @@ function searchDistricts(query) {
     }
   }
   for (const p of REAL) {
-    if (!norm(p.name).includes(q)) continue
+    // also match the project's area name in either language (e.g. 孟沙 / Bangsar), shown by the area's zh/en name
+    const areaHit = !norm(p.name).includes(q) && [p.area_en, p.area_zh].some(x => x && norm(x).includes(q))
+    if (!norm(p.name).includes(q) && !areaHit) continue
     const r = projectRegion(p)
     const sub = r.sub ? subByCode.get(r.sub) : null
     // a project match points to its sub-area when known, so tapping the card can open on that sub-area
-    put(r.district, 'proj', { zh: p.name, en: p.name, sub: sub ? { zh: sub.zh, en: sub.name, code: sub.code } : null })
+    put(r.district, 'proj', { ...(areaHit ? { zh: p.area_zh || p.area_en || p.name, en: p.area_en || p.name } : { zh: p.name, en: p.name }), sub: sub ? { zh: sub.zh, en: sub.name, code: sub.code } : null })
   }
   return hit
 }
@@ -70,9 +72,10 @@ export default function DistrictCards() {
     const h = hits?.[d]
     if (!h || h.direct) return null
     const list = [...h.subs, ...h.projs.map(x => ({ zh: x.zh, en: x.en }))]
-    const names = [...new Map(list.map(x => [x.zh + '|' + x.en, x])).values()].slice(0, 2).map(x => L(x))
-    const more = list.length - names.length
-    return names.length ? t(`包含 ${names.join('、')}${more > 0 ? ` 等 ${list.length} 个` : ''}`, `includes ${names.join(', ')}${more > 0 ? ` +${more}` : ''}`) : null
+    const uniq = [...new Map(list.map(x => [x.zh + '|' + x.en, x])).values()]
+    const names = uniq.slice(0, 2).map(x => L(x))
+    const more = uniq.length - names.length
+    return names.length ? t(`包含 ${names.join('、')}${more > 0 ? ` 等 ${uniq.length} 个` : ''}`, `includes ${names.join(', ')}${more > 0 ? ` +${more}` : ''}`) : null
   }
   const cards = useMemo(() => DISTRICTS.map(d => {
     const sel = { level: 'district', key: d.name }

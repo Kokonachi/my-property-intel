@@ -121,7 +121,7 @@ function TypCard({ p, typ, t, draft, onChange, compactLoan = false, variant = 'd
         <div className="min-w-0">
           {typ.tower ? <div className="text-[11px] text-slate-500">{typ.tower}</div> : null}
           <h3 className="font-semibold text-slate-900 leading-snug">{t(typ.type_zh, typ.type)}</h3>
-          <div className="text-[12px] text-slate-500 mt-0.5">{bits.join(' · ')}</div>
+          <div className="text-[12px] text-slate-500 mt-0.5">{bits.map((b, i) => <span key={i} className="whitespace-nowrap">{i ? ' · ' : ''}{b}</span>)}</div>
         </div>
         {list ? (
           <div className="text-right shrink-0">
@@ -363,7 +363,7 @@ export default function LaunchDetail({ p }) {
     unitsValue ? { label: t('单位数', 'Units'), value: unitsValue } : null,
     p.maint_psf != null ? { label: t('管理费', 'Maintenance'), value: `RM${p.maint_psf.toFixed(2)} psf` } : null,
     transitValue ? { label: t('轨道交通', 'Transit'), value: transitValue } : null,
-    midValleyValue ? { label: t('到 Mid Valley', 'To Mid Valley'), value: midValleyValue } : null,
+    midValleyValue ? { label: t('到中谷广场', 'To Mid Valley'), value: midValleyValue } : null,
     p.construction_progress_pct != null ? { label: t('开工进度', 'Construction'), value: `${p.construction_progress_pct}%` } : null,
   ].filter(Boolean)
 
