@@ -37,23 +37,104 @@ function ClickDeselect({ onClick }) {
   return null
 }
 
-/** Edge pins: if a pill's own location is on screen but the pill is cut by the left/right edge, slide the pill inward. */
-function keepEdgePillsVisible(map) {
+/**
+ * Edge pills, explore map:
+ * - a pill whose own map location is outside the visible map is hidden, so no cut-off sliver shows at the edge;
+ * - a pill whose location is on screen but which is cut by the left/right edge is slid inward only if the
+ *   moved pill does not cover another visible pill or a new-launch pin;
+ * - if that slide would cover something, look for the nearest small shift (sideways + up/down) that puts the
+ *   pill fully on screen without covering anything;
+ * - if the edge pill also overlaps a neighbouring pill, that neighbour may be nudged a little too, but only when
+ *   both end up fully on screen and overlapping nothing. Otherwise the pills are left where they are.
+ */
+function adjustEdgePills(map) {
   const wrap = map.getContainer()
-  const W = wrap.clientWidth
-  const wl = wrap.getBoundingClientRect().left
+  const W = wrap.clientWidth, H = wrap.clientHeight
+  const wr = wrap.getBoundingClientRect()
   const GAP = 4
+  const PAD = 1
+  const items = []
   for (const icon of wrap.querySelectorAll('.leaflet-marker-icon.ab-pill')) {
     const d = icon.firstElementChild
     if (!d) continue
-    if (d.dataset.edgeDx) { d.style.marginLeft = ''; delete d.dataset.edgeDx }
-    const ax = icon.getBoundingClientRect().left - wl
-    if (ax < 0 || ax > W) continue
-    const r = d.getBoundingClientRect()
+    if (d.dataset.edgeAdj) {
+      d.style.marginLeft = ''; d.style.top = ''; d.style.position = ''
+      delete d.dataset.edgeAdj
+    }
+    if (d.dataset.edgeHide) { d.style.visibility = ''; delete d.dataset.edgeHide }
+    const ir = icon.getBoundingClientRect()
+    items.push({ d, icon, ax: ir.left - wr.left, ay: ir.top - wr.top, label: d.innerText.trim() !== '' })
+  }
+  const pinEls = [...wrap.querySelectorAll('.leaflet-marker-icon.nl-pin')]
+  for (const it of items) {
+    if (it.ax < 0 || it.ax > W || it.ay < 0 || it.ay > H) {
+      it.d.style.visibility = 'hidden'
+      it.d.dataset.edgeHide = '1'
+      it.hidden = true
+    }
+  }
+  const rect = el => { const r = el.getBoundingClientRect(); return { l: r.left - wr.left, r: r.right - wr.left, t: r.top - wr.top, b: r.bottom - wr.top } }
+  const overlaps = (a, b) => a.l < b.r + PAD && a.r > b.l - PAD && a.t < b.b + PAD && a.b > b.t - PAD
+  const shift = (r, dx, dy) => ({ l: r.l + dx, r: r.r + dx, t: r.t + dy, b: r.b + dy })
+  const obstacles = () => [
+    ...items.filter(o => !o.hidden).map(o => ({ o, r: rect(o.d) })),
+    ...pinEls.map(e => ({ o: null, r: rect(e.firstElementChild || e) })),
+  ]
+  const hits = (m, obs, skip) => obs.some(x => !skip.includes(x.o) && overlaps(m, x.r))
+  const apply = (it, dx, dy) => {
+    if (dx) it.d.style.marginLeft = Math.round(dx) + 'px'
+    if (dy) { it.d.style.position = 'relative'; it.d.style.top = Math.round(dy) + 'px' }
+    it.d.dataset.edgeAdj = '1'
+  }
+  const inside = m => m.l >= GAP && m.r <= W - GAP
+  const candidates = (dx, maxExtra, maxDy) => {
+    const out = []
+    const dir = dx > 0 ? 1 : -1
+    for (let extra = 0; extra <= maxExtra; extra++) {
+      for (let dy = -maxDy; dy <= maxDy; dy++) {
+        const cx = dx + dir * extra
+        out.push([Math.abs(cx) + Math.abs(dy) + (dy ? 2 : 0), cx, dy])
+      }
+    }
+    return out.sort((p, q) => p[0] - q[0])
+  }
+  for (const it of items) {
+    if (it.hidden || !it.label) continue
+    const r = rect(it.d)
     let dx = 0
-    if (r.left - wl < GAP) dx = GAP - (r.left - wl)
-    else if (r.right - wl > W - GAP) dx = (W - GAP) - (r.right - wl)
-    if (dx) { d.style.marginLeft = `${Math.round(dx)}px`; d.dataset.edgeDx = '1' }
+    if (r.l < GAP) dx = GAP - r.l
+    else if (r.r > W - GAP) dx = (W - GAP) - r.r
+    if (!dx) continue
+    let obs = obstacles()
+    const moved = shift(r, dx, 0)
+    if (!hits(moved, obs, [it])) { apply(it, dx, 0); continue }
+    // nearest free spot for this pill alone
+    let done = false
+    for (const [, cx, dy] of candidates(dx, 24, 32)) {
+      const m = shift(r, cx, dy)
+      if (inside(m) && !hits(m, obs, [it])) { apply(it, cx, dy); done = true; break }
+    }
+    if (done) continue
+    // overlapping neighbour: try nudging it as well
+    const touching = items.filter(o => o !== it && !o.hidden && o.label && (overlaps(r, rect(o.d)) || overlaps(moved, rect(o.d))))
+    if (touching.length !== 1) continue
+    const nb = touching[0]
+    const nr = rect(nb.d)
+    let best = null
+    for (const [ca, cx, dy] of candidates(dx, 24, 32)) {
+      const m = shift(r, cx, dy)
+      if (!inside(m) || hits(m, obs, [it, nb])) continue
+      for (let ndx = -24; ndx <= 24; ndx++) {
+        for (let ndy = -28; ndy <= 28; ndy++) {
+          const mn = shift(nr, ndx, ndy)
+          if (!inside(mn) || overlaps(m, mn) || hits(mn, obs, [it, nb])) continue
+          const cost = ca + Math.abs(ndx) + Math.abs(ndy)
+          if (!best || cost < best.cost) best = { cost, cx, dy, ndx, ndy }
+        }
+      }
+      if (best && best.cost <= ca + 8) break
+    }
+    if (best) { apply(it, best.cx, best.dy); if (best.ndx || best.ndy) apply(nb, best.ndx, best.ndy) }
   }
 }
 
@@ -61,14 +142,17 @@ function ClearedYieldMarkers({ launches }) {
   const map = useMap()
   const [, setTick] = useState(0)
   useLayoutEffect(() => {
-    // Leaflet adds and positions markers outside React's commit and at times we cannot hook reliably,
-    // so re-check on a light interval (only edge pills are touched) and after each pan/zoom.
-    const run = () => keepEdgePillsVisible(map)
+    // Runs after this render's markers are committed, once more on the next frame (Leaflet positions them),
+    // and after every pan/zoom/resize or marker add/remove. No polling.
+    let raf = 0
+    const run = () => { adjustEdgePills(map); cancelAnimationFrame(raf); raf = requestAnimationFrame(() => adjustEdgePills(map)) }
     run()
-    const iv = setInterval(run, 400)
-    map.on('moveend zoomend resize', run)
-    return () => { clearInterval(iv); map.off('moveend zoomend resize', run) }
-  }, [map])
+    const pane = map.getPane('markerPane')
+    const mo = pane ? new MutationObserver(run) : null
+    mo?.observe(pane, { childList: true })
+    map.on('moveend zoomend resize viewreset', run)
+    return () => { cancelAnimationFrame(raf); mo?.disconnect(); map.off('moveend zoomend resize viewreset', run) }
+  })
   useEffect(() => {
     const upd = () => setTick(n => n + 1)
     map.on('zoomend', upd)

@@ -249,7 +249,7 @@ function KeyFact({ label, value }) {
   return (
     <div className="min-w-0">
       <div className="text-[11px] text-slate-500">{label}</div>
-      <div className="mt-0.5 text-[15px] font-semibold tabular-nums text-slate-900 leading-snug">{value}</div>
+      <div className="mt-0.5 text-[15px] font-semibold tabular-nums text-slate-900 leading-snug whitespace-nowrap">{value}</div>
     </div>
   )
 }
