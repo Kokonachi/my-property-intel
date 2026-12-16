@@ -514,7 +514,7 @@ export default function RealDetailPage({ p }) {
           <section className="rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)]" data-testid="mortgage-vs-rent">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h2 className="text-[15px] font-semibold text-slate-900">{t('月供 vs 租金', 'Instalment vs rent')}</h2>
+                <h2 className="text-[15px] font-semibold text-slate-900">{t('月供和租金', 'Instalment vs rent')}</h2>
                 {typLabel && <div className="mt-0.5 text-[12px] text-slate-500 truncate" data-testid="loan-typ">{typLabel}</div>}
               </div>
               <div className="shrink-0 text-right">

@@ -8,6 +8,7 @@ import ProjectPhoto from '../components/ProjectPhoto.jsx'
 import { Logo } from '../components/ui.jsx'
 import { REAL, REAL_META, realAreaStats, yieldOf, rentSampleN, isThinSample, RANK_MIN_SAMPLES } from '../data/real.js'
 import ClusterGroup from '../components/ClusterGroup.jsx'
+import { resolveMapCollisions } from '../lib/mapCollisions.js'
 import DistrictLayer from '../components/DistrictLayer.jsx'
 import { REGION_BOUNDS, inRegion, regionName } from '../lib/districts.js'
 import Basemap from '../components/Basemap.jsx'
@@ -97,17 +98,30 @@ function saleLabel(n, t) {
 }
 
 /**
- * Edge markers on the yield map (same rule as the explore map):
- * - a price tag / cluster whose own map location is outside the visible map is hidden, so no cut-off sliver shows;
- * - one whose location is on screen but cut by the left/right edge is slid inward only if it does not cover another
- *   visible tag or cluster; if it would, the nearest small shift that fits without covering anything is used, and a
- *   neighbouring tag it overlaps may be nudged a little. Otherwise it is left where it is.
+ * Collisions on the yield map: greedy by priority (new-launch pins first, then higher-confidence,
+ * then clusters with more projects, then higher yield). A price tag or cluster that cannot keep its
+ * label without covering another marker's number or a launch pin collapses to a small dot, and
+ * becomes a label again when zooming in separates them.
  */
-function EdgeMarkersAdjust() {
+const CONF_RANK = { high: 3, mid: 2, low: 1 }
+const PROJECT_BY_ID = new Map(REAL.map(p => [p.id, p]))
+function mapPriority(it) {
+  const y = parseFloat(it.text) || 0
+  if (it.cluster) return 500 + Math.min(it.n, 99) * 2 + y / 10
+  const p = PROJECT_BY_ID.get(it.pid)
+  const conf = p ? (CONF_RANK[trustOf(p).level] || 1) : 1
+  return conf * 1000 + y
+}
+
+function CollisionResolver() {
   const map = useMap()
   useLayoutEffect(() => {
     let raf = 0
-    const run = () => { adjustMapEdges(map); cancelAnimationFrame(raf); raf = requestAnimationFrame(() => adjustMapEdges(map)) }
+    const run = () => {
+      resolveMapCollisions(map, { priority: mapPriority })
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => resolveMapCollisions(map, { priority: mapPriority }))
+    }
     run()
     const pane = map.getPane('markerPane')
     const mo = pane ? new MutationObserver(run) : null
@@ -117,101 +131,6 @@ function EdgeMarkersAdjust() {
   })
   return null
 }
-
-function adjustMapEdges(map) {
-  const wrap = map.getContainer()
-  const W = wrap.clientWidth, H = wrap.clientHeight
-  const wr = wrap.getBoundingClientRect()
-  const GAP = 4, PAD = 1
-  const items = []
-  for (const icon of wrap.querySelectorAll('.leaflet-marker-icon')) {
-    const cluster = icon.classList.contains('yield-cluster')
-    const pill = icon.classList.contains('ab-pill')
-    if (!cluster && !pill) continue
-    const d = cluster ? icon : icon.firstElementChild
-    if (!d) continue
-    if (d.dataset.edgeAdj) {
-      d.style.marginLeft = ''; d.style.top = ''; d.style.position = ''
-      delete d.dataset.edgeAdj
-    }
-    if (d.dataset.edgeHide) { d.style.visibility = ''; delete d.dataset.edgeHide }
-    const ir = icon.getBoundingClientRect()
-    const ax = cluster ? (ir.left + ir.right) / 2 - wr.left : ir.left - wr.left
-    const ay = cluster ? ir.bottom + 6 - wr.top : ir.top - wr.top
-    items.push({ d, ax, ay })
-  }
-  const pinEls = [...wrap.querySelectorAll('.leaflet-marker-icon.nl-pin')]
-  for (const it of items) {
-    if (it.ax < 0 || it.ax > W || it.ay < 0 || it.ay > H) {
-      it.d.style.visibility = 'hidden'
-      it.d.dataset.edgeHide = '1'
-      it.hidden = true
-    }
-  }
-  const rect = el => { const r = el.getBoundingClientRect(); return { l: r.left - wr.left, r: r.right - wr.left, t: r.top - wr.top, b: r.bottom - wr.top } }
-  const overlaps = (a, b) => a.l < b.r + PAD && a.r > b.l - PAD && a.t < b.b + PAD && a.b > b.t - PAD
-  const shift = (r, dx, dy) => ({ l: r.l + dx, r: r.r + dx, t: r.t + dy, b: r.b + dy })
-  const obstacles = () => [
-    ...items.filter(o => !o.hidden).map(o => ({ o, r: rect(o.d) })),
-    ...pinEls.map(e => ({ o: null, r: rect(e.firstElementChild || e) })),
-  ]
-  const hits = (m, obs, skip) => obs.some(x => !skip.includes(x.o) && overlaps(m, x.r))
-  const apply = (it, dx, dy) => {
-    if (dx) it.d.style.marginLeft = Math.round(dx) + 'px'
-    if (dy) { it.d.style.position = 'relative'; it.d.style.top = Math.round(dy) + 'px' }
-    it.d.dataset.edgeAdj = '1'
-  }
-  const inside = m => m.l >= GAP && m.r <= W - GAP
-  const candidates = (dx, maxExtra, maxDy) => {
-    const out = []
-    const dir = dx > 0 ? 1 : -1
-    for (let extra = 0; extra <= maxExtra; extra++) {
-      for (let dy = -maxDy; dy <= maxDy; dy++) {
-        const cx = dx + dir * extra
-        out.push([Math.abs(cx) + Math.abs(dy) + (dy ? 2 : 0), cx, dy])
-      }
-    }
-    return out.sort((p, q) => p[0] - q[0])
-  }
-  for (const it of items) {
-    if (it.hidden) continue
-    const r = rect(it.d)
-    if (r.r - r.l < 4) continue
-    let dx = 0
-    if (r.l < GAP) dx = GAP - r.l
-    else if (r.r > W - GAP) dx = (W - GAP) - r.r
-    if (!dx) continue
-    const obs = obstacles()
-    const moved = shift(r, dx, 0)
-    if (!hits(moved, obs, [it])) { apply(it, dx, 0); continue }
-    let done = false
-    for (const [, cx, dy] of candidates(dx, 24, 32)) {
-      const m = shift(r, cx, dy)
-      if (inside(m) && !hits(m, obs, [it])) { apply(it, cx, dy); done = true; break }
-    }
-    if (done) continue
-    const touching = items.filter(o => o !== it && !o.hidden && (overlaps(r, rect(o.d)) || overlaps(moved, rect(o.d))))
-    if (touching.length !== 1) continue
-    const nb = touching[0]
-    const nr = rect(nb.d)
-    let best = null
-    for (const [ca, cx, dy] of candidates(dx, 24, 32)) {
-      const m = shift(r, cx, dy)
-      if (!inside(m) || hits(m, obs, [it, nb])) continue
-      for (let ndx = -24; ndx <= 24; ndx++) {
-        for (let ndy = -28; ndy <= 28; ndy++) {
-          const mn = shift(nr, ndx, ndy)
-          if (!inside(mn) || overlaps(m, mn) || hits(mn, obs, [it, nb])) continue
-          const cost = ca + Math.abs(ndx) + Math.abs(ndy)
-          if (!best || cost < best.cost) best = { cost, cx, dy, ndx, ndy }
-        }
-      }
-      if (best && best.cost <= ca + 8) break
-    }
-    if (best) { apply(it, best.cx, best.dy); if (best.ndx || best.ndy) apply(nb, best.ndx, best.ndy) }
-  }
-}
-
 function pillIcon(p, y, active) {
   if (y == null) {
     return L.divIcon({
@@ -658,7 +577,7 @@ export default function MapPage() {
   const map = (
     <MapContainer ref={mapRef} center={REGIONS.kv.center} zoom={11.75} zoomSnap={0.25} zoomDelta={0.5} maxZoom={19} minZoom={5} className="absolute inset-0" zoomControl={false} attributionControl>
       <Basemap kind={basemap} />
-      <EdgeMarkersAdjust />
+      <CollisionResolver />
       <MapEvents onMove={onMove} onFocus={setRegion} onClick={() => { setSelected(null); setSelectedLaunch(null); setLayersOpen(false) }} />
       {heat && AREAS.map(a => {
         const st = realAreaStats(a.id, rentMode); const v = metric === 'gross' ? st.gross : st.net

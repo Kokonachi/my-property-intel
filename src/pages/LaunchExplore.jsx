@@ -10,6 +10,8 @@ import Basemap from '../components/Basemap.jsx'
 import { LaunchMarkers, LaunchLegend } from '../components/LaunchPins.jsx'
 import LaunchPanel from '../components/LaunchPanel.jsx'
 import { placeYieldMarkers, mergeYieldMarkers } from '../lib/markerClearance.js'
+import { resolveMapCollisions } from '../lib/mapCollisions.js'
+import { trustOf } from '../lib/beginner.js'
 import { fitExploreMap } from '../lib/exploreFit.js'
 
 const onMapOk = p => p.lat != null && p.lng != null
@@ -38,114 +40,34 @@ function ClickDeselect({ onClick }) {
 }
 
 /**
- * Edge pills, explore map:
- * - a pill whose own map location is outside the visible map is hidden, so no cut-off sliver shows at the edge;
- * - a pill whose location is on screen but which is cut by the left/right edge is slid inward only if the
- *   moved pill does not cover another visible pill or a new-launch pin;
- * - if that slide would cover something, look for the nearest small shift (sideways + up/down) that puts the
- *   pill fully on screen without covering anything;
- * - if the edge pill also overlaps a neighbouring pill, that neighbour may be nudged a little too, but only when
- *   both end up fully on screen and overlapping nothing. Otherwise the pills are left where they are.
+ * Collisions on the explore map: greedy by priority (launches first, then higher-confidence, then
+ * higher-yield pills). A pill that cannot keep its label without covering another pill's number or a
+ * launch pin collapses to a small dot, and becomes a pill again when zooming in separates them.
  */
-function adjustEdgePills(map) {
-  const wrap = map.getContainer()
-  const W = wrap.clientWidth, H = wrap.clientHeight
-  const wr = wrap.getBoundingClientRect()
-  const GAP = 4
-  const PAD = 1
-  const items = []
-  for (const icon of wrap.querySelectorAll('.leaflet-marker-icon.ab-pill')) {
-    const d = icon.firstElementChild
-    if (!d) continue
-    if (d.dataset.edgeAdj) {
-      d.style.marginLeft = ''; d.style.top = ''; d.style.position = ''
-      delete d.dataset.edgeAdj
-    }
-    if (d.dataset.edgeHide) { d.style.visibility = ''; delete d.dataset.edgeHide }
-    const ir = icon.getBoundingClientRect()
-    items.push({ d, icon, ax: ir.left - wr.left, ay: ir.top - wr.top, label: d.innerText.trim() !== '' })
+const CONF_RANK = { high: 3, mid: 2, low: 1 }
+const PROJECT_BY_ID = new Map(REAL.map(p => [p.id, p]))
+function explorePriority(it) {
+  const ids = (it.pid || '').split('+')
+  let conf = 1
+  for (const id of ids) {
+    const p = PROJECT_BY_ID.get(id)
+    if (p) conf = Math.max(conf, CONF_RANK[trustOf(p).level] || 1)
   }
-  const pinEls = [...wrap.querySelectorAll('.leaflet-marker-icon.nl-pin')]
-  for (const it of items) {
-    if (it.ax < 0 || it.ax > W || it.ay < 0 || it.ay > H) {
-      it.d.style.visibility = 'hidden'
-      it.d.dataset.edgeHide = '1'
-      it.hidden = true
-    }
-  }
-  const rect = el => { const r = el.getBoundingClientRect(); return { l: r.left - wr.left, r: r.right - wr.left, t: r.top - wr.top, b: r.bottom - wr.top } }
-  const overlaps = (a, b) => a.l < b.r + PAD && a.r > b.l - PAD && a.t < b.b + PAD && a.b > b.t - PAD
-  const shift = (r, dx, dy) => ({ l: r.l + dx, r: r.r + dx, t: r.t + dy, b: r.b + dy })
-  const obstacles = () => [
-    ...items.filter(o => !o.hidden).map(o => ({ o, r: rect(o.d) })),
-    ...pinEls.map(e => ({ o: null, r: rect(e.firstElementChild || e) })),
-  ]
-  const hits = (m, obs, skip) => obs.some(x => !skip.includes(x.o) && overlaps(m, x.r))
-  const apply = (it, dx, dy) => {
-    if (dx) it.d.style.marginLeft = Math.round(dx) + 'px'
-    if (dy) { it.d.style.position = 'relative'; it.d.style.top = Math.round(dy) + 'px' }
-    it.d.dataset.edgeAdj = '1'
-  }
-  const inside = m => m.l >= GAP && m.r <= W - GAP
-  const candidates = (dx, maxExtra, maxDy) => {
-    const out = []
-    const dir = dx > 0 ? 1 : -1
-    for (let extra = 0; extra <= maxExtra; extra++) {
-      for (let dy = -maxDy; dy <= maxDy; dy++) {
-        const cx = dx + dir * extra
-        out.push([Math.abs(cx) + Math.abs(dy) + (dy ? 2 : 0), cx, dy])
-      }
-    }
-    return out.sort((p, q) => p[0] - q[0])
-  }
-  for (const it of items) {
-    if (it.hidden || !it.label) continue
-    const r = rect(it.d)
-    let dx = 0
-    if (r.l < GAP) dx = GAP - r.l
-    else if (r.r > W - GAP) dx = (W - GAP) - r.r
-    if (!dx) continue
-    let obs = obstacles()
-    const moved = shift(r, dx, 0)
-    if (!hits(moved, obs, [it])) { apply(it, dx, 0); continue }
-    // nearest free spot for this pill alone
-    let done = false
-    for (const [, cx, dy] of candidates(dx, 24, 32)) {
-      const m = shift(r, cx, dy)
-      if (inside(m) && !hits(m, obs, [it])) { apply(it, cx, dy); done = true; break }
-    }
-    if (done) continue
-    // overlapping neighbour: try nudging it as well
-    const touching = items.filter(o => o !== it && !o.hidden && o.label && (overlaps(r, rect(o.d)) || overlaps(moved, rect(o.d))))
-    if (touching.length !== 1) continue
-    const nb = touching[0]
-    const nr = rect(nb.d)
-    let best = null
-    for (const [ca, cx, dy] of candidates(dx, 24, 32)) {
-      const m = shift(r, cx, dy)
-      if (!inside(m) || hits(m, obs, [it, nb])) continue
-      for (let ndx = -24; ndx <= 24; ndx++) {
-        for (let ndy = -28; ndy <= 28; ndy++) {
-          const mn = shift(nr, ndx, ndy)
-          if (!inside(mn) || overlaps(m, mn) || hits(mn, obs, [it, nb])) continue
-          const cost = ca + Math.abs(ndx) + Math.abs(ndy)
-          if (!best || cost < best.cost) best = { cost, cx, dy, ndx, ndy }
-        }
-      }
-      if (best && best.cost <= ca + 8) break
-    }
-    if (best) { apply(it, best.cx, best.dy); if (best.ndx || best.ndy) apply(nb, best.ndx, best.ndy) }
-  }
+  const y = parseFloat(it.text) || 0
+  return conf * 1000 + (it.n > 1 ? 100 : 0) + y
 }
 
-function ClearedYieldMarkers({ launches }) {
+function CollisionResolver() {
   const map = useMap()
-  const [, setTick] = useState(0)
   useLayoutEffect(() => {
-    // Runs after this render's markers are committed, once more on the next frame (Leaflet positions them),
-    // and after every pan/zoom/resize or marker add/remove. No polling.
+    // Runs after markers are committed, on the next frame (Leaflet positions them), and after every
+    // pan/zoom/resize or marker add/remove. No polling.
     let raf = 0
-    const run = () => { adjustEdgePills(map); cancelAnimationFrame(raf); raf = requestAnimationFrame(() => adjustEdgePills(map)) }
+    const run = () => {
+      resolveMapCollisions(map, { priority: explorePriority })
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => resolveMapCollisions(map, { priority: explorePriority }))
+    }
     run()
     const pane = map.getPane('markerPane')
     const mo = pane ? new MutationObserver(run) : null
@@ -153,6 +75,11 @@ function ClearedYieldMarkers({ launches }) {
     map.on('moveend zoomend resize viewreset', run)
     return () => { cancelAnimationFrame(raf); mo?.disconnect(); map.off('moveend zoomend resize viewreset', run) }
   })
+  return null
+}
+function ClearedYieldMarkers({ launches }) {
+  const map = useMap()
+  const [, setTick] = useState(0)
   useEffect(() => {
     const upd = () => setTick(n => n + 1)
     map.on('zoomend', upd)
@@ -216,6 +143,7 @@ export default function LaunchExplore({ focusId }) {
         <ClickDeselect onClick={close} />
         <FitExplore launches={LAUNCHES} panelOpen={!!selected} />
         <ClearedYieldMarkers launches={LAUNCHES} />
+        <CollisionResolver />
         <LaunchMarkers launches={LAUNCHES} selectedId={sel} onSelect={select} />
       </MapContainer>
 
@@ -236,7 +164,7 @@ export default function LaunchExplore({ focusId }) {
       </div>
 
       {!selected && (
-        <div className="absolute left-3 z-[800] bottom-[max(12px,env(safe-area-inset-bottom))]">
+        <div className="absolute left-3 z-[1001] bottom-[max(12px,env(safe-area-inset-bottom))]">
           <LaunchLegend />
         </div>
       )}
