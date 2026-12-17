@@ -43,7 +43,7 @@ function Metric({ icon, tone = 'flat', label, testId, className = '', children }
 /** Leftover / shortfall of rent vs instalment, in the Rocket Money “left to spend” pattern:
  *  a large signed hero, then a remaining bar (instalment as spent, rent as budget).
  *  Sign rule: money in is + and green, money out is − and red. */
-export function CompareTiles({ inst, currentRent, rentMo, cash, v = null, compact = false, className = '' }) {
+export function CompareTiles({ inst, currentRent, rentMo, cash, v = null, compact = false, big = false, className = '' }) {
   const { t } = useLang()
   const model = compareBarModel({ inst, currentRent, rentMo, cash })
   if (!model || model.inst == null || model.letVsInst == null || model.rentMo == null) return null
@@ -63,43 +63,94 @@ export function CompareTiles({ inst, currentRent, rentMo, cash, v = null, compac
     ? t(`出租后每月大约剩 ${fmtRM(leftover)}`, `If rented out, about ${fmtRM(leftover)} left each month`)
     : t(`出租后每月还要补 ${fmtRM(Math.abs(leftover))}`, `If rented out, you'd still top up ${fmtRM(Math.abs(leftover))} each month`)
 
+  if (big) {
+    const amt = fmtRM(Math.abs(leftover))
+    const outLabel = holdMo > 0 ? t('月供+持有费', 'Instalment + costs') : t('月供', 'Instalment')
+    const rentPct = outMo > 0 ? Math.max(0, Math.min(100, (model.rentMo / Math.max(outMo, model.rentMo)) * 100)) : 0
+    return (
+      <div className={`rounded-xl px-4 py-3.5 ${className}`} style={{ background: pal.bg }} data-testid="compare-tiles" role="img" aria-label={aria}>
+        <div className="text-[12px] font-medium text-slate-600" data-testid="tile-rental-label">{t('如果买来出租', 'If you buy to rent out')}</div>
+        <div className="mt-1 text-[22px] sm:text-[24px] font-semibold leading-tight tracking-[-0.01em] text-slate-900" data-testid="tile-rental">
+          {leftover < 0
+            ? <>{t('每月要自己补 ', 'You top up ')}<span className="tabular-nums" style={{ color: pal.text }}>{amt}</span></>
+            : leftover > 0
+              ? <>{t('每月净赚 ', 'You keep ')}<span className="tabular-nums" style={{ color: pal.text }}>{amt}</span></>
+              : t('租金刚好打平', 'Rent just covers it')}
+          {leftover !== 0 ? <span className="text-[14px] font-medium text-slate-500">{t(' / 月', ' a month')}</span> : null}
+        </div>
+        <div className="mt-3 flex h-2.5 w-full gap-0.5" data-testid="rent-bar">
+          <div className="h-full rounded-l-full bg-slate-700" style={{ width: `${over ? rentPct : (outMo / model.rentMo) * 100}%` }} />
+          <div className="h-full flex-1 rounded-r-full" style={{ background: pal.bar }} />
+        </div>
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-[12px] tabular-nums text-slate-600">
+          {over ? (
+            <>
+              <span><span className="inline-block h-2 w-2 rounded-full bg-slate-700 mr-1 align-middle" />{t('收租', 'Rent in')} <b className="font-semibold text-slate-800">{fmtRM(model.rentMo)}</b></span>
+              <span className="text-slate-400">−</span>
+              <span>{outLabel} <b className="font-semibold text-slate-800">{fmtRM(outMo)}</b></span>
+              <span className="text-slate-400">=</span>
+              <span><span className="inline-block h-2 w-2 rounded-full mr-1 align-middle" style={{ background: pal.bar }} />{t('缺口', 'Shortfall')} <b className="font-semibold" style={{ color: pal.text }}>{amt}</b></span>
+            </>
+          ) : (
+            <>
+              <span><span className="inline-block h-2 w-2 rounded-full bg-slate-700 mr-1 align-middle" />{outLabel} <b className="font-semibold text-slate-800">{fmtRM(outMo)}</b></span>
+              <span className="text-slate-400">+</span>
+              <span><span className="inline-block h-2 w-2 rounded-full mr-1 align-middle" style={{ background: pal.bar }} />{t('剩下', 'Left')} <b className="font-semibold" style={{ color: pal.text }}>{amt}</b></span>
+              <span className="text-slate-400">=</span>
+              <span>{t('收租', 'Rent in')} <b className="font-semibold text-slate-800">{fmtRM(model.rentMo)}</b></span>
+            </>
+          )}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div
-      className={`rounded-xl bg-slate-50 px-3 ${compact ? 'py-2' : 'py-2.5'} ${className}`}
+      className={`rounded-xl bg-slate-50 ${big ? 'px-4 py-3.5' : `px-3 ${compact ? 'py-2' : 'py-2.5'}`} ${className}`}
       data-testid="compare-tiles"
       role="img"
       aria-label={aria}
     >
       <div className="flex items-baseline justify-between gap-2">
         <div
-          className={`font-semibold tabular-nums tracking-tight leading-none ${compact ? 'text-[20px]' : 'text-[26px]'}`}
+          className={`font-semibold tabular-nums tracking-tight leading-none ${big ? 'text-[32px]' : compact ? 'text-[20px]' : 'text-[26px]'}`}
           style={{ color: pal.text }}
           data-testid="tile-rental"
         >
-          {hero}<span className={`font-medium ${compact ? 'text-[11px]' : 'text-[13px]'}`}>{t('/月', '/mo')}</span>
+          {hero}<span className={`font-medium ${big ? 'text-[14px]' : compact ? 'text-[11px]' : 'text-[13px]'}`}>{t('/月', '/mo')}</span>
         </div>
-        <span className={`shrink-0 font-medium text-slate-500 ${compact ? 'text-[10px]' : 'text-[11px]'}`} data-testid="tile-rental-label">
+        <span className={`shrink-0 font-medium text-slate-500 ${big ? 'text-[12px]' : 'text-[11px]'}`} data-testid="tile-rental-label">
           {holdMo > 0 ? t('出租后净现金流', 'Net cash flow if let') : t('租金 − 月供', 'Rent − instalment')}
         </span>
       </div>
       <div
-        className={`rounded-full bg-slate-200/90 overflow-hidden ${compact ? 'mt-1.5 h-1.5' : 'mt-2 h-2'}`}
+        className={`rounded-full bg-slate-200/90 overflow-hidden ${big ? 'mt-2.5 h-2.5' : compact ? 'mt-1.5 h-1.5' : 'mt-2 h-2'}`}
         data-testid="rent-bar"
       >
-        <div
-          className="h-full rounded-full"
-          style={{ width: `${barPct}%`, background: pal.bar }}
-        />
+        {over && outMo > 0 ? (
+          /* Costs exceed rent: the track is the monthly outgoings; rent covers the dark part, the red part is the top-up. */
+          <div className="flex h-full w-full gap-0.5">
+            <div className="h-full rounded-l-full bg-slate-700" style={{ width: `${Math.max(0, Math.min(100, (model.rentMo / outMo) * 100))}%` }} />
+            <div className="h-full flex-1 rounded-r-full" style={{ background: pal.bar }} />
+          </div>
+        ) : (
+          <div
+            className="h-full rounded-full"
+            style={{ width: `${barPct}%`, background: pal.bar }}
+          />
+        )}
       </div>
-      <div className={`flex items-baseline justify-between gap-2 text-slate-500 tabular-nums ${compact ? 'mt-1 text-[10px]' : 'mt-1.5 text-[11px]'}`}>
-        <span className="min-w-0 truncate">
+      <div className={`flex items-baseline justify-between gap-2 text-slate-500 tabular-nums ${big ? 'mt-1.5 text-[12px]' : compact ? 'mt-1 text-[11px]' : 'mt-1.5 text-[11px]'}`}>
+        {over ? <span className="min-w-0 truncate">{t('租金', 'Rent')} {fmtRM(model.rentMo)}</span> : null}
+        <span className={`min-w-0 truncate ${over ? 'text-right' : ''}`}>
           {holdMo > 0
             ? (compact
               ? t(`月供+持有 ${fmtRM(outMo)}`, `Inst. + costs ${fmtRM(outMo)}`)
               : t(`月供 ${fmtRM(model.inst)} + 持有 ${fmtRM(holdMo)}`, `Inst. ${fmtRM(model.inst)} + costs ${fmtRM(holdMo)}`))
             : `${t('月供', 'Monthly')} ${fmtRM(model.inst)}`}
         </span>
-        <span className="min-w-0 truncate text-right">{t('租金', 'Rent')} {fmtRM(model.rentMo)}</span>
+        {over ? null : <span className="min-w-0 truncate text-right">{t('租金', 'Rent')} {fmtRM(model.rentMo)}</span>}
       </div>
       {!compact && v?.hold && <HoldBreakdown v={v} t={t} />}
     </div>
@@ -160,9 +211,9 @@ export function BuyVsRent({ v, currentRent, compact = false, className = '' }) {
           <div className={`font-semibold tabular-nums tracking-tight leading-none text-slate-900 ${compact ? 'text-[20px]' : 'text-[26px]'}`}>
             {r(own.total)}<span className={`font-medium ${compact ? 'text-[11px]' : 'text-[13px]'}`}>{t('/月', '/mo')}</span>
           </div>
-          <span className={`shrink-0 font-medium text-slate-500 ${compact ? 'text-[10px]' : 'text-[11px]'}`}>{t('自住每月支出', 'Monthly cost to own')}</span>
+          <span className={`shrink-0 font-medium text-slate-500 text-[11px]`}>{t('自住每月支出', 'Monthly cost to own')}</span>
         </div>
-        <div className={`text-slate-500 ${compact ? 'mt-1 text-[10px]' : 'mt-1.5 text-[11px]'}`}>
+        <div className={`text-slate-500 ${compact ? 'mt-1 text-[11px]' : 'mt-1.5 text-[11px]'}`}>
           {t(`月供 ${r(own.inst)} + 管理费等 ${r(own.fees)} · 填你现在的租金就能对比`, `Instalment ${r(own.inst)} + fees ${r(own.fees)} · add your rent to compare`)}
         </div>
         {!compact && <OwnerNotes own={own} t={t} />}
@@ -180,7 +231,7 @@ export function BuyVsRent({ v, currentRent, compact = false, className = '' }) {
         <div className={`font-semibold tabular-nums tracking-tight leading-none ${compact ? 'text-[20px]' : 'text-[26px]'}`} style={{ color: pal.text }} data-testid="buy-vs-rent-diff">
           {Math.abs(diff) < 20 ? t('差不多', 'About even') : `${more ? '+' : '−'}${amt}`}{Math.abs(diff) < 20 ? null : <span className={`font-medium ${compact ? 'text-[11px]' : 'text-[13px]'}`}>{t('/月', '/mo')}</span>}
         </div>
-        <span className={`shrink-0 font-medium text-slate-500 ${compact ? 'text-[10px]' : 'text-[11px]'}`}>
+        <span className={`shrink-0 font-medium text-slate-500 text-[11px]`}>
           {more ? t('买了比租房每月多付', 'Owning costs more per month') : t('买了比租房每月少付', 'Owning costs less per month')}
         </span>
       </div>
