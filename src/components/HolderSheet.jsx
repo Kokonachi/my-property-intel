@@ -51,7 +51,7 @@ export function GoalPrompt({ className = '' }) {
       <div className="mt-2.5 grid grid-cols-2 gap-2">
         {opts.map(o => (
           <button key={o.id} type="button" data-testid={`goal-prompt-${o.id}`} onClick={() => setGoal(o.id)}
-            className="text-left rounded-xl border border-slate-200 px-3 py-2.5 hover:border-slate-900">
+            className="press text-left rounded-xl border border-slate-200 px-3 py-2.5 hover:border-slate-900">
             <div className="text-[14px] font-semibold text-slate-900">{o.title}</div>
             <div className="mt-0.5 text-[11.5px] leading-snug text-slate-500">{o.body}</div>
           </button>
@@ -96,10 +96,10 @@ export function LoansControl({ className = '' }) {
     <div className={`flex items-center gap-2 ${className}`} data-testid="loans-control">
       <span className="text-[11px] font-medium text-slate-500 whitespace-nowrap">{t('名下已有房贷', 'Housing loans now')}</span>
       <button type="button" data-testid="loans-dec" aria-label={t('减少', 'Fewer')} disabled={n <= 0} onClick={() => setLoans(n - 1)}
-        className="h-7 w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30">−</button>
+        className="press h-7 w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30 disabled:active:scale-100">−</button>
       <span className="min-w-[1.25rem] text-center text-[13px] font-semibold tabular-nums text-slate-900" data-testid="loans-count">{n}</span>
       <button type="button" data-testid="loans-inc" aria-label={t('增加', 'More')} disabled={n >= LOANS_MAX} onClick={() => setLoans(n + 1)}
-        className="h-7 w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30">+</button>
+        className="press h-7 w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30 disabled:active:scale-100">+</button>
       <span className="min-w-0 text-[11px] leading-tight text-slate-500" data-testid="loans-cap">
         {ltvCap <= THIRD_LOAN_LTV
           ? t(`这是第 ${n + 1} 笔房贷，最多贷 ${THIRD_LOAN_LTV}%`, `Loan no. ${n + 1}: capped at ${THIRD_LOAN_LTV}%`)

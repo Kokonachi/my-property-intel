@@ -34,8 +34,8 @@ export function CompareTable({ items, onClose, onRemove, onClear }) {
 
   return (
     <div className="fixed inset-0 z-[1900] flex items-end sm:items-center justify-center" role="dialog" aria-modal="true" data-testid="compare-sheet">
-      <button type="button" className="absolute inset-0 bg-slate-900/40" aria-label={t('关闭', 'Close')} onClick={onClose} />
-      <div className="relative w-full sm:max-w-4xl sm:mx-4 max-h-[92vh] rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl flex flex-col overflow-hidden">
+      <button type="button" className="scrim absolute inset-0 bg-slate-900/40" aria-label={t('关闭', 'Close')} onClick={onClose} />
+      <div className="sheet relative w-full sm:max-w-4xl sm:mx-4 max-h-[92vh] rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl flex flex-col overflow-hidden">
         <div className="shrink-0 px-4 sm:px-5 pt-4 pb-3 flex items-start justify-between gap-3 border-b border-slate-100">
           <div>
             <div className="text-[16px] font-semibold text-slate-900">{t('项目对比', 'Compare projects')}</div>

@@ -55,9 +55,9 @@ export function LoanPctControl({ variant = 'header', className = '' }) {
         aria-label={t('降低贷款成数', 'Decrease loan percentage')}
         disabled={loan.ltv <= LTV_MIN}
         onClick={() => bump(-1)}
-        className="shrink-0 h-7 w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30 disabled:pointer-events-none"
+        className="press shrink-0 h-7 w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30 disabled:pointer-events-none"
       >−</button>
-      <label className="shrink-0 inline-flex items-center h-7 rounded-full border border-slate-200 bg-white px-2">
+      <label className="shrink-0 inline-flex items-center h-7 rounded-full border border-slate-200 bg-white px-2 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/25">
         <input
           data-testid="loan-pct-input"
           type="text"
@@ -77,7 +77,7 @@ export function LoanPctControl({ variant = 'header', className = '' }) {
         aria-label={t('提高贷款成数', 'Increase loan percentage')}
         disabled={loan.ltv >= maxLtv}
         onClick={() => bump(1)}
-        className="shrink-0 h-7 w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30 disabled:pointer-events-none"
+        className="press shrink-0 h-7 w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30 disabled:pointer-events-none"
       >+</button>
       {showSlider && (
         <input

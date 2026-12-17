@@ -44,7 +44,7 @@ function PremiumTag({ psf, area }) {
   )
 }
 
-function RankCard({ p, s, goal }) {
+function RankCard({ p, s, goal, i = 0 }) {
   const { t } = useLang()
   const { holder } = useHolder()
   const y = s.yields
@@ -55,7 +55,7 @@ function RankCard({ p, s, goal }) {
   const area = s.area
 
   return (
-    <div className="group flex flex-col gap-2 rounded-2xl bg-white p-2.5 pr-3 ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)] hover:ring-slate-300 hover:shadow-[0_4px_16px_rgba(15,23,42,.08)] transition" data-testid={`score-card-${p.id}`}>
+    <div className="lift rise group flex flex-col gap-2 rounded-2xl bg-white p-2.5 pr-3 ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)]" style={{ '--d': `${80 + i * 60}ms` }} data-testid={`score-card-${p.id}`}>
       <a href={`#/launch/${p.id}`} className="flex gap-3">
         <div className="relative shrink-0 w-24 h-24 sm:w-[104px] sm:h-[104px] rounded-xl overflow-hidden bg-slate-100">
           {photo ? (
@@ -129,12 +129,12 @@ export default function LaunchHome() {
         </section>
 
         <div className="flex flex-col gap-2.5">
-          {rows.map(({ p, s }) => <RankCard key={p.id} p={p} s={s} goal={goal} />)}
+          {rows.map(({ p, s }, i) => <RankCard key={p.id} p={p} s={s} goal={goal} i={i} />)}
         </div>
 
         {rows.length >= 2 && (
           <button type="button" data-testid="compare-all" onClick={() => setCompareOpen(true)}
-            className="w-full h-11 rounded-full bg-slate-900 text-white text-[14px] font-medium">
+            className="press w-full h-11 rounded-full bg-slate-900 text-white text-[14px] font-medium hover:bg-slate-800">
             {t(`并排对比这 ${rows.length} 个新盘`, `Compare these ${rows.length} side by side`)}
           </button>
         )}

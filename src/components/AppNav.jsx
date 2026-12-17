@@ -6,7 +6,7 @@ export function NavTabs({ active, className = '' }) {
   const { t } = useLang()
   const tab = (id, href, zh, en) => (
     <a href={href} data-testid={`nav-${id}`}
-      className={`flex-1 sm:flex-none text-center px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap ${active === id ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
+      className={`press flex-1 sm:flex-none text-center px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap ${active === id ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
       {t(zh, en)}
     </a>
   )

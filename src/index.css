@@ -232,3 +232,31 @@ details[data-testid=how-calculated] > summary::-webkit-details-marker,
 details[data-testid=facilities] > summary::-webkit-details-marker,
 details[data-testid=first-buyer-note] > summary::-webkit-details-marker,
 details[data-testid=loan-assumptions-fold] > summary::-webkit-details-marker { display: none; }
+
+/* Motion tokens and press feedback (Emil Kowalski design-engineering pass) */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+.press { transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease, box-shadow 150ms ease; }
+.press:active { transform: scale(0.97); }
+.lift { transition: box-shadow 200ms ease, transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(15,23,42,.10); }
+}
+.lift:active { transform: scale(0.99); }
+/* Cards enter once on load, staggered */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.rise { animation: rise 320ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+/* Sheet: slides up on mobile, fades and scales from .96 on desktop */
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@keyframes sheet-in { from { opacity: 0; transform: scale(.96); } }
+@keyframes scrim-in { from { opacity: 0; } }
+.sheet { animation: sheet-up 420ms var(--ease-drawer) both; }
+@media (min-width: 640px) { .sheet { animation: sheet-in 220ms var(--ease-out) both; } }
+.scrim { animation: scrim-in 220ms ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .rise, .sheet, .scrim { animation: none; }
+  .press:active, .lift:hover, .lift:active { transform: none; }
+}
