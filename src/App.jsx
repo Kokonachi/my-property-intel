@@ -4,6 +4,7 @@ import RealDetailPage from './pages/RealDetailPage.jsx'
 import LaunchHome from './pages/LaunchHome.jsx'
 import LaunchExplore from './pages/LaunchExplore.jsx'
 import LaunchDetail from './pages/LaunchDetail.jsx'
+import AllLaunches from './pages/AllLaunches.jsx'
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
 
@@ -23,6 +24,7 @@ export default function App() {
   const launch = hash.match(/^#\/launch\/([^/?]+)/)
   const explore = hash.match(/^#\/explore(?:\/([^/?]+))?\/?$/)
   const isMap = hash === '#/map' || hash.startsWith('#/map?')
+  const isAll = hash === '#/all' || hash.startsWith('#/all?')
   useEffect(() => { window.scrollTo(0, 0) }, [hash])
 
   let page = <LaunchHome />
@@ -41,6 +43,8 @@ export default function App() {
     page = <LaunchExplore focusId={id} />
   } else if (isMap) {
     page = <MapPage />
+  } else if (isAll) {
+    page = <AllLaunches />
   }
   return (
     <>

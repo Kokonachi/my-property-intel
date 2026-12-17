@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import ALL_LAUNCHES from '../data/all_launches.json' with { type: 'json' }
+const ALL_LAUNCH_COUNT = ALL_LAUNCHES.projects.length
 import { useLang } from '../lib/i18n.jsx'
 import { LAUNCHES } from '../data/launches.js'
 import { REAL } from '../data/real.js'
@@ -148,6 +150,9 @@ export default function LaunchHome() {
             {t(`并排对比这 ${rows.length} 个新盘`, `Compare these ${rows.length} side by side`)}
           </button>
         )}
+        <a href="#/all" className="block text-center text-[14px] font-semibold text-slate-900 hover:underline py-1" data-testid="to-all">
+          {t(`看吉隆坡和雪兰莪全部 ${ALL_LAUNCH_COUNT} 个新盘 →`, `See all ${ALL_LAUNCH_COUNT} new launches in KL and Selangor →`)}
+        </a>
         <a href="#/map" className="block text-center text-[13px] font-medium text-slate-600 hover:text-slate-900 py-1" data-testid="to-map">
           {t(`看同区 ${areaN} 个已建成楼盘的租金回报 →`, `See yields at ${areaN} completed projects nearby →`)}
         </a>
