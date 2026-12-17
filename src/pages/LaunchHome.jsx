@@ -55,9 +55,9 @@ function RankCard({ p, s, goal }) {
   const area = s.area
 
   return (
-    <div className="group flex flex-col gap-2 rounded-2xl bg-white p-2.5 pr-3 ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)] hover:ring-slate-300 hover:shadow-[0_4px_16px_rgba(15,23,42,.08)] transition" data-testid={`score-card-${p.id}`}>
+    <div className="t-card group flex flex-col gap-2 rounded-2xl bg-white p-2.5 pr-3 ring-1 ring-slate-200/80" data-testid={`score-card-${p.id}`}>
       <a href={`#/launch/${p.id}`} className="flex gap-3">
-        <div className="relative shrink-0 w-24 h-24 sm:w-[104px] sm:h-[104px] rounded-xl overflow-hidden bg-slate-100">
+        <div className="t-photo relative shrink-0 w-24 h-24 sm:w-[104px] sm:h-[104px] rounded-xl overflow-hidden bg-slate-100">
           {photo ? (
             <img src={photo} alt="" className="w-full h-full object-cover" />
           ) : (
@@ -109,16 +109,39 @@ export default function LaunchHome() {
       <AppNav active="launches" />
 
       <main className="flex-1 max-w-xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 space-y-2.5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="text-[17px] font-semibold text-slate-900 tracking-tight">{t('孟沙南新楼盘', 'New launches in Bangsar South')}</h1>
-            <p className="mt-0.5 text-[12px] text-slate-500 leading-snug" data-testid="scope-line">
-              {t(`收录 ${LAUNCHES.length} 个新盘，拿同区已建成楼盘做对照：二手成交中位 RM${area.medianPsf} psf（${area.n} 个楼盘）。`,
-                `${LAUNCHES.length} launches, checked against completed projects nearby: resale median RM${area.medianPsf} psf (${area.n} projects).`)}
-            </p>
+        <section className="t-enter -mx-3 sm:mx-0 overflow-hidden sm:rounded-[1.5rem] bg-white sm:ring-1 sm:ring-slate-200/80" data-testid="home-hero">
+          <div className="grid grid-cols-2 gap-0.5 bg-slate-200">
+            {rows.slice(0, 2).map(({ p }) => (
+              <a key={p.id} href={`#/launch/${p.id}`} className="t-photo block aspect-[4/5] sm:aspect-[5/4] overflow-hidden bg-slate-200">
+                <img src={p.render?.src || p.render?.card} alt={p.card_name || p.name} className="h-full w-full object-cover" />
+              </a>
+            ))}
           </div>
-          {home && <FirstBuyerNote compact />}
-        </div>
+          <div className="px-4 pt-5 pb-5 sm:px-6 sm:pt-6 sm:pb-6">
+            <div className="flex items-start justify-between gap-3">
+              <h1 className="text-[30px] sm:text-[38px] font-semibold leading-[1.05] tracking-[-0.03em] text-slate-900">{t('孟沙南新楼盘', 'New launches in Bangsar South')}</h1>
+              {home && <FirstBuyerNote compact />}
+            </div>
+            <p className="mt-2 text-[15px] leading-snug text-slate-600" data-testid="scope-line">
+              {t(`收录 ${LAUNCHES.length} 个新盘，拿同区 ${area.n} 个已建成楼盘的二手成交价做对照。`,
+                `${LAUNCHES.length} launches, priced against resale at ${area.n} completed projects nearby.`)}
+            </p>
+            <div className="mt-5 border-t border-slate-200 pt-4">
+              <div className="text-[13px] font-medium text-slate-500">{t('同区二手成交中位价', 'Resale median next door')}</div>
+              <div className="mt-1 text-[44px] sm:text-[52px] font-semibold leading-none tracking-[-0.04em] tabular-nums text-slate-900">RM{area.medianPsf}<span className="ml-1 text-[18px] font-medium tracking-normal text-slate-500">psf</span></div>
+            </div>
+            <div className="mt-5 flex flex-col sm:flex-row gap-2">
+              {rows.length >= 2 && (
+                <button type="button" onClick={() => setCompareOpen(true)} className="t-btn h-12 sm:flex-1 rounded-full bg-slate-900 px-5 text-[15px] font-semibold text-white">
+                  {t(`对比这 ${rows.length} 个新盘`, `Compare the ${rows.length} launches`)}
+                </button>
+              )}
+              <a href="#/map" className="t-btn h-12 sm:flex-1 grid place-items-center rounded-full bg-slate-100 px-5 text-[15px] font-semibold text-slate-900">
+                {t('在地图上看租金回报', 'See yields on the map')}
+              </a>
+            </div>
+          </div>
+        </section>
 
         <GoalPrompt />
 
@@ -134,13 +157,14 @@ export default function LaunchHome() {
 
         {rows.length >= 2 && (
           <button type="button" data-testid="compare-all" onClick={() => setCompareOpen(true)}
-            className="w-full h-11 rounded-full bg-slate-900 text-white text-[14px] font-medium">
-            {t(`并排对比这 ${rows.length} 个新盘`, `Compare these ${rows.length} side by side`)}
+            className="t-btn w-full h-12 rounded-full bg-slate-900 text-white text-[15px] font-semibold">
+            {t(`对比这 ${rows.length} 个新盘`, `Compare the ${rows.length} launches`)}
           </button>
         )}
         <a href="#/map" className="block text-center text-[13px] font-medium text-slate-600 hover:text-slate-900 py-1" data-testid="to-map">
           {t(`看同区 ${areaN} 个已建成楼盘的租金回报 →`, `See yields at ${areaN} completed projects nearby →`)}
         </a>
+        <p className="pt-2 text-center text-[11px] text-slate-500">{t('图片：开发商效果图（riverpark.com.my；The Edge）', 'Images: developer renders (riverpark.com.my; The Edge)')}</p>
       </main>
       {compareOpen && (
         <CompareTable items={rows} onClose={() => setCompareOpen(false)} />
