@@ -63,7 +63,7 @@ function RankCard({ p, s, goal }) {
           ) : (
             <div className="w-full h-full grid place-items-center text-[11px] text-slate-400 px-2 text-center">{t('暂无效果图', 'No render yet')}</div>
           )}
-          <span className="pointer-events-none absolute top-1.5 left-1.5 rounded-md bg-white/95 text-slate-800 text-[9px] font-semibold tracking-wide px-1.5 py-0.5 shadow-sm">{t('新盘', 'NEW')}</span>
+          <span className="pointer-events-none absolute top-1.5 left-1.5 rounded-md bg-white/95 text-slate-800 text-[10px] font-semibold tracking-wide px-1.5 py-0.5 shadow-sm">{t('新盘', 'NEW')}</span>
         </div>
         <div className="min-w-0 flex-1 flex flex-col justify-center py-0.5">
           <div className="flex items-start justify-between gap-2">
@@ -108,7 +108,8 @@ export default function LaunchHome() {
     <div className="min-h-full bg-[#f6f7f8] flex flex-col" data-testid="launch-home" data-goal={goal || 'none'}>
       <AppNav active="launches" />
 
-      <main className="flex-1 max-w-xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 space-y-2.5">
+      <main className="flex-1 max-w-xl lg:max-w-[64rem] mx-auto w-full px-3 sm:px-5 lg:px-6 py-3 sm:py-5 lg:py-8 space-y-2.5 lg:space-y-0 lg:grid lg:grid-cols-[minmax(0,21.5rem)_minmax(0,1fr)] lg:gap-6 lg:items-start">
+        <aside className="space-y-2.5 lg:sticky lg:top-[88px]" data-testid="home-controls">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-[17px] font-semibold text-slate-900 tracking-tight">{t('孟沙南新楼盘', 'New launches in Bangsar South')}</h1>
@@ -127,7 +128,9 @@ export default function LaunchHome() {
           <LoansControl className="px-1" />
           {home && <RentPrompt compact />}
         </section>
+        </aside>
 
+        <div className="space-y-2.5" data-testid="home-results">
         <div className="flex flex-col gap-2.5">
           {rows.map(({ p, s }) => <RankCard key={p.id} p={p} s={s} goal={goal} />)}
         </div>
@@ -141,6 +144,7 @@ export default function LaunchHome() {
         <a href="#/map" className="block text-center text-[13px] font-medium text-slate-600 hover:text-slate-900 py-1" data-testid="to-map">
           {t(`看同区 ${areaN} 个已建成楼盘的租金回报 →`, `See yields at ${areaN} completed projects nearby →`)}
         </a>
+        </div>
       </main>
       {compareOpen && (
         <CompareTable items={rows} onClose={() => setCompareOpen(false)} />
