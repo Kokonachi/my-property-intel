@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AppNav } from '../components/AppNav.jsx'
+import ShareButton from '../components/ShareButton.jsx'
 import { Footer } from '../components/ui.jsx'
 import { NoteChip } from '../components/NoteChip.jsx'
 import { useLang } from '../lib/i18n.jsx'
@@ -372,11 +373,12 @@ export default function LaunchDetail({ p }) {
 
   return (
     <div className="min-h-full bg-[#f6f7f8] flex flex-col">
-      <AppNav active="launches" />
+      <AppNav active="launches" end={<ShareButton title={p.card_name || p.name} kind="launch" id={p.id} className="max-sm:hidden" />} />
       <main className="flex-1 max-w-2xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 space-y-3">
         <div className="flex flex-wrap items-center gap-3 text-[13px] font-medium text-slate-600">
           <a href="#/" className="hover:text-slate-900">{t('← 全部新楼盘', '← All new launches')}</a>
           <a href={`#/explore/${p.id}`} className="hover:text-slate-900">{t('在地图上看', 'See on the map')}</a>
+          <ShareButton title={p.card_name || p.name} kind="launch" id={p.id} className="sm:hidden ml-auto" />
         </div>
 
         <GoalPrompt />

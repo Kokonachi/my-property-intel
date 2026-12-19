@@ -11,6 +11,7 @@ import { useSyncExternalStore } from 'react'
 import { setLoanAssumptions, getLoanAssumptions } from './loanAssumptions.js'
 import { DEFAULT_LTV, parseMoney } from './mortgage.js'
 import { clearCompare } from './compareDraft.js'
+import { track } from './analytics.js'
 
 export const HOLDER_KEY = 'mpi-holder'
 export const LOANS_MAX = 10
@@ -103,6 +104,7 @@ export function currentSegment(s = state) {
 export function setGoal(goal) {
   state = { ...state, goal: goalOrNull(goal) }
   persist()
+  if (state.goal) track('goal_select', { goal: state.goal })
   return state
 }
 
