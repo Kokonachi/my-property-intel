@@ -64,42 +64,51 @@ export function CompareTiles({ inst, currentRent, rentMo, cash, v = null, compac
     : t(`出租后每月还要补 ${fmtRM(Math.abs(leftover))}`, `If rented out, you'd still top up ${fmtRM(Math.abs(leftover))} each month`)
 
   if (big) {
-    const amt = fmtRM(Math.abs(leftover))
-    const outLabel = holdMo > 0 ? t('月供+持有费', 'Instalment + costs') : t('月供', 'Instalment')
-    const rentPct = outMo > 0 ? Math.max(0, Math.min(100, (model.rentMo / Math.max(outMo, model.rentMo)) * 100)) : 0
+    // 方案 3 · Monarch style: full-width coloured verdict banner on top, two proportional bars below.
+    const rentR = Math.round(model.rentMo)
+    // Headline = the established rounded net cash flow; the outgoings figure is derived from it
+    // so that the two bar amounts always subtract exactly to the banner amount (avoids RM1 rounding drift).
+    const netR = Math.round(leftover)
+    const outR = Math.max(0, rentR - netR)
+    const short = netR < 0
+    const even = netR === 0
+    const banner = short ? '#be123c' : even ? '#475569' : '#059669'
+    const maxR = Math.max(rentR, outR, 1)
+    const pct = n => `${Math.max(2, Math.min(100, (n / maxR) * 100)).toFixed(2)}%`
+    const amt = fmtRM(Math.abs(netR))
+    const outName = holdMo > 0 ? t('房贷 + 费用', 'Mortgage + costs') : t('房贷', 'Mortgage')
+    const bigAria = short
+      ? t(`如果买来出租，每月需补贴 ${amt}：租金 ${fmtRM(rentR)}，${outName} ${fmtRM(outR)}`, `If you buy to rent out, top up ${amt} a month: rent ${fmtRM(rentR)}, ${outName.toLowerCase()} ${fmtRM(outR)}`)
+      : netR > 0
+        ? t(`如果买来出租，每月净赚 ${amt}：租金 ${fmtRM(rentR)}，${outName} ${fmtRM(outR)}`, `If you buy to rent out, earn ${amt} a month: rent ${fmtRM(rentR)}, ${outName.toLowerCase()} ${fmtRM(outR)}`)
+        : t(`如果买来出租，租金刚好打平月供`, `If you buy to rent out, rent just covers it`)
+    const barRow = (name, val, color, testId) => (
+      <div className="mt-[11px]" data-testid={testId}>
+        <div className="flex items-baseline justify-between gap-2 mb-[5px]">
+          <span className="text-[13px] font-medium text-slate-700 whitespace-nowrap">{name}</span>
+          <span className="text-[14px] font-semibold text-slate-900 tabular-nums whitespace-nowrap">{fmtRM(val)}</span>
+        </div>
+        <div className="relative h-3 w-full rounded-full overflow-hidden" style={{ background: '#eef1f4' }}>
+          <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: pct(val), background: color }} />
+        </div>
+      </div>
+    )
     return (
-      <div className={`rounded-xl px-4 py-3.5 ${className}`} style={{ background: pal.bg }} data-testid="compare-tiles" role="img" aria-label={aria}>
-        <div className="text-[12px] font-medium text-slate-600" data-testid="tile-rental-label">{t('如果买来出租', 'If you buy to rent out')}</div>
-        <div className="mt-1 text-[22px] sm:text-[24px] font-semibold leading-tight tracking-[-0.01em] text-slate-900" data-testid="tile-rental">
-          {leftover < 0
-            ? <>{t('每月要自己补 ', 'You top up ')}<span className="tabular-nums" style={{ color: pal.text }}>{amt}</span></>
-            : leftover > 0
-              ? <>{t('每月净赚 ', 'You keep ')}<span className="tabular-nums" style={{ color: pal.text }}>{amt}</span></>
-              : t('租金刚好打平', 'Rent just covers it')}
-          {leftover !== 0 ? <span className="text-[14px] font-medium text-slate-500">{t(' / 月', ' a month')}</span> : null}
+      <div className={`rounded-xl overflow-hidden bg-white ${className}`} style={{ boxShadow: 'inset 0 0 0 1px #e8edf2' }} data-testid="compare-tiles" data-state={short ? 'shortfall' : even ? 'even' : 'surplus'} role="img" aria-label={bigAria}>
+        <div className="px-4 pt-[11px] pb-3 text-white" style={{ background: banner }} data-testid="monarch-banner">
+          <div className="text-[12px] font-medium text-white/85 whitespace-nowrap" data-testid="tile-rental-label">{t('如果买来出租', 'If you buy to rent out')}</div>
+          <div className="mt-0.5 text-[22px] sm:text-[23px] font-bold leading-tight tracking-[-0.01em] whitespace-nowrap" data-testid="tile-rental">
+            {short
+              ? t(`每月需补贴 ${amt}`, `Top up ${amt}`)
+              : netR > 0
+                ? t(`每月净赚 ${amt}`, `Earn ${amt}`)
+                : t('租金刚好打平月供', 'Break even')}
+            {!even ? <span className="text-[14px] font-medium text-white/85">{t('', ' / mo')}</span> : null}
+          </div>
         </div>
-        <div className="mt-3 flex h-2.5 w-full gap-0.5" data-testid="rent-bar">
-          <div className="h-full rounded-l-full bg-slate-700" style={{ width: `${over ? rentPct : (outMo / model.rentMo) * 100}%` }} />
-          <div className="h-full flex-1 rounded-r-full" style={{ background: pal.bar }} />
-        </div>
-        <div className="mt-2 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-[12px] tabular-nums text-slate-600">
-          {over ? (
-            <>
-              <span><span className="inline-block h-2 w-2 rounded-full bg-slate-700 mr-1 align-middle" />{t('收租', 'Rent in')} <b className="font-semibold text-slate-800">{fmtRM(model.rentMo)}</b></span>
-              <span className="text-slate-400">−</span>
-              <span>{outLabel} <b className="font-semibold text-slate-800">{fmtRM(outMo)}</b></span>
-              <span className="text-slate-400">=</span>
-              <span><span className="inline-block h-2 w-2 rounded-full mr-1 align-middle" style={{ background: pal.bar }} />{t('缺口', 'Shortfall')} <b className="font-semibold" style={{ color: pal.text }}>{amt}</b></span>
-            </>
-          ) : (
-            <>
-              <span><span className="inline-block h-2 w-2 rounded-full bg-slate-700 mr-1 align-middle" />{outLabel} <b className="font-semibold text-slate-800">{fmtRM(outMo)}</b></span>
-              <span className="text-slate-400">+</span>
-              <span><span className="inline-block h-2 w-2 rounded-full mr-1 align-middle" style={{ background: pal.bar }} />{t('剩下', 'Left')} <b className="font-semibold" style={{ color: pal.text }}>{amt}</b></span>
-              <span className="text-slate-400">=</span>
-              <span>{t('收租', 'Rent in')} <b className="font-semibold text-slate-800">{fmtRM(model.rentMo)}</b></span>
-            </>
-          )}
+        <div className="px-4 pt-[3px] pb-3.5" data-testid="rent-bar">
+          {barRow(t('租金', 'Rent'), rentR, '#10b981', 'bar-rent')}
+          {barRow(outName, outR, short ? '#dc2626' : '#64748b', 'bar-out')}
         </div>
       </div>
     )

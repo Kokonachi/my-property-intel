@@ -310,7 +310,10 @@ export default function MapPage() {
     return list.sort(cmp)
   }, [q, minYield, types, tenure, price, sort, metric, rentMode])
 
-  const listed = useMemo(() => (inView && bounds ? filtered.filter(p => onMapOk(p) && bounds.contains([p.lat, p.lng])) : filtered), [filtered, inView, bounds])
+  // While a search is active the list shows every match, even ones outside the current viewport
+  // (e.g. before the map has zoomed to the searched area). "Search as I move" only narrows the list when there is no search.
+  const searching = q.trim().length > 0
+  const listed = useMemo(() => (inView && bounds && !searching ? filtered.filter(p => onMapOk(p) && bounds.contains([p.lat, p.lng])) : filtered), [filtered, inView, bounds, searching])
   const withY = listed.filter(p => yieldOf(p, rentMode, metric) != null)
   const noY = listed.filter(p => yieldOf(p, rentMode, metric) == null)
   // Yield rankings only use projects with enough rent ads; thin ones are listed after, flagged.
@@ -325,6 +328,42 @@ export default function MapPage() {
   const reset = () => { setQ(''); setMinYield(0); setTypes([]); setTenure('all'); setPrice('all') }
   const nFilters = (minYield > 0) + (types.length > 0) + (tenure !== 'all') + (price !== 'all')
   const onMove = useCallback(b => setBounds(b), [])
+
+  // Search → map: debounce typing (~300 ms; Enter applies at once), then fit the map to the matching projects.
+  const [searchFit, setSearchFit] = useState('')
+  const [fitNow, setFitNow] = useState(0)
+  useEffect(() => {
+    const v = q.trim()
+    if (!v) { setSearchFit(''); return }
+    const id = setTimeout(() => setSearchFit(v), 300)
+    return () => clearTimeout(id)
+  }, [q, fitNow])
+  const fitKeyRef = useRef(null)
+  const preSearchViewRef = useRef(null)
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map) return
+    const key = searchFit.toLowerCase()
+    if (fitKeyRef.current === key) return
+    fitKeyRef.current = key
+    if (!key) {
+      // Search cleared: go back to the view from before the first search zoom.
+      const v = preSearchViewRef.current
+      preSearchViewRef.current = null
+      if (v) map.setView(v.center, v.zoom, { animate: true })
+      return
+    }
+    const pts = filtered.filter(onMapOk).map(p => [p.lat, p.lng])
+    if (!pts.length) return
+    if (!preSearchViewRef.current) preSearchViewRef.current = { center: map.getCenter(), zoom: map.getZoom() }
+    const isM = map.getContainer().clientWidth < 768
+    map.fitBounds(L.latLngBounds(pts), {
+      paddingTopLeft: isM ? [40, 160] : [64, 84],
+      paddingBottomRight: isM ? [40, 170] : [64, 84],
+      maxZoom: 15,
+      animate: true,
+    })
+  }, [searchFit, filtered])
   useEffect(() => {
     for (const p of ALL) { const m = markerRefs.current[p.id]; if (m) m.options.yieldVal = yieldOf(p, rentMode, metric) ?? undefined }
     clusterRef.current?.refreshClusters()
@@ -349,7 +388,7 @@ export default function MapPage() {
   const searchBar = (
     <div className="flex items-center gap-2 rounded-full bg-white border border-slate-200 shadow-[0_3px_12px_rgba(15,23,42,.12)] pl-4 pr-1.5 py-1.5 w-full">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0f172a" strokeWidth="2"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg>
-      <input value={q} onChange={e => setQ(e.target.value)} placeholder={t('搜索楼盘或地区', 'Search project or area')} className="flex-1 min-w-0 bg-transparent text-sm outline-none py-1" data-testid="search" />
+      <input value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); setSearchFit(q.trim()); setFitNow(n => n + 1) } }} placeholder={t('搜索楼盘或地区', 'Search project or area')} className="flex-1 min-w-0 bg-transparent text-sm outline-none py-1" data-testid="search" />
     </div>
   )
 
@@ -462,7 +501,9 @@ export default function MapPage() {
     </MapContainer>
   )
 
-  const countLabel = inView
+  const countLabel = searching
+    ? t(`${listed.length} 个匹配 / 共 ${REAL.length}`, `${listed.length} matching / ${REAL.length} total`)
+    : inView
     ? t(`地图内 ${listed.length} / 共 ${REAL.length}`, `${listed.length} in map / ${REAL.length} total`)
     : t(`${listed.length} / 共 ${REAL.length} 个楼盘`, `${listed.length} / ${REAL.length} projects`)
 
