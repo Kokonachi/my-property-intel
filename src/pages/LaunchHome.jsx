@@ -11,6 +11,9 @@ import { FirstBuyerNote, GoalPrompt, RentPrompt, LoansControl } from '../compone
 import { useHolder, GOALS } from '../lib/holderProfile.js'
 import { CompareTiles, EntryFacts, BuyVsRent } from '../components/CompareTiles.jsx'
 import { CompareTable } from '../components/CompareTable.jsx'
+import { Footer } from '../components/ui.jsx'
+import SubscribeBox from '../components/SubscribeBox.jsx'
+import { track } from '../lib/analytics.js'
 
 function ScoreMark({ score, overlay = false }) {
   const { t } = useLang()
@@ -143,7 +146,7 @@ export default function LaunchHome() {
         </div>
 
         {rows.length >= 2 && (
-          <button type="button" data-testid="compare-all" onClick={() => setCompareOpen(true)}
+          <button type="button" data-testid="compare-all" onClick={() => { setCompareOpen(true); track('compare_open', { n: rows.length }) }}
             className="w-full h-11 rounded-full bg-slate-900 text-white text-[14px] font-medium">
             {t(`并排对比这 ${rows.length} 个新盘`, `Compare these ${rows.length} side by side`)}
           </button>
@@ -151,8 +154,10 @@ export default function LaunchHome() {
         <a href="#/map" className="block text-center text-[13px] font-medium text-slate-600 hover:text-slate-900 py-1" data-testid="to-map">
           {t(`看同区 ${areaN} 个已建成楼盘的租金回报 →`, `See yields at ${areaN} completed projects nearby →`)}
         </a>
+        <SubscribeBox source="home" />
         </div>
       </main>
+      <Footer />
       {compareOpen && (
         <CompareTable items={rows} onClose={() => setCompareOpen(false)} />
       )}

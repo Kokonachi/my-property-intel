@@ -6,6 +6,8 @@ import kvBatch2 from './kv_batch2_site.json' with { type: 'json' }  // scraper/k
 import photos from './photos.json' with { type: 'json' }
 import strPilot from './str_pilot.json' with { type: 'json' }
 
+/** Newest scrape date across the completed-project data sets. */
+export const REAL_UPDATED = [raw.generated_at, klBatch1.generated_at, kvBatch2.generated_at].filter(Boolean).map(d => String(d).slice(0, 10)).sort().pop()
 export const REAL_META = { generated_at: raw.generated_at, note: raw.note, summary: raw.summary }
 export const STR_META = {
   generated_at: strPilot.generated_at,

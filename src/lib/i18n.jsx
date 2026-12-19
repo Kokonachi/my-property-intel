@@ -12,7 +12,15 @@ const detect = () => {
 }
 let lang = typeof window !== 'undefined' ? detect() : 'zh'
 const subs = new Set()
-const apply = () => { if (typeof document !== 'undefined') document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en' }
+const TITLES = {
+  zh: '马来西亚房产智能平台：新楼盘月供、租金回报一眼看懂',
+  en: 'Malaysia Property Intelligence: rental yield & instalments for KL and Selangor',
+}
+const apply = () => {
+  if (typeof document === 'undefined') return
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en'
+  document.title = TITLES[lang] || TITLES.zh
+}
 apply()
 
 export function setLang(l) {

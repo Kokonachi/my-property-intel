@@ -3,7 +3,7 @@ import { MapContainer, Marker, Circle, Tooltip, useMapEvents, useMap } from 'rea
 import L from '../lib/leaflet-globals.js'
 import { AREAS, REGIONS, yieldBand, BANDS, TYPE_LABEL, fmtRM, fmtRMk } from '../data/properties.js'
 import ProjectPhoto from '../components/ProjectPhoto.jsx'
-import { Logo } from '../components/ui.jsx'
+import { Logo, Footer } from '../components/ui.jsx'
 import { REAL, REAL_META, realAreaStats, yieldOf, rentSampleN, isThinSample, RANK_MIN_SAMPLES } from '../data/real.js'
 import ClusterGroup from '../components/ClusterGroup.jsx'
 import Basemap from '../components/Basemap.jsx'
@@ -415,6 +415,7 @@ export default function MapPage() {
           <div className="grid grid-cols-1 gap-2">{renderCards(noY, compact)}</div>
         </div>
       )}
+      <Footer className="mt-8 -mx-4 sm:-mx-6 bg-transparent" />
     </>
   )
 

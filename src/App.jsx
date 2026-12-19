@@ -6,6 +6,10 @@ import LaunchExplore from './pages/LaunchExplore.jsx'
 import LaunchDetail from './pages/LaunchDetail.jsx'
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
+import ErrorBoundary from './components/ErrorBoundary.jsx'
+import { initAnalytics, trackPage, track } from './lib/analytics.js'
+
+initAnalytics()
 
 function useHash() {
   const [h, setH] = useState(window.location.hash || '#/')
@@ -23,7 +27,14 @@ export default function App() {
   const launch = hash.match(/^#\/launch\/([^/?]+)/)
   const explore = hash.match(/^#\/explore(?:\/([^/?]+))?\/?$/)
   const isMap = hash === '#/map' || hash.startsWith('#/map?')
-  useEffect(() => { window.scrollTo(0, 0) }, [hash])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    trackPage(hash)
+    if (property) track('result_view', { kind: 'completed', id: decodeURIComponent(property[1]) })
+    else if (launch) track('result_view', { kind: 'launch', id: decodeURIComponent(launch[1]) })
+    else if (isMap) track('area_open', { view: 'yield_map' })
+    else if (explore) track('area_open', { view: 'launch_map' })
+  }, [hash])
 
   let page = <LaunchHome />
   if (property) {
@@ -43,8 +54,8 @@ export default function App() {
     page = <MapPage />
   }
   return (
-    <>
+    <ErrorBoundary resetKey={hash}>
       {page}
-    </>
+    </ErrorBoundary>
   )
 }

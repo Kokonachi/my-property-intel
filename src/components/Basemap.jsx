@@ -6,6 +6,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import '@maplibre/maplibre-gl-leaflet'
 
 export const OFM_ATTR = '&copy; <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+export const CARTO_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
 export const ESRI_ATTR = 'Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community'
 
 // kind: 'map' (OpenFreeMap Positron vector, via MapLibre GL) | 'sat' (Esri World Imagery + place labels)
@@ -43,12 +44,34 @@ function hideRoadShields(glMap) {
   } catch (e) { /* style may still be swapping */ }
 }
 
+// MapLibre needs WebGL. Some phones, locked-down office PCs and in-app browsers have none, and MapLibre then
+// throws inside Leaflet, which used to unmount the whole page (blank screen). Check once and fall back to raster.
+let webglOk = null
+export function hasWebGL() {
+  if (webglOk != null) return webglOk
+  try {
+    const c = document.createElement('canvas')
+    const gl = c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl')
+    webglOk = !!gl
+    gl?.getExtension?.('WEBGL_lose_context')?.loseContext?.()
+  } catch { webglOk = false }
+  return webglOk
+}
+
+function rasterPositron() {
+  return L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', className: 'basemap-raster' })
+}
+
 export default function Basemap({ kind = 'map', hideShields = false }) {
 
   const map = useMap()
   useEffect(() => {
     const layers = []
-    if (kind === 'sat') {
+    let attr = kind === 'sat' ? ESRI_ATTR : OFM_ATTR
+    if (kind !== 'sat' && !hasWebGL()) {
+      layers.push(rasterPositron())
+      attr = CARTO_ATTR
+    } else if (kind === 'sat') {
       layers.push(L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, className: 'basemap-sat' }))
       layers.push(L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, className: 'basemap-sat-labels' }))
     } else {
@@ -72,14 +95,20 @@ export default function Basemap({ kind = 'map', hideShields = false }) {
         gl._klTimers = [t1, t2]
       }
     }
-    const attr = kind === 'sat' ? ESRI_ATTR : OFM_ATTR
-    layers.forEach(l => l.addTo(map))
+    layers.forEach((l, i) => {
+      try { l.addTo(map) } catch (e) {
+        // WebGL failed after all (context lost, driver blocklist): swap in the raster basemap.
+        webglOk = false
+        try { map.removeLayer(l) } catch { /* half-built layer */ }
+        const r = rasterPositron(); layers[i] = r; r.addTo(map); attr = CARTO_ATTR
+      }
+    })
     // The MapLibre plugin injects the style's own attribution and never removes it; own the list ourselves.
     const ac = map.attributionControl
     const reset = () => { if (ac) { ac._attributions = {}; ac.addAttribution(attr) } }
     reset()
     const t = setTimeout(reset, 1500)
-    return () => { clearTimeout(t); layers.forEach(l => { (l._klTimers || []).forEach(clearTimeout); map.removeLayer(l) }); if (ac) { ac._attributions = {}; ac._update() } }
+    return () => { clearTimeout(t); layers.forEach(l => { (l._klTimers || []).forEach(clearTimeout); try { map.removeLayer(l) } catch { /* ignore */ } }); if (ac) { ac._attributions = {}; ac._update() } }
   }, [kind, map, hideShields])
   return null
 }

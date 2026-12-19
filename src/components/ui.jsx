@@ -1,4 +1,6 @@
 import { useLang } from '../lib/i18n.jsx'
+import { REAL_UPDATED } from '../data/real.js'
+import { LAUNCHES } from '../data/launches.js'
 
 export function Logo({ compact = false }) {
   const { t } = useLang()
@@ -18,13 +20,31 @@ export function Bi({ zh, en, className = '' }) {
   return <span className={className}>{t(zh, en)}</span>
 }
 
-export function Footer() {
+/** Newest date across the data sets the site shows (resale/rent scrape, launch price lists). */
+export const DATA_UPDATED = [REAL_UPDATED, ...LAUNCHES.map(p => p.as_of)]
+  .filter(Boolean).map(d => String(d).slice(0, 10)).sort().pop() || '2026-11-15'
+
+export function Footer({ className = '' }) {
   const { t } = useLang()
   return (
-    <footer className="text-[12px] text-slate-600 leading-relaxed px-4 py-6 text-center">
-      {t('※ 数据来自公开网页的小规模抓取（Brickz.my 成交中位价 + PropertyGuru / Mudah.my 叫租；有地住宅为区域同类房源估算）。净回报中的管理费、空置、门牌税等为估算假设。叫租不等于实际租金，仅供原型演示，不构成投资建议。',
-        '※ Data from a small scrape of public pages (Brickz.my transacted medians + PropertyGuru / Mudah.my asking rents; landed rents are area-level estimates). Net-yield costs (maintenance, vacancy, assessment etc.) are estimated assumptions. Asking rents are not achieved rents. Prototype only — not investment advice.')}
-      {' '}Map © OpenFreeMap / OpenMapTiles / OpenStreetMap contributors; imagery © Esri.
+    <footer className={`border-t border-slate-200 bg-white/60 text-[12px] text-slate-600 leading-relaxed px-4 py-6 ${className}`} data-testid="site-footer">
+      <div className="max-w-3xl mx-auto space-y-2 text-center">
+        <p className="font-medium text-slate-800" data-testid="disclaimer">
+          {t('仅供参考，不构成投资建议。买房前请自行核实，并咨询持牌专业人士。', 'For reference only. Not investment advice. Check the details yourself and speak to a licensed professional before you buy.')}
+        </p>
+        <p data-testid="data-sources">
+          {t('数据来源：', 'Data sources: ')}
+          {t('Brickz.my 成交中位价（源自 JPPH/NAPIC 申报成交）；PropertyGuru、Mudah.my 叫租和叫价；新盘价格来自发展商官网、价单和公开媒体报道；地点根据楼盘名称匹配 OpenStreetMap。',
+            'Brickz.my transacted medians (from JPPH/NAPIC filed transactions); PropertyGuru and Mudah.my asking rents and prices; new-launch prices from developer sites, price lists and press coverage; locations matched to OpenStreetMap by project name.')}
+        </p>
+        <p>
+          <span className="font-medium text-slate-800" data-testid="data-updated">{t(`数据更新于 ${DATA_UPDATED}`, `Data updated ${DATA_UPDATED}`)}</span>
+          {' · '}
+          {t('叫租不等于实际成交租金；净回报里的管理费、空置、门牌税等是估算假设。有地住宅租金为区域同类房源估算。',
+            'Asking rents are not achieved rents. Net-yield costs (maintenance, vacancy, assessment) are estimates. Landed rents are area-level estimates.')}
+        </p>
+        <p className="text-slate-500">Map © OpenFreeMap / OpenMapTiles / OpenStreetMap contributors / CARTO; imagery © Esri.</p>
+      </div>
     </footer>
   )
 }
