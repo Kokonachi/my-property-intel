@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLang } from '../lib/i18n.jsx'
+import { fmtRM } from '../data/properties.js'
 import { cashVsRent, DEFAULT_LTV, LTV_MIN, LTV_MAX, LTV_STEP, clampLtv, RATE_MIN, RATE_MAX, YEARS_MIN, YEARS_MAX } from '../lib/mortgage.js'
 import { useLoanAssumptions } from '../lib/loanAssumptions.js'
 import { useHolder } from '../lib/holderProfile.js'
@@ -144,56 +145,71 @@ export function LtvRows(props) {
   return <LoanVerdict {...props} />
 }
 
-/** Detail-page bars: rent vs (holding costs + instalment) at the current loan %, headline = net monthly cash flow. */
+/** Detail-page bars: rent vs (holding costs + instalment) at the current loan %, headline = net monthly cash flow.
+ *  Same 方案 3 · Monarch style as CompareTiles (big): coloured verdict banner on top, two proportional bars below. */
 export function LtvCompare({ price, rentMo, maintMo, fixedRmYr, hideTitle = false }) {
   const { t } = useLang()
   const { loan, v } = useCurrentVerdict({ price, rentMo, maintMo, fixedRmYr })
   if (!v || !rentMo) return null
-  const max = Math.max(rentMo, v.inst + v.holdMo, 1)
-  return (
-    <div className="mt-3 rounded-2xl border border-slate-200 bg-slate-50 p-3" data-testid="ltv-compare">
-      {!hideTitle && (
-        <div className="flex items-baseline justify-between gap-2">
-          <div className="text-[13px] font-semibold text-slate-900">{t('月供 vs 租金', 'Instalment vs rent')}</div>
-          <div className="text-[11px] text-slate-500">{t('叫租估算，非实收', 'Asking-rent estimate, not achieved rent')}</div>
-        </div>
-      )}
-      <div className={`flex items-baseline justify-between gap-2 ${hideTitle ? '' : 'mt-2'}`} data-testid="net-cash">
-        <div className={`text-[24px] font-semibold tabular-nums tracking-tight leading-none ${v.covers ? 'text-[#176b45]' : 'text-[#9f1239]'}`}>
-          {cf(v.cash, t)}
-        </div>
-        <div className="text-[11px] font-medium text-slate-500 text-right">{t('出租后每月净现金流', 'Net monthly cash flow if let')}</div>
+  const rentR = Math.round(rentMo)
+  // Headline = the rounded net cash flow; the outgoings figure is derived from it so the two bar
+  // amounts always subtract exactly to the banner amount (no RM1 rounding drift).
+  const netR = Math.round(v.cash)
+  const outR = Math.max(0, rentR - netR)
+  const short = netR < 0
+  const even = netR === 0
+  const banner = short ? '#be123c' : even ? '#475569' : '#059669'
+  const maxR = Math.max(rentR, outR, 1)
+  const p2 = n => `${Math.max(2, Math.min(100, (n / maxR) * 100)).toFixed(2)}%`
+  const amt = fmtRM(Math.abs(netR))
+  const holdMo = v.holdMo > 0 ? v.holdMo : 0
+  const outName = holdMo > 0
+    ? t(`${loan.ltv}% 房贷 + 费用`, `Mortgage + costs (${loan.ltv}%)`)
+    : t(`${loan.ltv}% 房贷`, `Mortgage (${loan.ltv}%)`)
+  const aria = short
+    ? t(`如果买来出租，每月需补贴 ${amt}：租金 ${fmtRM(rentR)}，${outName} ${fmtRM(outR)}`, `If you buy to rent out, top up ${amt} a month: rent ${fmtRM(rentR)}, ${outName.toLowerCase()} ${fmtRM(outR)}`)
+    : netR > 0
+      ? t(`如果买来出租，每月净赚 ${amt}：租金 ${fmtRM(rentR)}，${outName} ${fmtRM(outR)}`, `If you buy to rent out, earn ${amt} a month: rent ${fmtRM(rentR)}, ${outName.toLowerCase()} ${fmtRM(outR)}`)
+      : t('如果买来出租，租金刚好打平月供', 'If you buy to rent out, rent just covers it')
+  const barRow = (name, val, color, testId) => (
+    <div className="mt-[11px]" data-testid={testId}>
+      <div className="flex items-baseline justify-between gap-2 mb-[5px]">
+        <span className="text-[13px] font-medium text-slate-700 whitespace-nowrap">{name}</span>
+        <span className="text-[14px] font-semibold text-slate-900 tabular-nums whitespace-nowrap">{fmtRM(val)}</span>
       </div>
-      <div className="mt-2.5 space-y-2">
-        <Bar label={t('参考月租', 'Est. rent')} value={rentMo} max={max} color="#0f172a" t={t} />
-        <Bar label={t('持有成本', 'Holding costs')} value={v.holdMo} max={max} color="#94a3b8" t={t} />
-        <Bar
-          label={`${ltvWho(loan.ltv, t)} ${t('月供', 'instalment')}`}
-          value={v.inst}
-          max={max}
-          color={v.covers ? '#059669' : '#be123c'}
-          t={t}
-        />
-      </div>
-      <HoldBreakdown v={v} t={t} />
-      <div className="mt-2 text-[12px] text-slate-600 tabular-nums">
-        {t(`首付 RM${Math.round(v.down).toLocaleString('en-MY')}（该价格的 ${100 - loan.ltv}%）`,
-          `Down payment RM${Math.round(v.down).toLocaleString('en-MY')} (${100 - loan.ltv}% of this price)`)}
+      <div className="relative h-3 w-full rounded-full overflow-hidden" style={{ background: '#eef1f4' }}>
+        <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: p2(val), background: color }} />
       </div>
     </div>
   )
-}
-
-function Bar({ label, value, max, color, t }) {
-  const pct = Math.min(100, (value / max) * 100)
   return (
-    <div>
-      <div className="flex items-baseline justify-between text-[11px]">
-        <span className="text-slate-600">{label}</span>
-        <span className="font-bold tabular-nums text-slate-900">RM{Math.round(value).toLocaleString('en-MY')}{t('/月', '/mo')}</span>
+    <div className="mt-3 rounded-xl overflow-hidden bg-white" style={{ boxShadow: 'inset 0 0 0 1px #e8edf2' }} data-testid="ltv-compare" data-state={short ? 'shortfall' : even ? 'even' : 'surplus'}>
+      <div role="img" aria-label={aria}>
+        <div className="px-4 pt-[11px] pb-3 text-white" style={{ background: banner }} data-testid="monarch-banner">
+          <div className="flex items-baseline justify-between gap-2">
+            <div className="text-[12px] font-medium text-white/85 whitespace-nowrap" data-testid="tile-rental-label">{t('如果买来出租', 'If you buy to rent out')}</div>
+            {!hideTitle ? <div className="text-[11px] text-white/75 text-right">{t('叫租估算，非实收', 'Asking-rent estimate, not achieved rent')}</div> : null}
+          </div>
+          <div className="mt-0.5 text-[22px] sm:text-[23px] font-bold leading-tight tracking-[-0.01em] whitespace-nowrap" data-testid="net-cash">
+            {short
+              ? t(`每月需补贴 ${amt}`, `Top up ${amt}`)
+              : netR > 0
+                ? t(`每月净赚 ${amt}`, `Earn ${amt}`)
+                : t('租金刚好打平月供', 'Break even')}
+            {!even ? <span className="text-[14px] font-medium text-white/85">{t('', ' / mo')}</span> : null}
+          </div>
+        </div>
+        <div className="px-4 pt-[3px] pb-3.5" data-testid="rent-bar">
+          {barRow(t('租金', 'Rent'), rentR, '#10b981', 'bar-rent')}
+          {barRow(outName, outR, short ? '#dc2626' : '#64748b', 'bar-out')}
+        </div>
       </div>
-      <div className="mt-0.5 h-1.5 rounded-full bg-slate-200 overflow-hidden">
-        <div className="h-full rounded-full" style={{ width: `${pct}%`, background: color }} />
+      <div className="px-4 pb-3.5">
+        <HoldBreakdown v={v} t={t} className="!mt-0" />
+        <div className="mt-2 text-[12px] text-slate-600 tabular-nums">
+          {t(`首付 RM${Math.round(v.down).toLocaleString('en-MY')}（该价格的 ${100 - loan.ltv}%）`,
+            `Down payment RM${Math.round(v.down).toLocaleString('en-MY')} (${100 - loan.ltv}% of this price)`)}
+        </div>
       </div>
     </div>
   )

@@ -254,13 +254,38 @@ export default function RealDetailPage({ p }) {
   const est = p.rent_estimate
   const samples = (p.ask_rent.samples || []).filter(s => s.size > 0 && s.rent > 0).map(s => ({ ...s, size: +s.size, rent: +s.rent, psf: +(s.rent / s.size).toFixed(2) }))
   const [showAll, setShowAll] = useState(false)
+  // Peer table sort: null = default gross ranking (ranked projects first, thin samples after).
+  const [peerSort, setPeerSort] = useState(null)
   // Rank only projects with enough rent ads; thin-sample and no-yield projects follow, unranked.
   const byGross = (x, y) => (y.gross ?? -1) - (x.gross ?? -1)
   const inArea = REAL.filter(x => x.area === p.area)
   const rankable = inArea.filter(x => x.gross != null && !isThinSample(x)).sort(byGross).map((x, i) => ({ ...x, rank: i + 1 }))
   const unranked = inArea.filter(x => x.gross == null || isThinSample(x)).sort(byGross).map(x => ({ ...x, rank: null }))
   const allPeers = [...rankable, ...unranked]
-  const peers = showAll ? allPeers : allPeers.filter(x => (x.rank != null && x.rank <= 8) || x.id === p.id)
+  const shownPeers = showAll ? allPeers : allPeers.filter(x => (x.rank != null && x.rank <= 8) || x.id === p.id)
+  const peerVal = {
+    psf: x => (x.tx?.psf_median > 0 ? x.tx.psf_median : null),
+    rent: x => (x.rent > 0 ? x.rent : null),
+    gross: x => (x.gross != null ? x.gross : null),
+  }
+  const peers = (() => {
+    if (!peerSort) return shownPeers
+    const { key, dir } = peerSort
+    const arr = [...shownPeers]
+    if (key === 'name') return arr.sort((a, b) => (dir === 'asc' ? 1 : -1) * String(a.name).localeCompare(String(b.name), 'en', { sensitivity: 'base', numeric: true }))
+    const val = peerVal[key]
+    return arr.sort((a, b) => {
+      const va = val(a), vb = val(b)
+      if (va == null && vb == null) return 0
+      if (va == null) return 1
+      if (vb == null) return -1
+      return dir === 'asc' ? va - vb : vb - va
+    })
+  })()
+  const togglePeerSort = key => setPeerSort(cur => {
+    if (cur && cur.key === key) return { key, dir: cur.dir === 'asc' ? 'desc' : 'asc' }
+    return { key, dir: key === 'name' ? 'asc' : 'desc' }
+  })
   const locTxt = p.on_map === false
     ? t('位置待核实，未在地图显示', 'Location unverified — not shown on the map')
     : t('位置根据楼盘名称匹配', 'Location matched from the project name')
@@ -501,41 +526,84 @@ export default function RealDetailPage({ p }) {
 
         <section className="rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)]">
           <h2 className="text-[15px] font-semibold text-slate-900">{t(`${p.area_zh}其他楼盘`, `Other projects in ${p.area_en}`)}</h2>
-          <p className="mt-0.5 text-[12px] text-slate-500">{t(`按毛回报排名，只排租盘至少 ${RANK_MIN_SAMPLES} 则的楼盘。`, `Ranked by gross yield; only projects with at least ${RANK_MIN_SAMPLES} rent ads are ranked.`)}</p>
-          <ol className="sm:hidden mt-2 divide-y divide-slate-100" data-testid="peer-cards">
-            {peers.map(x => {
+          <p className="mt-0.5 text-[12px] text-slate-500">{peerSort
+            ? t('点列名可排序。', 'Tap a column name to sort.')
+            : t(`按毛回报排名，只排租盘至少 ${RANK_MIN_SAMPLES} 则的楼盘。`, `Ranked by gross yield; only projects with at least ${RANK_MIN_SAMPLES} rent ads are ranked.`)}</p>
+          {(() => {
+            const arrow = key => {
+              const active = peerSort ? peerSort.key === key : key === 'gross'
+              const dir = peerSort ? peerSort.dir : 'desc'
+              return active
+                ? <span aria-hidden="true" className="text-slate-900">{dir === 'asc' ? '↑' : '↓'}</span>
+                : <span aria-hidden="true" className="text-slate-300">↕</span>
+            }
+            const isActive = key => (peerSort ? peerSort.key === key : key === 'gross')
+            const ariaSort = key => {
+              if (!isActive(key)) return 'none'
+              const dir = peerSort ? peerSort.dir : 'desc'
+              return dir === 'asc' ? 'ascending' : 'descending'
+            }
+            const headBtn = (key, label, align) => (
+              <button
+                type="button"
+                onClick={() => togglePeerSort(key)}
+                data-testid={`peer-sort-${key}`}
+                className={`inline-flex items-center gap-0.5 whitespace-nowrap rounded-md py-1 font-medium hover:text-slate-900 ${isActive(key) ? 'text-slate-900 font-semibold' : 'text-slate-500'} ${align === 'right' ? 'justify-end' : ''}`}
+              >
+                <span>{label}</span>{arrow(key)}
+              </button>
+            )
+            return (
+              <>
+          <div className="sm:hidden mt-2">
+            <div className="flex items-center gap-1 border-b border-slate-100 pb-1 text-[11px]" data-testid="peer-sort-mobile">
+              <span className="text-slate-400 tabular-nums w-4 shrink-0">#</span>
+              {headBtn('name', t('楼盘', 'Project'))}
+              <span className="ml-auto flex items-center gap-2">
+                {headBtn('psf', t('成交 psf', 'psf'), 'right')}
+                {headBtn('rent', t('租金', 'Rent'), 'right')}
+                {headBtn('gross', t('毛回报', 'Gross'), 'right')}
+              </span>
+            </div>
+          <ol className="divide-y divide-slate-100" data-testid="peer-cards">
+            {peers.map((x, i) => {
               const me = x.id === p.id
               return (
-                <li key={x.id} className="py-2.5 flex items-baseline justify-between gap-3">
-                  <div className="min-w-0">
-                    <span className="text-[11px] text-slate-400 tabular-nums mr-1.5">{x.rank ?? '–'}</span>
-                    {me ? <span className="font-medium text-slate-900">{x.name}</span> : <a className="text-slate-800 hover:text-slate-950" href={`#/property/${x.id}`}>{x.name}</a>}
+                <li key={x.id} className={`py-2.5 flex items-center justify-between gap-2 ${me ? 'bg-slate-50' : ''}`}>
+                  <div className="min-w-0 flex items-baseline gap-1.5">
+                    <span className="text-[11px] text-slate-400 tabular-nums w-4 shrink-0">{peerSort ? i + 1 : (x.rank ?? '–')}</span>
+                    {me ? <span className="font-medium text-slate-900 text-[13px]">{x.name}</span> : <a className="text-slate-800 hover:text-slate-950 text-[13px]" href={`#/property/${x.id}`}>{x.name}</a>}
                   </div>
-                  <span className="shrink-0 text-right">
-                    <span className="font-semibold tabular-nums text-slate-900">{pct(x.gross)}</span>
-                    {x.gross != null && isThinSample(x) ? <span className="block text-[10px] text-amber-700">{t(`仅 ${rentSampleN(x)} 则租盘`, `${rentSampleN(x)} rent ad${rentSampleN(x) === 1 ? '' : 's'}`)}</span> : null}
+                  <span className="shrink-0 flex items-baseline gap-2 text-[12px] tabular-nums">
+                    <span className="text-slate-600">{peerVal.psf(x) ? `RM${x.tx.psf_median.toLocaleString('en-MY')}` : '—'}</span>
+                    <span className="text-slate-600">{x.rent ? fmtRM(x.rent) : '—'}</span>
+                    <span className="text-right min-w-[3.2rem]">
+                      <span className="font-semibold text-slate-900">{pct(x.gross)}</span>
+                      {x.gross != null && isThinSample(x) ? <span className="block text-[10px] text-amber-700">{t(`仅 ${rentSampleN(x)} 则`, `${rentSampleN(x)} ad${rentSampleN(x) === 1 ? '' : 's'}`)}</span> : null}
+                    </span>
                   </span>
                 </li>
               )
             })}
           </ol>
+          </div>
           <div className="hidden sm:block overflow-x-auto">
             <table className="w-full mt-1 text-[13px]" data-testid="peer-table">
               <thead>
                 <tr className="text-[11px] text-slate-500 text-left">
                   <th className="py-2 pl-0 font-medium">#</th>
-                  <th className="font-medium">{t('楼盘', 'Project')}</th>
-                  <th className="text-right font-medium px-2 whitespace-nowrap">{t('成交 psf', 'Transacted psf')}</th>
-                  <th className="text-right font-medium px-2 whitespace-nowrap">{t('租金', 'Rent')}</th>
-                  <th className="text-right font-medium pr-0 pl-2 whitespace-nowrap">{t('毛回报', 'Gross')}</th>
+                  <th className="font-medium" aria-sort={ariaSort('name')}>{headBtn('name', t('楼盘', 'Project'))}</th>
+                  <th className="text-right font-medium px-2 whitespace-nowrap" aria-sort={ariaSort('psf')}>{headBtn('psf', t('成交 psf', 'Transacted psf'), 'right')}</th>
+                  <th className="text-right font-medium px-2 whitespace-nowrap" aria-sort={ariaSort('rent')}>{headBtn('rent', t('租金', 'Rent'), 'right')}</th>
+                  <th className="text-right font-medium pr-0 pl-2 whitespace-nowrap" aria-sort={ariaSort('gross')}>{headBtn('gross', t('毛回报', 'Gross'), 'right')}</th>
                 </tr>
               </thead>
               <tbody>
-                {peers.map(x => {
+                {peers.map((x, i) => {
                   const me = x.id === p.id
                   return (
                     <tr key={x.id} className={`border-t border-slate-100 ${me ? 'bg-slate-50' : ''}`}>
-                      <td className="py-2 text-slate-400 tabular-nums">{x.rank ?? '–'}</td>
+                      <td className="py-2 text-slate-400 tabular-nums">{peerSort ? i + 1 : (x.rank ?? '–')}</td>
                       <td>{me ? <span className="font-medium text-slate-900">{x.name}</span> : <a className="text-slate-800 hover:text-slate-950" href={`#/property/${x.id}`}>{x.name}</a>}</td>
                       <td className="text-right px-2 whitespace-nowrap tabular-nums">{x.tx.psf_median ? `RM${x.tx.psf_median.toLocaleString('en-MY')}` : '—'}</td>
                       <td className="text-right px-2 whitespace-nowrap tabular-nums">{x.rent ? fmtRM(x.rent) : '—'}</td>
@@ -546,7 +614,10 @@ export default function RealDetailPage({ p }) {
               </tbody>
             </table>
           </div>
-          {allPeers.length > peers.length || showAll ? (
+              </>
+            )
+          })()}
+          {allPeers.length > shownPeers.length || showAll ? (
             <button type="button" className="mt-2 w-full rounded-xl border border-slate-200 py-2 text-[13px] font-medium text-slate-700" onClick={() => setShowAll(v => !v)} data-testid="peers-toggle">
               {showAll ? t('收起', 'Show less') : t(`查看全部 ${allPeers.length} 个楼盘`, `Show all ${allPeers.length} projects`)}
             </button>
