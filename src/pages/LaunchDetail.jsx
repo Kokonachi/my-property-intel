@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AppNav } from '../components/AppNav.jsx'
 import ShareButton from '../components/ShareButton.jsx'
+import AgentReviews from '../components/AgentReviews.jsx'
 import { Footer } from '../components/ui.jsx'
 import { NoteChip } from '../components/NoteChip.jsx'
 import { useLang } from '../lib/i18n.jsx'
@@ -602,6 +603,8 @@ export default function LaunchDetail({ p }) {
             <a href="#/map" className="inline-block text-[13px] font-medium text-slate-700 hover:text-slate-950">{t('打开孟沙南已建成楼盘的租金回报地图 →', 'Open the rental-yield map of completed Bangsar South projects →')}</a>
           </div>
         </details>
+
+        <AgentReviews kind="launch" id={p.id} />
       </main>
       <Footer />
     </div>
