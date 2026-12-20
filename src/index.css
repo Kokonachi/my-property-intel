@@ -255,3 +255,12 @@ details[data-testid=loan-assumptions-fold] > summary::-webkit-details-marker { d
 .cand-pill > div:hover, .cand-pill.active > div { background: #7c3aed; color: #fff; transform: translate(-50%, -50%) scale(1.06); }
 .cand-pill > div:hover > b, .cand-pill.active > div > b { background: #fff; color: #6d28d9; }
 .cand-group > div { font-size: 12px; padding: 6px 10px 6px 6px; }
+
+/* Research-list launches when zoomed out: small violet dot, no label. */
+.cand-dot { background: transparent; border: none; }
+.cand-dot > i {
+  display: block; width: 10px; height: 10px; border-radius: 999px; transform: translate(-50%, -50%);
+  background: #7c3aed; box-shadow: 0 0 0 2px #fff, 0 1px 3px rgba(15,23,42,.35); cursor: pointer;
+}
+.cand-dot.active > i { width: 14px; height: 14px; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #7c3aed; }
+.cand-mode .yield-cluster, .cand-mode .ab-pill, .cand-mode .yield-pill, .cand-mode .leaflet-interactive.heat-circle { display: none !important; }

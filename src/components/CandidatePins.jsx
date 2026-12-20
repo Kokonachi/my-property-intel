@@ -17,33 +17,21 @@ function icon(p, active, badge) {
   })
 }
 
-function groupIcon(n, label, badge) {
-  return L.divIcon({
-    className: 'cand-pill cand-group',
-    html: `<div data-cgroup="${label}"><b>${badge}</b>${n}</div>`,
-    iconSize: [0, 0], iconAnchor: [0, 0],
-  })
-}
+const dotIcon = active => L.divIcon({ className: 'cand-dot' + (active ? ' active' : ''), html: '<i></i>', iconSize: [0, 0], iconAnchor: [0, 0] })
 
-/** Zoomed out: one pill per area with its count. From zoom 14: one pill per project. */
+/** Below zoom 15: a small violet dot per project, no label (keeps the yield map readable). From zoom 15: price pill. */
 export function CandidateMarkers({ items, selectedId, onSelect }) {
   const { lang, t } = useLang()
   const map = useMap()
   const [z, setZ] = useState(() => map.getZoom())
   useEffect(() => { const u = () => setZ(map.getZoom()); map.on('zoomend', u); return () => map.off('zoomend', u) }, [map])
   const badge = lang === 'zh' ? '新' : 'NEW'
-  if (z < 14) {
-    const groups = new Map()
-    for (const p of items) { const g = groups.get(p.area_en) || []; g.push(p); groups.set(p.area_en, g) }
-    return [...groups.entries()].map(([area, ps]) => {
-      const lat = ps.reduce((s, p) => s + p.lat, 0) / ps.length
-      const lng = ps.reduce((s, p) => s + p.lng, 0) / ps.length
-      return (
-        <Marker key={`g-${area}-${lang}`} position={[lat, lng]} icon={groupIcon(ps.length, area, badge)} zIndexOffset={2600}
-          title={t(`${ps[0].area_zh} ${ps.length} 个新盘`, `${ps.length} new launches in ${area}`)}
-          eventHandlers={{ click: e => { L.DomEvent.stopPropagation(e); map.fitBounds(L.latLngBounds(ps.map(p => [p.lat, p.lng])).pad(0.3), { maxZoom: 16 }) } }} />
-      )
-    })
+  const click = id => ({ click: e => { L.DomEvent.stopPropagation(e); onSelect?.(id); track('result_view', { kind: 'candidate', id }) } })
+  if (z < 15) {
+    return items.map(p => (
+      <Marker key={`d-${p.id}-${selectedId === p.id}`} position={[p.lat, p.lng]} icon={dotIcon(selectedId === p.id)}
+        zIndexOffset={selectedId === p.id ? 3900 : 2600} title={p.name} eventHandlers={click(p.id)} />
+    ))
   }
   return items.map(p => (
     <Marker key={`${p.id}-${lang}-${selectedId === p.id}`} position={[p.lat, p.lng]} icon={icon(p, selectedId === p.id, badge)}

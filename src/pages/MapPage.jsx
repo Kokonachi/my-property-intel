@@ -280,6 +280,9 @@ export default function MapPage() {
   const [metric, setMetric] = useState('gross')
   const rentMode = 'long' // STR UI parked; user asked not to launch short-term yield
   const [heat, setHeat] = useState(false)
+  const [showCand, setShowCand] = useState(false)
+  // "Only new launches" mode: hide the yield layer so the two marker kinds never pile up.
+  useEffect(() => { mapRef.current?.getContainer().classList.toggle('cand-mode', showCand) }, [showCand])
   const [inView, setInView] = useState(true)
   const [bounds, setBounds] = useState(null)
   const [hover, setHover] = useState(null)
@@ -461,6 +464,11 @@ export default function MapPage() {
             </div>
           )}
         </div>
+        <button onClick={() => { setShowCand(v => !v); setSelectedCand(null) }} data-testid="cand-toggle" aria-pressed={showCand}
+          className={`flex items-center gap-1.5 rounded-full shadow-[0_3px_12px_rgba(15,23,42,.18)] px-3 h-9 text-[12px] font-semibold ${showCand ? 'bg-violet-600 text-white' : 'bg-white text-slate-800'}`}>
+          <i className={`w-2.5 h-2.5 rounded-full inline-block ${showCand ? 'bg-white' : 'bg-violet-600'}`} />
+          {showCand ? t('返回回报地图', 'Back to yield map') : t(`只看新盘 ${CANDIDATES.length}`, `New launches only (${CANDIDATES.length})`)}
+        </button>
         <div className="hidden md:flex flex-col bg-white rounded-xl shadow-[0_3px_12px_rgba(15,23,42,.18)] overflow-hidden">
           <button className="w-9 h-9 text-lg hover:bg-slate-100" onClick={() => mapRef.current?.zoomIn()} aria-label="zoom in">+</button>
           <button className="w-9 h-9 text-lg hover:bg-slate-100 border-t border-slate-100" onClick={() => mapRef.current?.zoomOut()} aria-label="zoom out">−</button>
@@ -501,7 +509,7 @@ export default function MapPage() {
             }} />
         ))}
       </ClusterGroup>
-      <CandidateMarkers items={CANDIDATES} selectedId={selectedCand} onSelect={id => { setSelected(null); setSelectedLaunch(null); setSelectedCand(id); setSnap('peek') }} />
+      {showCand && <CandidateMarkers items={CANDIDATES} selectedId={selectedCand} onSelect={id => { setSelected(null); setSelectedLaunch(null); setSelectedCand(id); setSnap('peek') }} />}
       <LaunchMarkers launches={LAUNCHES} selectedId={selectedLaunch} onSelect={id => { setSelected(null); setSelectedCand(null); setSelectedLaunch(id); setSnap('peek') }} />
     </MapContainer>
   )
