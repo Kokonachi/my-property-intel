@@ -373,6 +373,7 @@ export default function LaunchDetail({ p }) {
         <div className="flex flex-wrap items-center gap-3 text-[13px] font-medium text-slate-600">
           <a href="#/" className="hover:text-slate-900">{t('← 全部新楼盘', '← All new launches')}</a>
           <a href={`#/explore/${p.id}`} className="hover:text-slate-900">{t('在地图上看', 'See on the map')}</a>
+          <a href={`#/launch/${p.id}/pro`} className="inline-flex items-center gap-1 rounded-full bg-slate-900 text-white px-2.5 py-1 text-[12px] hover:bg-slate-700" data-testid="pro-link">{t('深色投资视图（试点）', 'Dark investor view (pilot)')}</a>
           <ShareButton title={p.card_name || p.name} kind="launch" id={p.id} className="sm:hidden ml-auto" />
         </div>
 

@@ -4,6 +4,7 @@ import RealDetailPage from './pages/RealDetailPage.jsx'
 import LaunchHome from './pages/LaunchHome.jsx'
 import LaunchExplore from './pages/LaunchExplore.jsx'
 import LaunchDetail from './pages/LaunchDetail.jsx'
+import LaunchProDark from './pages/LaunchProDark.jsx'
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
@@ -24,7 +25,7 @@ function useHash() {
 export default function App() {
   const hash = useHash()
   const property = hash.match(/^#\/property\/([^/?]+)/)
-  const launch = hash.match(/^#\/launch\/([^/?]+)/)
+  const launch = hash.match(/^#\/launch\/([^/?]+)(\/pro)?/)
   const explore = hash.match(/^#\/explore(?:\/([^/?]+))?\/?$/)
   const isMap = hash === '#/map' || hash.startsWith('#/map?')
   useEffect(() => {
@@ -45,7 +46,7 @@ export default function App() {
   } else if (launch) {
     const id = decodeURIComponent(launch[1])
     const p = launchById(id)
-    if (p) page = <LaunchDetail key={p.id} p={p} />
+    if (p) page = launch[2] ? <LaunchProDark key={p.id + '-pro'} p={p} /> : <LaunchDetail key={p.id} p={p} />
     else { window.location.replace('#/'); return null }
   } else if (explore) {
     const id = explore[1] ? decodeURIComponent(explore[1]) : null
