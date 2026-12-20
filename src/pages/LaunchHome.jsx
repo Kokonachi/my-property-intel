@@ -13,6 +13,7 @@ import { CompareTiles, EntryFacts, BuyVsRent } from '../components/CompareTiles.
 import { CompareTable } from '../components/CompareTable.jsx'
 import { Footer } from '../components/ui.jsx'
 import SubscribeBox from '../components/SubscribeBox.jsx'
+import MoreLaunches from '../components/MoreLaunches.jsx'
 import { track } from '../lib/analytics.js'
 
 function ScoreMark({ score, overlay = false }) {
@@ -154,6 +155,7 @@ export default function LaunchHome() {
         <a href="#/map" className="block text-center text-[13px] font-medium text-slate-600 hover:text-slate-900 py-1" data-testid="to-map">
           {t(`看同区 ${areaN} 个已建成楼盘的租金回报 →`, `See yields at ${areaN} completed projects nearby →`)}
         </a>
+        <MoreLaunches />
         <SubscribeBox source="home" />
         </div>
       </main>

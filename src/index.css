@@ -245,3 +245,14 @@ details[data-testid=how-calculated] > summary::-webkit-details-marker,
 details[data-testid=facilities] > summary::-webkit-details-marker,
 details[data-testid=first-buyer-note] > summary::-webkit-details-marker,
 details[data-testid=loan-assumptions-fold] > summary::-webkit-details-marker { display: none; }
+
+/* Research-list new launches: dark pill, lighter than the full-analysis photo pins. */
+.cand-pill { background: transparent; border: none; }
+.cand-pill > div {
+  transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  background: #0f172a; color: #fff; font: 600 11px/1 Inter, system-ui, sans-serif; padding: 5px 8px 5px 5px; border-radius: 999px;
+  box-shadow: 0 0 0 2px #fff, 0 2px 8px rgba(15,23,42,.3); cursor: pointer;
+}
+.cand-pill > div > b { background: #fde047; color: #0f172a; border-radius: 999px; padding: 2px 5px; font-size: 10px; }
+.cand-pill.active > div { background: #2563eb; }
+.cand-group > div { font-size: 12px; padding: 6px 10px 6px 6px; }

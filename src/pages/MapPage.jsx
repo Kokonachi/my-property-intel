@@ -11,6 +11,8 @@ import { useLang, LangToggle } from '../lib/i18n.jsx'
 import { NavTabs } from '../components/AppNav.jsx'
 import { LAUNCHES } from '../data/launches.js'
 import { LaunchMarkers, LaunchCard } from '../components/LaunchPins.jsx'
+import { CANDIDATES, candidateById } from '../data/candidates.js'
+import { CandidateMarkers, CandidatePeek } from '../components/CandidatePins.jsx'
 
 const ALL = REAL
 const onMapOk = p => p.lat != null && p.lng != null
@@ -283,6 +285,7 @@ export default function MapPage() {
   const [hover, setHover] = useState(null)
   const [selected, setSelected] = useState(null)
   const [selectedLaunch, setSelectedLaunch] = useState(null)
+  const [selectedCand, setSelectedCand] = useState(null)
   const [layersOpen, setLayersOpen] = useState(false)
   const [basemap, setBasemap] = useState('map')
   const [filtersOpen, setFiltersOpen] = useState(false)
@@ -475,7 +478,7 @@ export default function MapPage() {
   const map = (
     <MapContainer ref={mapRef} center={REGIONS.kv.center} zoom={11.75} zoomSnap={0.25} zoomDelta={0.5} maxZoom={19} minZoom={5} className="absolute inset-0" zoomControl={false} attributionControl>
       <Basemap kind={basemap} />
-      <MapEvents onMove={onMove} onClick={() => { setSelected(null); setSelectedLaunch(null); setLayersOpen(false) }} />
+      <MapEvents onMove={onMove} onClick={() => { setSelected(null); setSelectedLaunch(null); setSelectedCand(null); setLayersOpen(false) }} />
       {heat && AREAS.map(a => {
         const st = realAreaStats(a.id, rentMode); const v = metric === 'gross' ? st.gross : st.net
         if (v == null) return null
@@ -493,12 +496,13 @@ export default function MapPage() {
             zIndexOffset={activeId === p.id ? 2000 : Math.round((yieldOf(p, rentMode, metric) ?? 0) * 10)}
             ref={el => { if (el) markerRefs.current[p.id] = el }}
             eventHandlers={{
-              click: e => { L.DomEvent.stopPropagation(e); setSelected(p.id); setSnap('peek') },
+              click: e => { L.DomEvent.stopPropagation(e); setSelected(p.id); setSelectedLaunch(null); setSelectedCand(null); setSnap('peek') },
               mouseover: () => setHover(p.id), mouseout: () => setHover(null),
             }} />
         ))}
       </ClusterGroup>
-      <LaunchMarkers launches={LAUNCHES} selectedId={selectedLaunch} onSelect={id => { setSelected(null); setSelectedLaunch(id); setSnap('peek') }} />
+      <CandidateMarkers items={CANDIDATES} selectedId={selectedCand} onSelect={id => { setSelected(null); setSelectedLaunch(null); setSelectedCand(id); setSnap('peek') }} />
+      <LaunchMarkers launches={LAUNCHES} selectedId={selectedLaunch} onSelect={id => { setSelected(null); setSelectedCand(null); setSelectedLaunch(id); setSnap('peek') }} />
     </MapContainer>
   )
 
@@ -538,9 +542,11 @@ export default function MapPage() {
           <div className="absolute inset-0 md:inset-4 md:left-0 md:rounded-2xl overflow-hidden">
             {map}
             {mapControls}
-            {(sel || selectedLaunch) && (
+            {(sel || selectedLaunch || selectedCand) && (
               <div className="absolute z-[700] left-3 right-3 md:left-auto md:right-4 md:w-[380px] bottom-3 max-md:bottom-[118px]">
-                {selectedLaunch ? (
+                {selectedCand ? (
+                  <CandidatePeek p={candidateById(selectedCand)} onClose={() => setSelectedCand(null)} />
+                ) : selectedLaunch ? (
                   <div className="relative" data-testid="launch-peek">
                     <button onClick={() => setSelectedLaunch(null)} aria-label="close" className="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-white/95 shadow text-slate-700 text-sm">✕</button>
                     <LaunchCard p={LAUNCHES.find(l => l.id === selectedLaunch)} selected onSelect={() => {}} variant="peek" />
