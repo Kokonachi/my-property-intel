@@ -7,6 +7,7 @@ import ProjectPhoto from '../components/ProjectPhoto.jsx'
 import { useLang, LangToggle } from '../lib/i18n.jsx'
 import { NavTabs } from '../components/AppNav.jsx'
 import ShareButton from '../components/ShareButton.jsx'
+import AgentReviews from '../components/AgentReviews.jsx'
 import YieldMapPane from '../components/YieldMapPane.jsx'
 import { areaCompletedStats } from '../lib/launchScore.js'
 import { LoanPctControl, LoanRateYears, LtvCompare } from '../components/LtvVerdict.jsx'
@@ -705,6 +706,7 @@ export default function RealDetailPage({ p }) {
             </section>
           </div>
         </details>
+        <AgentReviews kind="property" id={p.id} />
       <Footer />
       </main>
         {isDesktop && p.lat != null && p.lng != null && (
