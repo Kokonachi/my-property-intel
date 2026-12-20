@@ -33,9 +33,8 @@ export function Footer({ className = '' }) {
           {t('仅供参考，不构成投资建议。买房前请自行核实，并咨询持牌专业人士。', 'For reference only. Not investment advice. Check the details yourself and speak to a licensed professional before you buy.')}
         </p>
         <p data-testid="data-sources">
-          {t('数据来源：', 'Data sources: ')}
-          {t('Brickz.my 成交中位价（源自 JPPH/NAPIC 申报成交）；PropertyGuru、Mudah.my 叫租和叫价；新盘价格来自发展商官网、价单和公开媒体报道；地点根据楼盘名称匹配 OpenStreetMap。',
-            'Brickz.my transacted medians (from JPPH/NAPIC filed transactions); PropertyGuru and Mudah.my asking rents and prices; new-launch prices from developer sites, price lists and press coverage; locations matched to OpenStreetMap by project name.')}
+          {t('数据整理自公开资料，包括政府申报成交记录、公开房源广告、发展商资料和媒体报道，仅供参考。',
+            'Data compiled from public information, including government-filed transaction records, public listings, developer materials and press coverage. For reference only.')}
         </p>
         <p>
           <span className="font-medium text-slate-800" data-testid="data-updated">{t(`数据更新于 ${DATA_UPDATED}`, `Data updated ${DATA_UPDATED}`)}</span>

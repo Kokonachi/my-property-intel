@@ -210,11 +210,6 @@ function TypCard({ p, typ, t, draft, onChange, compactLoan = false, variant = 'd
               </ul>
             </NoteChip>
           )}
-          {(typ.price_source || typ.price_source_zh) && (
-            <NoteChip testId={`typ-source-${typ.id}`} label={t('价格来源', 'Price source')}>
-              {t(typ.price_source_zh || typ.price_source, typ.price_source)}
-            </NoteChip>
-          )}
         </div>
       )}
 
@@ -575,30 +570,13 @@ export default function LaunchDetail({ p }) {
                 {(p.handover_note_zh || p.handover_note) ? <p>{t('交房', 'Handover')}: {t(p.handover_note_zh || p.handover_note, p.handover_note)}</p> : null}
                 {(p.total_units_note || p.total_units_note_zh) ? <p>{t(p.total_units_note_zh || p.total_units_note, p.total_units_note)}</p> : null}
                 {p.transit?.[0] ? <p>{t('轨道交通', 'Transit')}: {t(p.transit[0].zh, p.transit[0].en)}{p.transit[0].official ? ` · ${p.transit[0].official}` : ''}</p> : null}
-                {p.abdullah_hukum ? <p>{t('到 Abdullah Hukum LRT：官网写 3.8 km，PropLaunch 写 1.0 km，这里以官网为准并记下差异。', p.abdullah_hukum.note)}</p> : null}
+                {p.abdullah_hukum ? <p>{t(`到 Abdullah Hukum LRT：约 ${p.abdullah_hukum.official_km} km（以发展商官网为准）。`, `About ${p.abdullah_hukum.official_km} km to Abdullah Hukum LRT (developer's official figure).`)}</p> : null}
                 {p.mid_valley ? <p>{t('到 Mid Valley', 'To Mid Valley')}: {t(p.mid_valley.zh, p.mid_valley.en)}{p.mid_valley.source ? ` · ${p.mid_valley.source}` : ''}</p> : null}
                 {p.title_note ? <p>{p.title_note}</p> : null}
               </div>
             )}
             {pricedTyp && <p className="text-[12px] text-slate-500">{t(`区域楼盘租金中位（不含组屋）为 RM${AREA_RENT_PSF.toFixed(2)} psf，仅作对照，户型回报优先用同面积段。`, `The area project-median rent (excluding flats) is RM${AREA_RENT_PSF.toFixed(2)} psf, shown only as a cross-check. Typ yields prefer the same-size band.`)}</p>}
-            {p.typologies.some(ty => ty.price_source || ty.price_source_zh) && (
-              <div>
-                <div className="font-medium text-slate-800">{t('各户型价格来源', 'Price source by unit type')}</div>
-                <ul className="mt-1 space-y-1 text-[12px]">
-                  {p.typologies.filter(ty => ty.price_source || ty.price_source_zh).map(ty => (
-                    <li key={ty.id}><span className="font-medium text-slate-700">{t(ty.type_zh, ty.type)}：</span>{t(ty.price_source_zh || ty.price_source, ty.price_source)}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {p.sources?.length ? (
-              <div>
-                <div className="font-medium text-slate-800">{t('资料来源', 'Sources')}</div>
-                <ul className="mt-1 space-y-1">
-                  {p.sources.map(s => <li key={s.url}><a className="text-slate-800 underline underline-offset-2 hover:text-slate-950" href={s.url} target="_blank" rel="noreferrer">{s.name}</a></li>)}
-                </ul>
-              </div>
-            ) : null}
+            <p className="text-[12px] text-slate-500" data-testid="sources-note">{t('价格和项目资料整理自发展商资料、价单和公开报道，仅供参考，买前请向发展商核实。', 'Prices and project details are compiled from developer materials, price lists and public reports. For reference only; check with the developer before you buy.')}</p>
             <a href="#/map" className="inline-block text-[13px] font-medium text-slate-700 hover:text-slate-950">{t('打开孟沙南已建成楼盘的租金回报地图 →', 'Open the rental-yield map of completed Bangsar South projects →')}</a>
           </div>
         </details>

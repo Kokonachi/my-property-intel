@@ -1,0 +1,954 @@
+{
+"nl-haus-on-15": {
+"source_url": "https://proplaunch.my/projects/haus-on-15",
+"source_name": "PropLaunch project page (sales permit 13950-3/08-2029/0587(N)-(S)); area guide 2026-11-20"
+},
+"nl-sjcc-east-one": {
+"source_url": "https://proplaunch.my/projects/residensi-sjcc-1",
+"source_name": "PropLaunch project page (sales permit 10991-5/04-2028/0311(A)-(S)); address and 28% progress as of 2026-10-25"
+},
+"nl-residensi-subang-16": {
+"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
+"source_name": "PropLaunch Subang Jaya area guide, upcoming table, data as of 2026-11-20"
+},
+"nl-trybe-residences": {
+"source_url": "https://proplaunch.my/projects/trybe-residences",
+"source_name": "PropLaunch project page (sales permit 3780-7/07-2029/0495(A)-(S)); also agent listings on PropertyGuru Nov 2026"
+},
+"nl-hype-residences": {
+"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
+"source_name": "PropLaunch Subang Jaya area guide, USJ table, data as of 2026-11-20"
+},
+"nl-alora-p1": {
+"source_url": "https://proplaunch.my/projects/residensi-alora-petaling-phase-1",
+"source_name": "PropLaunch Phase 1 page (permit 30162-1/08-2027/0691(R)-(S)); unit mix also from PropertyGuru/EdgeProp agent listings Nov 2026"
+},
+"nl-alora-p2": {
+"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
+"source_name": "PropLaunch Subang Jaya area guide, USJ table, data as of 2026-11-20 (also project URL residensi-alora-petaling-phase-2)"
+},
+"nl-damaisari": {
+"source_url": "https://proplaunch.my/projects/residensi-damaisari",
+"source_name": "PropLaunch project page (permit 31004-1/05-2028/0422(A)-(S))"
+},
+"nl-damaisari-2": {
+"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
+"source_name": "PropLaunch Subang Jaya area guide, USJ table, data as of 2026-11-20"
+},
+"nl-southplace-2": {
+"source_url": "https://www.edgeprop.my/new-launches/sale/3472000/selangor/subang_jaya/nonlanded/condominium-apartment-servicedresidence/southplace-2-residences",
+"source_name": "EdgeProp new-launch page (permit particulars); units left and launch date from PropLaunch Subang Jaya guide 2026-11-20"
+},
+"nl-amika": {
+"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
+"source_name": "PropLaunch Subang Jaya area guide, USJ and Batu Tiga table, 2026-11-20"
+},
+"nl-galaksi": {
+"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
+"source_name": "PropLaunch Subang Jaya area guide, Bandar Sunway table, 2026-11-20"
+},
+"nl-the-glades-p4": {
+"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
+"source_name": "PropLaunch Subang Jaya area guide, Putra Heights table, 2026-11-20"
+},
+"nl-damayan": {
+"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
+"source_name": "PropLaunch Subang Jaya area guide, Putra Heights table, 2026-11-20"
+},
+"nl-serasi-samm": {
+"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
+"source_name": "PropLaunch Subang Jaya area guide, Putra Heights table, 2026-11-20"
+},
+"nl-myra-yara-p1": {
+"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
+"source_name": "PropLaunch Subang Jaya area guide, upcoming table, 2026-11-20"
+},
+"nl-ria-bss": {
+"source_url": "https://proplaunch.my/guides/areas/bangsar-south-guide",
+"source_name": "PropLaunch Bangsar South guide and related project cards, 2026-11-20"
+},
+"nl-river-park-2ac": {
+"source_url": "https://proplaunch.my/projects/river-park-bangsar-south-phase-2a-2c",
+"source_name": "PropLaunch Bangsar South guide and project card, 2026-11-20"
+},
+"nl-maia-mk": {
+"source_url": "https://proplaunch.my/projects/maia-montkiara",
+"source_name": "PropLaunch project page (permit 30141-2/06-2029/0431(A)-(S)); UEM Sunrise media release 10 Nov 2026 (from RM1.54m)"
+},
+"nl-aosis-mk": {
+"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
+"source_name": "PropLaunch Mont Kiara guide 2026-11-20; address and 1,648 sqft typ from PropertyGuru agent listing Oct 2026"
+},
+"nl-kiaramas-dedaun-p2": {
+"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
+"source_name": "PropLaunch Mont Kiara guide, 2026-11-20 (tenure called out as freehold in the guide body)"
+},
+"nl-kiaramas-dedaun-p1": {
+"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
+"source_name": "PropLaunch Mont Kiara guide, 2026-11-20"
+},
+"nl-arte-solaris": {
+"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
+"source_name": "PropLaunch Mont Kiara guide, 2026-11-20"
+},
+"nl-pavilion-mk": {
+"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
+"source_name": "PropLaunch Mont Kiara guide, 2026-11-20"
+},
+"nl-residensi-kiara": {
+"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
+"source_name": "PropLaunch Mont Kiara guide, 2026-11-20"
+},
+"nl-ppam-kysa-kiara": {
+"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
+"source_name": "PropLaunch Mont Kiara guide, 2026-11-20"
+},
+"nl-mlima-kiara": {
+"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
+"source_name": "PropLaunch Mont Kiara guide, 2026-11-20"
+},
+"nl-latitud8": {
+"source_url": "https://proplaunch.my/guides/areas/klcc-guide",
+"source_name": "PropLaunch KLCC guide, selling table and layouts table, data as of 2026-11-20"
+},
+"nl-armani-prestige": {
+"source_url": "https://proplaunch.my/guides/areas/klcc-guide",
+"source_name": "PropLaunch KLCC guide, 2026-11-20"
+},
+"nl-armani-hallson-klcc": {
+"source_url": "https://proplaunch.my/guides/areas/klcc-guide",
+"source_name": "PropLaunch KLCC guide, 2026-11-20"
+},
+"nl-clouthaus": {
+"source_url": "https://proplaunch.my/projects/clouthaus-residences",
+"source_name": "PropLaunch KLCC guide and project page, 2026-11-20"
+},
+"nl-khaya": {
+"source_url": "https://proplaunch.my/projects/khaya-residences",
+"source_name": "PropLaunch project page (permit 30531-1/12-2027/1185(A)-(S))"
+},
+"nl-parkside-federal-hill": {
+"source_url": "https://proplaunch.my/projects/parkside-residences-setia-federal-hill",
+"source_name": "PropLaunch Bangsar guide and project page, 2026-11-20"
+},
+"nl-lentera-bangsar": {
+"source_url": "https://proplaunch.my/guides/areas/bangsar-guide",
+"source_name": "PropLaunch Bangsar guide 2026-11-20; The Lantern note from PropertyGuru listing Nov 2026 (unmerged)"
+},
+"nl-talisa-bhp": {
+"source_url": "https://proplaunch.my/guides/areas/bangsar-guide",
+"source_name": "PropLaunch Bangsar guide 2026-11-20; typ sizes from PropertyIndex/PropertySifu guides (not official typ chart)"
+},
+"nl-verdura-bhp": {
+"source_url": "https://proplaunch.my/guides/areas/bangsar-guide",
+"source_name": "PropLaunch Bangsar guide, 2026-11-20"
+},
+"nl-pinnacle-bangsar": {
+"source_url": "https://proplaunch.my/guides/areas/bangsar-guide",
+"source_name": "PropLaunch Bangsar guide, 2026-11-20 (FAQ lists Pinnacle as freehold)"
+},
+"nl-times-square-2": {
+"source_url": "https://proplaunch.my/projects/residensi-times-square-2",
+"source_name": "PropLaunch project page (permit 30488-1/10-2027/0750(R)-(S))"
+},
+"nl-pavilion-square": {
+"source_url": "https://proplaunch.my/projects/dataran-pavilion-pavilion-square",
+"source_name": "PropLaunch Bukit Bintang guide and project page, 2026-11-20"
+},
+"nl-branniganz": {
+"source_url": "https://proplaunch.my/projects/branniganz-suites-at-bukit-bintang",
+"source_name": "PropLaunch Bukit Bintang guide and project page, 2026-11-20; typ extras from PropertyGuru agent listing"
+},
+"nl-astoria-ceylon": {
+"source_url": "https://proplaunch.my/guides/areas/bukit-bintang-guide",
+"source_name": "PropLaunch Bukit Bintang guide, 2026-11-20"
+},
+"nl-amiba-bb": {
+"source_url": "https://proplaunch.my/guides/areas/bukit-bintang-guide",
+"source_name": "PropLaunch Bukit Bintang upcoming table, 2026-11-20"
+},
+"nl-armani-hallson-bb": {
+"source_url": "https://proplaunch.my/guides/areas/bukit-bintang-guide",
+"source_name": "PropLaunch Bukit Bintang upcoming table, 2026-11-20"
+},
+"nl-puncak-enklaf": {
+"source_url": "https://proplaunch.my/guides/areas/bukit-bintang-guide",
+"source_name": "PropLaunch Bukit Bintang upcoming table, 2026-11-20"
+},
+"nl-residensi-seri-damansara": {
+"source_url": "https://proplaunch.my/projects/residensi-seri-damansara",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-sena": {
+"source_url": "https://proplaunch.my/projects/residensi-sena",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-damai-mekar-the-aldenz": {
+"source_url": "https://proplaunch.my/projects/residensi-damai-mekar-the-aldenz",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-the-rafflesia-at-hill-4": {
+"source_url": "https://proplaunch.my/projects/the-rafflesia-at-hill-4",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-kamelia": {
+"source_url": "https://proplaunch.my/projects/residensi-kamelia",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-ativo-annexe-residensi-damansara-avenue-1": {
+"source_url": "https://proplaunch.my/projects/ativo-annexe-residensi-damansara-avenue-1",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-damansara-livista": {
+"source_url": "https://proplaunch.my/projects/damansara-livista",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-dataran-sentral-d-tessera-residences": {
+"source_url": "https://proplaunch.my/projects/dataran-sentral-d-tessera-residences",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-foresthill": {
+"source_url": "https://proplaunch.my/projects/residensi-foresthill",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-solasta-dutamas": {
+"source_url": "https://proplaunch.my/projects/solasta-dutamas",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-laverra-residences": {
+"source_url": "https://proplaunch.my/projects/laverra-residences",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-ara-1": {
+"source_url": "https://proplaunch.my/projects/residensi-ara-1",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-arra-residences-phase-3": {
+"source_url": "https://proplaunch.my/projects/arra-residences-phase-3",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-arra-residences-phase-2": {
+"source_url": "https://proplaunch.my/projects/arra-residences-phase-2",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-zenia-petaling-phase-fasa-1b": {
+"source_url": "https://proplaunch.my/projects/zenia-petaling-phase-fasa-1b",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-zenia-petaling-phase-1c": {
+"source_url": "https://proplaunch.my/projects/zenia-petaling-phase-1c",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-zenia-petaling-phase-1a": {
+"source_url": "https://proplaunch.my/projects/zenia-petaling-phase-1a",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-amara-residences": {
+"source_url": "https://proplaunch.my/projects/amara-residences",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-rumah-bandar-cora-plus-2": {
+"source_url": "https://proplaunch.my/projects/rumah-bandar-cora-plus-2",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-vila-ara": {
+"source_url": "https://proplaunch.my/projects/vila-ara",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-tiga-ara": {
+"source_url": "https://proplaunch.my/projects/residensi-tiga-ara",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-grand-damansara": {
+"source_url": "https://proplaunch.my/projects/grand-damansara",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-kondominium-stellar-damansara": {
+"source_url": "https://proplaunch.my/projects/kondominium-stellar-damansara",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-sunway-serene-2": {
+"source_url": "https://proplaunch.my/projects/sunway-serene-2",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-pangsapuri-servis-ceria": {
+"source_url": "https://proplaunch.my/projects/pangsapuri-servis-ceria",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-veridian": {
+"source_url": "https://proplaunch.my/projects/residensi-veridian",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-the-atera-petaling-phase-2": {
+"source_url": "https://proplaunch.my/projects/the-atera-petaling-phase-2",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-newurban": {
+"source_url": "https://proplaunch.my/projects/residensi-newurban",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-the-lines": {
+"source_url": "https://proplaunch.my/projects/the-lines",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-aurora-2-at-residensi-dwitara": {
+"source_url": "https://proplaunch.my/projects/residensi-aurora-2-at-residensi-dwitara",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-temasya-prisma": {
+"source_url": "https://proplaunch.my/projects/temasya-prisma",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-jendela-residensi": {
+"source_url": "https://proplaunch.my/projects/jendela-residensi",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-elmina-hijauan-8-2-fasa-b": {
+"source_url": "https://proplaunch.my/projects/elmina-hijauan-8-2-fasa-b",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-elmina-hijauan-8-2-fasa-a": {
+"source_url": "https://proplaunch.my/projects/elmina-hijauan-8-2-fasa-a",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-seri-embun": {
+"source_url": "https://proplaunch.my/projects/residensi-seri-embun",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-pangsapuri-idaman-amani": {
+"source_url": "https://proplaunch.my/projects/pangsapuri-idaman-amani",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-elmina-lot-3652": {
+"source_url": "https://proplaunch.my/projects/elmina-lot-3652",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-elmina-ridge-2": {
+"source_url": "https://proplaunch.my/projects/elmina-ridge-2",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-kanopi": {
+"source_url": "https://proplaunch.my/projects/residensi-kanopi",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-elmina-ridge-1-fasa-b": {
+"source_url": "https://proplaunch.my/projects/elmina-ridge-1-fasa-b",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-armani-setia-alam-2": {
+"source_url": "https://proplaunch.my/projects/residensi-armani-setia-alam-2",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-setia-alam-impian-klang-phase-a10-04-dan-a10-05": {
+"source_url": "https://proplaunch.my/projects/setia-alam-impian-klang-phase-a10-04-dan-a10-05",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-kondominium-erat": {
+"source_url": "https://proplaunch.my/projects/kondominium-erat",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-setia-alam-impian-klang-phase-a6-06": {
+"source_url": "https://proplaunch.my/projects/setia-alam-impian-klang-phase-a6-06",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-armani-setia-alam-1": {
+"source_url": "https://proplaunch.my/projects/residensi-armani-setia-alam-1",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-le-jardin": {
+"source_url": "https://proplaunch.my/projects/le-jardin",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-duta-villa": {
+"source_url": "https://proplaunch.my/projects/duta-villa",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-edusentral": {
+"source_url": "https://proplaunch.my/projects/edusentral",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-tiara-residences-2": {
+"source_url": "https://proplaunch.my/projects/tiara-residences-2",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-seri-nuri-d-nuri-residences-at-kwasa-damansara": {
+"source_url": "https://proplaunch.my/projects/residensi-seri-nuri-d-nuri-residences-at-kwasa-damansara",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-seri-merbah-d-evia-residences-at-kwasa-damansara": {
+"source_url": "https://proplaunch.my/projects/residensi-seri-merbah-d-evia-residences-at-kwasa-damansara",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-tiara-residences-1": {
+"source_url": "https://proplaunch.my/projects/tiara-residences-1",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-myra-tenuman": {
+"source_url": "https://proplaunch.my/projects/myra-tenuman",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-bayu-timur": {
+"source_url": "https://proplaunch.my/projects/bayu-timur",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-federal-avenue": {
+"source_url": "https://proplaunch.my/projects/federal-avenue",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-alam-kemuning": {
+"source_url": "https://proplaunch.my/projects/alam-kemuning",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-dedaun-rimba": {
+"source_url": "https://proplaunch.my/projects/residensi-dedaun-rimba",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-tujuh": {
+"source_url": "https://proplaunch.my/projects/residensi-tujuh",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-pangsapuri-anggerik": {
+"source_url": "https://proplaunch.my/projects/pangsapuri-anggerik",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-ria-shah-alam": {
+"source_url": "https://proplaunch.my/projects/residensi-ria-shah-alam",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-daya-petaling-phase-2": {
+"source_url": "https://proplaunch.my/projects/residensi-daya-petaling-phase-2",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-amare-3": {
+"source_url": "https://proplaunch.my/projects/amare-3",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-tamu": {
+"source_url": "https://proplaunch.my/projects/residensi-tamu",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-bestari-phase-1a": {
+"source_url": "https://proplaunch.my/projects/residensi-bestari-phase-1a",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-amber-ii-subang-bestari": {
+"source_url": "https://proplaunch.my/projects/amber-ii-subang-bestari",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-laman-waringin": {
+"source_url": "https://proplaunch.my/projects/laman-waringin",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-vista-amverton": {
+"source_url": "https://proplaunch.my/projects/residensi-vista-amverton",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-gaya-residency-hulu-langat-phase-2": {
+"source_url": "https://proplaunch.my/projects/gaya-residency-hulu-langat-phase-2",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-dahlia": {
+"source_url": "https://proplaunch.my/projects/residensi-dahlia",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-intrika-4": {
+"source_url": "https://proplaunch.my/projects/intrika-4",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-annya-kajang-2-presint-3": {
+"source_url": "https://proplaunch.my/projects/annya-kajang-2-presint-3",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-palma-villa": {
+"source_url": "https://proplaunch.my/projects/palma-villa",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-vista-bayu": {
+"source_url": "https://proplaunch.my/projects/vista-bayu",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-desa-budiman-6d": {
+"source_url": "https://proplaunch.my/projects/desa-budiman-6d",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-intrika-3": {
+"source_url": "https://proplaunch.my/projects/intrika-3",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-kirana": {
+"source_url": "https://proplaunch.my/projects/residensi-kirana",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-sepoi": {
+"source_url": "https://proplaunch.my/projects/residensi-sepoi",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-se-duduk": {
+"source_url": "https://proplaunch.my/projects/se-duduk",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-indica": {
+"source_url": "https://proplaunch.my/projects/indica",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-tiara-vista": {
+"source_url": "https://proplaunch.my/projects/residensi-tiara-vista",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-kanopi-canopy-hills-2": {
+"source_url": "https://proplaunch.my/projects/residensi-kanopi-canopy-hills-2",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-maxim-d-parc": {
+"source_url": "https://proplaunch.my/projects/residensi-maxim-d-parc",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-alderwood": {
+"source_url": "https://proplaunch.my/projects/residensi-alderwood",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-skyaman-1": {
+"source_url": "https://proplaunch.my/projects/residensi-skyaman-1",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-bayu-kuala-lumpur": {
+"source_url": "https://proplaunch.my/projects/residensi-bayu-kuala-lumpur",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-connaught-1": {
+"source_url": "https://proplaunch.my/projects/residensi-connaught-1",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-laman-segar-hijau-lsh-segar": {
+"source_url": "https://proplaunch.my/projects/residensi-laman-segar-hijau-lsh-segar",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-lestari-1": {
+"source_url": "https://proplaunch.my/projects/residensi-lestari-1",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-safron": {
+"source_url": "https://proplaunch.my/projects/residensi-safron",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-bayu-2": {
+"source_url": "https://proplaunch.my/projects/residensi-bayu-2",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-zeya-residences": {
+"source_url": "https://proplaunch.my/projects/zeya-residences",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-sutera-vista": {
+"source_url": "https://proplaunch.my/projects/residensi-sutera-vista",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-naluri-hulu-langat-phase-2": {
+"source_url": "https://proplaunch.my/projects/residensi-naluri-hulu-langat-phase-2",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-bukit-hatamas-nuri-residence": {
+"source_url": "https://proplaunch.my/projects/bukit-hatamas-nuri-residence",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-armani": {
+"source_url": "https://proplaunch.my/projects/residensi-armani",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-rio-cheras-selatan": {
+"source_url": "https://proplaunch.my/projects/residensi-rio-cheras-selatan",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-nova": {
+"source_url": "https://proplaunch.my/projects/residensi-nova",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-suria-idaman": {
+"source_url": "https://proplaunch.my/projects/residensi-suria-idaman",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-bukit-perdana": {
+"source_url": "https://proplaunch.my/projects/residensi-bukit-perdana",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-the-courtyard-at-cheras": {
+"source_url": "https://proplaunch.my/projects/the-courtyard-at-cheras",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-dedaun": {
+"source_url": "https://proplaunch.my/projects/residensi-dedaun",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-akasia-raya": {
+"source_url": "https://proplaunch.my/projects/residensi-akasia-raya",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-aris": {
+"source_url": "https://proplaunch.my/projects/residensi-aris",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-skyline": {
+"source_url": "https://proplaunch.my/projects/residensi-skyline",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-peel": {
+"source_url": "https://proplaunch.my/projects/residensi-peel",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-sunway-velocity-3": {
+"source_url": "https://proplaunch.my/projects/sunway-velocity-3",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-taman-puchong-legenda-phase-4": {
+"source_url": "https://proplaunch.my/projects/taman-puchong-legenda-phase-4",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-rimba-flora": {
+"source_url": "https://proplaunch.my/projects/residensi-rimba-flora",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-avantro": {
+"source_url": "https://proplaunch.my/projects/residensi-avantro",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-pangsapuri-celestia": {
+"source_url": "https://proplaunch.my/projects/pangsapuri-celestia",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-pangsapuri-le-via": {
+"source_url": "https://proplaunch.my/projects/pangsapuri-le-via",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-ara-residence": {
+"source_url": "https://proplaunch.my/projects/ara-residence",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-rio-city": {
+"source_url": "https://proplaunch.my/projects/rio-city",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-the-wyn-residences-petaling-phase-1": {
+"source_url": "https://proplaunch.my/projects/the-wyn-residences-petaling-phase-1",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-pangsapuri-xanadu-millennium": {
+"source_url": "https://proplaunch.my/projects/pangsapuri-xanadu-millennium",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-aurora-residence": {
+"source_url": "https://proplaunch.my/projects/aurora-residence",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-d-amber-puchong-intan": {
+"source_url": "https://proplaunch.my/projects/d-amber-puchong-intan",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-taman-puchong-tekali-petaling-phase-3": {
+"source_url": "https://proplaunch.my/projects/taman-puchong-tekali-petaling-phase-3",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-m-terra": {
+"source_url": "https://proplaunch.my/projects/residensi-m-terra",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-aurora-residence-petaling": {
+"source_url": "https://proplaunch.my/projects/aurora-residence-petaling",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-aulica": {
+"source_url": "https://proplaunch.my/projects/aulica",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-laman-granview-petaling-phase-5": {
+"source_url": "https://proplaunch.my/projects/laman-granview-petaling-phase-5",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-laman-granview-petaling-phase-1a": {
+"source_url": "https://proplaunch.my/projects/laman-granview-petaling-phase-1a",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-erica-residence": {
+"source_url": "https://proplaunch.my/projects/erica-residence",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-nara-at-shorea-park": {
+"source_url": "https://proplaunch.my/projects/nara-at-shorea-park",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-pangsapuri-hillcrest-botaniq": {
+"source_url": "https://proplaunch.my/projects/pangsapuri-hillcrest-botaniq",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-amanora-residences": {
+"source_url": "https://proplaunch.my/projects/amanora-residences",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-loftpark": {
+"source_url": "https://proplaunch.my/projects/residensi-loftpark",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-windsor-villa": {
+"source_url": "https://proplaunch.my/projects/windsor-villa",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-auva": {
+"source_url": "https://proplaunch.my/projects/auva",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-aludra-residensi": {
+"source_url": "https://proplaunch.my/projects/aludra-residensi",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-sejati-residences": {
+"source_url": "https://proplaunch.my/projects/sejati-residences",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-the-vybe-at-techzone": {
+"source_url": "https://proplaunch.my/projects/the-vybe-at-techzone",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-edusphere": {
+"source_url": "https://proplaunch.my/projects/edusphere",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-taman-pinggiran-cyber": {
+"source_url": "https://proplaunch.my/projects/taman-pinggiran-cyber",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-ilham-residensi-at-selangorku": {
+"source_url": "https://proplaunch.my/projects/ilham-residensi-at-selangorku",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-lyra-residensi-2-worldwide-cyber-valley": {
+"source_url": "https://proplaunch.my/projects/lyra-residensi-2-worldwide-cyber-valley",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-allegro": {
+"source_url": "https://proplaunch.my/projects/allegro",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-adhara": {
+"source_url": "https://proplaunch.my/projects/adhara",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-myra-cove": {
+"source_url": "https://proplaunch.my/projects/myra-cove",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-lakefront-residence": {
+"source_url": "https://proplaunch.my/projects/lakefront-residence",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-promenade-cyberjaya": {
+"source_url": "https://proplaunch.my/projects/promenade-cyberjaya",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-radium-evara": {
+"source_url": "https://proplaunch.my/projects/residensi-radium-evara",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-menjalara-8-at-kepong": {
+"source_url": "https://proplaunch.my/projects/menjalara-8-at-kepong",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-metropolitan-kepong": {
+"source_url": "https://proplaunch.my/projects/residensi-metropolitan-kepong",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-armani-kepong": {
+"source_url": "https://proplaunch.my/projects/residensi-armani-kepong",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-zig": {
+"source_url": "https://proplaunch.my/projects/residensi-zig",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-m-aurora": {
+"source_url": "https://proplaunch.my/projects/residensi-m-aurora",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-aras": {
+"source_url": "https://proplaunch.my/projects/residensi-aras",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-radium": {
+"source_url": "https://proplaunch.my/projects/residensi-radium",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-enlace-suites": {
+"source_url": "https://proplaunch.my/projects/enlace-suites",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-pantai-sentral-3": {
+"source_url": "https://proplaunch.my/projects/residensi-pantai-sentral-3",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-seri-lestari-the-vividz-at-bukit-jalil": {
+"source_url": "https://proplaunch.my/projects/residensi-seri-lestari-the-vividz-at-bukit-jalil",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-oaka-residences": {
+"source_url": "https://proplaunch.my/projects/oaka-residences",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-pavilion-bukit-jalil": {
+"source_url": "https://proplaunch.my/projects/pavilion-bukit-jalil",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-mahkota-bukit-jalil": {
+"source_url": "https://proplaunch.my/projects/residensi-mahkota-bukit-jalil",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-sunway-flora-2": {
+"source_url": "https://proplaunch.my/projects/sunway-flora-2",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-ayanna-kuala-lumpur-phase-fasa-2": {
+"source_url": "https://proplaunch.my/projects/residensi-ayanna-kuala-lumpur-phase-fasa-2",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-renaisans-bukit-jalil": {
+"source_url": "https://proplaunch.my/projects/residensi-renaisans-bukit-jalil",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-menara-gd": {
+"source_url": "https://proplaunch.my/projects/menara-gd",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-awani-6": {
+"source_url": "https://proplaunch.my/projects/residensi-awani-6",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-platinum-melati": {
+"source_url": "https://proplaunch.my/projects/residensi-platinum-melati",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-ekotitiwangsa": {
+"source_url": "https://proplaunch.my/projects/ekotitiwangsa",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-m-azura": {
+"source_url": "https://proplaunch.my/projects/residensi-m-azura",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-pv-22": {
+"source_url": "https://proplaunch.my/projects/residensi-pv-22",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-curvo": {
+"source_url": "https://proplaunch.my/projects/residensi-curvo",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-j-satin-kuala-lumpur-phase-3": {
+"source_url": "https://proplaunch.my/projects/residensi-j-satin-kuala-lumpur-phase-3",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-menara-golden-eagle": {
+"source_url": "https://proplaunch.my/projects/menara-golden-eagle",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-beverly-residence-trx": {
+"source_url": "https://proplaunch.my/projects/beverly-residence-trx",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-sentral-kuchai": {
+"source_url": "https://proplaunch.my/projects/sentral-kuchai",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-skyline-kuchai-kuala-lumpur-phase-fasa-1": {
+"source_url": "https://proplaunch.my/projects/residensi-skyline-kuchai-kuala-lumpur-phase-fasa-1",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-lunar": {
+"source_url": "https://proplaunch.my/projects/residensi-lunar",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-the-atas": {
+"source_url": "https://proplaunch.my/projects/residensi-the-atas",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residesi-aetas-taman-desa": {
+"source_url": "https://proplaunch.my/projects/residesi-aetas-taman-desa",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-hanya-wahyu": {
+"source_url": "https://proplaunch.my/projects/residensi-hanya-wahyu",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-m-aria": {
+"source_url": "https://proplaunch.my/projects/residensi-m-aria",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-sentul-ria": {
+"source_url": "https://proplaunch.my/projects/residensi-sentul-ria",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-vista-sentul": {
+"source_url": "https://proplaunch.my/projects/residensi-vista-sentul",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-tun-razak-2": {
+"source_url": "https://proplaunch.my/projects/residensi-tun-razak-2",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-astrum-ampang": {
+"source_url": "https://proplaunch.my/projects/astrum-ampang",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-taman-puncak-indah": {
+"source_url": "https://proplaunch.my/projects/taman-puncak-indah",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-bayu-3": {
+"source_url": "https://proplaunch.my/projects/residensi-bayu-3",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-runnymede-valley": {
+"source_url": "https://proplaunch.my/projects/runnymede-valley",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-bayu-ceria": {
+"source_url": "https://proplaunch.my/projects/bayu-ceria",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-damai-gombak": {
+"source_url": "https://proplaunch.my/projects/residensi-damai-gombak",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-hana-gombak": {
+"source_url": "https://proplaunch.my/projects/residensi-hana-gombak",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-menara-dutamas": {
+"source_url": "https://proplaunch.my/projects/menara-dutamas",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-royal-garden": {
+"source_url": "https://proplaunch.my/projects/royal-garden",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-riana-dutamas-3": {
+"source_url": "https://proplaunch.my/projects/residensi-riana-dutamas-3",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-bukit-bamboo-kuala-lumpur-phase-2b": {
+"source_url": "https://proplaunch.my/projects/residensi-bukit-bamboo-kuala-lumpur-phase-2b",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-tuju": {
+"source_url": "https://proplaunch.my/projects/residensi-tuju",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-residensi-tangen": {
+"source_url": "https://proplaunch.my/projects/residensi-tangen",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-the-fiddlewoodz-at-kl-metropolis": {
+"source_url": "https://proplaunch.my/projects/the-fiddlewoodz-at-kl-metropolis",
+"source_name": "PropLaunch area guide (Dec 2026)"
+},
+"nl-ophira-resort-residences": {
+"source_url": "https://proplaunch.my/projects/ophira-resort-residences",
+"source_name": "PropLaunch area guide (Dec 2026)"
+}
+}

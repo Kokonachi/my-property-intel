@@ -692,11 +692,7 @@ export default function RealDetailPage({ p }) {
 
             <section data-testid="sources">
               <h3 className="font-semibold text-slate-900">{t('数据来源', 'Sources')}</h3>
-              <ul className="mt-2 space-y-1.5 text-[13px]">
-                {sources.map(s => (
-                  <li key={s.name}><a className="text-slate-700 underline underline-offset-2 hover:text-slate-950 break-all" href={s.url} target="_blank" rel="noreferrer noopener">{s.name}</a></li>
-                ))}
-              </ul>
+              <p className="mt-2 text-[13px] text-slate-600">{t('成交价整理自公开的政府申报成交记录，租金和叫价整理自公开房源广告。数据仅供参考。', 'Sale prices are compiled from public government-filed transaction records; rents and asking prices from public listings. For reference only.')}</p>
               <div className="text-[12px] text-slate-500 mt-3 space-y-0.5">
                 <div>{t('成交宗数', 'Transactions')}: {p.tx.count}</div>
                 <div>{t(`出租 ${nRent} · 出售广告 ${p.ask_sale.count}`, `Rent ${nRent} · Sale ads ${p.ask_sale.count}`)}</div>

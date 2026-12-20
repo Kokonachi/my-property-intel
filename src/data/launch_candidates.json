@@ -27,8 +27,6 @@
 "indicative_gross_pct": 2.2,
 "indicative_yield_caveat": null,
 "affordable_scheme": "Includes 92 SAMM units (in the 614 total); headline RM270k is not the open-market entry.",
-"source_url": "https://proplaunch.my/projects/haus-on-15",
-"source_name": "PropLaunch project page (sales permit 13950-3/08-2029/0587(N)-(S)); area guide 2026-11-20",
 "lat": 3.0757,
 "lng": 101.5862,
 "loc_approx": true
@@ -58,8 +56,6 @@
 "indicative_gross_pct": 2.43,
 "indicative_yield_caveat": "Typ-to-price pairing is an estimate (often smallest typ × official from-price). Treat the yield as indicative only.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-sjcc-1",
-"source_name": "PropLaunch project page (sales permit 10991-5/04-2028/0311(A)-(S)); address and 28% progress as of 2026-10-25",
 "lat": 3.0827,
 "lng": 101.5915,
 "loc_approx": true
@@ -89,8 +85,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
-"source_name": "PropLaunch Subang Jaya area guide, upcoming table, data as of 2026-11-20",
 "lat": 3.0834,
 "lng": 101.592,
 "loc_approx": true
@@ -120,8 +114,6 @@
 "indicative_gross_pct": 3.04,
 "indicative_yield_caveat": null,
 "affordable_scheme": "Type D units sold under SAMM (Servis Apartmen Mampu Milik).",
-"source_url": "https://proplaunch.my/projects/trybe-residences",
-"source_name": "PropLaunch project page (sales permit 3780-7/07-2029/0495(A)-(S)); also agent listings on PropertyGuru Nov 2026",
 "lat": 3.0505,
 "lng": 101.5856,
 "loc_approx": true
@@ -151,8 +143,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
-"source_name": "PropLaunch Subang Jaya area guide, USJ table, data as of 2026-11-20",
 "lat": 3.056,
 "lng": 101.585,
 "loc_approx": true
@@ -182,8 +172,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": "Headline RM270k stacks likely reserved typologies; confirm eligibility with the developer.",
-"source_url": "https://proplaunch.my/projects/residensi-alora-petaling-phase-1",
-"source_name": "PropLaunch Phase 1 page (permit 30162-1/08-2027/0691(R)-(S)); unit mix also from PropertyGuru/EdgeProp agent listings Nov 2026",
 "lat": 3.0354,
 "lng": 101.5747,
 "loc_approx": true
@@ -213,8 +201,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
-"source_name": "PropLaunch Subang Jaya area guide, USJ table, data as of 2026-11-20 (also project URL residensi-alora-petaling-phase-2)",
 "lat": 3.0361,
 "lng": 101.5752,
 "loc_approx": true
@@ -244,8 +230,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "From-price may include reserved typologies and is not used for the project-level yield. See typ-level rows, which still show the raw calculation.",
 "affordable_scheme": "Confirm whether RM270k units are open-market or reserved.",
-"source_url": "https://proplaunch.my/projects/residensi-damaisari",
-"source_name": "PropLaunch project page (permit 31004-1/05-2028/0422(A)-(S))",
 "lat": 3.0414,
 "lng": 101.5985,
 "loc_approx": true
@@ -275,8 +259,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": "Headline from-price RM270k may include reserved typologies; not verified.",
-"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
-"source_name": "PropLaunch Subang Jaya area guide, USJ table, data as of 2026-11-20",
 "lat": 3.0421,
 "lng": 101.599,
 "loc_approx": true
@@ -306,8 +288,6 @@
 "indicative_gross_pct": 3.11,
 "indicative_yield_caveat": "Typ-to-price pairing is an estimate (often smallest typ × official from-price). Treat the yield as indicative only.",
 "affordable_scheme": null,
-"source_url": "https://www.edgeprop.my/new-launches/sale/3472000/selangor/subang_jaya/nonlanded/condominium-apartment-servicedresidence/southplace-2-residences",
-"source_name": "EdgeProp new-launch page (permit particulars); units left and launch date from PropLaunch Subang Jaya guide 2026-11-20",
 "lat": 3.0717,
 "lng": 101.5575,
 "loc_approx": true
@@ -337,8 +317,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
-"source_name": "PropLaunch Subang Jaya area guide, USJ and Batu Tiga table, 2026-11-20",
 "lat": 3.0724,
 "lng": 101.558,
 "loc_approx": true
@@ -368,8 +346,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": "Possible mix of affordable typologies at the RM265k end; not verified.",
-"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
-"source_name": "PropLaunch Subang Jaya area guide, Bandar Sunway table, 2026-11-20",
 "lat": 3.068,
 "lng": 101.605,
 "loc_approx": true
@@ -399,8 +375,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
-"source_name": "PropLaunch Subang Jaya area guide, Putra Heights table, 2026-11-20",
 "lat": 3.0101,
 "lng": 101.5755,
 "loc_approx": true
@@ -430,8 +404,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": "Possible scheme typologies at RM250k; not verified.",
-"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
-"source_name": "PropLaunch Subang Jaya area guide, Putra Heights table, 2026-11-20",
 "lat": 2.996,
 "lng": 101.5755,
 "loc_approx": true
@@ -461,8 +433,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "Scheme / eligibility-priced product; no open-market typ+price pair, so no indicative yield is shown.",
 "affordable_scheme": "SAMM / RSKU",
-"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
-"source_name": "PropLaunch Subang Jaya area guide, Putra Heights table, 2026-11-20",
 "lat": 2.9967,
 "lng": 101.576,
 "loc_approx": true
@@ -492,8 +462,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/subang-jaya-guide",
-"source_name": "PropLaunch Subang Jaya area guide, upcoming table, 2026-11-20",
 "lat": 2.9954,
 "lng": 101.5762,
 "loc_approx": true
@@ -523,8 +491,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "Scheme / eligibility-priced product; no open-market typ+price pair, so no indicative yield is shown.",
 "affordable_scheme": "Fixed-price RM300k units may have eligibility rules; confirm with the developer.",
-"source_url": "https://proplaunch.my/guides/areas/bangsar-south-guide",
-"source_name": "PropLaunch Bangsar South guide and related project cards, 2026-11-20",
 "lat": 3.112,
 "lng": 101.665,
 "loc_approx": true
@@ -554,8 +520,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/river-park-bangsar-south-phase-2a-2c",
-"source_name": "PropLaunch Bangsar South guide and project card, 2026-11-20",
 "lat": 3.1127,
 "lng": 101.6655,
 "loc_approx": true
@@ -585,8 +549,6 @@
 "indicative_gross_pct": 4.76,
 "indicative_yield_caveat": "Typ-to-price pairing is an estimate (often smallest typ × official from-price). Treat the yield as indicative only.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/maia-montkiara",
-"source_name": "PropLaunch project page (permit 30141-2/06-2029/0431(A)-(S)); UEM Sunrise media release 10 Nov 2026 (from RM1.54m)",
 "lat": 3.163,
 "lng": 101.656,
 "loc_approx": true
@@ -616,8 +578,6 @@
 "indicative_gross_pct": 5.2,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
-"source_name": "PropLaunch Mont Kiara guide 2026-11-20; address and 1,648 sqft typ from PropertyGuru agent listing Oct 2026",
 "lat": 3.1705,
 "lng": 101.656,
 "loc_approx": true
@@ -647,8 +607,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
-"source_name": "PropLaunch Mont Kiara guide, 2026-11-20 (tenure called out as freehold in the guide body)",
 "lat": 3.166,
 "lng": 101.643,
 "loc_approx": true
@@ -678,8 +636,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
-"source_name": "PropLaunch Mont Kiara guide, 2026-11-20",
 "lat": 3.1667,
 "lng": 101.6435,
 "loc_approx": true
@@ -709,8 +665,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
-"source_name": "PropLaunch Mont Kiara guide, 2026-11-20",
 "lat": 3.169,
 "lng": 101.653,
 "loc_approx": true
@@ -740,8 +694,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
-"source_name": "PropLaunch Mont Kiara guide, 2026-11-20",
 "lat": 3.1697,
 "lng": 101.6535,
 "loc_approx": true
@@ -771,8 +723,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
-"source_name": "PropLaunch Mont Kiara guide, 2026-11-20",
 "lat": 3.1684,
 "lng": 101.6537,
 "loc_approx": true
@@ -802,8 +752,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "Scheme / eligibility-priced product; no open-market typ+price pair, so no indicative yield is shown.",
 "affordable_scheme": "PPAM",
-"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
-"source_name": "PropLaunch Mont Kiara guide, 2026-11-20",
 "lat": 3.1654,
 "lng": 101.6437,
 "loc_approx": true
@@ -833,8 +781,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "Scheme / eligibility-priced product; no open-market typ+price pair, so no indicative yield is shown.",
 "affordable_scheme": "Likely PPAM / scheme (same developer and price as Ppam Kysa Kiara); not confirmed on the row.",
-"source_url": "https://proplaunch.my/guides/areas/mont-kiara-guide",
-"source_name": "PropLaunch Mont Kiara guide, 2026-11-20",
 "lat": 3.1665,
 "lng": 101.6422,
 "loc_approx": true
@@ -864,8 +810,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/klcc-guide",
-"source_name": "PropLaunch KLCC guide, selling table and layouts table, data as of 2026-11-20",
 "lat": 3.1585,
 "lng": 101.702,
 "loc_approx": true
@@ -895,8 +839,6 @@
 "indicative_gross_pct": 2.07,
 "indicative_yield_caveat": "Suite size 273 sqft is much smaller than typical KLCC comps; applying the area rent psf may misstate actual rent.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/klcc-guide",
-"source_name": "PropLaunch KLCC guide, 2026-11-20",
 "lat": 3.1575,
 "lng": 101.7145,
 "loc_approx": true
@@ -926,8 +868,6 @@
 "indicative_gross_pct": 2.52,
 "indicative_yield_caveat": "Typ-to-price pairing is an estimate (often smallest typ × official from-price). Treat the yield as indicative only.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/klcc-guide",
-"source_name": "PropLaunch KLCC guide, 2026-11-20",
 "lat": 3.1592,
 "lng": 101.7025,
 "loc_approx": true
@@ -957,8 +897,6 @@
 "indicative_gross_pct": 1.9,
 "indicative_yield_caveat": "Typ-to-price pairing is an estimate (often smallest typ × official from-price). Treat the yield as indicative only.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/clouthaus-residences",
-"source_name": "PropLaunch KLCC guide and project page, 2026-11-20",
 "lat": 3.1545,
 "lng": 101.705,
 "loc_approx": true
@@ -988,8 +926,6 @@
 "indicative_gross_pct": 4.2,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/khaya-residences",
-"source_name": "PropLaunch project page (permit 30531-1/12-2027/1185(A)-(S))",
 "lat": 3.1335,
 "lng": 101.683,
 "loc_approx": true
@@ -1019,8 +955,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/parkside-residences-setia-federal-hill",
-"source_name": "PropLaunch Bangsar guide and project page, 2026-11-20",
 "lat": 3.137,
 "lng": 101.6815,
 "loc_approx": true
@@ -1050,8 +984,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/bangsar-guide",
-"source_name": "PropLaunch Bangsar guide 2026-11-20; The Lantern note from PropertyGuru listing Nov 2026 (unmerged)",
 "lat": 3.1377,
 "lng": 101.682,
 "loc_approx": true
@@ -1081,8 +1013,6 @@
 "indicative_gross_pct": 5.25,
 "indicative_yield_caveat": "Typ-to-price pairing is an estimate (often smallest typ × official from-price). Treat the yield as indicative only.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/bangsar-guide",
-"source_name": "PropLaunch Bangsar guide 2026-11-20; typ sizes from PropertyIndex/PropertySifu guides (not official typ chart)",
 "lat": 3.1345,
 "lng": 101.6705,
 "loc_approx": true
@@ -1112,8 +1042,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/bangsar-guide",
-"source_name": "PropLaunch Bangsar guide, 2026-11-20",
 "lat": 3.1352,
 "lng": 101.671,
 "loc_approx": true
@@ -1143,8 +1071,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/bangsar-guide",
-"source_name": "PropLaunch Bangsar guide, 2026-11-20 (FAQ lists Pinnacle as freehold)",
 "lat": 3.14,
 "lng": 101.6655,
 "loc_approx": true
@@ -1174,8 +1100,6 @@
 "indicative_gross_pct": 6.57,
 "indicative_yield_caveat": "Bukit Bintang has only two map comps (Residensi TRX 1 and Sunway Velocity Two); the 7.81 rent-psf median may overstate achievable rent in Imbi / Raja Chulan.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-times-square-2",
-"source_name": "PropLaunch project page (permit 30488-1/10-2027/0750(R)-(S))",
 "lat": 3.142,
 "lng": 101.7105,
 "loc_approx": true
@@ -1205,8 +1129,6 @@
 "indicative_gross_pct": 2.57,
 "indicative_yield_caveat": "Typ-to-price pairing is an estimate (often smallest typ × official from-price). Treat the yield as indicative only. Bukit Bintang has only two map comps (Residensi TRX 1 and Sunway Velocity Two); the 7.81 rent-psf median may overstate achievable rent in Imbi / Raja Chulan.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/dataran-pavilion-pavilion-square",
-"source_name": "PropLaunch Bukit Bintang guide and project page, 2026-11-20",
 "lat": 3.1495,
 "lng": 101.7105,
 "loc_approx": true
@@ -1236,8 +1158,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "A typ size was found but the official from-price is conflicting or unreliable, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/branniganz-suites-at-bukit-bintang",
-"source_name": "PropLaunch Bukit Bintang guide and project page, 2026-11-20; typ extras from PropertyGuru agent listing",
 "lat": 3.1455,
 "lng": 101.714,
 "loc_approx": true
@@ -1267,8 +1187,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/bukit-bintang-guide",
-"source_name": "PropLaunch Bukit Bintang guide, 2026-11-20",
 "lat": 3.148,
 "lng": 101.7055,
 "loc_approx": true
@@ -1298,8 +1216,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/bukit-bintang-guide",
-"source_name": "PropLaunch Bukit Bintang upcoming table, 2026-11-20",
 "lat": 3.146,
 "lng": 101.711,
 "loc_approx": true
@@ -1329,8 +1245,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/bukit-bintang-guide",
-"source_name": "PropLaunch Bukit Bintang upcoming table, 2026-11-20",
 "lat": 3.1467,
 "lng": 101.7115,
 "loc_approx": true
@@ -1360,8 +1274,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": "No sourced unit size to pair with the from-price, so project-level yield is left blank.",
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/guides/areas/bukit-bintang-guide",
-"source_name": "PropLaunch Bukit Bintang upcoming table, 2026-11-20",
 "lat": 3.157,
 "lng": 101.712,
 "loc_approx": true
@@ -1391,8 +1303,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-seri-damansara",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.201,
 "lng": 101.62,
 "loc_approx": true
@@ -1422,8 +1332,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-sena",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.214,
 "lng": 101.594,
 "loc_approx": true
@@ -1453,8 +1361,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-damai-mekar-the-aldenz",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.158,
 "lng": 101.609,
 "loc_approx": true
@@ -1484,8 +1390,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/the-rafflesia-at-hill-4",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1592,
 "lng": 101.6079,
 "loc_approx": true
@@ -1515,8 +1419,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-kamelia",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.2022,
 "lng": 101.6189,
 "loc_approx": true
@@ -1546,8 +1448,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/ativo-annexe-residensi-damansara-avenue-1",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1986,
 "lng": 101.6211,
 "loc_approx": true
@@ -1577,8 +1477,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/damansara-livista",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.2034,
 "lng": 101.6222,
 "loc_approx": true
@@ -1608,8 +1506,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/dataran-sentral-d-tessera-residences",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1556,
 "lng": 101.6101,
 "loc_approx": true
@@ -1639,8 +1535,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-foresthill",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1604,
 "lng": 101.6112,
 "loc_approx": true
@@ -1670,8 +1564,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/solasta-dutamas",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.164,
 "lng": 101.585,
 "loc_approx": true
@@ -1701,8 +1593,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/laverra-residences",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1974,
 "lng": 101.6178,
 "loc_approx": true
@@ -1732,8 +1622,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-ara-1",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.118,
 "lng": 101.585,
 "loc_approx": true
@@ -1763,8 +1651,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/arra-residences-phase-3",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1192,
 "lng": 101.5839,
 "loc_approx": true
@@ -1794,8 +1680,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/arra-residences-phase-2",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1156,
 "lng": 101.5861,
 "loc_approx": true
@@ -1825,8 +1709,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/zenia-petaling-phase-fasa-1b",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.17,
 "lng": 101.6,
 "loc_approx": true
@@ -1856,8 +1738,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/zenia-petaling-phase-1c",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1712,
 "lng": 101.5989,
 "loc_approx": true
@@ -1887,8 +1767,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/zenia-petaling-phase-1a",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1676,
 "lng": 101.6011,
 "loc_approx": true
@@ -1918,8 +1796,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/amara-residences",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1204,
 "lng": 101.5872,
 "loc_approx": true
@@ -1949,8 +1825,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/rumah-bandar-cora-plus-2",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.096,
 "lng": 101.623,
 "loc_approx": true
@@ -1980,8 +1854,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/vila-ara",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.144,
 "lng": 101.614,
 "loc_approx": true
@@ -2011,8 +1883,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-tiga-ara",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1144,
 "lng": 101.5828,
 "loc_approx": true
@@ -2042,8 +1912,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/grand-damansara",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1452,
 "lng": 101.6129,
 "loc_approx": true
@@ -2073,8 +1941,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/kondominium-stellar-damansara",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1416,
 "lng": 101.6151,
 "loc_approx": true
@@ -2104,8 +1970,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/sunway-serene-2",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.105,
 "lng": 101.595,
 "loc_approx": true
@@ -2135,8 +1999,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/pangsapuri-servis-ceria",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.088,
 "lng": 101.635,
 "loc_approx": true
@@ -2166,8 +2028,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-veridian",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0892,
 "lng": 101.6339,
 "loc_approx": true
@@ -2197,8 +2057,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/the-atera-petaling-phase-2",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.096,
 "lng": 101.641,
 "loc_approx": true
@@ -2228,8 +2086,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-newurban",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0856,
 "lng": 101.6361,
 "loc_approx": true
@@ -2259,8 +2115,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/the-lines",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1544,
 "lng": 101.6068,
 "loc_approx": true
@@ -2290,8 +2144,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-aurora-2-at-residensi-dwitara",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0904,
 "lng": 101.6372,
 "loc_approx": true
@@ -2321,8 +2173,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/temasya-prisma",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.094,
 "lng": 101.59,
 "loc_approx": true
@@ -2352,8 +2202,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/jendela-residensi",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.136,
 "lng": 101.63,
 "loc_approx": true
@@ -2383,8 +2231,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/elmina-hijauan-8-2-fasa-b",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.184,
 "lng": 101.52,
 "loc_approx": true
@@ -2414,8 +2260,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/elmina-hijauan-8-2-fasa-a",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1852,
 "lng": 101.5189,
 "loc_approx": true
@@ -2445,8 +2289,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-seri-embun",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1816,
 "lng": 101.5211,
 "loc_approx": true
@@ -2476,8 +2318,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/pangsapuri-idaman-amani",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1864,
 "lng": 101.5222,
 "loc_approx": true
@@ -2507,8 +2347,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/elmina-lot-3652",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.162,
 "lng": 101.51,
 "loc_approx": true
@@ -2538,8 +2376,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/elmina-ridge-2",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1804,
 "lng": 101.5178,
 "loc_approx": true
@@ -2569,8 +2405,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-kanopi",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1876,
 "lng": 101.5178,
 "loc_approx": true
@@ -2600,8 +2434,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/elmina-ridge-1-fasa-b",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1792,
 "lng": 101.5233,
 "loc_approx": true
@@ -2631,8 +2463,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-armani-setia-alam-2",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.105,
 "lng": 101.46,
 "loc_approx": true
@@ -2662,8 +2492,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/setia-alam-impian-klang-phase-a10-04-dan-a10-05",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.008,
 "lng": 101.505,
 "loc_approx": true
@@ -2693,8 +2521,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/kondominium-erat",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0092,
 "lng": 101.5039,
 "loc_approx": true
@@ -2724,8 +2550,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/setia-alam-impian-klang-phase-a6-06",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0056,
 "lng": 101.5061,
 "loc_approx": true
@@ -2755,8 +2579,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-armani-setia-alam-1",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1062,
 "lng": 101.4589,
 "loc_approx": true
@@ -2786,8 +2608,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/le-jardin",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1026,
 "lng": 101.4611,
 "loc_approx": true
@@ -2817,8 +2637,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/duta-villa",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1074,
 "lng": 101.4622,
 "loc_approx": true
@@ -2848,8 +2666,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/edusentral",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1014,
 "lng": 101.4578,
 "loc_approx": true
@@ -2879,8 +2695,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/tiara-residences-2",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1,
 "lng": 101.53,
 "loc_approx": true
@@ -2910,8 +2724,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-seri-nuri-d-nuri-residences-at-kwasa-damansara",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.18,
 "lng": 101.57,
 "loc_approx": true
@@ -2941,8 +2753,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-seri-merbah-d-evia-residences-at-kwasa-damansara",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1812,
 "lng": 101.5689,
 "loc_approx": true
@@ -2972,8 +2782,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/tiara-residences-1",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1012,
 "lng": 101.5289,
 "loc_approx": true
@@ -3003,8 +2811,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/myra-tenuman",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0104,
 "lng": 101.5072,
 "loc_approx": true
@@ -3034,8 +2840,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/bayu-timur",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.005,
 "lng": 101.535,
 "loc_approx": true
@@ -3065,8 +2869,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/federal-avenue",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0976,
 "lng": 101.5311,
 "loc_approx": true
@@ -3096,8 +2898,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/alam-kemuning",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0062,
 "lng": 101.5339,
 "loc_approx": true
@@ -3127,8 +2927,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-dedaun-rimba",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1776,
 "lng": 101.5711,
 "loc_approx": true
@@ -3158,8 +2956,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-tujuh",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1824,
 "lng": 101.5722,
 "loc_approx": true
@@ -3189,8 +2985,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/pangsapuri-anggerik",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.05,
 "lng": 101.5,
 "loc_approx": true
@@ -3220,8 +3014,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-ria-shah-alam",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1764,
 "lng": 101.5678,
 "loc_approx": true
@@ -3251,8 +3043,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-daya-petaling-phase-2",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1836,
 "lng": 101.5678,
 "loc_approx": true
@@ -3282,8 +3072,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/amare-3",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.11,
 "lng": 101.48,
 "loc_approx": true
@@ -3313,8 +3101,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-tamu",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.08,
 "lng": 101.52,
 "loc_approx": true
@@ -3344,8 +3130,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-bestari-phase-1a",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1112,
 "lng": 101.4789,
 "loc_approx": true
@@ -3375,8 +3159,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/amber-ii-subang-bestari",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.16,
 "lng": 101.53,
 "loc_approx": true
@@ -3406,8 +3188,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/laman-waringin",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1752,
 "lng": 101.5733,
 "loc_approx": true
@@ -3437,8 +3217,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-vista-amverton",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0,
 "lng": 101.51,
 "loc_approx": true
@@ -3468,8 +3246,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/gaya-residency-hulu-langat-phase-2",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.95,
 "lng": 101.79,
 "loc_approx": true
@@ -3499,8 +3275,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-dahlia",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.03,
 "lng": 101.795,
 "loc_approx": true
@@ -3530,8 +3304,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/intrika-4",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.993,
 "lng": 101.79,
 "loc_approx": true
@@ -3561,8 +3333,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/annya-kajang-2-presint-3",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.9512,
 "lng": 101.7889,
 "loc_approx": true
@@ -3592,8 +3362,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/palma-villa",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.005,
 "lng": 101.765,
 "loc_approx": true
@@ -3623,8 +3391,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/vista-bayu",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.99,
 "lng": 101.785,
 "loc_approx": true
@@ -3654,8 +3420,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/desa-budiman-6d",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0312,
 "lng": 101.7939,
 "loc_approx": true
@@ -3685,8 +3449,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/intrika-3",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.9942,
 "lng": 101.7889,
 "loc_approx": true
@@ -3716,8 +3478,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-kirana",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.96,
 "lng": 101.775,
 "loc_approx": true
@@ -3747,8 +3507,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-sepoi",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.9612,
 "lng": 101.7739,
 "loc_approx": true
@@ -3778,8 +3536,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/se-duduk",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.9476,
 "lng": 101.7911,
 "loc_approx": true
@@ -3809,8 +3565,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/indica",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0276,
 "lng": 101.7961,
 "loc_approx": true
@@ -3840,8 +3594,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-tiara-vista",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0324,
 "lng": 101.7972,
 "loc_approx": true
@@ -3871,8 +3623,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-kanopi-canopy-hills-2",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.9906,
 "lng": 101.7911,
 "loc_approx": true
@@ -3902,8 +3652,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-maxim-d-parc",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.09,
 "lng": 101.74,
 "loc_approx": true
@@ -3933,8 +3681,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-alderwood",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0912,
 "lng": 101.7389,
 "loc_approx": true
@@ -3964,8 +3710,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-skyaman-1",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.085,
 "lng": 101.745,
 "loc_approx": true
@@ -3995,8 +3739,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-bayu-kuala-lumpur",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0876,
 "lng": 101.7411,
 "loc_approx": true
@@ -4026,8 +3768,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-connaught-1",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0924,
 "lng": 101.7422,
 "loc_approx": true
@@ -4057,8 +3797,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-laman-segar-hijau-lsh-segar",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0864,
 "lng": 101.7378,
 "loc_approx": true
@@ -4088,8 +3826,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-lestari-1",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0936,
 "lng": 101.7378,
 "loc_approx": true
@@ -4119,8 +3855,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-safron",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.05,
 "lng": 101.79,
 "loc_approx": true
@@ -4150,8 +3884,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-bayu-2",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.035,
 "lng": 101.75,
 "loc_approx": true
@@ -4181,8 +3913,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/zeya-residences",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0852,
 "lng": 101.7433,
 "loc_approx": true
@@ -4212,8 +3942,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-sutera-vista",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0948,
 "lng": 101.7433,
 "loc_approx": true
@@ -4243,8 +3971,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-naluri-hulu-langat-phase-2",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0888,
 "lng": 101.7367,
 "loc_approx": true
@@ -4274,8 +4000,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/bukit-hatamas-nuri-residence",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0912,
 "lng": 101.7356,
 "loc_approx": true
@@ -4305,8 +4029,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-armani",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0876,
 "lng": 101.7444,
 "loc_approx": true
@@ -4336,8 +4058,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-rio-cheras-selatan",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0362,
 "lng": 101.7489,
 "loc_approx": true
@@ -4367,8 +4087,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-nova",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0924,
 "lng": 101.7444,
 "loc_approx": true
@@ -4398,8 +4116,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-suria-idaman",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0864,
 "lng": 101.7389,
 "loc_approx": true
@@ -4429,8 +4145,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-bukit-perdana",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.049,
 "lng": 101.74,
 "loc_approx": true
@@ -4460,8 +4174,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/the-courtyard-at-cheras",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0502,
 "lng": 101.7389,
 "loc_approx": true
@@ -4491,8 +4203,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-dedaun",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0936,
 "lng": 101.7389,
 "loc_approx": true
@@ -4522,8 +4232,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-akasia-raya",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.136,
 "lng": 101.715,
 "loc_approx": true
@@ -4553,8 +4261,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-aris",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1372,
 "lng": 101.7139,
 "loc_approx": true
@@ -4584,8 +4290,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-skyline",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1336,
 "lng": 101.7161,
 "loc_approx": true
@@ -4615,8 +4319,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-peel",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.129,
 "lng": 101.725,
 "loc_approx": true
@@ -4646,8 +4348,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/sunway-velocity-3",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.125,
 "lng": 101.72,
 "loc_approx": true
@@ -4677,8 +4377,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/taman-puchong-legenda-phase-4",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.05,
 "lng": 101.645,
 "loc_approx": true
@@ -4708,8 +4406,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-rimba-flora",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0512,
 "lng": 101.6439,
 "loc_approx": true
@@ -4739,8 +4435,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-avantro",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0476,
 "lng": 101.6461,
 "loc_approx": true
@@ -4770,8 +4464,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/pangsapuri-celestia",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.056,
 "lng": 101.642,
 "loc_approx": true
@@ -4801,8 +4493,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/pangsapuri-le-via",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.016,
 "lng": 101.61,
 "loc_approx": true
@@ -4832,8 +4522,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/ara-residence",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.03,
 "lng": 101.62,
 "loc_approx": true
@@ -4863,8 +4551,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/rio-city",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.022,
 "lng": 101.615,
 "loc_approx": true
@@ -4894,8 +4580,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/the-wyn-residences-petaling-phase-1",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.03,
 "lng": 101.615,
 "loc_approx": true
@@ -4925,8 +4609,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/pangsapuri-xanadu-millennium",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.99,
 "lng": 101.62,
 "loc_approx": true
@@ -4956,8 +4638,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/aurora-residence",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.9912,
 "lng": 101.6189,
 "loc_approx": true
@@ -4987,8 +4667,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/d-amber-puchong-intan",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.9876,
 "lng": 101.6211,
 "loc_approx": true
@@ -5018,8 +4696,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/taman-puchong-tekali-petaling-phase-3",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.98,
 "lng": 101.6,
 "loc_approx": true
@@ -5049,8 +4725,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-m-terra",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.9924,
 "lng": 101.6222,
 "loc_approx": true
@@ -5080,8 +4754,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/aurora-residence-petaling",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.9864,
 "lng": 101.6178,
 "loc_approx": true
@@ -5111,8 +4783,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/aulica",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.97,
 "lng": 101.615,
 "loc_approx": true
@@ -5142,8 +4812,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/laman-granview-petaling-phase-5",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.015,
 "lng": 101.605,
 "loc_approx": true
@@ -5173,8 +4841,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/laman-granview-petaling-phase-1a",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0162,
 "lng": 101.6039,
 "loc_approx": true
@@ -5204,8 +4870,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/erica-residence",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.975,
 "lng": 101.625,
 "loc_approx": true
@@ -5235,8 +4899,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/nara-at-shorea-park",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.025,
 "lng": 101.618,
 "loc_approx": true
@@ -5266,8 +4928,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/pangsapuri-hillcrest-botaniq",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.9936,
 "lng": 101.6178,
 "loc_approx": true
@@ -5297,8 +4957,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/amanora-residences",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0126,
 "lng": 101.6061,
 "loc_approx": true
@@ -5328,8 +4986,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-loftpark",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.922,
 "lng": 101.655,
 "loc_approx": true
@@ -5359,8 +5015,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/windsor-villa",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.9,
 "lng": 101.635,
 "loc_approx": true
@@ -5390,8 +5044,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/auva",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.895,
 "lng": 101.66,
 "loc_approx": true
@@ -5421,8 +5073,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/aludra-residensi",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.9012,
 "lng": 101.6339,
 "loc_approx": true
@@ -5452,8 +5102,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/sejati-residences",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.905,
 "lng": 101.64,
 "loc_approx": true
@@ -5483,8 +5131,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/the-vybe-at-techzone",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.93,
 "lng": 101.645,
 "loc_approx": true
@@ -5514,8 +5160,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/edusphere",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.915,
 "lng": 101.66,
 "loc_approx": true
@@ -5545,8 +5189,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/taman-pinggiran-cyber",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.9,
 "lng": 101.66,
 "loc_approx": true
@@ -5576,8 +5218,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/ilham-residensi-at-selangorku",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.8962,
 "lng": 101.6589,
 "loc_approx": true
@@ -5607,8 +5247,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/lyra-residensi-2-worldwide-cyber-valley",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.896,
 "lng": 101.661,
 "loc_approx": true
@@ -5638,8 +5276,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/allegro",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.9062,
 "lng": 101.6389,
 "loc_approx": true
@@ -5669,8 +5305,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/adhara",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.9012,
 "lng": 101.6589,
 "loc_approx": true
@@ -5700,8 +5334,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/myra-cove",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.8926,
 "lng": 101.6611,
 "loc_approx": true
@@ -5731,8 +5363,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/lakefront-residence",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.91,
 "lng": 101.63,
 "loc_approx": true
@@ -5762,8 +5392,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/promenade-cyberjaya",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 2.92,
 "lng": 101.635,
 "loc_approx": true
@@ -5793,8 +5421,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-radium-evara",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.23,
 "lng": 101.63,
 "loc_approx": true
@@ -5824,8 +5450,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/menjalara-8-at-kepong",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.195,
 "lng": 101.63,
 "loc_approx": true
@@ -5855,8 +5479,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-metropolitan-kepong",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.215,
 "lng": 101.645,
 "loc_approx": true
@@ -5886,8 +5508,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-armani-kepong",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.21,
 "lng": 101.66,
 "loc_approx": true
@@ -5917,8 +5537,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-zig",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.2,
 "lng": 101.655,
 "loc_approx": true
@@ -5948,8 +5566,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-m-aurora",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.085,
 "lng": 101.675,
 "loc_approx": true
@@ -5979,8 +5595,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-aras",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.075,
 "lng": 101.665,
 "loc_approx": true
@@ -6010,8 +5624,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-radium",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0862,
 "lng": 101.6739,
 "loc_approx": true
@@ -6041,8 +5653,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/enlace-suites",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.108,
 "lng": 101.667,
 "loc_approx": true
@@ -6072,8 +5682,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-pantai-sentral-3",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1092,
 "lng": 101.6659,
 "loc_approx": true
@@ -6103,8 +5711,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-seri-lestari-the-vividz-at-bukit-jalil",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.058,
 "lng": 101.69,
 "loc_approx": true
@@ -6134,8 +5740,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/oaka-residences",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0592,
 "lng": 101.6889,
 "loc_approx": true
@@ -6165,8 +5769,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/pavilion-bukit-jalil",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0556,
 "lng": 101.6911,
 "loc_approx": true
@@ -6196,8 +5798,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-mahkota-bukit-jalil",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0604,
 "lng": 101.6922,
 "loc_approx": true
@@ -6227,8 +5827,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/sunway-flora-2",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.053,
 "lng": 101.66,
 "loc_approx": true
@@ -6258,8 +5856,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-ayanna-kuala-lumpur-phase-fasa-2",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0544,
 "lng": 101.6878,
 "loc_approx": true
@@ -6289,8 +5885,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-renaisans-bukit-jalil",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0616,
 "lng": 101.6878,
 "loc_approx": true
@@ -6320,8 +5914,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/menara-gd",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.2,
 "lng": 101.72,
 "loc_approx": true
@@ -6351,8 +5943,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-awani-6",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.2012,
 "lng": 101.7189,
 "loc_approx": true
@@ -6382,8 +5972,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-platinum-melati",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.22,
 "lng": 101.73,
 "loc_approx": true
@@ -6413,8 +6001,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/ekotitiwangsa",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.175,
 "lng": 101.705,
 "loc_approx": true
@@ -6444,8 +6030,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-m-azura",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.18,
 "lng": 101.735,
 "loc_approx": true
@@ -6475,8 +6059,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-pv-22",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1976,
 "lng": 101.7211,
 "loc_approx": true
@@ -6506,8 +6088,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-curvo",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.2024,
 "lng": 101.7222,
 "loc_approx": true
@@ -6537,8 +6117,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-j-satin-kuala-lumpur-phase-3",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1964,
 "lng": 101.7178,
 "loc_approx": true
@@ -6568,8 +6146,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/menara-golden-eagle",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.143,
 "lng": 101.719,
 "loc_approx": true
@@ -6599,8 +6175,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/beverly-residence-trx",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1442,
 "lng": 101.7179,
 "loc_approx": true
@@ -6630,8 +6204,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/sentral-kuchai",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.09,
 "lng": 101.687,
 "loc_approx": true
@@ -6661,8 +6233,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-skyline-kuchai-kuala-lumpur-phase-fasa-1",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0912,
 "lng": 101.6859,
 "loc_approx": true
@@ -6692,8 +6262,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-lunar",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.102,
 "lng": 101.685,
 "loc_approx": true
@@ -6723,8 +6291,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-the-atas",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1032,
 "lng": 101.6839,
 "loc_approx": true
@@ -6754,8 +6320,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residesi-aetas-taman-desa",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.0996,
 "lng": 101.6861,
 "loc_approx": true
@@ -6785,8 +6349,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-hanya-wahyu",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.205,
 "lng": 101.68,
 "loc_approx": true
@@ -6816,8 +6378,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-m-aria",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.2,
 "lng": 101.69,
 "loc_approx": true
@@ -6847,8 +6407,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-sentul-ria",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.19,
 "lng": 101.69,
 "loc_approx": true
@@ -6878,8 +6436,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-vista-sentul",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.205,
 "lng": 101.695,
 "loc_approx": true
@@ -6909,8 +6465,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-tun-razak-2",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.185,
 "lng": 101.693,
 "loc_approx": true
@@ -6940,8 +6494,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/astrum-ampang",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.168,
 "lng": 101.735,
 "loc_approx": true
@@ -6971,8 +6523,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/taman-puncak-indah",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.15,
 "lng": 101.78,
 "loc_approx": true
@@ -7002,8 +6552,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-bayu-3",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.15,
 "lng": 101.76,
 "loc_approx": true
@@ -7033,8 +6581,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/runnymede-valley",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.195,
 "lng": 101.765,
 "loc_approx": true
@@ -7064,8 +6610,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/bayu-ceria",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1962,
 "lng": 101.7639,
 "loc_approx": true
@@ -7095,8 +6639,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-damai-gombak",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1512,
 "lng": 101.7589,
 "loc_approx": true
@@ -7126,8 +6668,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-hana-gombak",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.205,
 "lng": 101.75,
 "loc_approx": true
@@ -7157,8 +6697,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/menara-dutamas",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.175,
 "lng": 101.665,
 "loc_approx": true
@@ -7188,8 +6726,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/royal-garden",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.2,
 "lng": 101.67,
 "loc_approx": true
@@ -7219,8 +6755,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-riana-dutamas-3",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1762,
 "lng": 101.6639,
 "loc_approx": true
@@ -7250,8 +6784,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-bukit-bamboo-kuala-lumpur-phase-2b",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.215,
 "lng": 101.68,
 "loc_approx": true
@@ -7281,8 +6813,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-tuju",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.185,
 "lng": 101.665,
 "loc_approx": true
@@ -7312,8 +6842,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/residensi-tangen",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1862,
 "lng": 101.6639,
 "loc_approx": true
@@ -7343,8 +6871,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/the-fiddlewoodz-at-kl-metropolis",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1826,
 "lng": 101.6661,
 "loc_approx": true
@@ -7374,8 +6900,6 @@
 "indicative_gross_pct": null,
 "indicative_yield_caveat": null,
 "affordable_scheme": null,
-"source_url": "https://proplaunch.my/projects/ophira-resort-residences",
-"source_name": "PropLaunch area guide (Dec 2026)",
 "lat": 3.1874,
 "lng": 101.6672,
 "loc_approx": true

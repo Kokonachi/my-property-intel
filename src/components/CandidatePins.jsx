@@ -69,18 +69,6 @@ export function CandidateFacts({ p, className = '' }) {
   )
 }
 
-export function SourceLink({ p, className = '' }) {
-  const { t } = useLang()
-  if (!p.source_url) return null
-  let host = ''
-  try { host = new URL(p.source_url).hostname.replace(/^www\./, '') } catch { /* ignore */ }
-  return (
-    <a href={p.source_url} target="_blank" rel="noopener nofollow" className={`text-[12px] font-medium text-blue-700 hover:underline ${className}`}
-      onClick={() => track('source_open', { id: p.id })}>
-      {t(`来源：${host} →`, `Source: ${host} →`)}
-    </a>
-  )
-}
 
 export function CandidatePeek({ p, onClose }) {
   const { t } = useLang()
@@ -97,7 +85,6 @@ export function CandidatePeek({ p, onClose }) {
       <CandidateFacts p={p} className="mt-2" />
       {p.affordable_scheme ? <p className="mt-1.5 text-[11px] text-slate-500 leading-snug">{p.affordable_scheme}</p> : null}
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <SourceLink p={p} />
         <span className="text-[11px] text-slate-400">{t(`资料截至 ${p.units_left_as_of || CANDIDATES_META.generated_at} · 位置为大致区域`, `As of ${p.units_left_as_of || CANDIDATES_META.generated_at} · approximate location`)}</span>
       </div>
     </div>

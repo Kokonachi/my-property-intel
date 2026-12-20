@@ -118,5 +118,7 @@ for r in csv.DictReader((root / 'data/proplaunch_area_guides_2026-12.tsv').open(
     n_guide += 1
 print(n_guide, 'added from Dec 2026 area guides')
 doc = {'generated_at': '2026-12-20', 'note': 'Research list: PropLaunch.my area guides (2026-11 and 2026-12) + project pages. Locations approximate.', 'projects': out}
+# Sources stay in data/ for our own checks; the shipped file carries none (the site does not link out).
+(root / 'data/launch_candidates_sources.json').write_text(json.dumps({q['id']: {'source_url': q.pop('source_url'), 'source_name': q.pop('source_name')} for q in out}, ensure_ascii=False, indent=0))
 (root / 'src/data/launch_candidates.json').write_text(json.dumps(doc, ensure_ascii=False, indent=0))
 print(len(out), 'candidates')
