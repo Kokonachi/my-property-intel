@@ -8,6 +8,7 @@ export const candidateById = id => CANDIDATES.find(p => p.id === id)
 
 export const STATUS_LABEL = {
   under_construction: { zh: '在建', en: 'Under construction' },
+  selling: { zh: '在售', en: 'Selling' },
   launching_soon: { zh: '即将推出', en: 'Launching soon' },
   remaining_stock_completed: { zh: '已完工余房', en: 'Completed, stock left' },
 }

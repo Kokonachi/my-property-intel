@@ -98,7 +98,7 @@ export function CandidatePeek({ p, onClose }) {
       {p.affordable_scheme ? <p className="mt-1.5 text-[11px] text-slate-500 leading-snug">{p.affordable_scheme}</p> : null}
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
         <SourceLink p={p} />
-        <span className="text-[11px] text-slate-400">{t(`资料截至 ${CANDIDATES_META.generated_at} · 位置为大致区域`, `As of ${CANDIDATES_META.generated_at} · approximate location`)}</span>
+        <span className="text-[11px] text-slate-400">{t(`资料截至 ${p.units_left_as_of || CANDIDATES_META.generated_at} · 位置为大致区域`, `As of ${p.units_left_as_of || CANDIDATES_META.generated_at} · approximate location`)}</span>
       </div>
     </div>
   )

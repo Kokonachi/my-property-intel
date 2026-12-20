@@ -12,8 +12,8 @@ export default function MoreLaunches({ className = '' }) {
       <div className="px-4 pt-4 pb-2">
         <h2 className="text-[18px] font-semibold text-slate-900">{t(`更多新盘：吉隆坡和雪兰莪 ${CANDIDATES.length} 个`, `${CANDIDATES.length} more launches in KL & Selangor`)}</h2>
         <p className="mt-1 text-[12px] text-slate-500 leading-snug">
-          {t(`参考数据：起价、交房年份，以及按周边已建成楼盘叫租粗估的毛回报。资料来自 PropLaunch.my 等公开页面，截至 ${CANDIDATES_META.generated_at}，每个盘都附来源，买前请向发展商核实。`,
-            `Reference data: list prices, completion year and a rough gross yield from nearby asking rents. From PropLaunch.my and other public pages as of ${CANDIDATES_META.generated_at}; every project links its source. Check with the developer before you buy.`)}
+          {t(`参考数据：起价、交房年份、剩余单位，部分盘附按周边叫租粗估的毛回报。资料来自 PropLaunch.my 等公开页面，截至 ${CANDIDATES_META.generated_at}，每个盘都附来源，买前请向发展商核实。`,
+            `Reference data: list prices, completion year, units left, and for some projects a rough gross yield from nearby asking rents. From PropLaunch.my and other public pages as of ${CANDIDATES_META.generated_at}; every project links its source. Check with the developer before you buy.`)}
         </p>
       </div>
       {groups.map(g => (
