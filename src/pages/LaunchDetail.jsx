@@ -335,6 +335,7 @@ export default function LaunchDetail({ p }) {
   const sBand = scoreBand(scored.score)
   const entry = entryCostOf(scored)
   const selTyp = selTypId ?? scored.typ?.id ?? p.typologies[0]?.id
+  const selPrice = p.typologies.find(ty => ty.id === selTyp)?.price_from
 
   const tenureLabel = /freehold/i.test(p.tenure)
     ? t('永久地契', 'Freehold')
@@ -489,6 +490,11 @@ export default function LaunchDetail({ p }) {
         )}
 
         <LoanAssumptionsBar end={zero ? <FirstBuyerNote compact /> : null} />
+        {selPrice ? (
+          <a href={`#/loan?p=${selPrice}`} data-testid="to-loan" className="block px-1 text-[13px] font-semibold text-blue-700 hover:underline">
+            {t(`用 ${rm(selPrice)} 算完整房贷：利息、多还能省多少 →`, `Full loan breakdown at ${rm(selPrice)}: interest and overpaying →`)}
+          </a>
+        ) : null}
 
         <h2 className="pt-1 text-[15px] font-semibold text-slate-900">{zero ? t('各户型要准备多少', 'Cash to enter by unit type') : t('按户型看回报', 'Yield by unit type')}</h2>
         <div className="-mx-3 px-3 sm:mx-0 sm:px-0 flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label={t('户型', 'Unit types')} data-testid="typ-tabs">
