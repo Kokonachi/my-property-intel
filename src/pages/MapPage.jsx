@@ -136,7 +136,7 @@ function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact })
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <div className="font-semibold text-[15px] text-slate-900 leading-tight truncate">{p.name}</div>
-            <div className="text-[12px] text-slate-600 truncate mt-0.5">{tl({ zh: p.area_zh, en: p.area_en })} · {tl(TYPE_LABEL[p.type])} · {t('成交', 'Transacted')} {priceTxt}</div>
+            <div className="text-[12px] text-slate-600 truncate mt-0.5">{tl({ zh: p.area_zh, en: p.area_en })} · {tl(TYPE_LABEL[p.type])} · {p.value_source?.type === 'iproperty_asking' ? t('叫价', 'Asking') : t('成交', 'Transacted')} {priceTxt}</div>
           </div>
         </div>
         <div className="text-[12px] text-slate-700 mt-1">{noYieldText(p, rentMode, t)}</div>
@@ -164,7 +164,7 @@ function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact })
             <SampleBadge p={p} />
           </div>
           <div>
-            <div className="text-[12px] text-slate-700 truncate">{t('成交', 'Transacted')} {p.psf ? `RM${Number(p.psf).toLocaleString('en-MY')} psf` : priceTxt} · {p.rent ? `${t('租', 'Rent')} ${fmtRM(p.rent)}${t('/月', '/mo')}` : ''}</div>
+            <div className="text-[12px] text-slate-700 truncate">{p.value_source?.type !== 'iproperty_asking' && <>{t('成交', 'Transacted')} {p.psf ? `RM${Number(p.psf).toLocaleString('en-MY')} psf` : priceTxt} · </>}{p.rent ? `${t('租', 'Rent')} ${fmtRM(p.rent)}${t('/月', '/mo')}` : ''}</div>
             <div className="mt-0.5 text-[12px] font-semibold" style={{ color: bandColor(netY) }}>{pct(netY)} <span className="font-normal text-slate-600">{t('净回报', 'Net yield')}</span></div>
             {related && <div className="text-[12px] text-slate-600 truncate">{related}</div>}
           </div>
@@ -188,7 +188,7 @@ function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact })
         <div className="text-[12px] text-slate-600 truncate">{tl({ zh: p.area_zh, en: p.area_en })} · {tl(TYPE_LABEL[p.type])} · {p.tenure === 'Freehold' ? t('永久地契', 'Freehold') : t('租赁地契', 'Leasehold')}</div>
         <SampleBadge p={p} />
         <div className="text-[12px] text-slate-600 truncate">
-          {t(`成交 RM${p.psf ? Number(p.psf).toLocaleString('en-MY') : '—'} psf · ${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}`, `Transacted RM${p.psf ? Number(p.psf).toLocaleString('en-MY') : '—'} psf · ${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}`)}
+          {p.value_source?.type === 'iproperty_asking' ? `${rentAdLabel(nRent, t)}` : t(`成交 RM${p.psf ? Number(p.psf).toLocaleString('en-MY') : '—'} psf · ${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}`, `Transacted RM${p.psf ? Number(p.psf).toLocaleString('en-MY') : '—'} psf · ${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}`)}
         </div>
         <div className="text-[14px] text-slate-900 mt-0.5"><b>{priceTxt}</b><span className="text-[12px] text-slate-600">{p.size ? t(` 按 ${Number(p.size).toLocaleString('en-MY')} sqft 估值`, ` value at ${Number(p.size).toLocaleString('en-MY')} sqft`) : t(' 典型单位', ' typical unit')}</span> · {t('租', 'Rent')} <b>{p.rent ? fmtRM(p.rent) : '—'}</b>{t('/月', '/mo')}{p.rent_method === 'area_comps' && <span className="text-[12px] text-amber-800"> · {t('区域估算', 'area est.')}</span>}</div>
         {related && <div className="text-[12px] text-slate-600">{related}</div>}
@@ -218,7 +218,7 @@ function PeekCard({ p, metric, rentMode, onClose }) {
             <div className="text-[12px] text-slate-700 mt-2">{noYieldText(p, rentMode, t)}</div>
           ) : (
             <>
-              <div className="text-[13px] mt-1.5 text-slate-800"><b>{p.price ? fmtRMk(p.price) : '—'}</b> <span className="text-slate-600">· {t('成交', 'Transacted')} {p.psf ? `RM${Number(p.psf).toLocaleString('en-MY')} psf` : ''}</span></div>
+              <div className="text-[13px] mt-1.5 text-slate-800"><b>{p.price ? fmtRMk(p.price) : '—'}</b> {p.value_source?.type !== 'iproperty_asking' && <span className="text-slate-600">· {t('成交', 'Transacted')} {p.psf ? `RM${Number(p.psf).toLocaleString('en-MY')} psf` : ''}</span>}</div>
               <div className="text-[13px] text-slate-800">{t('租金', 'Rent')} <b>{p.rent ? fmtRM(p.rent) : '—'}</b>{t('/月', '/mo')}</div>
               <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[12px]">
                 <span className="font-bold" style={{ color: bandColor(grossY) }}>{pct(grossY)} <span className="font-normal text-slate-600">{t('毛回报', 'Gross')}</span></span>
@@ -386,8 +386,9 @@ export default function MapPage() {
   )
 
   const searchBar = (
-    <div className="flex items-center gap-2 rounded-full bg-white border border-slate-200 shadow-[0_3px_12px_rgba(15,23,42,.12)] pl-4 pr-1.5 py-1.5 w-full">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0f172a" strokeWidth="2"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg>
+    <div className="flex items-center gap-2 rounded-full bg-white border border-slate-200 shadow-[0_3px_12px_rgba(15,23,42,.12)] pl-3 md:pl-4 pr-1.5 py-1.5 w-full">
+      {/* On phones the search pill is narrow; drop the icon so a full query such as "bangsar south" stays readable. */}
+      <svg className="hidden md:block shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0f172a" strokeWidth="2"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg>
       <input value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); setSearchFit(q.trim()); setFitNow(n => n + 1) } }} placeholder={t('搜索楼盘或地区', 'Search project or area')} className="flex-1 min-w-0 bg-transparent text-sm outline-none py-1" data-testid="search" />
     </div>
   )
@@ -523,7 +524,7 @@ export default function MapPage() {
           <div className="flex items-end justify-between mb-4">
             <div>
               <h2 className="text-[20px] font-bold text-slate-900">{countLabel}</h2>
-              <div className="text-[13px] text-slate-600">{metric === 'gross' ? t('平均毛回报', 'Avg gross yield') : t('平均净回报', 'Avg net yield')} <b className="text-slate-900">{avg.toFixed(2)}%</b> · {t('Brickz 成交 + PropertyGuru/Mudah 租盘', 'Brickz transactions + PropertyGuru/Mudah rent ads')}</div>
+              <div className="text-[13px] text-slate-600">{metric === 'gross' ? t('平均毛回报', 'Avg gross yield') : t('平均净回报', 'Avg net yield')} <b className="text-slate-900">{avg.toFixed(2)}%</b> · {t('Brickz 成交 / iProperty 叫价 + PropertyGuru/Mudah 租盘', 'Brickz transactions / iProperty asking + PropertyGuru/Mudah rent ads')}</div>
             </div>
             <select value={sort} onChange={e => setSort(e.target.value)} className="rounded-full border border-slate-300 px-3 py-1.5 text-[13px] bg-white" aria-label="sort">
               {SORTS.map(s => <option key={s.id} value={s.id}>{tl(s)}</option>)}

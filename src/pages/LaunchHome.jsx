@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useLang } from '../lib/i18n.jsx'
 import { LAUNCHES } from '../data/launches.js'
-import { REAL } from '../data/real.js'
+import { REAL, REAL_META } from '../data/real.js'
 import { fmtRM } from '../data/properties.js'
 import { useLoanAssumptions } from '../lib/loanAssumptions.js'
 import { rankedLaunches, scoreBand, entryCostOf, areaCompletedStats } from '../lib/launchScore.js'
@@ -11,6 +11,11 @@ import { FirstBuyerNote, GoalPrompt, RentPrompt, LoansControl } from '../compone
 import { useHolder, GOALS } from '../lib/holderProfile.js'
 import { CompareTiles, EntryFacts, BuyVsRent } from '../components/CompareTiles.jsx'
 import { CompareTable } from '../components/CompareTable.jsx'
+import kvBatch2 from '../data/kv_batch2_site.json' with { type: 'json' }
+
+// Latest real data dates: newest dataset build (KV batch 2) and the iProperty asking-price snapshot used for some KL projects.
+const DATA_UPDATED = [REAL_META.generated_at, kvBatch2.generated_at].filter(Boolean).map(d => String(d).slice(0, 10)).sort().pop()
+const IPROP_DATE = REAL.map(p => p.value_source?.date).filter(Boolean).sort().pop()
 
 function ScoreMark({ score, overlay = false }) {
   const { t } = useLang()
@@ -151,6 +156,9 @@ export default function LaunchHome() {
         <a href="#/map" className="block text-center text-[13px] font-medium text-slate-600 hover:text-slate-900 py-1" data-testid="to-map">
           {t(`看同区 ${areaN} 个已建成楼盘的租金回报 →`, `See yields at ${areaN} completed projects nearby →`)}
         </a>
+        <p className="text-center text-[11px] text-slate-400 pb-1" data-testid="data-updated">
+          {t(`数据更新：${DATA_UPDATED} · 部分楼盘 iProperty 叫价 ${IPROP_DATE}`, `Data updated ${DATA_UPDATED} · iProperty asking prices for some projects ${IPROP_DATE}`)}
+        </p>
         </div>
       </main>
       {compareOpen && (

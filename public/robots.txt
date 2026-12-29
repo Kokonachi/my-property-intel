@@ -1,0 +1,5 @@
+# Search engines and AI crawlers may read all public pages.
+User-agent: *
+Allow: /
+
+Sitemap: https://my-property-intel.vercel.app/sitemap.xml

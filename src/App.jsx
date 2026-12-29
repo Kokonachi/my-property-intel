@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
-import MapPage from './pages/MapPage.jsx'
-import RealDetailPage from './pages/RealDetailPage.jsx'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import LaunchHome from './pages/LaunchHome.jsx'
-import LaunchExplore from './pages/LaunchExplore.jsx'
-import LaunchDetail from './pages/LaunchDetail.jsx'
+// Map, detail and explore pages pull in Leaflet, MapLibre GL and Recharts; load them only when opened so the home page stays light.
+const MapPage = lazy(() => import('./pages/MapPage.jsx'))
+const RealDetailPage = lazy(() => import('./pages/RealDetailPage.jsx'))
+const LaunchExplore = lazy(() => import('./pages/LaunchExplore.jsx'))
+const LaunchDetail = lazy(() => import('./pages/LaunchDetail.jsx'))
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
 
@@ -43,8 +44,8 @@ export default function App() {
     page = <MapPage />
   }
   return (
-    <>
+    <Suspense fallback={<div className="min-h-screen bg-[#f6f7f8]" aria-busy="true" />}>
       {page}
-    </>
+    </Suspense>
   )
 }

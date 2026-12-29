@@ -31,6 +31,7 @@ function displaySources(sources) {
     { test: /brickz/i, name: 'Brickz.my' },
     { test: /propertyguru/i, name: 'PropertyGuru' },
     { test: /mudah/i, name: 'Mudah.my' },
+    { test: /iproperty/i, name: 'iProperty' },
   ]
   const out = []
   const seen = new Set()
@@ -47,7 +48,10 @@ function displaySources(sources) {
 function YieldWorking({ p }) {
   const { t } = useLang()
   const c = p.net_costs, est = p.rent_estimate
-  const S = c.ref_size, V = c.ref_value, R = c.ref_rent, psf = p.tx.psf_median
+  const S = c.ref_size, V = c.ref_value, R = c.ref_rent
+  const ip = p.value_source?.type === 'iproperty_asking'
+  // iProperty-valued: maintenance is expressed against the iProperty asking psf of the basis unit, not the Brickz transacted psf.
+  const psf = ip && S && V ? Math.round(V / S) : p.tx.psf_median
   const area = { klcc: 'KLCC', bb: 'Bukit Bintang', mk: 'Mont Kiara', bs: 'Bangsar', bss: 'Bangsar South', sj: 'Subang Jaya' }[p.area]
   const maintBasis = p.type === 'Landed' ? t('有地住宅无管理费', 'landed — no strata fee')
     : /flat/i.test(p.brickz_type || '') ? t('组屋/平价公寓假设', 'low-cost flat assumption')
@@ -68,10 +72,12 @@ function YieldWorking({ p }) {
     <section className="pt-3" data-testid="yield-working">
       <h3 className="font-semibold text-slate-900">{t('回报率怎么算', 'How the yield is calculated')}</h3>
       <div className="mt-2 rounded-xl bg-slate-50 p-3 text-[13px] text-slate-700 space-y-1">
-        <div><b>{t('毛回报', 'Gross')} {p.gross.toFixed(2)}%</b> = {est
+        <div><b>{t('毛回报', 'Gross')} {p.gross.toFixed(2)}%</b> = {ip
+          ? t(`同面积月租 ${rm(R)} × 12 ÷ iProperty 叫价 ${rm(V)}（${S.toLocaleString()} sqft）`, `same-size rent ${rm(R)} × 12 ÷ iProperty asking ${rm(V)} (${S.toLocaleString()} sqft)`)
+          : est
           ? t(`区域租金 ${rm(R)} × 12 ÷ 成交中位价 ${rm(V)}`, `area rent ${rm(R)} × 12 ÷ median sale price ${rm(V)}`)
           : t(`${adsPhrase}各自的「月租 × 12 ÷（成交中位 RM${psf} psf × 该单位面积）」取中位数`, `median over ${adsPhrase} of “rent × 12 ÷ (median transacted RM${psf} psf × that ad's size)”`)}</div>
-        {!est && <div className="text-[12px] text-slate-600">{typDiffers
+        {!est && !ip && <div className="text-[12px] text-slate-600">{typDiffers
           ? t(`费用拆解用的代表单位：${S.toLocaleString()} sqft × RM${psf} = 估值 ${rm(V)}，该则月租 ${rm(R)}（本则回报 ${typY.toFixed(2)}%；楼盘毛回报 ${p.gross.toFixed(2)}% 为各则中位数）。以下 RM 金额按此单位计。`,
             `Representative unit for the cost breakdown: ${S.toLocaleString()} sqft × RM${psf} = value ${rm(V)}, this ad’s rent ${rm(R)}/mo (this ad ${typY.toFixed(2)}%; project gross ${p.gross.toFixed(2)}% is the median across ads). RM amounts below are for this unit.`)
           : t(`代表单位（最接近中位回报的一则）：${S.toLocaleString()} sqft × RM${psf} = 估值 ${rm(V)}，月租 ${rm(R)}（以下 RM 金额按此单位计）`, `Representative unit (the ad closest to the median yield): ${S.toLocaleString()} sqft × RM${psf} = value ${rm(V)}, rent ${rm(R)}/mo (RM amounts below are for this unit)`)}</div>}
@@ -151,6 +157,24 @@ function unitBuckets(samples, psf) {
   return rows
 }
 
+/** iProperty-valued projects: only the yield-basis size has a saved iProperty value (median of the 3 cheapest asks).
+ *  Other unit sizes get no value, so a Brickz psf x size figure is never shown as their value. */
+function ipropBuckets(samples, p) {
+  const vs = p.value_source, c = p.net_costs
+  const S = vs.size
+  const near = x => Math.abs(x - S) / S <= 0.03
+  const basisAds = samples.filter(s => near(s.size))
+  const rows = [{ rooms: roomsNear(samples, S, 0.03), size: S, rent: c.ref_rent, n: basisAds.length || vs.rent_ads_at_size || 0, value: c.ref_value, gross: p.gross, basis: true }]
+  for (const r of unitBuckets(samples, null)) {
+    if (r.size && near(r.size)) continue
+    rows.push({ ...r, value: null, gross: null })
+  }
+  rows.sort((a, b) => (a.size || 0) - (b.size || 0))
+  return rows
+}
+
+const isIprop = x => x?.value_source?.type === 'iproperty_asking'
+
 function sampleRangeLine(samples, t) {
   if (samples.length < 2) return null
   const sizes = samples.map(s => s.size).filter(s => s > 0)
@@ -190,7 +214,7 @@ function DataConfidence({ p, nRent }) {
   const [open, setOpen] = useState(false)
   const nTx = p.tx?.count || 0
   const rentBit = t(`${nRent} 则租盘`, nRent === 1 ? '1 rent ad' : `${nRent} rent ads`)
-  const saleBit = t(`${nTx} 宗成交`, nTx === 1 ? '1 sale' : `${nTx} sales`)
+  const saleBit = isIprop(p) ? '' : t(`${nTx} 宗成交`, nTx === 1 ? '1 sale' : `${nTx} sales`)
   const level = p.confidence
   const head = level === 'high'
     ? t('数据较足', 'Solid data')
@@ -201,6 +225,8 @@ function DataConfidence({ p, nRent }) {
     ? t('有地住宅租金为区域同类房源估算，不是本楼盘的租盘，回报率仅供参考。', 'Landed rent is estimated from comparable houses in the area, not ads for this project — treat the yield as indicative only.')
     : level === 'low'
       ? t('样本较少，回报率仅供参考。', 'Sample counts are small, so treat this yield as indicative only.')
+        : isIprop(p)
+      ? t('房价用 iProperty 同面积叫价（不是成交价），租金是叫租，不是交割后的实收租金。', 'The price is the iProperty asking price at the same size (not a sale price); rents are asking rents, not achieved rent.')
       : level === 'medium'
         ? t('样本尚可，但仍是叫租和成交中位，不是交割后的实收租金。', 'A fair sample, still based on asking rents and median transacted prices, not achieved rent.')
         : t('样本较足。回报仍按叫租与成交中位估算，不是交割后的实收租金。', 'A solid sample. Yield is still an estimate from asking rents and median transacted prices, not achieved rent.')
@@ -214,7 +240,7 @@ function DataConfidence({ p, nRent }) {
         className="inline-flex items-center gap-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-medium px-2 py-0.5"
         title={note}
       >
-        <span>{head} · {rentBit} · {saleBit}</span>
+        <span>{[head, rentBit, saleBit].filter(Boolean).join(' · ')}</span>
         <span className="text-slate-400 text-[10px] leading-none" aria-hidden="true">{open ? '▴' : 'i'}</span>
       </button>
       {open && (
@@ -264,7 +290,7 @@ export default function RealDetailPage({ p }) {
   const allPeers = [...rankable, ...unranked]
   const shownPeers = showAll ? allPeers : allPeers.filter(x => (x.rank != null && x.rank <= 8) || x.id === p.id)
   const peerVal = {
-    psf: x => (x.tx?.psf_median > 0 ? x.tx.psf_median : null),
+    psf: x => (!isIprop(x) && x.tx?.psf_median > 0 ? x.tx.psf_median : null),
     rent: x => (x.rent > 0 ? x.rent : null),
     gross: x => (x.gross != null ? x.gross : null),
   }
@@ -297,7 +323,9 @@ export default function RealDetailPage({ p }) {
   const metaLine = [areaName, typ, tenure].filter(Boolean).join(' · ')
   const sentence = yieldSentence(p, t, L)
   const sources = displaySources(p.sources)
-  const buckets = (!est && samples.length && p.tx.psf_median) ? unitBuckets(samples, p.tx.psf_median) : []
+  const ip = isIprop(p) && !!p.net_costs
+  const buckets = (!est && ip && samples.length) ? ipropBuckets(samples, p)
+    : (!est && samples.length && p.tx.psf_median) ? unitBuckets(samples, p.tx.psf_median) : []
   const txSize = impliedTxSize(p.tx)
   const txSizeRange = impliedSizeRange(p.tx)
   const txRooms = roomsNear(samples, txSize)
@@ -316,17 +344,22 @@ export default function RealDetailPage({ p }) {
 
   const quote = useQuoteOverrides(p.id)
   const fallbackKey = defaultTypKey(buckets, p)
-  const selectedKey = (quote.selected && (buckets.some(b => typKey(b) === quote.selected) || quote.selected === 'default'))
-    ? quote.selected
-    : fallbackKey
+  const userPicked = !!(quote.selected && (buckets.some(b => typKey(b) === quote.selected && (!ip || b.value)) || quote.selected === 'default'))
+  const selectedKey = ip
+    ? (userPicked ? quote.selected : fallbackKey)
+    : (quote.selected && (buckets.some(b => typKey(b) === quote.selected) || quote.selected === 'default'))
+      ? quote.selected
+      : fallbackKey
   const selectedRow = buckets.find(b => typKey(b) === selectedKey) || null
-  const quoteKey = selectedRow ? typKey(selectedRow) : 'default'
-  const marketPrice = selectedRow?.value ?? mortPrice
+  // iProperty-valued: until the user picks a unit type, cash flow uses the same size/rent/value as the yield (net_costs.ref_*).
+  const useYieldBasis = ip && !userPicked
+  const quoteKey = useYieldBasis ? 'default' : (selectedRow ? typKey(selectedRow) : 'default')
+  const marketPrice = useYieldBasis ? mortPrice : (selectedRow?.value ?? mortPrice)
   const calcPrice = quote.prices[quoteKey] ?? marketPrice
-  const calcRent = selectedRow?.rent ?? mortRent
-  const calcMaint = selectedRow?.size && p.net_costs
+  const calcRent = useYieldBasis ? mortRent : (selectedRow?.rent ?? mortRent)
+  const calcMaint = useYieldBasis ? mortMaint : (selectedRow?.size && p.net_costs
     ? (p.net_costs.maint_psf || 0) * selectedRow.size
-    : mortMaint
+    : mortMaint)
   const typLabel = selectedRow
     ? [roomsLabel(selectedRow.rooms, t), selectedRow.size ? `${Math.round(selectedRow.size).toLocaleString('en-MY')} sqft` : null].filter(Boolean).join(' · ')
     : null
@@ -334,15 +367,17 @@ export default function RealDetailPage({ p }) {
 
   const txCount = p.tx?.count || 0
   const facts = [
-    p.rent ? { label: t('中位租金', 'Median rent'), value: `${fmtRM(p.rent)}${t('/月', '/mo')}` } : null,
-    p.tx.price_median ? {
+    ip ? { label: t(`同面积月租 · ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft`, `Same-size rent · ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft`), value: `${fmtRM(p.net_costs.ref_rent)}${t('/月', '/mo')}` } : null,
+    ip ? { label: t(`iProperty 叫价 · ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft`, `iProperty asking · ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft`), value: fmtRM(p.net_costs.ref_value) } : null,
+    !ip && p.rent ? { label: t('中位租金', 'Median rent'), value: `${fmtRM(p.rent)}${t('/月', '/mo')}` } : null,
+    !ip && p.tx.price_median ? {
       label: txCount
         ? t(`成交中位价 · ${txCount} 宗`, txCount === 1 ? 'Median sale · 1 sale' : `Median sale · ${txCount} sales`)
         : t('成交中位价', 'Median sale'),
       value: fmtRM(p.tx.price_median),
     } : null,
-    p.tx.psf_median ? { label: t('成交 psf', 'Transacted psf'), value: `RM ${p.tx.psf_median.toLocaleString('en-MY')}` } : null,
-    p.ask_sale?.psf_median ? { label: t('叫价 psf', 'Asking psf'), value: `RM ${p.ask_sale.psf_median.toLocaleString('en-MY')}` } : null,
+    !ip && p.tx.psf_median ? { label: t('成交 psf', 'Transacted psf'), value: `RM ${p.tx.psf_median.toLocaleString('en-MY')}` } : null,
+    !ip && p.ask_sale?.psf_median ? { label: t('叫价 psf', 'Asking psf'), value: `RM ${p.ask_sale.psf_median.toLocaleString('en-MY')}` } : null,
   ].filter(Boolean)
 
   const goMap = (e) => {
@@ -410,7 +445,10 @@ export default function RealDetailPage({ p }) {
                     <p className="mt-2 text-[13px] text-slate-600 leading-snug">{sentence}</p>
                     {!est && p.net_costs?.ref_value && p.net_costs?.ref_size ? (
                       <p className="mt-1 text-[12px] text-slate-500 leading-snug tabular-nums" data-testid="value-basis">
-                        {t(
+                        {ip ? t(
+                          `回报按 ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft 单位：iProperty 叫价 ${fmtRM(p.net_costs.ref_value)}（同面积最便宜 3 个的中间价，${p.value_source.date}）。`,
+                          `Yield is for a ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft unit: iProperty asking price ${fmtRM(p.net_costs.ref_value)} (middle of the 3 cheapest at this size, ${p.value_source.date}).`,
+                        ) : t(
                           `回报按 ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft 单位计算：成交 RM${p.tx.psf_median?.toLocaleString('en-MY')} psf × 租盘面积 = 估值 ${fmtRM(p.net_costs.ref_value)}${p.tx.price_median && Math.abs(p.tx.price_median - p.net_costs.ref_value) / p.tx.price_median > 0.1 ? `（不是成交中位价 ${fmtRM(p.tx.price_median)}，两者户型大小不同）` : ''}。`,
                           `Yield is for a ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft unit: transacted RM${p.tx.psf_median?.toLocaleString('en-MY')} psf × the rent ads' size = value ${fmtRM(p.net_costs.ref_value)}${p.tx.price_median && Math.abs(p.tx.price_median - p.net_costs.ref_value) / p.tx.price_median > 0.1 ? ` (not the median sale price of ${fmtRM(p.tx.price_median)}, which is for a different unit size)` : ''}.`,
                         )}
@@ -462,18 +500,18 @@ export default function RealDetailPage({ p }) {
                 return (
                 <div
                   key={i}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => quote.setSelected(key)}
-                  onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); quote.setSelected(key) } }}
+                  role={row.value || !ip ? 'button' : undefined}
+                  tabIndex={row.value || !ip ? 0 : undefined}
+                  onClick={() => { if (row.value || !ip) quote.setSelected(key) }}
+                  onKeyDown={e => { if ((row.value || !ip) && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); quote.setSelected(key) } }}
                   data-testid="unit-row"
                   data-typ={key}
                   data-selected={selected ? 'true' : 'false'}
-                  className={`px-4 py-3 cursor-pointer ${selected ? 'bg-slate-100' : ''}`}
+                  className={`px-4 py-3 ${row.value || !ip ? 'cursor-pointer' : ''} ${selected ? 'bg-slate-100' : ''}`}
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <div className="font-medium text-slate-900">{[roomsLabel(row.rooms, t), row.size ? `${Math.round(row.size).toLocaleString('en-MY')} sqft` : null].filter(Boolean).join(' · ') || '—'}</div>
-                    <div className="shrink-0 font-semibold tabular-nums text-slate-900" data-testid="unit-gross">{gross == null ? '—' : `${gross.toFixed(2)}%`}</div>
+                    <div className="shrink-0 font-semibold tabular-nums text-slate-900" data-testid="unit-gross">{gross == null ? (ip ? '' : '—') : `${gross.toFixed(2)}%`}</div>
                   </div>
                   <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[12px] tabular-nums text-slate-600">
                     <span>{fmtRM(row.rent)}{t('/月', '/mo')}</span>
@@ -504,17 +542,17 @@ export default function RealDetailPage({ p }) {
                     return (
                     <tr
                       key={i}
-                      onClick={() => quote.setSelected(key)}
+                      onClick={() => { if (row.value || !ip) quote.setSelected(key) }}
                       data-testid="unit-row"
                       data-typ={key}
                       data-selected={selected ? 'true' : 'false'}
-                      className={`border-t border-slate-100 cursor-pointer ${selected ? 'bg-slate-100' : 'hover:bg-slate-50/70'}`}
+                      className={`border-t border-slate-100 ${row.value || !ip ? 'cursor-pointer' : ''} ${selected ? 'bg-slate-100' : 'hover:bg-slate-50/70'}`}
                     >
                       <td className="py-2 pl-4 text-slate-800 font-medium">{[roomsLabel(row.rooms, t), row.size ? `${Math.round(row.size).toLocaleString('en-MY')} sqft` : null].filter(Boolean).join(' · ') || '—'}</td>
                       <td className="py-2 text-slate-600 tabular-nums">{row.n}</td>
                       <td className="py-2 text-slate-800 tabular-nums">{fmtRM(row.rent)}{t('/月', '/mo')}</td>
-                      <td className="py-2 text-slate-800 tabular-nums">{price ? <QuotePrice compact value={price} market={row.value} onChange={n => quote.setPrice(key, n)} data-testid="unit-price" /> : '—'}</td>
-                      <td className="py-2 pr-4 text-right font-semibold tabular-nums text-slate-900" data-testid="unit-gross">{gross == null ? '—' : `${gross.toFixed(2)}%`}</td>
+                      <td className="py-2 text-slate-800 tabular-nums">{price ? <QuotePrice compact value={price} market={row.value} onChange={n => quote.setPrice(key, n)} data-testid="unit-price" /> : (ip ? '' : '—')}</td>
+                      <td className="py-2 pr-4 text-right font-semibold tabular-nums text-slate-900" data-testid="unit-gross">{gross == null ? (ip ? '' : '—') : `${gross.toFixed(2)}%`}</td>
                     </tr>
                     )
                   })}
@@ -575,7 +613,7 @@ export default function RealDetailPage({ p }) {
                     {me ? <span className="font-medium text-slate-900 text-[13px]">{x.name}</span> : <a className="text-slate-800 hover:text-slate-950 text-[13px]" href={`#/property/${x.id}`}>{x.name}</a>}
                   </div>
                   <span className="shrink-0 flex items-baseline gap-2 text-[12px] tabular-nums">
-                    <span className="text-slate-600">{peerVal.psf(x) ? `RM${x.tx.psf_median.toLocaleString('en-MY')}` : '—'}</span>
+                    <span className="text-slate-600">{peerVal.psf(x) ? `RM${x.tx.psf_median.toLocaleString('en-MY')}` : (isIprop(x) ? '' : '—')}</span>
                     <span className="text-slate-600">{x.rent ? fmtRM(x.rent) : '—'}</span>
                     <span className="text-right min-w-[3.2rem]">
                       <span className="font-semibold text-slate-900">{pct(x.gross)}</span>
@@ -605,7 +643,7 @@ export default function RealDetailPage({ p }) {
                     <tr key={x.id} className={`border-t border-slate-100 ${me ? 'bg-slate-50' : ''}`}>
                       <td className="py-2 text-slate-400 tabular-nums">{peerSort ? i + 1 : (x.rank ?? '–')}</td>
                       <td>{me ? <span className="font-medium text-slate-900">{x.name}</span> : <a className="text-slate-800 hover:text-slate-950" href={`#/property/${x.id}`}>{x.name}</a>}</td>
-                      <td className="text-right px-2 whitespace-nowrap tabular-nums">{x.tx.psf_median ? `RM${x.tx.psf_median.toLocaleString('en-MY')}` : '—'}</td>
+                      <td className="text-right px-2 whitespace-nowrap tabular-nums">{isIprop(x) ? '' : x.tx.psf_median ? `RM${x.tx.psf_median.toLocaleString('en-MY')}` : '—'}</td>
                       <td className="text-right px-2 whitespace-nowrap tabular-nums">{x.rent ? fmtRM(x.rent) : '—'}</td>
                       <td className="text-right font-semibold tabular-nums">{pct(x.gross)}{x.gross != null && isThinSample(x) ? <span className="block text-[10px] font-normal text-amber-700">{t(`仅 ${rentSampleN(x)} 则租盘`, `${rentSampleN(x)} rent ad${rentSampleN(x) === 1 ? '' : 's'}`)}</span> : null}</td>
                     </tr>
@@ -632,20 +670,22 @@ export default function RealDetailPage({ p }) {
           </summary>
           <div className="px-4 sm:px-5 pb-5 border-t border-slate-100 space-y-4">
             <p className="pt-3 text-[12px] text-slate-500" data-testid="scrape-date">
-              {t(`数据更新于 ${UPDATED} · ${locTxt}`, `Updated ${UPDATED} · ${locTxt}`)}
+              {t(`数据更新于 ${UPDATED}${ip ? ` · iProperty 叫价 ${p.value_source.date}` : ''} · ${locTxt}`, `Updated ${UPDATED}${ip ? ` · iProperty asking ${p.value_source.date}` : ''} · ${locTxt}`)}
             </p>
-            {yieldMismatch && (
+            {yieldMismatch && !ip && (
               <p className="text-[12px] text-slate-600" data-testid="yield-method-note">
                 {t(`毛回报是各则整套出租广告「月租 × 12 ÷（成交中位 psf × 该广告面积）」的中位数，不是中位租金 ÷ 中位面积（按中位数相除约为 ${impliedFromMedians.toFixed(2)}%）。`,
                   `Gross yield is the median of each whole-unit ad’s rent × 12 ÷ (transacted psf × that ad’s size), not median rent ÷ median size (that quotient is about ${impliedFromMedians.toFixed(2)}%).`)}
               </p>
             )}
-            {(rentUnitBits.length || rentRange || txUnitBits.length || p.tx.psf_q) && (
+            {(rentUnitBits.length || rentRange || txUnitBits.length || p.tx.psf_q || ip) && (
               <div className="text-[12px] text-slate-600 space-y-1">
-                {rentRange || rentUnitBits.length ? <div>{t('租金样本面积', 'Rent sample size')}: {rentRange || rentUnitBits.join(' · ')}</div> : null}
-                {txUnitBits.length ? <div>{t('成交推算面积', 'Inferred sale size')}: {txUnitBits.join(' · ')}</div> : null}
-                {p.tx.psf_q && p.tx.psf_q[0] !== p.tx.psf_q[1] ? <div>{t(`成交 psf 四分位 RM${p.tx.psf_q[0]}–${p.tx.psf_q[1]}`, `Transacted psf IQR RM${p.tx.psf_q[0]}–${p.tx.psf_q[1]}`)}</div> : null}
-                {p.tx.count ? <div>{t(`成交 ${p.tx.count} 宗`, p.tx.count === 1 ? '1 registered sale' : `${p.tx.count} registered sales`)} · Brickz.my{p.brickz_town ? ` · ${p.brickz_town}` : ''}</div> : null}
+                {ip && p.net_costs?.ref_rent ? <div data-testid="rent-used">{t(`计算用月租（同面积 ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft）`, `Rent used (same size, ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft)`)}: {fmtRM(p.net_costs.ref_rent)}{t('/月', '/mo')}</div> : null}
+                {!ip && (rentRange || rentUnitBits.length) ? <div>{t('租金样本面积', 'Rent sample size')}: {rentRange || rentUnitBits.join(' · ')}</div> : null}
+                {!ip && txUnitBits.length ? <div>{t('成交推算面积', 'Inferred sale size')}: {txUnitBits.join(' · ')}</div> : null}
+                {ip ? <div data-testid="iprop-asks">{t(`iProperty 同面积挂牌 ${p.value_source.n_at_size} 则，最便宜 3 个：${p.value_source.cheapest3.map(x => fmtRM(x.price)).join(' / ')}（${p.value_source.date}）`, `iProperty listings at this size: ${p.value_source.n_at_size}; 3 cheapest: ${p.value_source.cheapest3.map(x => fmtRM(x.price)).join(' / ')} (${p.value_source.date})`)}</div> : null}
+                {!ip && p.tx.psf_q && p.tx.psf_q[0] !== p.tx.psf_q[1] ? <div>{t(`成交 psf 四分位 RM${p.tx.psf_q[0]}–${p.tx.psf_q[1]}`, `Transacted psf IQR RM${p.tx.psf_q[0]}–${p.tx.psf_q[1]}`)}</div> : null}
+                {!ip && p.tx.count ? <div>{t(`成交 ${p.tx.count} 宗`, p.tx.count === 1 ? '1 registered sale' : `${p.tx.count} registered sales`)} · Brickz.my{p.brickz_town ? ` · ${p.brickz_town}` : ''}</div> : null}
               </div>
             )}
 
@@ -681,7 +721,7 @@ export default function RealDetailPage({ p }) {
                 </div>
               ) : <div className="text-sm text-slate-600 mt-2">{p.excluded ? t('已排除，没有住宅出租市场。', 'Excluded — no residential rental market.') : t('此楼盘暂未在 PropertyGuru / Mudah 找到可匹配的出租广告。', 'No matching rent ads found on PropertyGuru / Mudah for this project.')}</div>}
               {samples.length > 2 ? (
-                <p className="text-[12px] text-slate-500 mt-2">{t(`每个点 = 一则整套出租广告（蓝 PropertyGuru ${p.ask_rent.by_source?.PropertyGuru ?? 0} 条，橙 Mudah ${p.ask_rent.by_source?.Mudah ?? 0} 条）。回报率 = 每则租金 ×12 ÷（成交中位 psf × 该单位面积），再取中位数。`, `Each dot is one whole-unit ad (blue PropertyGuru ${p.ask_rent.by_source?.PropertyGuru ?? 0}, orange Mudah ${p.ask_rent.by_source?.Mudah ?? 0}); yield = rent ×12 ÷ (transacted psf × that unit's size), median across ads.`)}</p>
+                <p className="text-[12px] text-slate-500 mt-2">{t(`每个点 = 一则整套出租广告（蓝 PropertyGuru ${p.ask_rent.by_source?.PropertyGuru ?? 0} 条，橙 Mudah ${p.ask_rent.by_source?.Mudah ?? 0} 条）。${ip ? '回报率 = 同面积租金中位 ×12 ÷ iProperty 叫价。' : '回报率 = 每则租金 ×12 ÷（成交中位 psf × 该单位面积），再取中位数。'}`, `Each dot is one whole-unit ad (blue PropertyGuru ${p.ask_rent.by_source?.PropertyGuru ?? 0}, orange Mudah ${p.ask_rent.by_source?.Mudah ?? 0}); ${ip ? 'yield = median rent at the same size ×12 ÷ iProperty asking price.' : "yield = rent ×12 ÷ (transacted psf × that unit's size), median across ads."}`)}</p>
               ) : est ? (
                 <p className="text-[12px] text-slate-500 mt-2">{t('有地住宅：取 Mudah 上同区同类型（排屋/半独立/独立）出租广告的中位数，回报率 = 中位租金 ×12 ÷ Brickz 成交中位价。', 'Landed: median of Mudah rent ads for the same house type in the area; yield = median rent ×12 ÷ Brickz median sale price.')}</p>
               ) : null}
@@ -695,10 +735,12 @@ export default function RealDetailPage({ p }) {
                 ))}
               </ul>
               <div className="text-[12px] text-slate-500 mt-3 space-y-0.5">
-                <div>{t('成交宗数', 'Transactions')}: {p.tx.count}</div>
+                {!ip && <div>{t('成交宗数', 'Transactions')}: {p.tx.count}</div>}
                 <div>{t(`出租 ${nRent} · 出售广告 ${p.ask_sale.count}`, `Rent ${nRent} · Sale ads ${p.ask_sale.count}`)}</div>
               </div>
-              <p className="text-[12px] text-slate-500 mt-3">{t('叫租不等于实际成交租金；成交价来自已登记交易的中位数。试抓数据，不构成投资建议。', 'Asking rents ≠ achieved rents; prices are medians of registered transactions. Pilot data, not investment advice.')}</p>
+              <p className="text-[12px] text-slate-500 mt-3">{ip
+                ? t('叫租不等于实际成交租金；房价用 iProperty 叫价，不是成交价。不构成投资建议。', 'Asking rents ≠ achieved rents; the price is an iProperty asking price, not a sale. Not investment advice.')
+                : t('叫租不等于实际成交租金；成交价来自已登记交易的中位数。试抓数据，不构成投资建议。', 'Asking rents ≠ achieved rents; prices are medians of registered transactions. Pilot data, not investment advice.')}</p>
             </section>
           </div>
         </details>
