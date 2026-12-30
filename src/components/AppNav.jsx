@@ -6,7 +6,7 @@ export function NavTabs({ active, className = '' }) {
   const { t } = useLang()
   const tab = (id, href, zh, en) => (
     <a href={href} data-testid={`nav-${id}`}
-      className={`flex-1 sm:flex-none text-center px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap ${active === id ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
+      className={`flex-1 sm:flex-none text-center px-1.5 sm:px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap ${active === id ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
       {t(zh, en)}
     </a>
   )
@@ -14,6 +14,7 @@ export function NavTabs({ active, className = '' }) {
     <nav className={`flex items-center gap-1 p-0.5 rounded-full bg-slate-100/80 border border-slate-200 ${className}`} aria-label={t('栏目', 'Sections')}>
       {tab('launches', '#/', '新楼盘', 'New launches')}
       {tab('map', '#/map', '租金回报地图', 'Yield map')}
+      {tab('owner', '#/owner', '业主出租', 'Owners')}
       {tab('agent', '#/agent', '中介专区', 'For agents')}
     </nav>
   )
