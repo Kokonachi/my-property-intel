@@ -9,6 +9,7 @@ const AgentPage = lazy(() => import('./pages/AgentPage.jsx'))
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
+import { initAnalytics, trackPage } from './lib/analytics.js'
 
 function useHash() {
   const [h, setH] = useState(window.location.hash || '#/')
@@ -28,6 +29,8 @@ export default function App() {
   const isMap = hash === '#/map' || hash.startsWith('#/map?')
   const isAgent = hash === '#/agent' || hash.startsWith('#/agent?')
   const isAdmin = hash === '#/admin' || hash.startsWith('#/admin?')
+  useEffect(() => { initAnalytics() }, [])
+  useEffect(() => { trackPage(hash) }, [hash])
   useEffect(() => { window.scrollTo(0, 0) }, [hash])
   // Agent and admin pages share the SPA document; keep them out of search indexes while open.
   useEffect(() => {

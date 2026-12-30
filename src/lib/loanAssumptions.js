@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { trackLoanChange } from './analytics.js'
 import { DEFAULT_RATE, DEFAULT_YEARS, DEFAULT_LTV, clampLtv, RATE_MIN, RATE_MAX, YEARS_MIN, YEARS_MAX } from './mortgage.js'
 
 const KEY = 'mpi-loan'
@@ -36,6 +37,7 @@ let loan = typeof window !== 'undefined' ? readStored() : { rate: DEFAULT_RATE, 
  *  source 'segment' applies a segment default only when the user has not edited it.
  */
 export function setLoanAssumptions(next, opts = {}) {
+  const prevLtv = loan.ltv
   const source = opts.source
   const ltvManual = source === 'user' ? true : source === 'segment' ? loan.ltvManual : (next.ltvManual != null ? !!next.ltvManual : loan.ltvManual)
   const ltv = (source === 'segment' && loan.ltvManual)
@@ -49,6 +51,7 @@ export function setLoanAssumptions(next, opts = {}) {
   loan = { ...clamped, ltvManual }
   try { localStorage.setItem(KEY, JSON.stringify(loan)) } catch { /* ignore */ }
   subs.forEach(f => f())
+  if (source === 'user' && loan.ltv !== prevLtv) trackLoanChange(prevLtv, loan.ltv)
 }
 
 export const getLoanAssumptions = () => loan
