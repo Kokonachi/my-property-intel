@@ -1,146 +1,303 @@
-import { useEffect, useState } from 'react'
-import { useLang } from '../lib/i18n.jsx'
-import { TierBadge, STANCE } from '../components/AgentReviews.jsx'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useLang, LangToggle } from '../lib/i18n.jsx'
+import { safeAgent, isRecord } from '../lib/agentApi.js'
+import { DocLoader } from '../components/admin/Docs.jsx'
+import { AgentDetail } from '../components/admin/AgentDetail.jsx'
+import { AgentRows, Filters, Search, STATUS_ORDER } from '../components/admin/AgentList.jsx'
+import { Comments } from '../components/admin/Comments.jsx'
+import { Btn, field, STATUS, IcShield, IcUsers, IcComment, IcRotate, IcLogout, IcExternal, IcCopy, IcCheck, IcEye, IcEyeOff, sinceText } from '../components/admin/kit.jsx'
 
 const KEY = 'mpi-admin-token'
-const BOVAEA = 'https://lppeh.gov.my/' // site menu: Search Registered Persons
+const VIEWS = ['pending', 'agents', 'reviews']
 
-const lockDuration = async r => {
+/** One call to /api/admin. Returns { ok, status, ...data }; error is always set when ok is false. */
+async function request(tok, query, body) {
+  const r = await fetch(`/api/admin${query}`, {
+    method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined,
+    headers: { Authorization: `Bearer ${tok}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+  }).catch(() => null)
+  if (!r) return { ok: false, status: 0, error: 'network' }
   const d = await r.json().catch(() => null)
-  const seconds = Number(d?.retry_after || r.headers.get('Retry-After'))
-  return Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds) : 900
+  const data = isRecord(d) ? d : {}
+  const ok = r.ok && data.ok === true
+  const wait = Number(data.retry_after || r.headers.get('Retry-After'))
+  return { ...data, ok, status: r.status, error: ok ? null : String(data.error || 'error'), retry: wait > 0 ? Math.ceil(wait) : 900 }
 }
 
-function useAdmin() {
-  const [tok, setTok] = useState(() => { try { return sessionStorage.getItem(KEY) || '' } catch { return '' } })
-  const [lockedUntil, setLockedUntil] = useState(0)
-  const save = v => { setTok(v); try { v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY) } catch {} }
-  const lock = async r => {
-    const seconds = await lockDuration(r)
-    setLockedUntil(Date.now() + seconds * 1000)
-    save('')
+/** View and selection live in the hash (#/admin?view=agents&id=…), so back and refresh work. */
+function useRoute() {
+  const read = () => {
+    const p = new URLSearchParams((window.location.hash.split('?')[1]) || '')
+    return { view: VIEWS.includes(p.get('view')) ? p.get('view') : 'pending', id: p.get('id'), agent: p.get('agent') }
   }
+  const [route, setRoute] = useState(read)
+  useEffect(() => { const on = () => setRoute(read()); window.addEventListener('hashchange', on); return () => window.removeEventListener('hashchange', on) }, [])
+  return route
+}
+const go = (view, id) => { window.location.hash = `/admin?view=${view}${id ? `&id=${id}` : ''}` }
+
+function useWide() {
+  const mq = '(min-width: 1024px)'
+  const [wide, setWide] = useState(() => window.matchMedia(mq).matches)
+  useEffect(() => { const m = window.matchMedia(mq); const on = () => setWide(m.matches); m.addEventListener('change', on); return () => m.removeEventListener('change', on) }, [])
+  return wide
+}
+
+function useProblemText() {
+  const { t } = useLang()
+  return e => ({
+    unauthorized: t('密钥不对，请检查后再试。', 'That key is not right. Check it and try again.'),
+    expired: t('登录已失效，请重新输入密钥。', 'You have been signed out. Enter the key again.'),
+    network: t('连不上服务器，请检查网络后重试。', 'Cannot reach the server. Check your connection and retry.'),
+    admin_not_configured: t('后台还没设置管理员密钥（ADMIN_TOKEN），暂时不能使用。', 'The admin key (ADMIN_TOKEN) is not set yet, so the back office is not available.'),
+    storage_not_configured: t('后台存储还没连接，暂时不能使用。', 'Storage is not connected yet, so the back office is not available.'),
+  }[e] || t('暂时读取不了数据，请稍后再试。', 'Could not load data right now. Please try again later.'))
+}
+
+function Login({ onLogin, busy, problem, lockedUntil }) {
+  const { t } = useLang()
+  const text = useProblemText()
+  const [key, setKey] = useState('')
+  const [show, setShow] = useState(false)
+  const locked = lockedUntil > Date.now()
+  const min = Math.max(1, Math.ceil((lockedUntil - Date.now()) / 60000))
+  const message = locked ? t(`尝试失败次数过多，后台已暂时锁定。请在约 ${min} 分钟后再试。`, `Too many failed attempts. Admin access is temporarily locked. Please try again in about ${min} minutes.`) : problem ? text(problem) : ''
+  return (
+    <div className="grid min-h-dvh place-items-center bg-slate-900 p-4">
+      <form onSubmit={e => { e.preventDefault(); if (!locked && key.trim()) onLogin(key.trim()) }} className="w-full max-w-[380px] rounded-2xl bg-white p-6" data-testid="admin-login">
+        <div className="flex items-start justify-between gap-3">
+          <h1 className="text-[20px] font-semibold text-slate-900">{t('登录后台', 'Sign in to the back office')}</h1><LangToggle className="shadow-none" />
+        </div>
+        <p className="mt-1 text-[14px] text-slate-600">{t('审核中介、管理评语和积分。', 'Review agents, moderate comments and manage points.')}</p>
+        <label htmlFor="admin-key" className="mt-5 block text-[13px] font-medium text-slate-800">{t('管理员密钥', 'Admin key')}</label>
+        <div className="relative mt-1.5">
+          <input id="admin-key" type={show ? 'text' : 'password'} value={key} onChange={e => setKey(e.target.value)} autoComplete="current-password" autoFocus aria-invalid={!!message} aria-describedby={message ? 'admin-login-msg' : undefined} className={`${field} h-11 pr-12`} data-testid="admin-token" />
+          <button type="button" onClick={() => setShow(!show)} aria-label={show ? t('隐藏密钥', 'Hide key') : t('显示密钥', 'Show key')} className="absolute right-0 top-0 grid h-11 w-11 place-items-center text-slate-600 hover:text-slate-900">{show ? <IcEyeOff /> : <IcEye />}</button>
+        </div>
+        {message && <p id="admin-login-msg" role="alert" className="mt-2 text-[13px] text-rose-700" data-testid={locked ? 'admin-locked' : 'admin-problem'}>{message}</p>}
+        <Btn v="primary" type="submit" disabled={busy || locked || !key.trim()} className="mt-4 w-full !h-11 !text-[15px]">{busy ? t('登录中…', 'Signing in…') : t('登录', 'Sign in')}</Btn>
+        <a href="#/" className="mt-4 block text-center text-[13px] text-slate-600 hover:text-slate-900 hover:underline">{t('返回网站', 'Back to the site')}</a>
+      </form>
+    </div>
+  )
+}
+
+function InviteLink() {
+  const { t } = useLang()
+  const [done, setDone] = useState(false)
+  const url = `${window.location.origin}/#/agent`
+  const copy = async () => { try { await navigator.clipboard.writeText(url); setDone(true); setTimeout(() => setDone(false), 2000) } catch {} }
+  return <Btn onClick={copy} data-testid="admin-invite">{done ? <IcCheck size={16} /> : <IcCopy size={16} />}{done ? t('已复制', 'Copied') : t('复制中介注册链接', 'Copy agent sign-up link')}</Btn>
+}
+
+function Empty({ title, children }) {
+  return <div className="grid h-full place-items-center bg-white p-6"><div className="max-w-[42ch] pb-16 text-center"><h2 className="text-[18px] font-semibold text-slate-900">{title}</h2><div className="mt-2 space-y-4 text-[14px] leading-relaxed text-slate-700">{children}</div></div></div>
+}
+
+function Loading() {
+  return <div className="flex h-full" aria-busy="true"><div className="w-full space-y-3 p-4 lg:w-[320px]">{[0, 1, 2, 3].map(i => <div key={i} className="h-14 rounded-lg bg-slate-200/70 animate-pulse" />)}</div><div className="hidden flex-1 bg-white lg:block" /></div>
+}
+
+function Agents({ view, all, reviews, route, busy, act }) {
+  const { t, L } = useLang()
+  const wide = useWide()
+  const [q, setQ] = useState('')
+  const [status, setStatus] = useState('all')
+  const queue = view === 'pending'
+  const needle = q.trim().toLowerCase()
+  const waited = a => String(a.submitted_at || a.created_at || '')
+  const found = queue ? all.filter(a => a.status === 'pending').sort((a, b) => waited(a).localeCompare(waited(b)))
+    : all.filter(a => !needle || [a.name, a.ren, a.agency, a.phone, a.email].some(x => String(x || '').toLowerCase().includes(needle)))
+  const list = queue || status === 'all' ? found : found.filter(a => a.status === status)
+  const picked = (queue ? list : all).find(a => a.id === route.id) || null
+  const current = picked || (wide ? list[0] : null) || null
+
+  if (queue && !list.length) return (
+    <Empty title={t('没有待审核的中介', 'No agents waiting')}>
+      <p>{t('中介注册并上传 REN 卡和名片后，会出现在这里等你核对。可以把注册链接发给认识的中介。', 'Agents show up here after they register and upload their REN card and business card. Send the sign-up link to agents you know.')}</p><InviteLink />
+    </Empty>
+  )
+  if (!queue && !all.length) return (
+    <Empty title={t('还没有中介注册', 'No agents yet')}><p>{t('把注册链接发给持 REN 的中介，他们提交后就能在这里管理。', 'Send the sign-up link to licensed agents. You can manage them here once they apply.')}</p><InviteLink /></Empty>
+  )
+  return (
+    <div className="flex h-full min-h-0">
+      {(wide || !picked) && (
+        <div className="flex w-full shrink-0 flex-col lg:w-[320px] lg:border-r lg:border-slate-200">
+          {!queue && <div className="space-y-2.5 border-b border-slate-200 p-4 pb-2.5">
+            <Search value={q} onChange={setQ} label={t('搜索姓名、REN 或公司', 'Search name, REN or agency')} testid="admin-agent-search" />
+            <Filters label={t('按状态筛选', 'Filter by status')} value={status} onChange={setStatus}
+              items={[['all', t('全部', 'All'), found.length], ...STATUS_ORDER.map(s => [s, L(STATUS[s]), found.filter(a => a.status === s).length])]} />
+          </div>}
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            {list.length ? <AgentRows agents={list} currentId={current?.id} queue={queue} onPick={id => go(view, id)} /> : <p className="px-4 py-10 text-center text-[14px] text-slate-700">{t('没有符合条件的中介。', 'No agents match.')}</p>}
+          </div>
+        </div>
+      )}
+      {current ? <div className="min-w-0 flex-1"><AgentDetail key={current.id} agent={current} comments={reviews.filter(r => r.agent_id === current.id).length} busy={busy} act={act} onBack={wide ? null : () => go(view)} /></div>
+        : wide && <div className="flex-1 bg-white" />}
+    </div>
+  )
+}
+
+/** #/admin: check agents' REN card + business card, approve or reject, moderate comments, manage points. Needs ADMIN_TOKEN. */
+export default function AdminPage() {
+  const { t } = useLang()
+  const text = useProblemText()
+  const route = useRoute()
+  const [tok, setTok] = useState(() => { try { return sessionStorage.getItem(KEY) || '' } catch { return '' } })
+  const [data, setData] = useState(null) // { agents, reviews }
+  const [problem, setProblem] = useState('')
+  const [lockedUntil, setLockedUntil] = useState(0)
+  const [busy, setBusy] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [toast, setToast] = useState(null)
+  const docs = useRef(new Map())
+
+  const dropDocs = () => { docs.current.forEach(p => p.then(u => u && URL.revokeObjectURL(u))); docs.current.clear() }
+  const signOut = (why = '') => {
+    try { sessionStorage.removeItem(KEY) } catch {}
+    dropDocs(); setTok(''); setData(null); setProblem(why); setToast(null)
+  }
+  /** Signs out on 401/429, which every call can return. True when the caller should stop. */
+  const refused = (r, why) => {
+    if (r.status === 429) { setLockedUntil(Date.now() + r.retry * 1000); signOut(); return true }
+    if (r.status === 401) { signOut(why); return true }
+    return false
+  }
+  async function load(key, why = 'expired') {
+    setLoading(true)
+    // One after the other, so a wrong key counts as one failed attempt, not two.
+    const a = await request(key, '?view=agents')
+    const r = a.ok ? await request(key, '?view=reviews') : a
+    setLoading(false)
+    if (refused(r, why)) return false
+    if (!r.ok) { setProblem(r.error); return false }
+    setProblem('')
+    setData({
+      agents: (Array.isArray(a.agents) ? a.agents : []).map(safeAgent).filter(Boolean),
+      reviews: (Array.isArray(r.reviews) ? r.reviews : []).filter(x => isRecord(x) && typeof x.id === 'string' && typeof x.text === 'string' && typeof x.project === 'string'),
+    })
+    return true
+  }
+  async function login(key) {
+    if (!await load(key, 'unauthorized')) return
+    try { sessionStorage.setItem(KEY, key) } catch {}
+    setTok(key)
+  }
+  useEffect(() => { if (tok && !data) load(tok) }, [])
+  useEffect(() => () => dropDocs(), [])
   useEffect(() => {
     if (!lockedUntil) return
     const timer = setTimeout(() => setLockedUntil(0), Math.max(0, lockedUntil - Date.now()))
     return () => clearTimeout(timer)
   }, [lockedUntil])
-  const call = async (path, opts = {}) => {
-    const r = await fetch(path, { ...opts, headers: { Authorization: `Bearer ${tok}`, ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } }).catch(() => null)
-    if (!r) return { ok: false }
-    if (r.status === 429) { await lock(r); return { ok: false, error: 'too_many_attempts' } }
-    if (r.status === 401) { save(''); return { ok: false } }
-    const data = await r.json().catch(() => null)
-    return data && typeof data === 'object' && !Array.isArray(data) ? { ...data, ok: r.ok && data.ok !== false } : { ok: false }
+  useEffect(() => { if (!toast) return; const timer = setTimeout(() => setToast(null), toast.bad ? 8000 : 4000); return () => clearTimeout(timer) }, [toast])
+
+  const loadDoc = useMemo(() => path => {
+    if (!docs.current.has(path)) {
+      const p = fetch(`/api/admin?doc=${encodeURIComponent(path)}`, { headers: { Authorization: `Bearer ${tok}` } })
+        .then(async r => {
+          if (r.ok) return URL.createObjectURL(await r.blob())
+          if (r.status === 401 || r.status === 429) refused({ status: r.status, retry: Number(r.headers.get('Retry-After')) || 900 }, 'expired')
+          return null
+        }).catch(() => null)
+      docs.current.set(path, p)
+      p.then(u => { if (!u) docs.current.delete(path) })
+    }
+    return docs.current.get(path)
+  }, [tok])
+
+  async function act(body) {
+    if (busy) return false
+    setBusy(true)
+    const r = await request(tok, '', body)
+    if (refused(r, 'expired')) { setBusy(false); return false }
+    if (!r.ok) {
+      setBusy(false)
+      setToast({ bad: true, text: r.error === 'network' ? t('没有保存：连不上服务器，请重试。', 'Not saved: cannot reach the server. Please retry.') : t('没有保存，请重试。', 'Not saved. Please try again.') })
+      return false
+    }
+    const who = data.agents.find(a => a.id === body.agent_id)?.name || ''
+    // Points and tiers can change with every action, so read the lists again.
+    await load(tok)
+    setBusy(false)
+    setToast({ text: {
+      approve: t(`已通过 ${who}`, `${who} approved`), reject: t(`已拒绝 ${who}`, `${who} rejected`), suspend: t(`已暂停 ${who}`, `${who} suspended`),
+      points: t(`已更新 ${who} 的积分`, `Points updated for ${who}`), feature: t('已设为精选', 'Comment featured'), unfeature: t('已取消精选', 'Comment unfeatured'),
+      hide: t('已隐藏，买家看不到了', 'Hidden from buyers'), unhide: t('已恢复显示', 'Comment restored'),
+    }[body.action] })
+    // The queue moves on by itself: next in line on a computer, back to the list on a phone.
+    if (route.view === 'pending' && route.id) go('pending')
+    return true
   }
-  return { tok, save, call, lock, lockedUntil }
-}
 
-function Doc({ path, tok, onLock }) {
-  const [src, setSrc] = useState('')
-  useEffect(() => {
-    let url = ''
-    fetch(`/api/admin?doc=${encodeURIComponent(path)}`, { headers: { Authorization: `Bearer ${tok}` } })
-      .then(r => {
-        if (r.status === 429) { onLock(r); return null }
-        return r.ok ? r.blob() : null
-      }).catch(() => null).then(b => { if (b) { url = URL.createObjectURL(b); setSrc(url) } })
-    return () => url && URL.revokeObjectURL(url)
-  }, [path, tok])
-  return src ? <a href={src} target="_blank" rel="noopener"><img src={src} alt="" className="h-28 w-44 rounded-lg object-cover ring-1 ring-slate-200" data-testid="admin-doc" /></a>
-    : <div className="h-28 w-44 rounded-lg bg-slate-100" />
-}
+  if (!tok) return <Login onLogin={login} busy={loading} problem={problem} lockedUntil={lockedUntil} />
 
-/** #/admin — check agents' REN card + business card, approve or reject, and moderate comments. Needs ADMIN_TOKEN. */
-export default function AdminPage() {
-  const { t, L } = useLang()
-  const { tok, save, call, lock, lockedUntil } = useAdmin()
-  const [input, setInput] = useState('')
-  const [tab, setTab] = useState('pending')
-  const [agents, setAgents] = useState(null)
-  const [reviews, setReviews] = useState(null)
-  const [n, setN] = useState(0)
-  const [problem, setProblem] = useState('')
-  useEffect(() => {
-    if (!tok) return
-    const note = r => setProblem(r.ok ? '' : (r.error || 'error'))
-    if (tab === 'reviews') call('/api/admin?view=reviews').then(r => { note(r); setReviews(r.reviews || []) })
-    else call(`/api/admin?view=agents${tab === 'pending' ? '&status=pending' : ''}`).then(r => { note(r); setAgents(r.agents || []) })
-  }, [tok, tab, n])
-  const act = async body => { await call('/api/admin', { method: 'POST', body: JSON.stringify(body) }); setN(x => x + 1) }
+  const waiting = (data?.agents || []).filter(a => a.status === 'pending')
+  const oldest = waiting.map(a => a.submitted_at || a.created_at).filter(Boolean).sort()[0]
+  const title = {
+    pending: waiting.length ? t(`${waiting.length} 位中介等你审核`, `${waiting.length} agent${waiting.length > 1 ? 's' : ''} waiting for you`) : t('待审核', 'To review'),
+    agents: t('全部中介', 'All agents'), reviews: t('评语管理', 'Comments'),
+  }[route.view]
+  const note = route.view === 'pending' && oldest ? t(`最久的等了 ${sinceText(oldest, t)}`, `Longest wait: ${sinceText(oldest, t)}`) : ''
+  const nav = [['pending', IcShield, t('待审核', 'To review')], ['agents', IcUsers, t('中介', 'Agents')], ['reviews', IcComment, t('评语', 'Comments')]]
+  const count = n => n > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#fde047] px-1.5 text-[12px] font-semibold tabular-nums text-slate-900" data-testid="admin-pending-count">{n}</span>
+  const inDetail = !!route.id && route.view !== 'reviews'
 
-  if (!tok) return (
-    <form onSubmit={e => { e.preventDefault(); if (lockedUntil > Date.now()) return; save(input.trim()) }} className="max-w-sm mx-auto mt-20 p-5 rounded-2xl bg-white ring-1 ring-slate-200 space-y-3" data-testid="admin-login">
-      <h1 className="text-[18px] font-semibold">{t('后台登录', 'Admin sign in')}</h1>
-      {lockedUntil > 0 && (
-        <p className="rounded-xl bg-rose-50 px-3 py-2.5 text-[13px] text-rose-800 ring-1 ring-rose-200" role="alert" data-testid="admin-locked">
-          {t(`尝试失败次数过多，后台已暂时锁定。请在约 ${Math.max(1, Math.ceil((lockedUntil - Date.now()) / 60000))} 分钟后再试。`,
-            `Too many failed attempts. Admin access is temporarily locked. Please try again in about ${Math.max(1, Math.ceil((lockedUntil - Date.now()) / 60000))} minutes.`)}
-        </p>
-      )}
-      <input type="password" value={input} onChange={e => setInput(e.target.value)} placeholder="ADMIN_TOKEN" className="h-11 w-full rounded-xl border border-slate-300 px-3" data-testid="admin-token" />
-      <button disabled={lockedUntil > 0} className="h-11 w-full rounded-full bg-slate-900 text-white font-medium disabled:opacity-50">{t('进入', 'Enter')}</button>
-    </form>
-  )
-
-  const tabBtn = (id, zh, en) => (
-    <button onClick={() => setTab(id)} className={`h-9 rounded-full px-4 text-[13px] font-semibold ${tab === id ? 'bg-slate-900 text-white' : 'bg-white ring-1 ring-slate-300'}`}>{t(zh, en)}</button>
-  )
   return (
-    <div className="min-h-full bg-[#f6f7f8]">
-      <main className="max-w-4xl mx-auto p-4 space-y-3" data-testid="admin">
-        <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-[20px] font-semibold mr-auto">{t('中介评语后台', 'Agent comments admin')}</h1>
-          {tabBtn('pending', '待审核', 'Pending')}{tabBtn('all', '全部中介', 'All agents')}{tabBtn('reviews', '评语', 'Comments')}
-          <button onClick={() => save('')} className="h-9 px-3 text-[13px] text-slate-600">{t('退出', 'Sign out')}</button>
+    <DocLoader.Provider value={loadDoc}>
+      <div className="flex h-dvh flex-col overflow-hidden bg-[#f3f5f7] lg:flex-row" data-testid="admin">
+        <aside className="hidden w-[208px] shrink-0 flex-col bg-slate-900 p-3 text-slate-200 lg:flex">
+          <div className="flex items-center gap-2.5 px-2 pb-5 pt-2">
+            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-blue-600 text-sm font-black text-white">MY</div>
+            <span className="text-[15px] font-semibold text-white">{t('管理后台', 'Back office')}</span>
+          </div>
+          <nav aria-label={t('后台栏目', 'Back office sections')} className="space-y-1">
+            {nav.map(([id, Ic, label]) => (
+              <a key={id} href={`#/admin?view=${id}`} aria-current={route.view === id ? 'page' : undefined} data-testid={`admin-nav-${id}`}
+                className={`flex h-10 items-center gap-2.5 rounded-lg px-2.5 text-[14px] font-medium ${route.view === id ? 'bg-white/15 text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white'}`}>
+                <Ic size={18} /><span className="flex-1">{label}</span>{id === 'pending' && count(waiting.length)}
+              </a>
+            ))}
+          </nav>
+          <div className="mt-auto space-y-1">
+            <a href="#/" className="flex h-10 items-center gap-2.5 rounded-lg px-2.5 text-[14px] text-slate-300 hover:bg-white/10 hover:text-white"><IcExternal size={18} />{t('打开网站', 'Open the site')}</a>
+            <button type="button" onClick={() => signOut()} className="flex h-10 w-full items-center gap-2.5 rounded-lg px-2.5 text-[14px] text-slate-300 hover:bg-white/10 hover:text-white"><IcLogout size={18} />{t('退出登录', 'Sign out')}</button>
+          </div>
+        </aside>
+
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <header className={`shrink-0 items-center gap-2 border-b border-slate-200 bg-white px-4 py-2 lg:flex lg:h-16 lg:px-6 ${inDetail ? 'hidden' : 'flex'}`}>
+            <div className="min-w-0 flex-1 lg:flex lg:items-baseline lg:gap-3">
+              <h1 className="truncate text-[18px] font-semibold text-slate-900 lg:text-[20px]">{title}</h1>
+              {note && <p className="text-[13px] text-slate-600">{note}</p>}
+            </div>
+            <button type="button" onClick={() => load(tok)} disabled={loading} aria-label={t('刷新', 'Refresh')} title={t('刷新', 'Refresh')} className="grid h-11 w-11 place-items-center rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-50 lg:h-9 lg:w-9"><IcRotate size={18} className={loading ? 'motion-safe:animate-spin' : ''} /></button>
+            <LangToggle className="shadow-none" />
+            <button type="button" onClick={() => signOut()} aria-label={t('退出登录', 'Sign out')} className="grid h-11 w-11 place-items-center rounded-lg text-slate-600 hover:bg-slate-100 lg:hidden"><IcLogout size={18} /></button>
+          </header>
+          {problem && <div role="alert" className="flex items-center gap-3 border-b border-amber-200 bg-amber-50 px-4 py-2 text-[14px] text-amber-950 lg:px-6" data-testid="admin-problem"><span className="flex-1">{text(problem)}</span><Btn onClick={() => load(tok)} disabled={loading}>{t('重试', 'Retry')}</Btn></div>}
+          <div className="min-h-0 flex-1">
+            {!data ? (loading && <Loading />) : route.view === 'reviews'
+              ? <Comments key={route.agent || ''} reviews={data.reviews} agents={data.agents} agentId={route.agent} busy={busy} act={act} />
+              : <Agents key={route.view} view={route.view} all={data.agents} reviews={data.reviews} route={route} busy={busy} act={act} />}
+          </div>
+        </main>
+
+        {!inDetail && <nav aria-label={t('后台栏目', 'Back office sections')} className="grid shrink-0 grid-cols-3 bg-slate-900 pb-[env(safe-area-inset-bottom)] lg:hidden">
+          {nav.map(([id, Ic, label]) => (
+            <a key={id} href={`#/admin?view=${id}`} aria-current={route.view === id ? 'page' : undefined}
+              className={`flex h-14 items-center justify-center gap-1.5 text-[14px] font-medium ${route.view === id ? 'text-white' : 'text-slate-400'}`}>
+              <Ic size={18} />{label}{id === 'pending' && count(waiting.length)}
+            </a>
+          ))}
+        </nav>}
+
+        <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-24 z-50 flex justify-center">
+          {toast && <p className={`flex items-center gap-2 rounded-lg px-4 py-2.5 text-[14px] font-medium text-white shadow-lg ${toast.bad ? 'bg-rose-800' : 'bg-slate-900'}`} data-testid="admin-toast">{!toast.bad && <IcCheck size={16} />}{toast.text}</p>}
         </div>
-        {problem && (
-          <p className="rounded-xl bg-amber-50 px-3 py-2.5 text-[13px] text-amber-900 ring-1 ring-amber-200" role="status" data-testid="admin-problem">
-            {problem === 'admin_not_configured' ? t('后台还没设置管理员密钥（ADMIN_TOKEN），暂时不能使用。', 'The admin key (ADMIN_TOKEN) is not set yet, so the back office is not available.')
-              : problem === 'storage_not_configured' ? t('后台存储还没连接，暂时不能使用。', 'Storage is not connected yet, so the back office is not available.')
-              : t('暂时读取不了数据，请稍后再试。', 'Could not load data right now. Please try again later.')}
-          </p>
-        )}
-        {tab !== 'reviews' ? (
-          <>
-            <p className="text-[13px] text-slate-600">{t('核实方法：在 BOVAEA 官网搜索 REN 号码或姓名，确认姓名、REN 号码、所属公司与上传的 REN 卡和名片一致，且证件在有效期内。',
-              'How to check: search the REN number or name on the BOVAEA site and confirm the name, REN number and firm match the uploaded REN card and business card, and that the card is still valid.')}{' '}
-              <a href={BOVAEA} target="_blank" rel="noopener" className="font-medium text-blue-700 underline">BOVAEA / LPPEH</a></p>
-            {agents === null ? <div className="h-24 rounded-xl bg-white animate-pulse" /> : agents.length === 0 ? <p className="text-[14px] text-slate-600">{t('没有记录。', 'Nothing here.')}</p> : (
-              <ul className="space-y-2.5">{agents.map(a => (
-                <li key={a.id} className="rounded-xl bg-white p-4 ring-1 ring-slate-200" data-testid="admin-agent">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold">{a.name}</span><span className="text-[13px]">{a.ren}</span><TierBadge tier={a.tier} />
-                    <span className="text-[12px] rounded-full bg-slate-100 px-2 py-0.5">{a.status}</span>
-                    <span className="text-[12px] text-slate-500 ml-auto">{a.points} {t('分', 'pts')}</span>
-                  </div>
-                  <div className="text-[13px] text-slate-600">{a.agency}{a.agency_reg ? ` (${a.agency_reg})` : ''} · {a.phone} · {a.email}</div>
-                  <div className="mt-2 flex flex-wrap gap-2">{a.docs && <><Doc path={a.docs.ren_card} tok={tok} onLock={lock} /><Doc path={a.docs.business_card} tok={tok} onLock={lock} /></>}</div>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {a.status !== 'approved' && <button onClick={() => act({ action: 'approve', agent_id: a.id })} className="h-9 rounded-full bg-emerald-600 px-4 text-[13px] font-medium text-white" data-testid="admin-approve">{t('通过', 'Approve')}</button>}
-                    {a.status !== 'rejected' && <button onClick={() => { const reason = window.prompt(t('拒绝原因（会显示给中介）', 'Reason (shown to the agent)')) ; if (reason !== null) act({ action: 'reject', agent_id: a.id, reason }) }} className="h-9 rounded-full bg-white px-4 text-[13px] font-medium ring-1 ring-rose-300 text-rose-700">{t('拒绝', 'Reject')}</button>}
-                    {a.status === 'approved' && <button onClick={() => act({ action: 'suspend', agent_id: a.id })} className="h-9 rounded-full bg-white px-4 text-[13px] font-medium ring-1 ring-slate-300">{t('暂停', 'Suspend')}</button>}
-                    <button onClick={() => { const d = window.prompt(t('调整积分（例如 20 或 -20）', 'Adjust points (e.g. 20 or -20)')); if (d) act({ action: 'points', agent_id: a.id, delta: Number(d), reason: 'manual' }) }} className="h-9 rounded-full bg-white px-4 text-[13px] font-medium ring-1 ring-slate-300">{t('调整积分', 'Adjust points')}</button>
-                  </div>
-                </li>
-              ))}</ul>
-            )}
-          </>
-        ) : reviews === null ? <div className="h-24 rounded-xl bg-white animate-pulse" /> : reviews.length === 0 ? <p className="text-[14px] text-slate-600">{t('还没有评语。', 'No comments yet.')}</p> : (
-          <ul className="space-y-2.5">{reviews.map(r => (
-            <li key={r.id} className={`rounded-xl bg-white p-4 ring-1 ${r.hidden ? 'ring-rose-300 opacity-70' : 'ring-slate-200'}`} data-testid="admin-review">
-              <div className="text-[12px] text-slate-500">{r.project} · {r.agent_id} · 👍 {r.helpful || 0} {r.featured ? '· ★' : ''} {r.hidden ? `· ${t('已隐藏', 'hidden')}` : ''}</div>
-              {r.stance && <div className="text-[12px] font-medium">{L(STANCE[r.stance])}{r.represents ? t(' · 代理此楼盘', ' · represents') : ''}</div>}
-              <p className="mt-1 text-[14px] whitespace-pre-line">{r.text}</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <button onClick={() => act({ action: r.featured ? 'unfeature' : 'feature', id: r.id })} className="h-8 rounded-full bg-white px-3 text-[13px] ring-1 ring-slate-300" data-testid="admin-feature">{r.featured ? t('取消精选', 'Unfeature') : t('设为精选', 'Feature')}</button>
-                <button onClick={() => act({ action: r.hidden ? 'unhide' : 'hide', id: r.id })} className="h-8 rounded-full bg-white px-3 text-[13px] ring-1 ring-rose-300 text-rose-700">{r.hidden ? t('恢复', 'Unhide') : t('隐藏', 'Hide')}</button>
-                <a href={`#/${r.project.startsWith('launch-') ? 'launch' : 'property'}/${r.project.replace(/^(launch|property)-/, '')}`} className="h-8 inline-flex items-center px-3 text-[13px] text-blue-700">{t('打开楼盘', 'Open project')}</a>
-              </div>
-            </li>
-          ))}</ul>
-        )}
-      </main>
-    </div>
+      </div>
+    </DocLoader.Provider>
   )
 }

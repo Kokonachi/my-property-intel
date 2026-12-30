@@ -57,7 +57,7 @@ export default async function handler(req, res) {
     let agents = (await Promise.all(paths.map(getJSON))).filter(Boolean)
     if (q.status) agents = agents.filter(a => a.status === q.status)
     agents.sort((a, b) => String(b.submitted_at).localeCompare(String(a.submitted_at)))
-    return res.status(200).json({ ok: true, agents: agents.map(a => ({ ...selfAgent(a), docs: a.docs, reviewed: a.reviewed || [] })) })
+    return res.status(200).json({ ok: true, agents: agents.map(a => ({ ...selfAgent(a), submitted_at: a.submitted_at || null, docs: a.docs, reviewed: a.reviewed || [] })) })
   }
 
   if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({ ok: false }) }
