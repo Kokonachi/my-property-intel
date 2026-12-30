@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AppNav } from '../components/AppNav.jsx'
 import { Footer } from '../components/ui.jsx'
+import UnitRentals from '../components/UnitRentals.jsx'
 import AgentReviews from '../components/AgentReviews.jsx'
 import { NoteChip } from '../components/NoteChip.jsx'
 import { useLang } from '../lib/i18n.jsx'
@@ -602,6 +603,7 @@ export default function LaunchDetail({ p }) {
           </div>
         </details>
 
+        <UnitRentals kind="launch" id={p.id} name={p.name} />
         <AgentReviews kind="launch" id={p.id} />
       </main>
       <Footer />

@@ -177,3 +177,11 @@ Implemented the 2026-11-15 critique (`/workspace/critique/property-intel/`) with
 - EN: “1 sale” / “N sales”. “Kl Gateway” displays as “KL Gateway”.
 - Rent samples ≤2: text line, not a scatter. No-yield KPI: light “暂无” / “N/A”.
 - Detail KPIs state unit type: transacted price shows inferred size (price ÷ median psf) and bedrooms when a similar rent listing exists; asking rent shows beds + size. A “按户型对比” table pairs median rent with size-matched value (psf × size).
+
+## Owner rentals (#/owner, api/rentals.js)
+Owners list a unit for rent and authorise one verified agent to answer tenants and do viewings.
+- Privacy by design: the API has no field for an owner's name, phone or unit number, and drops any extra field. The owner is a
+  random key on their device (server keeps a hash); a private link moves it to another phone. Lost key = the unit expires in 60 days.
+- Agents switch "accept owners" on once in #/agent; that is their consent to show WhatsApp to owners and tenants.
+- Counts are owner-entered and unverified; 20 units per key and 10 new units per network address per day.
+- Test: `node scripts/test_rentals.mjs`.
