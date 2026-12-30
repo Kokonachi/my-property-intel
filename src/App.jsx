@@ -5,6 +5,8 @@ const MapPage = lazy(() => import('./pages/MapPage.jsx'))
 const RealDetailPage = lazy(() => import('./pages/RealDetailPage.jsx'))
 const LaunchExplore = lazy(() => import('./pages/LaunchExplore.jsx'))
 const LaunchDetail = lazy(() => import('./pages/LaunchDetail.jsx'))
+const AgentPage = lazy(() => import('./pages/AgentPage.jsx'))
+const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
 
@@ -24,7 +26,16 @@ export default function App() {
   const launch = hash.match(/^#\/launch\/([^/?]+)/)
   const explore = hash.match(/^#\/explore(?:\/([^/?]+))?\/?$/)
   const isMap = hash === '#/map' || hash.startsWith('#/map?')
+  const isAgent = hash === '#/agent' || hash.startsWith('#/agent?')
+  const isAdmin = hash === '#/admin' || hash.startsWith('#/admin?')
   useEffect(() => { window.scrollTo(0, 0) }, [hash])
+  // Agent and admin pages share the SPA document; keep them out of search indexes while open.
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="robots"]')
+    if (!meta) return
+    if (isAgent || isAdmin) meta.setAttribute('content', 'noindex, nofollow')
+    else meta.setAttribute('content', 'index, follow, max-snippet:-1, max-image-preview:large')
+  }, [isAgent, isAdmin])
 
   let page = <LaunchHome />
   if (property) {
@@ -42,6 +53,10 @@ export default function App() {
     page = <LaunchExplore focusId={id} />
   } else if (isMap) {
     page = <MapPage />
+  } else if (isAgent) {
+    page = <AgentPage />
+  } else if (isAdmin) {
+    page = <AdminPage />
   }
   return (
     <Suspense fallback={<div className="min-h-screen bg-[#f6f7f8]" aria-busy="true" />}>

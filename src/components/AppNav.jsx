@@ -14,6 +14,7 @@ export function NavTabs({ active, className = '' }) {
     <nav className={`flex items-center gap-1 p-0.5 rounded-full bg-slate-100/80 border border-slate-200 ${className}`} aria-label={t('栏目', 'Sections')}>
       {tab('launches', '#/', '新楼盘', 'New launches')}
       {tab('map', '#/map', '租金回报地图', 'Yield map')}
+      {tab('agent', '#/agent', '中介专区', 'For agents')}
     </nav>
   )
 }

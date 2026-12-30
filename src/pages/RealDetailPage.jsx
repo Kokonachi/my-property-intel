@@ -3,6 +3,7 @@ import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, Tooltip, ResponsiveContaine
 import { REAL, REAL_META, isThinSample, rentSampleN, RANK_MIN_SAMPLES } from '../data/real.js'
 import { TYPE_LABEL, fmtRM, fmtRMk } from '../data/properties.js'
 import { Footer, Logo } from '../components/ui.jsx'
+import AgentReviews from '../components/AgentReviews.jsx'
 import ProjectPhoto from '../components/ProjectPhoto.jsx'
 import { useLang, LangToggle } from '../lib/i18n.jsx'
 import { NavTabs } from '../components/AppNav.jsx'
@@ -744,6 +745,7 @@ export default function RealDetailPage({ p }) {
             </section>
           </div>
         </details>
+        <AgentReviews kind="property" id={p.id} />
       <Footer />
       </main>
         {isDesktop && p.lat != null && p.lng != null && (
