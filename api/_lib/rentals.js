@@ -1,5 +1,5 @@
 // Rental units entered by owners: rentals/<project>/<unit>.json
-//   { id, project, owner_id, rooms, size, rent, furnish, agent_id, created_at, expires_at }
+//   { id, project, owner_id, rooms, rent, agent_id, created_at, expires_at }
 // Privacy by design: there is no field for the owner's name, phone, email or unit number, so none can leak or be resold.
 // The owner is known only by a random key kept on their own device; the server stores a hash of it.
 // Pointer files make "my units" and "units authorised to me" cheap to list:
@@ -10,7 +10,6 @@ import { loadAgent, publicAgent } from './agents.js'
 
 export const DAYS_LIVE = 60
 export const ROOMS = [0, 1, 2, 3, 4]            // 0 = studio, 4 = four or more
-export const FURNISH = ['none', 'part', 'full']
 
 const ID = /^((?:launch|property)-[A-Za-z0-9_-]{1,80})~([a-f0-9]{24})$/
 export function parseUnitId(id) {
@@ -56,7 +55,6 @@ const readAll = async prefix => (await Promise.all((await listPaths(prefix)).map
 const follow = async prefix => (await Promise.all((await readAll(prefix)).map(p => loadUnit(p.id)))).filter(Boolean)
 
 export const unitsOfProject = async project => (await readAll(`rentals/${project}/`)).filter(isLive)
-export const allUnits = async () => (await readAll('rentals/')).filter(isLive)
 export const unitsOfOwner = async ownerId => (await follow(`rental-owners/${ownerId}/`)).filter(u => u.owner_id === ownerId)
 export const unitsOfAgent = async agentId => (await follow(`rental-agents/${agentId}/`)).filter(u => u.agent_id === agentId && isLive(u))
 
@@ -75,6 +73,6 @@ export async function agentCards(units) {
 
 /** The facts about a unit that anyone may see. */
 export const publicUnit = (u, cards) => ({
-  id: u.id, project: u.project, rooms: u.rooms, size: u.size, rent: u.rent, furnish: u.furnish,
+  id: u.id, project: u.project, rooms: u.rooms, rent: u.rent,
   agent: cards?.get(u.agent_id) || null,
 })

@@ -1,10 +1,9 @@
 // Units for rent, entered by owners, and the licensed agent each owner authorises to answer tenants and do viewings.
 // GET  /api/rentals?project=property-real-x   → { ok, count, units } live units in one project (public)
-// GET  /api/rentals?view=counts               → { ok, counts: { project: n } } (public)
 // GET  /api/rentals?view=agents&project=...   → { ok, agents } verified agents who accept owners (no phone numbers)
 // GET  /api/rentals?view=mine                 (Bearer owner key)  → { ok, units }
 // GET  /api/rentals?view=assigned             (Bearer agent token) → { ok, on, units }
-// POST /api/rentals { action: 'create', project, rooms, size, rent, furnish, agent_id }  → { ok, key, unit }
+// POST /api/rentals { action: 'create', project, rooms, rent, agent_id }  → { ok, key, unit }
 // POST /api/rentals { action: 'authorise', id, agent_id|null } | { action: 'renew', id } | { action: 'remove', id }  (owner)
 // POST /api/rentals { action: 'accepting', on } | { action: 'release', id }  (agent)
 import { randomBytes } from 'node:crypto'
@@ -13,8 +12,8 @@ import { storeReady, getJSON, putJSON, listPaths } from './_lib/store.js'
 import { agentFromReq, loadAgent, saveAgent, publicAgent } from './_lib/agents.js'
 import { tierRank } from '../src/lib/agentTiers.js'
 import {
-  ROOMS, FURNISH, newOwnerKey, ownerFromReq, expiry, isLive, loadUnit, saveUnit, deleteUnit,
-  unitsOfProject, allUnits, unitsOfOwner, unitsOfAgent, canAct, agentCards, publicUnit,
+  ROOMS, newOwnerKey, ownerFromReq, expiry, isLive, loadUnit, saveUnit, deleteUnit,
+  unitsOfProject, unitsOfOwner, unitsOfAgent, canAct, agentCards, publicUnit,
 } from './_lib/rentals.js'
 
 const PROJECT = /^(launch|property)-[A-Za-z0-9_-]{1,80}$/
@@ -24,12 +23,6 @@ const MAX_PER_DAY = 10     // new units per network address per day
 const ownerUnit = (u, cards) => ({ ...publicUnit(u, cards), expires_at: u.expires_at, live: isLive(u) })
 
 async function get(req, res, q) {
-  if (q.view === 'counts') {
-    const counts = {}
-    for (const u of await allUnits()) counts[u.project] = (counts[u.project] || 0) + 1
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60')
-    return res.status(200).json({ ok: true, counts })
-  }
   if (q.view === 'mine') {
     const owner = ownerFromReq(req)
     if (!owner) return res.status(401).json({ ok: false, error: 'not_signed_in' })
@@ -62,13 +55,10 @@ async function get(req, res, q) {
 async function create(req, res, b) {
   const project = String(b.project || '')
   const rooms = Number(b.rooms), rent = Math.round(Number(b.rent))
-  const size = b.size == null || b.size === '' ? null : Math.round(Number(b.size))
   const bad = []
   if (!PROJECT.test(project)) bad.push('project')
   if (b.rooms == null || b.rooms === '' || !ROOMS.includes(rooms)) bad.push('rooms')
   if (!(rent >= 200 && rent <= 200000)) bad.push('rent')
-  if (size !== null && !(size >= 100 && size <= 20000)) bad.push('size')
-  if (!FURNISH.includes(b.furnish)) bad.push('furnish')
   if (bad.length) return res.status(400).json({ ok: false, error: 'invalid', fields: bad })
   const agentId = b.agent_id ? String(b.agent_id) : null
   if (agentId && !(/^[a-f0-9]{24}$/.test(agentId) && canAct(await loadAgent(agentId)))) {
@@ -88,7 +78,7 @@ async function create(req, res, b) {
 
   const u = {
     id: `${project}~${randomBytes(12).toString('hex')}`, project, owner_id: owner,
-    rooms, size, rent, furnish: b.furnish, agent_id: agentId,
+    rooms, rent, agent_id: agentId,
     created_at: new Date().toISOString(), expires_at: expiry(),
   }
   await saveUnit(u)

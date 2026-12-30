@@ -5,16 +5,13 @@ import { useRentals, waLink, projectKey } from '../lib/ownerApi.js'
 export const ROOM_LABEL = [
   { zh: 'Studio', en: 'Studio' }, { zh: '1 房', en: '1 bed' }, { zh: '2 房', en: '2 beds' }, { zh: '3 房', en: '3 beds' }, { zh: '4 房以上', en: '4+ beds' },
 ]
-export const FURNISH_LABEL = {
-  full: { zh: '全家具', en: 'Fully furnished' }, part: { zh: '半家具', en: 'Partly furnished' }, none: { zh: '无家具', en: 'Unfurnished' },
-}
 export const rm = v => `RM ${Number(v).toLocaleString('en-MY')}`
 const publicGet = path => api(path, { auth: false })
 
-/** "2 房 · 850 平方尺 · 半家具" */
+/** "2 房" */
 export function useUnitText() {
-  const { t, L } = useLang()
-  return u => [L(ROOM_LABEL[u.rooms]), u.size ? `${u.size.toLocaleString('en-MY')} ${t('平方尺', 'sqft')}` : null, L(FURNISH_LABEL[u.furnish])].filter(Boolean).join(' · ')
+  const { L } = useLang()
+  return u => L(ROOM_LABEL[u.rooms])
 }
 
 /** "正在出租" on a project page: how many units owners have entered, and the agent each owner authorised. */

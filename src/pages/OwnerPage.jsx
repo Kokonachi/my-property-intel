@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AppNav } from '../components/AppNav.jsx'
 import { Footer } from '../components/ui.jsx'
 import { TierBadge } from '../components/AgentReviews.jsx'
-import { ROOM_LABEL, FURNISH_LABEL, rm, useUnitText } from '../components/UnitRentals.jsx'
+import { ROOM_LABEL, rm, useUnitText } from '../components/UnitRentals.jsx'
 import { useLang } from '../lib/i18n.jsx'
 import { useOwnerKey, setOwnerKey, dismissIncoming, privateLink, post, useRentals, waLink } from '../lib/ownerApi.js'
 import { projectByKey, searchProjects } from '../lib/rentalProjects.js'
@@ -79,18 +79,16 @@ function ProjectSearch() {
 
 function AddUnit({ project, onDone }) {
   const { t, L } = useLang()
-  const [f, setF] = useState({ rooms: null, rent: '', size: '', furnish: null, agent_id: null })
+  const [f, setF] = useState({ rooms: null, rent: '', agent_id: null })
   const [bad, setBad] = useState([])
   const [state, setState] = useState('idle')
   const set = (k, v) => { setF(x => ({ ...x, [k]: v })); setBad(b => b.filter(x => x !== k)) }
   async function submit(e) {
     e.preventDefault()
     const miss = []
-    const rent = Number(f.rent), size = Number(f.size)
+    const rent = Number(f.rent)
     if (f.rooms === null) miss.push('rooms')
     if (!(rent >= 200 && rent <= 200000)) miss.push('rent')
-    if (f.size && !(size >= 100 && size <= 20000)) miss.push('size')
-    if (!f.furnish) miss.push('furnish')
     setBad(miss)
     if (miss.length) return
     setState('sending')
@@ -106,20 +104,14 @@ function AddUnit({ project, onDone }) {
         <p className="text-[13px] text-slate-600">{L(project.area)} · <a href="#/owner" className="font-medium text-blue-700 hover:underline">{t('换楼盘', 'Change')}</a></p>
       </div>
       <Chips label={t('房型', 'Bedrooms')} options={ROOM_LABEL.map((l, i) => [i, l])} value={f.rooms} onChange={v => set('rooms', v)} error={bad.includes('rooms') && t('请选房型。', 'Choose the bedrooms.')} />
-      <div className="grid grid-cols-2 gap-3">
+      <div>
         <label className="block">
           <span className="text-[13px] font-medium text-slate-800">{t('月租（RM）', 'Monthly rent (RM)')}</span>
           <input className={`${input} mt-1.5`} inputMode="numeric" value={f.rent} onChange={e => set('rent', e.target.value.replace(/\D/g, '').slice(0, 6))} data-testid="o-rent" />
           {bad.includes('rent') ? <span className="mt-1 block text-[12px] text-rose-700" role="alert">{t('请填月租，最少 RM 200。', 'Enter the rent, at least RM 200.')}</span>
             : project.rent ? <span className="mt-1 block text-[12px] text-slate-600">{t(`同楼盘叫租中位 ${rm(project.rent)}`, `Median asking rent here: ${rm(project.rent)}`)}</span> : null}
         </label>
-        <label className="block">
-          <span className="text-[13px] font-medium text-slate-800">{t('面积 平方尺（可不填）', 'Size in sqft (optional)')}</span>
-          <input className={`${input} mt-1.5`} inputMode="numeric" value={f.size} onChange={e => set('size', e.target.value.replace(/\D/g, '').slice(0, 5))} data-testid="o-size" />
-          {bad.includes('size') && <span className="mt-1 block text-[12px] text-rose-700" role="alert">{t('面积要在 100 到 20,000 之间。', 'Size must be 100 to 20,000.')}</span>}
-        </label>
       </div>
-      <Chips label={t('家具', 'Furnishing')} options={['full', 'part', 'none'].map(k => [k, FURNISH_LABEL[k]])} value={f.furnish} onChange={v => set('furnish', v)} error={bad.includes('furnish') && t('请选家具情况。', 'Choose the furnishing.')} />
       <div>
         <div className="mb-1.5 text-[13px] font-medium text-slate-800">{t('授权哪位中介代你回复租客、带看房？', 'Which agent should answer tenants and do viewings for you?')}</div>
         <AgentPicker project={project.key} value={f.agent_id} onPick={v => set('agent_id', v)} noneLabel={t('暂时不授权，只登记', 'No agent for now, just list it')} />
@@ -205,27 +197,6 @@ function SaveLink({ ownerKey }) {
   )
 }
 
-/** How many units are for rent in each project. */
-function Counts() {
-  const { t, L } = useLang()
-  const [data] = useRentals('view=counts')
-  const rows = Object.entries(data?.ok && data.counts || {}).map(([k, n]) => ({ p: projectByKey(k), n })).filter(r => r.p).sort((a, b) => b.n - a.n)
-  if (!rows.length) return null
-  const total = rows.reduce((s, r) => s + r.n, 0)
-  return (
-    <section className={card} data-testid="rental-counts">
-      <h2 className="text-[16px] font-semibold text-slate-900">{t(`${rows.length} 个楼盘，共 ${total} 个单位正在出租`, `${total} for rent across ${rows.length} project${rows.length === 1 ? "" : "s"}`)}</h2>
-      <ul className="mt-2 divide-y divide-slate-200">
-        {rows.slice(0, 10).map(({ p, n }) => (
-          <li key={p.key}><a href={p.href} className="flex min-h-11 items-center gap-3 py-2 text-[14px] text-slate-900 hover:underline">
-            <span className="flex-1 font-medium">{p.name}</span><span className="text-[13px] text-slate-600">{L(p.area)}</span><b className="w-8 text-right tabular-nums">{n}</b></a></li>
-        ))}
-      </ul>
-      <p className="mt-2 text-[12px] text-slate-600">{t('由业主自行登记，未经核实；60 天没有续期就不再计算。', 'Entered by owners and not verified. Units drop out after 60 days unless renewed.')}</p>
-    </section>
-  )
-}
-
 /** #/owner — pick a project, enter the unit, authorise an agent; then manage it. #/owner/<project> opens the form directly. */
 export default function OwnerPage({ project: projectKey }) {
   const { t } = useLang()
@@ -261,7 +232,6 @@ export default function OwnerPage({ project: projectKey }) {
           ) : null}
           {units.length ? <SaveLink ownerKey={key} /> : null}
           <ProjectSearch />
-          <Counts />
         </>)}
       </main>
       <Footer />

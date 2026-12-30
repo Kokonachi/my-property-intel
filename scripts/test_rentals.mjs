@@ -23,7 +23,7 @@ async function agent(n, extra = {}) {
   return { id, token }
 }
 const P = 'property-real-test'
-const unit = { action: 'create', project: P, rooms: 2, rent: '2500', size: '', furnish: 'part' }
+const unit = { action: 'create', project: P, rooms: 2, rent: '2500' }
 const a = await agent(11), b = await agent(22, { reviewed: [P] }), pend = await agent(33, { status: 'pending' })
 
 // Agents are offered only after approval and opting in; no contact details in the picker.
@@ -36,7 +36,7 @@ assert.ok(!/0120000|@/.test(JSON.stringify(r)))
 
 // Create: validation, key issued once, unapproved agent refused.
 r = await post({ action: 'create', project: P })
-assert.deepEqual(r.fields, ['rooms', 'rent', 'furnish'])
+assert.deepEqual(r.fields, ['rooms', 'rent'])
 assert.equal((await post({ ...unit, agent_id: pend.id })).error, 'agent_unavailable')
 r = await post({ ...unit, agent_id: a.id, name: 'Tan', phone: '0123', unit_no: 'A-12-3' })
 const { key } = r, id = r.unit.id
@@ -50,7 +50,6 @@ r = await call('GET', { q: { project: P } })
 assert.equal(r.count, 2)
 assert.equal(r.units[0].agent.whatsapp, '0120000011')
 assert.ok(!/owner|expires|created/.test(JSON.stringify(r)))
-assert.deepEqual((await call('GET', { q: { view: 'counts' } })).counts, { [P]: 2 })
 
 // Only the owner can change a unit; another owner or an agent cannot.
 const other = (await post(unit)).key
