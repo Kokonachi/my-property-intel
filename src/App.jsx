@@ -7,6 +7,7 @@ const LaunchExplore = lazy(() => import('./pages/LaunchExplore.jsx'))
 const LaunchDetail = lazy(() => import('./pages/LaunchDetail.jsx'))
 const AgentPage = lazy(() => import('./pages/AgentPage.jsx'))
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
+const PortfolioPage = lazy(() => import('./pages/PortfolioPage.jsx'))
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
 import { initAnalytics, trackPage } from './lib/analytics.js'
@@ -26,19 +27,21 @@ export default function App() {
   const property = hash.match(/^#\/property\/([^/?]+)/)
   const launch = hash.match(/^#\/launch\/([^/?]+)/)
   const explore = hash.match(/^#\/explore(?:\/([^/?]+))?\/?$/)
+  const portfolio = hash.match(/^#\/portfolio(?:\/([^?]*))?/)
   const isMap = hash === '#/map' || hash.startsWith('#/map?')
   const isAgent = hash === '#/agent' || hash.startsWith('#/agent?')
   const isAdmin = hash === '#/admin' || hash.startsWith('#/admin?')
+  const isPortfolio = Boolean(portfolio)
   useEffect(() => { initAnalytics() }, [])
   useEffect(() => { trackPage(hash) }, [hash])
   useEffect(() => { window.scrollTo(0, 0) }, [hash])
-  // Agent and admin pages share the SPA document; keep them out of search indexes while open.
+  // Agent, admin and personal portfolio pages share the SPA document; keep them out of search indexes while open.
   useEffect(() => {
     const meta = document.querySelector('meta[name="robots"]')
     if (!meta) return
-    if (isAgent || isAdmin) meta.setAttribute('content', 'noindex, nofollow')
+    if (isAgent || isAdmin || isPortfolio) meta.setAttribute('content', 'noindex, nofollow')
     else meta.setAttribute('content', 'index, follow, max-snippet:-1, max-image-preview:large')
-  }, [isAgent, isAdmin])
+  }, [isAgent, isAdmin, isPortfolio])
 
   let page = <LaunchHome />
   if (property) {
@@ -56,6 +59,8 @@ export default function App() {
     page = <LaunchExplore focusId={id} />
   } else if (isMap) {
     page = <MapPage />
+  } else if (isPortfolio) {
+    page = <PortfolioPage sub={portfolio[1] || ''} />
   } else if (isAgent) {
     page = <AgentPage />
   } else if (isAdmin) {
