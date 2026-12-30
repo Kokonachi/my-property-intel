@@ -4,6 +4,7 @@ import { Footer } from '../components/ui.jsx'
 import { useLang } from '../lib/i18n.jsx'
 import { api, useAgent, setAgentToken, getAgentToken, shrinkImage, safeAgent } from '../lib/agentApi.js'
 import { TIERS, POINTS, tierOf, nextTier } from '../lib/agentTiers.js'
+import AgentRentals from '../components/AgentRentals.jsx'
 import { TierBadge } from '../components/AgentReviews.jsx'
 
 const input = 'h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-[15px] outline-none focus:border-slate-900'
@@ -177,6 +178,8 @@ function Dashboard({ agent }) {
         </p>
         {agent.status === 'approved' && <a href="#/" className="mt-3 inline-block text-[14px] font-medium text-blue-700 hover:underline">{t('去挑一个楼盘写评语 →', 'Pick a project to comment on →')}</a>}
       </section>
+
+      {agent.status === 'approved' && <AgentRentals />}
 
       <section className="rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-slate-200/80" data-testid="agent-points">
         <div className="flex items-baseline justify-between">

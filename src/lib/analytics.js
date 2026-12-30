@@ -59,20 +59,21 @@ export function routeOf(hash) {
   return h.replace(/^\/(launch|property|explore)\/[^/]+/, '/$1/[id]')
 }
 
-/** Vercel includes the original hash in the URL it sends. Keep any extra parameters on agent/admin URLs out of analytics. */
+/** Vercel includes the original hash in the URL it sends. Keep any extra parameters on agent/admin/owner URLs out of analytics. */
 export function privateAnalyticsEvent(event) {
   try {
     const u = new URL(event.url)
     const hashPath = u.hash.replace(/^#/, '').split('?')[0]
-    const isPrivate = p => p === '/agent' || p === '/admin' || p.startsWith('/agent/') || p.startsWith('/admin/')
+    const PRIVATE = ['/agent', '/admin', '/owner']
+    const isPrivate = p => PRIVATE.some(x => p === x || p.startsWith(x + '/'))
     if (!isPrivate(u.pathname) && !isPrivate(hashPath)) return event
     const kept = new URLSearchParams()
     for (const k of UTM_KEYS) { const v = u.searchParams.get(k); if (v) kept.set(k, v.slice(0, 100)) }
     u.search = kept.toString()
     u.username = ''
     u.password = ''
-    if (u.hash) u.hash = hashPath && (hashPath === '/agent' || hashPath === '/admin') ? '#' + hashPath : ''
-    if (isPrivate(u.pathname) && u.pathname !== '/agent' && u.pathname !== '/admin') u.pathname = u.pathname.startsWith('/agent/') ? '/agent' : '/admin'
+    if (u.hash) u.hash = PRIVATE.includes(hashPath) ? '#' + hashPath : ''
+    if (isPrivate(u.pathname)) u.pathname = PRIVATE.find(x => u.pathname === x || u.pathname.startsWith(x + '/'))
     return { ...event, url: u.href }
   } catch { return null }
 }

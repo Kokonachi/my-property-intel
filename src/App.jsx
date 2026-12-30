@@ -6,15 +6,19 @@ const RealDetailPage = lazy(() => import('./pages/RealDetailPage.jsx'))
 const LaunchExplore = lazy(() => import('./pages/LaunchExplore.jsx'))
 const LaunchDetail = lazy(() => import('./pages/LaunchDetail.jsx'))
 const AgentPage = lazy(() => import('./pages/AgentPage.jsx'))
+const OwnerPage = lazy(() => import('./pages/OwnerPage.jsx'))
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
+import { takeOwnerKey } from './lib/ownerApi.js'
 import { initAnalytics, trackPage } from './lib/analytics.js'
+
+takeOwnerKey()
 
 function useHash() {
   const [h, setH] = useState(window.location.hash || '#/')
   useEffect(() => {
-    const on = () => setH(window.location.hash || '#/')
+    const on = () => { takeOwnerKey(); setH(window.location.hash || '#/') }
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])
@@ -29,16 +33,18 @@ export default function App() {
   const isMap = hash === '#/map' || hash.startsWith('#/map?')
   const isAgent = hash === '#/agent' || hash.startsWith('#/agent?')
   const isAdmin = hash === '#/admin' || hash.startsWith('#/admin?')
+  const owner = hash.match(/^#\/owner(?:\/((?:launch|property)-[A-Za-z0-9_-]{1,80}))?\/?(?:\?|$)/)
+  const isOwner = Boolean(owner)
   useEffect(() => { initAnalytics() }, [])
   useEffect(() => { trackPage(hash) }, [hash])
   useEffect(() => { window.scrollTo(0, 0) }, [hash])
-  // Agent and admin pages share the SPA document; keep them out of search indexes while open.
+  // Agent, owner and admin pages share the SPA document; keep them out of search indexes while open.
   useEffect(() => {
     const meta = document.querySelector('meta[name="robots"]')
     if (!meta) return
-    if (isAgent || isAdmin) meta.setAttribute('content', 'noindex, nofollow')
+    if (isAgent || isAdmin || isOwner) meta.setAttribute('content', 'noindex, nofollow')
     else meta.setAttribute('content', 'index, follow, max-snippet:-1, max-image-preview:large')
-  }, [isAgent, isAdmin])
+  }, [isAgent, isAdmin, isOwner])
 
   let page = <LaunchHome />
   if (property) {
@@ -58,6 +64,8 @@ export default function App() {
     page = <MapPage />
   } else if (isAgent) {
     page = <AgentPage />
+  } else if (isOwner) {
+    page = <OwnerPage key={owner[1] || ''} project={owner[1] || ''} />
   } else if (isAdmin) {
     page = <AdminPage />
   }
