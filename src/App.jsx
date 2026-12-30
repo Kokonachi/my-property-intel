@@ -7,6 +7,7 @@ const LaunchExplore = lazy(() => import('./pages/LaunchExplore.jsx'))
 const LaunchDetail = lazy(() => import('./pages/LaunchDetail.jsx'))
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
+import { initAnalytics, trackPage } from './lib/analytics.js'
 
 function useHash() {
   const [h, setH] = useState(window.location.hash || '#/')
@@ -24,6 +25,8 @@ export default function App() {
   const launch = hash.match(/^#\/launch\/([^/?]+)/)
   const explore = hash.match(/^#\/explore(?:\/([^/?]+))?\/?$/)
   const isMap = hash === '#/map' || hash.startsWith('#/map?')
+  useEffect(() => { initAnalytics() }, [])
+  useEffect(() => { trackPage(hash) }, [hash])
   useEffect(() => { window.scrollTo(0, 0) }, [hash])
 
   let page = <LaunchHome />

@@ -97,7 +97,7 @@ function layout({ title, desc, url, jsonld, body, ogImage = '/og.png' }) {
     '<nav aria-label="资料页 / Pages"><a href="/areas/">地区 Areas</a><a href="/projects/">楼盘 Projects</a><a href="/#/map">互动地图 Map</a></nav></header>\n<main>\n' +
     body + '\n</main>\n<footer><p>※ 数据来自公开网页（Brickz.my 成交中位价；部分吉隆坡楼盘用 iProperty 同面积叫价 + PropertyGuru / Mudah.my 叫租；有地住宅为区域同类房源估算）。净回报中的管理费、空置、门牌税等为估算假设。叫租不等于实际租金。不构成投资建议。</p>' +
     '<p>※ Data from public pages (Brickz.my transacted medians; some KL projects use iProperty same-size asking prices + PropertyGuru / Mudah.my asking rents; landed rents are area-level estimates). Net-yield costs (maintenance, vacancy, assessment etc.) are estimated assumptions. Asking rents are not achieved rents. Not investment advice.</p>' +
-    '<p><a href="/">' + SITE_ZH + ' 首页 Home</a> · <a href="/areas/">地区 Areas</a> · <a href="/projects/">楼盘 Projects</a> · <a href="/llms.txt">llms.txt</a>' + (UPDATED ? ' · 数据更新 / Updated ' + UPDATED : '') + '</p></footer>\n</body>\n</html>\n'
+    '<p><a href="/">' + SITE_ZH + ' 首页 Home</a> · <a href="/areas/">地区 Areas</a> · <a href="/projects/">楼盘 Projects</a> · <a href="/llms.txt">llms.txt</a>' + (UPDATED ? ' · 数据更新 / Updated ' + UPDATED : '') + '</p></footer>\n<script defer src="/mpi-analytics.js"></script>\n</body>\n</html>\n'
 }
 const crumbs = items => ({ '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: SITE + it.url })) })
 const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: SITE_ZH + ' · ' + SITE_EN, url: SITE + '/' }

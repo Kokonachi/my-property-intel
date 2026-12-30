@@ -1,0 +1,106 @@
+/** Visitor analytics on Vercel Web Analytics (ported from the analytics part of 5c3e109; no GA4).
+ *  Records, without any personal data:
+ *   - page views for every hash route (route template + path)
+ *   - traffic_source once per page load: external referrer host, utm_source / utm_medium / utm_campaign / utm_content
+ *   - project_detail when a completed project (#/property/<id>) or new launch (#/launch/<id>) is opened
+ *   - loan_pct_change when the visitor changes the loan %, debounced so a slider drag sends one event
+ *  UTM links (posts.md) put the parameters before the hash, e.g. /?utm_source=...#/map, so they are read from
+ *  location.search; parameters after the hash (#/map?utm_...) are read as a fallback.
+ *  Nothing here can throw into the UI.
+ */
+import { inject, pageview, track as vaTrack } from '@vercel/analytics'
+
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']
+const STORE = 'mpi_src'
+const LOAN_DEBOUNCE_MS = 1000
+
+function utmFrom(qs) {
+  const out = {}
+  try {
+    const p = new URLSearchParams(qs || '')
+    for (const k of UTM_KEYS) { const v = p.get(k); if (v) out[k] = String(v).slice(0, 100) }
+  } catch { /* ignore */ }
+  return out
+}
+
+function referrerHost() {
+  try {
+    if (!document.referrer) return ''
+    const u = new URL(document.referrer)
+    return u.host && u.host !== location.host ? u.host : ''
+  } catch { return '' }
+}
+
+/** First-touch source for this tab: UTMs / external referrer of the landing page, kept across in-site navigation. */
+export function source() {
+  let saved = null
+  try { saved = JSON.parse(sessionStorage.getItem(STORE) || 'null') } catch { /* ignore */ }
+  const hash = location.hash || ''
+  const qi = hash.indexOf('?')
+  const utm = { ...utmFrom(qi >= 0 ? hash.slice(qi + 1) : ''), ...utmFrom(location.search) }
+  const ref = referrerHost()
+  const hasNew = Object.keys(utm).length > 0
+  if (saved && (!hasNew || UTM_KEYS.every(k => (saved[k] || '') === (utm[k] || '')))) return saved
+  const src = { referrer: ref || (saved && saved.referrer) || '', ...utm }
+  try { sessionStorage.setItem(STORE, JSON.stringify(src)) } catch { /* ignore */ }
+  return src
+}
+
+function sourceProps() {
+  const s = source()
+  const out = { referrer: s.referrer || 'direct' }
+  for (const k of UTM_KEYS) if (s[k]) out[k] = s[k]
+  return out
+}
+
+/** Route template for a hash such as #/property/real-x → /property/[id]. */
+export function routeOf(hash) {
+  const h = (hash || '#/').replace(/^#/, '').split('?')[0] || '/'
+  return h.replace(/^\/(launch|property|explore)\/[^/]+/, '/$1/[id]')
+}
+
+let started = false
+export function initAnalytics() {
+  if (started || typeof window === 'undefined') return
+  started = true
+  try {
+    inject({ disableAutoTrack: true, framework: 'vite-react' })
+    vaTrack('traffic_source', { surface: 'app', landing: routeOf(location.hash), ...sourceProps() })
+  } catch { /* analytics must never break the page */ }
+}
+
+let lastDetail = null
+export function trackPage(hash) {
+  try {
+    const path = (hash || '#/').replace(/^#/, '').split('?')[0] || '/'
+    pageview({ route: routeOf(hash), path })
+    const m = path.match(/^\/(property|launch)\/([^/]+)/)
+    if (!m) { lastDetail = null; return }
+    const key = m[1] + '/' + m[2]
+    if (key === lastDetail) return
+    lastDetail = key
+    vaTrack('project_detail', { kind: m[1] === 'launch' ? 'launch' : 'completed', id: decodeURIComponent(m[2]).slice(0, 120), surface: 'app', ...sourceProps() })
+  } catch { /* ignore */ }
+}
+
+let loanTimer = null
+let loanFrom = null
+let loanTo = null
+function flushLoan() {
+  loanTimer = null
+  if (loanFrom == null || loanTo == null || loanFrom === loanTo) { loanFrom = loanTo = null; return }
+  try {
+    vaTrack('loan_pct_change', { from: loanFrom, to: loanTo, page: routeOf(location.hash), ...sourceProps() })
+  } catch { /* ignore */ }
+  loanFrom = loanTo = null
+}
+
+/** Called for every manual loan-% edit; sends one event after the value stops changing for 1 s. */
+export function trackLoanChange(from, to) {
+  try {
+    if (loanFrom == null) loanFrom = from
+    loanTo = to
+    if (loanTimer) clearTimeout(loanTimer)
+    loanTimer = setTimeout(flushLoan, LOAN_DEBOUNCE_MS)
+  } catch { /* ignore */ }
+}
