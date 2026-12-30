@@ -6,3 +6,5 @@ ref
 .vercel
 /scraper
 /data
+
+.local-store
