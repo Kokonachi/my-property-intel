@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AppNav } from '../components/AppNav.jsx'
 import { Footer } from '../components/ui.jsx'
 import { useLang } from '../lib/i18n.jsx'
-import { api, useAgent, setAgentToken, getAgentToken, shrinkImage } from '../lib/agentApi.js'
+import { api, useAgent, setAgentToken, getAgentToken, shrinkImage, safeAgent } from '../lib/agentApi.js'
 import { TIERS, POINTS, tierOf, nextTier } from '../lib/agentTiers.js'
 import { TierBadge } from '../components/AgentReviews.jsx'
 
@@ -70,7 +70,7 @@ function Register({ onDone }) {
     if (miss.length) { setState('invalid'); return }
     setState('sending')
     const r = await api('/api/agents', { method: 'POST', auth: false, body: f })
-    if (r.ok && r.token) { setAgentToken(r.token); onDone(r.token); return }
+    if (r.ok && typeof r.token === 'string' && r.token) { setAgentToken(r.token); onDone(r.token); return }
     if (r.error === 'ren_registered') { setState('taken'); return }
     if (r.fields) { setBad(r.fields); setState('invalid'); return }
     if (r.error === 'storage_not_configured') { setState('unavailable'); return }
@@ -137,8 +137,8 @@ function SignIn() {
   async function go(e) {
     e.preventDefault()
     const k = key.trim()
-    const r = await fetch('/api/agents', { headers: { Authorization: `Bearer ${k}` } }).catch(() => null)
-    if (r?.ok) { const d = await r.json().catch(() => ({})); if (d.signed_in === false) setErr(true); else { setAgentToken(k); setErr(false) } } else setErr(true)
+    const d = await api('/api/agents', { auth: false, headers: { Authorization: `Bearer ${k}` } }).catch(() => null)
+    if (d?.ok && d.signed_in !== false && safeAgent(d.agent)) { setAgentToken(k); setErr(false) } else setErr(true)
   }
   return (
     <form onSubmit={go} className="rounded-2xl bg-white p-4 ring-1 ring-slate-200/80" data-testid="agent-signin">

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { Component, useEffect, useState } from 'react'
 import { useLang } from '../lib/i18n.jsx'
-import { api, useAgent, projectKey } from '../lib/agentApi.js'
+import { api, useAgent, projectKey, isRecord } from '../lib/agentApi.js'
 import { TIERS } from '../lib/agentTiers.js'
 
 export const STANCE = {
@@ -16,6 +16,22 @@ export function TierBadge({ tier, className = '' }) {
   return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${t.color} ${className}`} data-testid="tier-badge">{L(t)}</span>
 }
 
+function safeReviews(list) {
+  const str = v => (typeof v === 'string' ? v : '')
+  return list.flatMap(r => {
+    if (!isRecord(r) || typeof r.id !== 'string' || !r.id || typeof r.text !== 'string') return []
+    const a = r.agent
+    if (!isRecord(a) || typeof a.id !== 'string' || !a.id || typeof a.name !== 'string' || !a.name) return []
+    return [{
+      ...r,
+      stance: Object.hasOwn(STANCE, typeof r.stance === 'string' ? r.stance : '') ? r.stance : null,
+      helpful: typeof r.helpful === 'number' && Number.isFinite(r.helpful) && r.helpful >= 0 ? r.helpful : 0,
+      updated_at: typeof r.updated_at === 'string' || (typeof r.updated_at === 'number' && Number.isFinite(r.updated_at)) ? r.updated_at : null,
+      agent: { ...a, ren: str(a.ren), agency: str(a.agency), tier: str(a.tier), whatsapp: str(a.whatsapp) },
+    }]
+  })
+}
+
 const voted = id => { try { return JSON.parse(localStorage.getItem('mpi-voted') || '[]').includes(id) } catch { return false } }
 const markVoted = id => { try { const v = JSON.parse(localStorage.getItem('mpi-voted') || '[]'); localStorage.setItem('mpi-voted', JSON.stringify([...v, id].slice(-500))) } catch {} }
 const waLink = n => `https://wa.me/${String(n).replace(/\D/g, '').replace(/^0/, '60')}`
@@ -29,10 +45,12 @@ function ReviewCard({ r, mine }) {
   async function vote() {
     if (done || mine) return
     setDone(true); markVoted(r.id)
-    const res = await api('/api/reviews', { method: 'POST', body: { action: 'helpful', id: r.id } })
-    if (res.ok && typeof res.helpful === 'number') setHelpful(res.helpful)
+    let res = null
+    try { res = await api('/api/reviews', { method: 'POST', body: { action: 'helpful', id: r.id } }) } catch { /* keep the comment visible */ }
+    if (res?.ok && typeof res.helpful === 'number' && Number.isFinite(res.helpful)) setHelpful(res.helpful)
   }
-  const date = new Date(r.updated_at).toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-MY', { year: 'numeric', month: 'short', day: 'numeric' })
+  const d = r.updated_at == null ? null : new Date(r.updated_at)
+  const date = d && !Number.isNaN(d.getTime()) ? d.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-MY', { year: 'numeric', month: 'short', day: 'numeric' }) : ''
   return (
     <li className={`rounded-xl p-3.5 ring-1 ${gold ? 'bg-yellow-50/60 ring-yellow-300' : 'bg-white ring-slate-200'}`} data-testid="review-card">
       {gold && <div className="mb-1.5 text-[11px] font-semibold text-yellow-900">{t('★ 金牌中介推荐', '★ Gold agent')}</div>}
@@ -81,10 +99,12 @@ function Composer({ project, existing, agent, onSaved }) {
     e.preventDefault()
     if (text.trim().length < 30) { setState({ s: 'error', msg: t('评语至少 30 个字。', 'Please write at least 30 characters.') }); return }
     setState({ s: 'sending' })
-    const r = await api('/api/reviews', { method: 'POST', body: { project, text, stance: stance || null, represents } })
+    let r
+    try { r = await api('/api/reviews', { method: 'POST', body: { project, text, stance: stance || null, represents } }) } catch { r = null }
+    if (!r) { setState({ s: 'error', msg: t('暂时没能发布，请稍后再试。', 'Could not post right now. Please try again.') }); return }
     if (!r.ok) { setState({ s: 'error', msg: r.error === 'not_verified' ? t('你的 REN 还在审核中。', 'Your REN is still being checked.') : t('暂时没能发布，请稍后再试。', 'Could not post right now. Please try again.') }); return }
     setState({ s: 'idle' })
-    onSaved(r.earned || 0)
+    onSaved(typeof r.earned === 'number' && Number.isFinite(r.earned) ? r.earned : 0)
   }
   return (
     <form onSubmit={submit} className="rounded-xl bg-slate-50 p-3.5 ring-1 ring-slate-200 space-y-2.5" data-testid="review-form">
@@ -119,7 +139,7 @@ function Composer({ project, existing, agent, onSaved }) {
 }
 
 /** "持牌中介评语" section for a launch or completed project page. kind: 'launch' | 'property'. */
-export default function AgentReviews({ kind, id, className = '' }) {
+function AgentReviewsSection({ kind, id, className = '' }) {
   const { t } = useLang()
   const project = projectKey(kind, id)
   const { agent, signedIn } = useAgent()
@@ -129,7 +149,18 @@ export default function AgentReviews({ kind, id, className = '' }) {
   const [unavailable, setUnavailable] = useState(false)
   useEffect(() => {
     let live = true
-    api(`/api/reviews?project=${encodeURIComponent(project)}`, { auth: false }).then(r => { if (live) { setRows(r.ok ? r.reviews : []); setUnavailable(!r.ok || !!r.unavailable) } })
+    const fail = () => { if (live) { setRows([]); setUnavailable(true) } }
+    Promise.resolve()
+      .then(() => api(`/api/reviews?project=${encodeURIComponent(project)}`, { auth: false }))
+      .then(r => {
+        if (!live) return
+        if (!r?.ok || !Array.isArray(r.reviews)) return fail()
+        const reviews = safeReviews(r.reviews)
+        if (r.reviews.length && !reviews.length) return fail()
+        setRows(reviews)
+        setUnavailable(!!r.unavailable)
+      })
+      .catch(fail)
     return () => { live = false }
   }, [project, n])
   const mine = agent && rows ? rows.find(r => r.agent.id === agent.id) : null
@@ -176,5 +207,39 @@ export default function AgentReviews({ kind, id, className = '' }) {
         )}
       </div>
     </section>
+  )
+}
+
+function ReviewsUnavailable({ className = '' }) {
+  const { t } = useLang()
+  return (
+    <section className={`rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-slate-200/80 ${className}`} data-testid="agent-reviews">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-[17px] font-semibold text-slate-900">{t('持牌中介评语', 'Licensed agent comments')}</h2>
+      </div>
+      <div className="mt-3">
+        <p className="rounded-xl bg-slate-50 px-3 py-2.5 text-[13px] text-slate-600" data-testid="reviews-unavailable">
+          {t('中介评语功能即将开放。', 'Agent comments are coming soon.')}
+        </p>
+      </div>
+    </section>
+  )
+}
+
+/** A failure inside the comment section must not take down the detail page. */
+class ReviewsBoundary extends Component {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  render() {
+    if (this.state.failed) return <ReviewsUnavailable className={this.props.className} />
+    return this.props.children
+  }
+}
+
+export default function AgentReviews(props) {
+  return (
+    <ReviewsBoundary key={`${props.kind}:${props.id}`} className={props.className}>
+      <AgentReviewsSection {...props} />
+    </ReviewsBoundary>
   )
 }

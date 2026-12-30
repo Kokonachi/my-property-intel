@@ -8,6 +8,7 @@
 import { readBody, bearer, safeEqual, queryOf, clean } from './_lib/http.js'
 import { storeReady, getJSON, putJSON, listPaths, getBytes } from './_lib/store.js'
 import { loadAgent, saveAgent, addPoints, selfAgent } from './_lib/agents.js'
+import { checkAdmin } from './_lib/adminLimit.js'
 import { POINTS } from '../src/lib/agentTiers.js'
 
 function parseId(id) {
@@ -18,9 +19,21 @@ function parseId(id) {
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
   const want = process.env.ADMIN_TOKEN
-  if (!want || want.length < 16) return res.status(200).json({ ok: false, error: 'admin_not_configured' })
-  if (!safeEqual(bearer(req), want)) return res.status(401).json({ ok: false, error: 'unauthorized' })
+  if (!want || want.length < 8) return res.status(200).json({ ok: false, error: 'admin_not_configured' })
+  // Authentication requires persistent storage so failed attempts can always be limited.
   if (!storeReady()) return res.status(200).json({ ok: false, error: 'storage_not_configured' })
+  let auth
+  try {
+    auth = await checkAdmin(req, safeEqual(bearer(req), want))
+  } catch (e) {
+    console.error('admin auth limit failed', e?.message)
+    return res.status(503).json({ ok: false, error: 'auth_unavailable' })
+  }
+  if (auth.status === 429) {
+    res.setHeader('Retry-After', String(auth.retry))
+    return res.status(429).json({ ok: false, error: 'too_many_attempts', retry_after: auth.retry })
+  }
+  if (auth.status !== 200) return res.status(401).json({ ok: false, error: 'unauthorized' })
   const q = queryOf(req)
 
   if (req.method === 'GET') {

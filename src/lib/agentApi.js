@@ -13,15 +13,40 @@ export function setAgentToken(t) {
 export const getAgentToken = () => token
 export const useAgentToken = () => useSyncExternalStore(f => { subs.add(f); return () => subs.delete(f) }, () => token, () => token)
 
+export const isRecord = v => v !== null && typeof v === 'object' && !Array.isArray(v)
+
+/** Only keep agent data that the UI can safely render. */
+export function safeAgent(a) {
+  if (!isRecord(a) || typeof a.id !== 'string' || !a.id || typeof a.name !== 'string' || !a.name) return null
+  if (!['pending', 'approved', 'rejected', 'suspended'].includes(a.status)) return null
+  const out = { ...a }
+  for (const k of ['ren', 'agency', 'tier']) if (typeof out[k] !== 'string') out[k] = ''
+  if (typeof out.reject_reason !== 'string') out.reject_reason = null
+  if (typeof out.points !== 'number' || !Number.isFinite(out.points)) out.points = 0
+  out.points_log = Array.isArray(a.points_log)
+    ? a.points_log.filter(l => isRecord(l) && typeof l.reason === 'string' && typeof l.delta === 'number' && Number.isFinite(l.delta))
+    : []
+  return out
+}
+
 export async function api(path, { method = 'GET', body, auth = true, headers = {} } = {}) {
   const h = { ...headers }
   if (body !== undefined) h['Content-Type'] = 'application/json'
   if (auth && token) h.Authorization = `Bearer ${token}`
   let r
   try { r = await fetch(path, { method, headers: h, body: body === undefined ? undefined : JSON.stringify(body) }) } catch { return { ok: false, status: 0, error: 'network' } }
-  let data = {}
-  try { data = await r.json() } catch {}
-  return { ...data, ok: r.ok && data.ok !== false, status: r.status }
+  try {
+    const data = await r.json()
+    if (!isRecord(data) || typeof data.ok !== 'boolean') return { ok: false, status: r.status, error: 'invalid_response' }
+    const out = { ...data, ok: r.ok && data.ok === true, status: r.status }
+    if ('error' in out && typeof out.error !== 'string') out.error = 'invalid_response'
+    if ('fields' in out) {
+      if (Array.isArray(out.fields)) out.fields = out.fields.filter(f => typeof f === 'string')
+      else delete out.fields
+      if (Array.isArray(out.fields) && !out.fields.length) delete out.fields
+    }
+    return out
+  } catch { return { ok: false, status: r.status, error: 'invalid_response' } }
 }
 
 /** The signed-in agent ({ status, points, tier, ... }), or null. reload() refetches. */
@@ -35,8 +60,11 @@ export function useAgent() {
     setState(s => ({ ...s, loading: true }))
     api('/api/agents').then(r => {
       if (!live) return
-      if (r.status === 401 || r.signed_in === false) { setAgentToken(''); setState({ loading: false, agent: null, error: null }) }
-      else setState({ loading: false, agent: r.ok ? r.agent : null, error: r.ok ? null : (r.error || 'error') })
+      if (r.status === 401 || (r.ok && r.signed_in === false)) { setAgentToken(''); setState({ loading: false, agent: null, error: null }) }
+      else {
+        const agent = r.ok ? safeAgent(r.agent) : null
+        setState({ loading: false, agent, error: agent ? null : (r.error || 'invalid_response') })
+      }
     })
     return () => { live = false }
   }, [tok, n])

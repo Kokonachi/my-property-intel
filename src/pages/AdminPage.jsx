@@ -5,24 +5,46 @@ import { TierBadge, STANCE } from '../components/AgentReviews.jsx'
 const KEY = 'mpi-admin-token'
 const BOVAEA = 'https://lppeh.gov.my/' // site menu: Search Registered Persons
 
+const lockDuration = async r => {
+  const d = await r.json().catch(() => null)
+  const seconds = Number(d?.retry_after || r.headers.get('Retry-After'))
+  return Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds) : 900
+}
+
 function useAdmin() {
   const [tok, setTok] = useState(() => { try { return sessionStorage.getItem(KEY) || '' } catch { return '' } })
+  const [lockedUntil, setLockedUntil] = useState(0)
   const save = v => { setTok(v); try { v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY) } catch {} }
+  const lock = async r => {
+    const seconds = await lockDuration(r)
+    setLockedUntil(Date.now() + seconds * 1000)
+    save('')
+  }
+  useEffect(() => {
+    if (!lockedUntil) return
+    const timer = setTimeout(() => setLockedUntil(0), Math.max(0, lockedUntil - Date.now()))
+    return () => clearTimeout(timer)
+  }, [lockedUntil])
   const call = async (path, opts = {}) => {
     const r = await fetch(path, { ...opts, headers: { Authorization: `Bearer ${tok}`, ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } }).catch(() => null)
     if (!r) return { ok: false }
+    if (r.status === 429) { await lock(r); return { ok: false, error: 'too_many_attempts' } }
     if (r.status === 401) { save(''); return { ok: false } }
-    return r.json().catch(() => ({ ok: false }))
+    const data = await r.json().catch(() => null)
+    return data && typeof data === 'object' && !Array.isArray(data) ? { ...data, ok: r.ok && data.ok !== false } : { ok: false }
   }
-  return { tok, save, call }
+  return { tok, save, call, lock, lockedUntil }
 }
 
-function Doc({ path, tok }) {
+function Doc({ path, tok, onLock }) {
   const [src, setSrc] = useState('')
   useEffect(() => {
     let url = ''
     fetch(`/api/admin?doc=${encodeURIComponent(path)}`, { headers: { Authorization: `Bearer ${tok}` } })
-      .then(r => (r.ok ? r.blob() : null)).then(b => { if (b) { url = URL.createObjectURL(b); setSrc(url) } })
+      .then(r => {
+        if (r.status === 429) { onLock(r); return null }
+        return r.ok ? r.blob() : null
+      }).catch(() => null).then(b => { if (b) { url = URL.createObjectURL(b); setSrc(url) } })
     return () => url && URL.revokeObjectURL(url)
   }, [path, tok])
   return src ? <a href={src} target="_blank" rel="noopener"><img src={src} alt="" className="h-28 w-44 rounded-lg object-cover ring-1 ring-slate-200" data-testid="admin-doc" /></a>
@@ -32,7 +54,7 @@ function Doc({ path, tok }) {
 /** #/admin — check agents' REN card + business card, approve or reject, and moderate comments. Needs ADMIN_TOKEN. */
 export default function AdminPage() {
   const { t, L } = useLang()
-  const { tok, save, call } = useAdmin()
+  const { tok, save, call, lock, lockedUntil } = useAdmin()
   const [input, setInput] = useState('')
   const [tab, setTab] = useState('pending')
   const [agents, setAgents] = useState(null)
@@ -48,10 +70,16 @@ export default function AdminPage() {
   const act = async body => { await call('/api/admin', { method: 'POST', body: JSON.stringify(body) }); setN(x => x + 1) }
 
   if (!tok) return (
-    <form onSubmit={e => { e.preventDefault(); save(input.trim()) }} className="max-w-sm mx-auto mt-20 p-5 rounded-2xl bg-white ring-1 ring-slate-200 space-y-3" data-testid="admin-login">
+    <form onSubmit={e => { e.preventDefault(); if (lockedUntil > Date.now()) return; save(input.trim()) }} className="max-w-sm mx-auto mt-20 p-5 rounded-2xl bg-white ring-1 ring-slate-200 space-y-3" data-testid="admin-login">
       <h1 className="text-[18px] font-semibold">{t('后台登录', 'Admin sign in')}</h1>
+      {lockedUntil > 0 && (
+        <p className="rounded-xl bg-rose-50 px-3 py-2.5 text-[13px] text-rose-800 ring-1 ring-rose-200" role="alert" data-testid="admin-locked">
+          {t(`尝试失败次数过多，后台已暂时锁定。请在约 ${Math.max(1, Math.ceil((lockedUntil - Date.now()) / 60000))} 分钟后再试。`,
+            `Too many failed attempts. Admin access is temporarily locked. Please try again in about ${Math.max(1, Math.ceil((lockedUntil - Date.now()) / 60000))} minutes.`)}
+        </p>
+      )}
       <input type="password" value={input} onChange={e => setInput(e.target.value)} placeholder="ADMIN_TOKEN" className="h-11 w-full rounded-xl border border-slate-300 px-3" data-testid="admin-token" />
-      <button className="h-11 w-full rounded-full bg-slate-900 text-white font-medium">{t('进入', 'Enter')}</button>
+      <button disabled={lockedUntil > 0} className="h-11 w-full rounded-full bg-slate-900 text-white font-medium disabled:opacity-50">{t('进入', 'Enter')}</button>
     </form>
   )
 
@@ -87,7 +115,7 @@ export default function AdminPage() {
                     <span className="text-[12px] text-slate-500 ml-auto">{a.points} {t('分', 'pts')}</span>
                   </div>
                   <div className="text-[13px] text-slate-600">{a.agency}{a.agency_reg ? ` (${a.agency_reg})` : ''} · {a.phone} · {a.email}</div>
-                  <div className="mt-2 flex flex-wrap gap-2">{a.docs && <><Doc path={a.docs.ren_card} tok={tok} /><Doc path={a.docs.business_card} tok={tok} /></>}</div>
+                  <div className="mt-2 flex flex-wrap gap-2">{a.docs && <><Doc path={a.docs.ren_card} tok={tok} onLock={lock} /><Doc path={a.docs.business_card} tok={tok} onLock={lock} /></>}</div>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {a.status !== 'approved' && <button onClick={() => act({ action: 'approve', agent_id: a.id })} className="h-9 rounded-full bg-emerald-600 px-4 text-[13px] font-medium text-white" data-testid="admin-approve">{t('通过', 'Approve')}</button>}
                     {a.status !== 'rejected' && <button onClick={() => { const reason = window.prompt(t('拒绝原因（会显示给中介）', 'Reason (shown to the agent)')) ; if (reason !== null) act({ action: 'reject', agent_id: a.id, reason }) }} className="h-9 rounded-full bg-white px-4 text-[13px] font-medium ring-1 ring-rose-300 text-rose-700">{t('拒绝', 'Reject')}</button>}
