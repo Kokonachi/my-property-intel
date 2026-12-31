@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import { pinMark, nodataMark } from '../lib/pinMark.js'
 import { MapContainer, Marker, useMap, useMapEvents } from 'react-leaflet'
 import L from '../lib/leaflet-globals.js'
 import { LangToggle, useLang } from '../lib/i18n.jsx'
@@ -9,6 +10,8 @@ import Basemap from '../components/Basemap.jsx'
 import { LaunchMarkers, LaunchLegend } from '../components/LaunchPins.jsx'
 import LaunchPanel from '../components/LaunchPanel.jsx'
 import { placeYieldMarkers, mergeYieldMarkers } from '../lib/markerClearance.js'
+import { resolveMapCollisions, watchMapObstacles } from '../lib/mapCollisions.js'
+import { trustOf } from '../lib/beginner.js'
 import { fitExploreMap } from '../lib/exploreFit.js'
 
 const onMapOk = p => p.lat != null && p.lng != null
@@ -18,7 +21,7 @@ function pillIcon(p, y, n = 1) {
   if (y == null) {
     return L.divIcon({
       className: 'ab-pill nodata',
-      html: `<div data-pid="${p.id}" title="No yield"><i></i></div>`,
+      html: `<div data-pid="${p.id}" title="No yield">${nodataMark(p)}</div>`,
       iconSize: [0, 0], iconAnchor: [0, 0],
     })
   }
@@ -26,7 +29,7 @@ function pillIcon(p, y, n = 1) {
   const label = merged ? `${y.toFixed(1)}% · ${n}` : `${y.toFixed(1)}%`
   return L.divIcon({
     className: 'ab-pill' + (merged ? ' merged' : ''),
-    html: `<div data-pid="${p.id}" data-n="${n}"><i style="background:${bandColor(y)}"></i>${label}</div>`,
+    html: `<div data-pid="${p.id}" data-n="${n}">${pinMark(p, bandColor(y))}${label}</div>`,
     iconSize: [0, 0], iconAnchor: [0, 0],
   })
 }
@@ -36,6 +39,51 @@ function ClickDeselect({ onClick }) {
   return null
 }
 
+/**
+ * Collisions on the explore map: greedy by priority (launches first, then higher-confidence, then
+ * higher-yield pills). A pill that cannot keep its label without covering another pill's number or a
+ * launch pin collapses to a small dot, and becomes a pill again when zooming in separates them.
+ */
+const CONF_RANK = { high: 3, mid: 2, low: 1 }
+const PROJECT_BY_ID = new Map(REAL.map(p => [p.id, p]))
+function explorePriority(it) {
+  const ids = (it.pid || '').split('+')
+  let conf = 1
+  for (const id of ids) {
+    const p = PROJECT_BY_ID.get(id)
+    if (p) conf = Math.max(conf, CONF_RANK[trustOf(p).level] || 1)
+  }
+  const y = parseFloat(it.text) || 0
+  return conf * 1000 + (it.n > 1 ? 100 : 0) + y
+}
+
+function CollisionResolver() {
+  const map = useMap()
+  useLayoutEffect(() => {
+    // Runs after markers are committed, on the next frame (Leaflet positions them), and after every
+    // pan/zoom/resize or marker add/remove. No polling.
+    let raf = 0
+    const run = () => {
+      resolveMapCollisions(map, { priority: explorePriority })
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => resolveMapCollisions(map, { priority: explorePriority }))
+    }
+    run()
+    const pane = map.getPane('markerPane')
+    const mo = pane ? new MutationObserver(run) : null
+    mo?.observe(pane, { childList: true })
+    // React re-applies each marker's className after a re-render (e.g. opening a launch), which strips
+    // collide-dot / hidden state without adding or removing nodes. Watch class changes made by others.
+    const ca = pane ? new MutationObserver(ms => {
+      if (ms.some(m => !m.target.dataset.colSig || m.target.dataset.colSig !== m.target.className)) run()
+    }) : null
+    ca?.observe(pane, { attributes: true, attributeFilter: ['class'], subtree: true })
+    const stopObstacles = watchMapObstacles(run)
+    map.on('moveend zoomend resize viewreset', run)
+    return () => { cancelAnimationFrame(raf); mo?.disconnect(); ca?.disconnect(); stopObstacles(); map.off('moveend zoomend resize viewreset', run) }
+  })
+  return null
+}
 function ClearedYieldMarkers({ launches }) {
   const map = useMap()
   const [, setTick] = useState(0)
@@ -102,12 +150,13 @@ export default function LaunchExplore({ focusId }) {
         <ClickDeselect onClick={close} />
         <FitExplore launches={LAUNCHES} panelOpen={!!selected} />
         <ClearedYieldMarkers launches={LAUNCHES} />
+        <CollisionResolver />
         <LaunchMarkers launches={LAUNCHES} selectedId={sel} onSelect={select} />
       </MapContainer>
 
-      <div className="absolute top-0 left-0 right-0 z-[900] pt-3 px-3 pointer-events-none" data-testid="explore-chrome">
+      <div data-map-obstacle data-map-band className="absolute top-0 left-0 right-0 z-[900] pt-3 px-3 pointer-events-none" data-testid="explore-chrome">
         <div className="flex items-center gap-2 pointer-events-auto">
-          <a href="#/" data-testid="back-home" className="shrink-0 flex items-center gap-1.5 rounded-full bg-white/95 shadow pl-2 pr-3 h-10 text-[13px] font-bold text-slate-900">
+          <a href="#/launches" data-testid="back-home" className="shrink-0 flex items-center gap-1.5 rounded-full bg-white/95 shadow pl-2 pr-3 h-10 text-[13px] font-bold text-slate-900">
             <span aria-hidden="true">←</span>
             {t('新楼盘', 'New launches')}
           </a>
@@ -122,7 +171,7 @@ export default function LaunchExplore({ focusId }) {
       </div>
 
       {!selected && (
-        <div className="absolute left-3 z-[800] bottom-[max(12px,env(safe-area-inset-bottom))]">
+        <div data-map-obstacle className="absolute left-3 z-[1001] bottom-[max(12px,env(safe-area-inset-bottom))]">
           <LaunchLegend />
         </div>
       )}

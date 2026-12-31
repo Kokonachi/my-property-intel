@@ -1,7 +1,12 @@
+import { LegalLinks } from '../components/ui.jsx'
 import { useState } from 'react'
 import { useLang } from '../lib/i18n.jsx'
 import { LAUNCHES } from '../data/launches.js'
-import { REAL, REAL_META } from '../data/real.js'
+import { REAL, DATA_UPDATED } from '../data/real.js'
+import ALL_LAUNCHES from '../data/all_launches.json' with { type: 'json' }
+import MoreLaunches from '../components/MoreLaunches.jsx'
+import SubscribeBox from '../components/SubscribeBox.jsx'
+const ALL_LAUNCH_COUNT = ALL_LAUNCHES.projects.length
 import { fmtRM } from '../data/properties.js'
 import { useLoanAssumptions } from '../lib/loanAssumptions.js'
 import { rankedLaunches, scoreBand, entryCostOf, areaCompletedStats } from '../lib/launchScore.js'
@@ -11,10 +16,8 @@ import { FirstBuyerNote, GoalPrompt, RentPrompt, LoansControl } from '../compone
 import { useHolder, GOALS } from '../lib/holderProfile.js'
 import { CompareTiles, EntryFacts, BuyVsRent } from '../components/CompareTiles.jsx'
 import { CompareTable } from '../components/CompareTable.jsx'
-import kvBatch2 from '../data/kv_batch2_site.json' with { type: 'json' }
 
 // Latest real data dates: newest dataset build (KV batch 2) and the iProperty asking-price snapshot used for some KL projects.
-const DATA_UPDATED = [REAL_META.generated_at, kvBatch2.generated_at].filter(Boolean).map(d => String(d).slice(0, 10)).sort().pop()
 const IPROP_DATE = REAL.map(p => p.value_source?.date).filter(Boolean).sort().pop()
 
 function ScoreMark({ score, overlay = false }) {
@@ -153,6 +156,15 @@ export default function LaunchHome() {
             {t(`并排对比这 ${rows.length} 个新盘`, `Compare these ${rows.length} side by side`)}
           </button>
         )}
+        <a href="#/all" data-testid="to-all-launches" className="flex items-center justify-between gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200/80 hover:ring-slate-300 transition">
+          <div>
+            <div className="text-[14px] font-semibold text-slate-900">{t(`浏览吉隆坡与雪兰莪 ${ALL_LAUNCH_COUNT} 个新楼盘目录`, `Browse ${ALL_LAUNCH_COUNT} KL & Selangor new launches`)}</div>
+            <div className="text-[12px] text-slate-500 mt-0.5">{t('按地区、类型、地契与价格筛选搜索', 'Filter and search by area, type, tenure & price')}</div>
+          </div>
+          <span className="shrink-0 text-[14px] font-semibold text-slate-700">→</span>
+        </a>
+        <MoreLaunches />
+        <SubscribeBox source="home" />
         <a href="#/map" className="block text-center text-[13px] font-medium text-slate-600 hover:text-slate-900 py-1" data-testid="to-map">
           {t(`看同区 ${areaN} 个已建成楼盘的租金回报 →`, `See yields at ${areaN} completed projects nearby →`)}
         </a>
@@ -161,6 +173,7 @@ export default function LaunchHome() {
         </p>
         </div>
       </main>
+      <footer className="py-5 border-t border-slate-200" data-testid="home-footer"><LegalLinks /></footer>
       {compareOpen && (
         <CompareTable items={rows} onClose={() => setCompareOpen(false)} />
       )}

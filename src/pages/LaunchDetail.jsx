@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AppNav } from '../components/AppNav.jsx'
 import { Footer } from '../components/ui.jsx'
+import ShareButton from '../components/ShareButton.jsx'
+import SubscribeBox from '../components/SubscribeBox.jsx'
 import UnitRentals from '../components/UnitRentals.jsx'
-import AgentReviews from '../components/AgentReviews.jsx'
+import AgentReviews, { DiscussionEntryBar } from '../components/AgentReviews.jsx'
 import { NoteChip } from '../components/NoteChip.jsx'
 import { useLang } from '../lib/i18n.jsx'
 import { typRentPsf, AREA_RENT_PSF } from '../data/launches.js'
@@ -341,6 +343,7 @@ export default function LaunchDetail({ p }) {
   const sBand = scoreBand(scored.score)
   const entry = entryCostOf(scored)
   const selTyp = selTypId ?? scored.typ?.id ?? p.typologies[0]?.id
+  const selPrice = p.typologies.find(ty => ty.id === selTyp)?.price_from
 
   const tenureLabel = /freehold/i.test(p.tenure)
     ? t('永久地契', 'Freehold')
@@ -374,7 +377,7 @@ export default function LaunchDetail({ p }) {
 
   return (
     <div className="min-h-full bg-[#f6f7f8] flex flex-col">
-      <AppNav active="launches" />
+      <AppNav active="launches" end={<ShareButton title={p.name} kind="launch" id={p.id} />} />
       <main className="flex-1 max-w-2xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 space-y-3">
         <div className="flex flex-wrap items-center gap-3 text-[13px] font-medium text-slate-600">
           <a href="#/" className="hover:text-slate-900">{t('← 全部新楼盘', '← All new launches')}</a>
@@ -440,6 +443,7 @@ export default function LaunchDetail({ p }) {
                 {facts.map(f => <KeyFact key={f.label} label={f.label} value={f.value} />)}
               </div>
             )}
+            <DiscussionEntryBar kind="launch" id={p.id} metrics={{ name: p.name, gross: scored?.v?.gross ?? null, rent: scored?.v?.rent ?? null, price: scored?.v?.price ?? null, areaMedian: null }} />
 
             <div className="mt-3 flex flex-wrap items-start gap-1.5">
               {p.price_conflict && (
@@ -494,6 +498,11 @@ export default function LaunchDetail({ p }) {
         )}
 
         <LoanAssumptionsBar end={zero ? <FirstBuyerNote compact /> : null} />
+        {selPrice ? (
+          <a href={`#/loan?p=${selPrice}`} data-testid="to-loan" className="block px-1 text-[13px] font-semibold text-blue-700 hover:underline">
+            {t(`用 ${fmtRM(selPrice)} 算完整房贷：利息、多还能省多少 →`, `Full loan breakdown at ${fmtRM(selPrice)}: interest and overpaying →`)}
+          </a>
+        ) : null}
 
         <h2 className="pt-1 text-[15px] font-semibold text-slate-900">{zero ? t('各户型要准备多少', 'Cash to enter by unit type') : t('按户型看回报', 'Yield by unit type')}</h2>
         <div className="-mx-3 px-3 sm:mx-0 sm:px-0 flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label={t('户型', 'Unit types')} data-testid="typ-tabs">
@@ -603,8 +612,9 @@ export default function LaunchDetail({ p }) {
           </div>
         </details>
 
+        <SubscribeBox source="launch" />
         <UnitRentals kind="launch" id={p.id} name={p.name} />
-        <AgentReviews kind="launch" id={p.id} />
+        <AgentReviews kind="launch" id={p.id} metrics={{ name: p.name, gross: scored?.v?.gross ?? null, rent: scored?.v?.rent ?? null, price: scored?.v?.price ?? null, areaMedian: null }} />
       </main>
       <Footer />
     </div>

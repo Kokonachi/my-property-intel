@@ -1,7 +1,8 @@
 // Agent records: agents/<id>.json  { id, name, ren, agency, agency_reg, phone, email, whatsapp, token_hash, status, points, ... }
 // id = hash of the REN number, so one REN can register once.
 import { getJSON, putJSON } from './store.js'
-import { sha, bearer } from './http.js'
+import { sha, safeEqual } from './http.js'
+import { getSession } from './session.js'
 import { tierOf } from '../../src/lib/agentTiers.js'
 
 /** "REN 12345", "ren12345", "REN-012345" → "REN 12345"; null if not a REN number. */
@@ -15,13 +16,44 @@ export const agentPath = id => `agents/${id}.json`
 export async function loadAgent(id) { return id ? getJSON(agentPath(id)) : null }
 export async function saveAgent(a) { a.updated_at = new Date().toISOString(); await putJSON(agentPath(a.id), a) }
 
-/** The agent behind the Authorization: Bearer <agentId>.<secret> header, or null. */
+export const accountHash = user => sha('sub:' + user.sub, 40)
+export const agentLinkPath = hash => 'agent-users/' + hash + '.json'
+
+/** The agent linked to a Google account; only the signed session identifies the caller. */
+export async function agentForHash(hash) {
+  if (!hash) return null
+  const link = await getJSON(agentLinkPath(hash))
+  if (!link?.id) return null
+  const a = await loadAgent(link.id)
+  return a && a.user_hash === hash ? a : null
+}
+export const agentForUser = user => user?.sub ? agentForHash(accountHash(user)) : Promise.resolve(null)
+/** Discussion comments store the first 24 characters of the same account hash. */
+export async function agentForComment(shortHash) {
+  if (!/^[a-f0-9]{24}$/.test(String(shortHash || ''))) return null
+  const link = await getJSON('agent-comments/' + shortHash + '.json')
+  if (!link?.hash || link.hash.slice(0, 24) !== shortHash) return null
+  return agentForHash(link.hash)
+}
+
+export async function linkAgentToUser(hash, id) {
+  await putJSON(agentLinkPath(hash), { id })
+  await putJSON('agent-comments/' + hash.slice(0, 24) + '.json', { hash })
+}
+
 export async function agentFromReq(req) {
-  const tok = bearer(req)
-  const dot = tok.indexOf('.')
-  if (dot < 1) return null
-  const a = await loadAgent(tok.slice(0, dot).replace(/[^a-f0-9]/g, ''))
-  if (!a || a.token_hash !== sha(tok, 64)) return null
+  return agentForUser(getSession(req))
+}
+
+/** Legacy agent key: only proof for a one-time link to a Google account, never a login. */
+export async function legacyAgent(key) {
+  if (typeof key !== 'string' || key.length > 200) return null
+  const i = key.indexOf('.')
+  if (i < 1) return null
+  const id = key.slice(0, i)
+  if (!/^[a-f0-9]{24}$/.test(id)) return null
+  const a = await loadAgent(id)
+  if (!a?.token_hash || !safeEqual(a.token_hash, sha(key, 64))) return null
   return a
 }
 

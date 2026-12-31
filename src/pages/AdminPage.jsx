@@ -85,7 +85,7 @@ function Login({ onLogin, busy, problem, lockedUntil }) {
 function InviteLink() {
   const { t } = useLang()
   const [done, setDone] = useState(false)
-  const url = `${window.location.origin}/#/agent`
+  const url = `${window.location.origin}/#/me/agent`
   const copy = async () => { try { await navigator.clipboard.writeText(url); setDone(true); setTimeout(() => setDone(false), 2000) } catch {} }
   return <Btn onClick={copy} data-testid="admin-invite">{done ? <IcCheck size={16} /> : <IcCopy size={16} />}{done ? t('已复制', 'Copied') : t('复制中介注册链接', 'Copy agent sign-up link')}</Btn>
 }

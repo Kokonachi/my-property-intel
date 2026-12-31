@@ -56,7 +56,7 @@ function sourceProps() {
 /** Route template for a hash such as #/property/real-x → /property/[id]. */
 export function routeOf(hash) {
   const h = (hash || '#/').replace(/^#/, '').split('?')[0] || '/'
-  return h.replace(/^\/(launch|property|explore)\/[^/]+/, '/$1/[id]')
+  return h.replace(/^\/(launch|property|explore)\/[^/]+/, '/$1/[id]').replace(/^\/me\/rentals\/[^/]+/, '/me/rentals/[id]')
 }
 
 /** Vercel includes the original hash in the URL it sends. Keep any extra parameters on agent/admin/owner URLs out of analytics. */
@@ -64,7 +64,7 @@ export function privateAnalyticsEvent(event) {
   try {
     const u = new URL(event.url)
     const hashPath = u.hash.replace(/^#/, '').split('?')[0]
-    const PRIVATE = ['/agent', '/admin', '/owner']
+    const PRIVATE = ['/agent', '/admin', '/owner', '/me']
     const isPrivate = p => PRIVATE.some(x => p === x || p.startsWith(x + '/'))
     if (!isPrivate(u.pathname) && !isPrivate(hashPath)) return event
     const kept = new URLSearchParams()
@@ -121,5 +121,12 @@ export function trackLoanChange(from, to) {
     loanTo = to
     if (loanTimer) clearTimeout(loanTimer)
     loanTimer = setTimeout(flushLoan, LOAN_DEBOUNCE_MS)
+  } catch { /* ignore */ }
+}
+
+/** Generic event helper for feature components (subscribe, share, loan calculator, candidates). */
+export function track(name, props = {}) {
+  try {
+    vaTrack(name, { ...props, surface: 'app', ...sourceProps() })
   } catch { /* ignore */ }
 }

@@ -1,8 +1,8 @@
 // Units for rent, entered by owners, and the licensed agent each owner authorises to answer tenants and do viewings.
 // GET  /api/rentals?project=property-real-x   → { ok, count, units } live units in one project (public)
 // GET  /api/rentals?view=agents&project=...   → { ok, agents } verified agents who accept owners (no phone numbers)
-// GET  /api/rentals?view=mine                 (Bearer owner key)  → { ok, units }
-// GET  /api/rentals?view=assigned             (Bearer agent token) → { ok, on, units }
+// GET  /api/rentals?view=mine                 (Google session)  → { ok, units }
+// GET  /api/rentals?view=assigned             (Google session of a linked agent) → { ok, on, units }
 // POST /api/rentals { action: 'create', project, rooms, rent, agent_id }  → { ok, key, unit }
 // POST /api/rentals { action: 'authorise', id, agent_id|null } | { action: 'renew', id } | { action: 'remove', id }  (owner)
 // POST /api/rentals { action: 'accepting', on } | { action: 'release', id }  (agent)
@@ -12,7 +12,7 @@ import { storeReady, getJSON, putJSON, listPaths } from './_lib/store.js'
 import { agentFromReq, loadAgent, saveAgent, publicAgent } from './_lib/agents.js'
 import { tierRank } from '../src/lib/agentTiers.js'
 import {
-  ROOMS, newOwnerKey, ownerFromReq, expiry, isLive, loadUnit, saveUnit, deleteUnit,
+  ROOMS, linkLegacyOwner, ownerFromReq, expiry, isLive, loadUnit, saveUnit, deleteUnit,
   unitsOfProject, unitsOfOwner, unitsOfAgent, canAct, agentCards, publicUnit,
 } from './_lib/rentals.js'
 
@@ -24,9 +24,9 @@ const ownerUnit = (u, cards) => ({ ...publicUnit(u, cards), expires_at: u.expire
 
 async function get(req, res, q) {
   if (q.view === 'mine') {
-    const owner = ownerFromReq(req)
+    const owner = await ownerFromReq(req)
     if (!owner) return res.status(401).json({ ok: false, error: 'not_signed_in' })
-    const units = await unitsOfOwner(owner)
+    const units = (await Promise.all(owner.ids.map(unitsOfOwner))).flat()
     units.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
     const cards = await agentCards(units)
     return res.status(200).json({ ok: true, units: units.map(u => ownerUnit(u, cards)) })
@@ -65,10 +65,10 @@ async function create(req, res, b) {
     return res.status(400).json({ ok: false, error: 'agent_unavailable' })
   }
 
-  let key = null
-  let owner = ownerFromReq(req)
-  if (!owner) { key = newOwnerKey(); owner = sha(`owner:${key}`, 40) }
-  else if ((await unitsOfOwner(owner)).length >= MAX_UNITS) return res.status(429).json({ ok: false, error: 'too_many' })
+  const owner = await ownerFromReq(req)
+  if (!owner) return res.status(401).json({ ok: false, error: 'not_signed_in' })
+  const existingUnits = (await Promise.all(owner.ids.map(unitsOfOwner))).flat()
+  if (existingUnits.length >= MAX_UNITS) return res.status(409).json({ ok: false, error: 'too_many' })
 
   // The day is part of the hash, so an address cannot be followed from one day to the next.
   const day = new Date().toISOString().slice(0, 10)
@@ -77,19 +77,19 @@ async function create(req, res, b) {
   await putJSON(`rental-rate/${day}/${from}/${randomBytes(8).toString('hex')}.json`, {})
 
   const u = {
-    id: `${project}~${randomBytes(12).toString('hex')}`, project, owner_id: owner,
+    id: `${project}~${randomBytes(12).toString('hex')}`, project, owner_id: owner.id,
     rooms, rent, agent_id: agentId,
     created_at: new Date().toISOString(), expires_at: expiry(),
   }
   await saveUnit(u)
-  return res.status(200).json({ ok: true, ...(key ? { key } : {}), unit: ownerUnit(u, await agentCards([u])) })
+  return res.status(200).json({ ok: true, unit: ownerUnit(u, await agentCards([u])) })
 }
 
 async function ownerAction(req, res, b) {
-  const owner = ownerFromReq(req)
+  const owner = await ownerFromReq(req)
   if (!owner) return res.status(401).json({ ok: false, error: 'not_signed_in' })
   const u = await loadUnit(b.id)
-  if (!u || u.owner_id !== owner) return res.status(404).json({ ok: false, error: 'not_found' })
+  if (!u || !owner.ids.includes(u.owner_id)) return res.status(404).json({ ok: false, error: 'not_found' })
   if (b.action === 'remove') { await deleteUnit(u); return res.status(200).json({ ok: true }) }
   const prev = u.agent_id
   if (b.action === 'authorise') {
@@ -127,6 +127,13 @@ export default async function handler(req, res) {
     const b = await readBody(req, 8 * 1024)
     if (b.__tooLarge) return res.status(413).json({ ok: false, error: 'too_large' })
     if (b.action === 'create') return await create(req, res, b)
+  if (b.action === 'link') {
+    const owner = await ownerFromReq(req)
+    if (!owner) return res.status(401).json({ ok: false, error: 'not_signed_in' })
+    const r = await linkLegacyOwner(owner, b.key)
+    if (r.error) return res.status(r.status).json({ ok: false, error: r.error })
+    return res.status(200).json({ ok: true })
+  }
     if (['authorise', 'renew', 'remove'].includes(b.action)) return await ownerAction(req, res, b)
     if (['accepting', 'release'].includes(b.action)) return await agentAction(req, res, b)
     return res.status(400).json({ ok: false, error: 'invalid_action' })

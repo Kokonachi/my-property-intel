@@ -1,10 +1,12 @@
 /** Side map used on completed-project detail. Visuals must stay in sync with MapPage (pins, legend, layers, zoom). */
 import { useEffect, useRef, useState } from 'react'
+import { pinMark, nodataMark } from '../lib/pinMark.js'
 import { MapContainer, Marker, Circle, Tooltip, useMapEvents, useMap } from 'react-leaflet'
 import L from '../lib/leaflet-globals.js'
 import { AREAS, REGIONS, yieldBand, BANDS } from '../data/properties.js'
 import { REAL, realAreaStats, yieldOf } from '../data/real.js'
 import ClusterGroup from './ClusterGroup.jsx'
+import HouseGlyph from './HouseGlyph.jsx'
 import Basemap from './Basemap.jsx'
 import { useLang } from '../lib/i18n.jsx'
 import { LAUNCHES } from '../data/launches.js'
@@ -17,13 +19,13 @@ export function pillIcon(p, y, active) {
   if (y == null) {
     return L.divIcon({
       className: 'ab-pill nodata' + (active ? ' active' : ''),
-      html: `<div data-pid="${p.id}" title="No yield"><i></i></div>`,
+      html: `<div data-pid="${p.id}" title="No yield">${nodataMark(p)}</div>`,
       iconSize: [0, 0], iconAnchor: [0, 0],
     })
   }
   return L.divIcon({
     className: 'ab-pill' + (active ? ' active' : ''),
-    html: `<div data-pid="${p.id}"><i style="background:${bandColor(y)}"></i>${y.toFixed(1)}%</div>`,
+    html: `<div data-pid="${p.id}">${pinMark(p, bandColor(y))}${y.toFixed(1)}%</div>`,
     iconSize: [0, 0], iconAnchor: [0, 0],
   })
 }
@@ -179,6 +181,7 @@ export default function YieldMapPane({
       <div className="absolute left-3 bottom-3 z-[640] bg-white/95 rounded-xl shadow px-2.5 py-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-slate-600 max-w-[calc(100%-1.5rem)]" data-testid="legend">
         {BANDS.map(b => <span key={b.key} className="flex items-center gap-1"><i className="w-2 h-2 rounded-full inline-block" style={{ background: b.color }} />{b.label}</span>)}
         <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full inline-block bg-white border-2 border-slate-500" />{t('暂无回报', 'No yield')}</span>
+        <span className="flex items-center gap-1" data-testid="legend-landed"><HouseGlyph />{t('有地', 'Landed')}</span>
         <span className="flex items-center gap-1.5 font-semibold text-slate-800"><span className="nl-legend-pin" aria-hidden="true" />{t('新盘', 'New')}</span>
         <span className="hidden md:inline border-l border-slate-200 pl-2 font-semibold text-slate-700">{metricLabel}</span>
       </div>
