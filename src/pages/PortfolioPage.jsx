@@ -113,7 +113,7 @@ function Header({ user, onLogout }) {
         )}
         <LangToggle />
       </div>
-      <div className="sm:hidden px-4 pb-2">
+      <div className="sm:hidden -mx-2 pb-2">
         <NavTabs active="portfolio" />
       </div>
     </header>
