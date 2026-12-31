@@ -5,8 +5,9 @@
 // Pointer files make "my units" and "units authorised to me" cheap to list:
 //   rental-owners/<owner_id>/<unit>.json and rental-agents/<agent_id>/<unit>.json → { id }
 import { getJSON, putJSON, listPaths, remove } from './store.js'
-import { sha, bearer, newToken } from './http.js'
-import { loadAgent, publicAgent } from './agents.js'
+import { sha } from './http.js'
+import { getSession } from './session.js'
+import { loadAgent, publicAgent, accountHash } from './agents.js'
 
 export const DAYS_LIVE = 60
 export const ROOMS = [0, 1, 2, 3, 4]            // 0 = studio, 4 = four or more
@@ -20,11 +21,33 @@ const unitPath = ref => `rentals/${ref.project}/${ref.unit}.json`
 const ownerPtr = (ownerId, ref) => `rental-owners/${ownerId}/${ref.unit}.json`
 const agentPtr = (agentId, ref) => `rental-agents/${agentId}/${ref.unit}.json`
 
-export const newOwnerKey = () => `own_${newToken()}`
-/** Hash of the owner key in the Authorization header, or null. */
-export function ownerFromReq(req) {
-  const key = bearer(req)
-  return /^own_[A-Za-z0-9_-]{32}$/.test(key) ? sha(`owner:${key}`, 40) : null
+export const legacyOwnerId = key => typeof key === 'string' && /^own_[A-Za-z0-9_-]{32}$/.test(key) ? sha('owner:' + key, 40) : null
+const accountPath = owner => 'rental-accounts/' + owner + '.json'
+const claimPath = legacy => 'rental-claims/' + legacy + '.json'
+
+/** Owner identity comes only from the Google session. */
+export async function ownerFromReq(req) {
+  const user = getSession(req)
+  if (!user) return null
+  const id = sha('google-owner:' + accountHash(user), 40)
+  const account = await getJSON(accountPath(id))
+  return { id, ids: [id, ...(Array.isArray(account?.legacy) ? account.legacy : [])] }
+}
+
+export async function linkLegacyOwner(owner, key) {
+  const legacy = legacyOwnerId(key)
+  if (!legacy) return { error: 'invalid_key', status: 400 }
+  const units = await unitsOfOwner(legacy)
+  if (!units.length) return { error: 'invalid_key', status: 400 }
+  const claimed = await putJSON(claimPath(legacy), { owner: owner.id }, { overwrite: false })
+  if (!claimed) {
+    const c = await getJSON(claimPath(legacy))
+    if (c?.owner !== owner.id) return { error: 'already_linked', status: 409 }
+  }
+  const account = await getJSON(accountPath(owner.id))
+  const ids = Array.isArray(account?.legacy) ? account.legacy : []
+  if (!ids.includes(legacy)) await putJSON(accountPath(owner.id), { legacy: [...ids, legacy] })
+  return { ok: true }
 }
 
 export const expiry = () => new Date(Date.now() + DAYS_LIVE * 864e5).toISOString()

@@ -17,9 +17,10 @@ async function req(url, opts = {}) {
 }
 
 export const getAuth = () => req('/api/auth', { method: 'GET' })
-export const signInWithGoogle = credential => req('/api/auth', { method: 'POST', body: JSON.stringify({ credential }) })
-export const signOut = () => req('/api/auth', { method: 'POST', body: JSON.stringify({ action: 'logout' }) })
-export const testSignIn = (opts = {}) => req('/api/auth', { method: 'POST', body: JSON.stringify({ action: 'test-login', ...opts }) })
+const changed = out => { window.dispatchEvent(new Event('mpi-auth-changed')); return out }
+export const signInWithGoogle = credential => req('/api/auth', { method: 'POST', body: JSON.stringify({ credential }) }).then(changed)
+export const signOut = () => req('/api/auth', { method: 'POST', body: JSON.stringify({ action: 'logout' }) }).then(changed)
+export const testSignIn = (opts = {}) => req('/api/auth', { method: 'POST', body: JSON.stringify({ action: 'test-login', ...opts }) }).then(changed)
 
 export const getPortfolio = () => req('/api/portfolio', { method: 'GET' })
 export const addHolding = payload => req('/api/portfolio', { method: 'POST', body: JSON.stringify(payload) })

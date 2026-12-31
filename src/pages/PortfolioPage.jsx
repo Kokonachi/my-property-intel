@@ -81,7 +81,7 @@ function Header({ user, onLogout }) {
     <header className="pf-header">
       <div className="pf-header-top">
         <Logo compact />
-        <div className="hidden sm:block"><NavTabs active="portfolio" /></div>
+        <div className="hidden sm:block"><NavTabs active="me" /></div>
         <div className="pf-spacer" />
         {user && (
           <div className="pf-user-wrap">
@@ -114,7 +114,7 @@ function Header({ user, onLogout }) {
         <LangToggle />
       </div>
       <div className="sm:hidden -mx-2 pb-2">
-        <NavTabs active="portfolio" />
+        <NavTabs active="me" />
       </div>
     </header>
   )

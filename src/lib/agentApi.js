@@ -1,17 +1,10 @@
 // Client side of the REN agent feature: the agent key in localStorage, API calls, image shrinking.
 import { useEffect, useState, useSyncExternalStore } from 'react'
 
+// Legacy agent key is kept only so its owner can link it to Google after signing in.
 const KEY = 'mpi-agent-token'
-const subs = new Set()
-let token = (() => { try { return localStorage.getItem(KEY) || '' } catch { return '' } })()
-
-export function setAgentToken(t) {
-  token = t || ''
-  try { t ? localStorage.setItem(KEY, t) : localStorage.removeItem(KEY) } catch {}
-  subs.forEach(f => f())
-}
-export const getAgentToken = () => token
-export const useAgentToken = () => useSyncExternalStore(f => { subs.add(f); return () => subs.delete(f) }, () => token, () => token)
+export const getAgentToken = () => { try { return localStorage.getItem(KEY) || '' } catch { return '' } }
+export const clearLegacyAgent = () => { try { localStorage.removeItem(KEY) } catch {} }
 
 export const isRecord = v => v !== null && typeof v === 'object' && !Array.isArray(v)
 
@@ -32,7 +25,6 @@ export function safeAgent(a) {
 export async function api(path, { method = 'GET', body, auth = true, headers = {} } = {}) {
   const h = { ...headers }
   if (body !== undefined) h['Content-Type'] = 'application/json'
-  if (auth && token) h.Authorization = `Bearer ${token}`
   let r
   try { r = await fetch(path, { method, headers: h, credentials: 'same-origin', body: body === undefined ? undefined : JSON.stringify(body) }) } catch { return { ok: false, status: 0, error: 'network' } }
   try {
@@ -49,26 +41,27 @@ export async function api(path, { method = 'GET', body, auth = true, headers = {
   } catch { return { ok: false, status: r.status, error: 'invalid_response' } }
 }
 
-/** The signed-in agent ({ status, points, tier, ... }), or null. reload() refetches. */
+/** The agent linked to the current Google session, or null. */
 export function useAgent() {
-  const tok = useAgentToken()
-  const [state, setState] = useState({ loading: !!tok, agent: null, error: null })
+  const [state, setState] = useState({ loading: true, agent: null, error: null })
   const [n, setN] = useState(0)
   useEffect(() => {
-    if (!tok) { setState({ loading: false, agent: null, error: null }); return }
     let live = true
-    setState(s => ({ ...s, loading: true }))
-    api('/api/agents').then(r => {
-      if (!live) return
-      if (r.status === 401 || (r.ok && r.signed_in === false)) { setAgentToken(''); setState({ loading: false, agent: null, error: null }) }
-      else {
+    let seq = 0
+    const load = () => {
+      const cur = ++seq
+      api('/api/agents').then(r => {
+        if (!live || cur !== seq) return
         const agent = r.ok ? safeAgent(r.agent) : null
-        setState({ loading: false, agent, error: agent ? null : (r.error || 'invalid_response') })
-      }
-    })
-    return () => { live = false }
-  }, [tok, n])
-  return { ...state, signedIn: !!tok, reload: () => setN(x => x + 1) }
+        const error = r.ok ? null : (r.status === 401 ? null : r.error || 'invalid_response')
+        setState({ loading: false, agent, error })
+      })
+    }
+    load()
+    window.addEventListener('mpi-auth-changed', load)
+    return () => { live = false; window.removeEventListener('mpi-auth-changed', load) }
+  }, [n])
+  return { ...state, reload: () => setN(x => x + 1) }
 }
 
 /** Shrinks a photo to at most 1600px on the long side as JPEG under ~1.3 MB, returned as a data URL. */

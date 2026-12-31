@@ -23,11 +23,9 @@ export function NavTabs({ active, className = '' }) {
     <nav ref={ref} className={`flex items-center gap-0 sm:gap-1 p-0.5 rounded-full bg-slate-100/80 border border-slate-200 overflow-x-auto no-scrollbar max-w-full ${className}`} aria-label={t('栏目', 'Sections')}>
       {tab('launches', '#/', '新楼盘', 'New')}
       {tab('map', '#/map', '地图', 'Map')}
-      {tab('portfolio', '#/portfolio', '我的房产', 'Portfolio')}
       {tab('all', '#/all', '全部新盘', 'All launches')}
       {tab('loan', '#/loan', '算月供', 'Loan')}
-      {tab('owner', '#/owner', '业主出租', 'Owners')}
-      {tab('agent', '#/agent', '中介专区', 'Agents')}
+      {tab('me', '#/me', '我的', 'Me')}
     </nav>
   )
 }

@@ -346,7 +346,7 @@ function ComposerGoogleSignIn({ auth, onSignedIn }) {
             <span>{t('Google 登录发言', 'Sign in to comment')}</span>
           </button>
         )}
-        <a href="#/agent" className="pm-ren-link" data-testid="discussion-ren-link">
+        <a href="#/me/agent" className="pm-ren-link" data-testid="discussion-ren-link">
           {t('REN 中介', 'REN Agent')}
         </a>
       </div>
@@ -443,9 +443,7 @@ export default function AgentReviews({ kind, id, metrics }) {
     setLoaded(false)
     refresh()
     getAuth().then(a => setAuth(a)).catch(() => {})
-    if (getAgentToken()) {
-      fetchMe().then(r => { if (r.ok && r.agent?.status === 'approved') setAgentMe(r.agent) }).catch(() => {})
-    }
+    fetchMe().then(r => { if (r.ok) setAgentMe(r.agent?.status === 'approved' ? r.agent : null) }).catch(() => {})
   }, [project])
 
   useEffect(() => {
@@ -595,7 +593,7 @@ export default function AgentReviews({ kind, id, metrics }) {
     setErr('')
     try {
       let r
-      if (agentMe && !viewer.signedIn && !auth?.user) {
+      if (agentMe) {
         if (cleanText.length < 10) {
           setErr(t('中介短评至少 10 个字', 'Agent comments need at least 10 characters'))
           setBusy(false)
@@ -788,7 +786,7 @@ export default function AgentReviews({ kind, id, metrics }) {
                       value={text}
                       onChange={e => setText(e.target.value)}
                       maxLength={500}
-                      placeholder={viewer.isOwner ? t('以业主身份分享实盘看法…', 'Share as an owner…') : t('写一句实盘看法…', 'Share your take…')}
+                      placeholder={agentMe ? t('以认证中介身份发言…', 'Comment as a certified agent…') : viewer.isOwner ? t('以业主身份分享实盘看法…', 'Share as an owner…') : t('写一句实盘看法…', 'Share your take…')}
                       data-testid="composer-input"
                     />
                     <button
@@ -807,6 +805,7 @@ export default function AgentReviews({ kind, id, metrics }) {
                   auth={auth}
                   onSignedIn={user => {
                     setAuth(prev => ({ ...(prev || {}), user }))
+                    fetchMe().then(r => { if (r.ok) setAgentMe(r.agent?.status === 'approved' ? r.agent : null) }).catch(() => {})
                     refresh()
                   }}
                 />

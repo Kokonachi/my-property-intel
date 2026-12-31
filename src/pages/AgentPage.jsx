@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { AppNav } from '../components/AppNav.jsx'
 import { Footer } from '../components/ui.jsx'
 import { useLang } from '../lib/i18n.jsx'
-import { api, useAgent, setAgentToken, getAgentToken, shrinkImage, safeAgent } from '../lib/agentApi.js'
+import { api, useAgent, shrinkImage } from '../lib/agentApi.js'
+import { AccountGate } from '../components/Account.jsx'
+import LegacyLink from '../components/LegacyLink.jsx'
 import { TIERS, POINTS, tierOf, nextTier } from '../lib/agentTiers.js'
 import AgentRentals from '../components/AgentRentals.jsx'
 import { TierBadge } from '../components/AgentReviews.jsx'
@@ -45,9 +47,9 @@ function PhotoPick({ label, hint, value, onChange, error, testid }) {
   )
 }
 
-function Register({ onDone }) {
+function Register({ onDone, user, previous }) {
   const { t } = useLang()
-  const [f, setF] = useState({ name: '', ren: '', agency: '', agency_reg: '', phone: '', whatsapp: '', email: '', ren_card: '', business_card: '', consent: false, website: '' })
+  const [f, setF] = useState({ name: previous?.name || user?.name || '', ren: previous?.ren || '', agency: previous?.agency || '', agency_reg: previous?.agency_reg || '', phone: previous?.phone || '', whatsapp: previous?.whatsapp || '', email: previous?.email || user?.email || '', ren_card: '', business_card: '', consent: false, website: '' })
   const [bad, setBad] = useState([])
   const [state, setState] = useState('idle')
   const set = k => e => {
@@ -71,7 +73,7 @@ function Register({ onDone }) {
     if (miss.length) { setState('invalid'); return }
     setState('sending')
     const r = await api('/api/agents', { method: 'POST', auth: false, body: f })
-    if (r.ok && typeof r.token === 'string' && r.token) { setAgentToken(r.token); onDone(r.token); return }
+    if (r.ok && r.agent) { onDone(); return }
     if (r.error === 'ren_registered') { setState('taken'); return }
     if (r.fields) { setBad(r.fields); setState('invalid'); return }
     if (r.error === 'storage_not_configured') { setState('unavailable'); return }
@@ -131,31 +133,8 @@ function Register({ onDone }) {
   )
 }
 
-function SignIn() {
-  const { t } = useLang()
-  const [key, setKey] = useState('')
-  const [err, setErr] = useState(false)
-  async function go(e) {
-    e.preventDefault()
-    const k = key.trim()
-    const d = await api('/api/agents', { auth: false, headers: { Authorization: `Bearer ${k}` } }).catch(() => null)
-    if (d?.ok && d.signed_in !== false && safeAgent(d.agent)) { setAgentToken(k); setErr(false) } else setErr(true)
-  }
-  return (
-    <form onSubmit={go} className="rounded-2xl bg-white p-4 ring-1 ring-slate-200/80" data-testid="agent-signin">
-      <div className="text-[14px] font-semibold text-slate-900">{t('已经注册？用中介密钥登录', 'Already registered? Sign in with your agent key')}</div>
-      <div className="mt-2 flex gap-2">
-        <input className={input} value={key} onChange={e => setKey(e.target.value)} placeholder={t('粘贴你的中介密钥', 'Paste your agent key')} data-testid="signin-key" />
-        <button className="h-11 shrink-0 rounded-full bg-slate-900 px-5 text-[14px] font-medium text-white">{t('登录', 'Sign in')}</button>
-      </div>
-      {err && <p className="mt-2 text-[12px] text-rose-700" role="alert">{t('密钥不对。', 'That key is not right.')}</p>}
-    </form>
-  )
-}
-
 function Dashboard({ agent }) {
   const { t, L } = useLang()
-  const [shown, setShown] = useState(false)
   const pts = agent.points || 0
   const cur = tierOf(pts), nxt = nextTier(pts)
   const pct = nxt ? Math.round(((pts - cur.min) / (nxt.min - cur.min)) * 100) : 100
@@ -213,45 +192,37 @@ function Dashboard({ agent }) {
         ) : null}
       </section>
 
-      <section className="rounded-2xl bg-white p-4 ring-1 ring-slate-200/80 text-[13px] text-slate-700">
-        <div className="font-semibold text-slate-900">{t('你的中介密钥', 'Your agent key')}</div>
-        <p className="mt-1">{t('在其他手机或电脑上登录需要这个密钥，请保存好，不要给别人。', 'You need this key to sign in on another phone or computer. Keep it safe and do not share it.')}</p>
-        {shown ? <code className="mt-2 block break-all rounded-lg bg-slate-100 p-2 text-[12px]" data-testid="agent-key">{getAgentToken()}</code>
-          : <button onClick={() => setShown(true)} className="mt-2 h-9 rounded-full ring-1 ring-slate-300 px-4 font-medium">{t('显示密钥', 'Show key')}</button>}
-        <button onClick={() => setAgentToken('')} className="mt-2 ml-2 h-9 rounded-full px-4 font-medium text-slate-600 hover:text-slate-900">{t('退出登录', 'Sign out')}</button>
-      </section>
     </div>
   )
 }
 
-/** #/agent — registration with REN card + business card upload, then status, points and tier perks. */
 export default function AgentPage() {
-  const { t } = useLang()
-  const { agent, loading, signedIn, reload } = useAgent()
-  const [fresh, setFresh] = useState(false)
   return (
     <div className="min-h-full bg-[#f6f7f8] flex flex-col">
-      <AppNav active="agent" />
+      <AppNav active="me" />
       <main className="flex-1 max-w-2xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 space-y-3">
-        <div>
-          <h1 className="text-[22px] font-semibold text-slate-900">{t('持牌中介专区', 'For licensed agents')}</h1>
-          <p className="mt-1 text-[14px] text-slate-600">{t('分享你对新旧楼盘的专业看法，帮买家做决定；有价值的评语赚积分，解锁更多曝光。',
-            'Share your professional view on new and completed projects to help buyers decide. Useful comments earn points that unlock more exposure.')}</p>
-        </div>
-        {fresh && agent && (
-          <p className="rounded-xl bg-emerald-50 px-3 py-2.5 text-[13px] text-emerald-800 ring-1 ring-emerald-200" role="status" data-testid="register-done">
-            {t('已提交！请在下方“显示密钥”并保存，换设备登录要用。', 'Submitted! Use "Show key" below and save it. You need it to sign in on another device.')}
-          </p>
-        )}
-        {loading ? <div className="h-40 rounded-2xl bg-white ring-1 ring-slate-200 animate-pulse" />
-          : agent && agent.status !== 'rejected' ? <Dashboard agent={agent} />
-          : (<>
-            {agent?.status === 'rejected' && <Dashboard agent={agent} />}
-            <Register onDone={() => { setFresh(true); reload() }} />
-            {!signedIn && <SignIn />}
-          </>)}
+        <AccountGate>{user => <AgentContent user={user} />}</AccountGate>
       </main>
       <Footer />
     </div>
+  )
+}
+
+function AgentContent({ user }) {
+  const { t } = useLang()
+  const { agent, loading, error, reload } = useAgent()
+  return (
+    <>
+      <a href="#/me" className="inline-flex items-center min-h-11 text-[14px] font-medium text-slate-600">← {t('我的', 'Me')}</a>
+      <h1 className="text-[22px] font-semibold text-slate-900">{t('认证中介', 'Certified agent')}</h1>
+      {loading ? <div className="h-40 rounded-2xl bg-white ring-1 ring-slate-200 animate-pulse" />
+        : error ? <button onClick={reload} className="h-12 rounded-xl bg-white text-slate-800" role="alert">{t('读取失败，重试', 'Could not load. Retry')}</button>
+        : agent && agent.status !== 'rejected' ? <Dashboard agent={agent} />
+        : (<>
+          {agent?.status === 'rejected' && <Dashboard agent={agent} />}
+          <Register user={user} previous={agent} onDone={reload} />
+          {!agent && <LegacyLink kind="agent" onDone={reload} />}
+        </>)}
+    </>
   )
 }

@@ -4,7 +4,9 @@ import { Footer } from '../components/ui.jsx'
 import { TierBadge } from '../components/AgentReviews.jsx'
 import { ROOM_LABEL, rm, useUnitText } from '../components/UnitRentals.jsx'
 import { useLang } from '../lib/i18n.jsx'
-import { useOwnerKey, setOwnerKey, dismissIncoming, privateLink, post, useRentals, waLink } from '../lib/ownerApi.js'
+import { post, useRentals, waLink } from '../lib/ownerApi.js'
+import { AccountGate } from '../components/Account.jsx'
+import LegacyLink from '../components/LegacyLink.jsx'
 import { projectByKey, searchProjects } from '../lib/rentalProjects.js'
 
 const card = 'rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-slate-200/80'
@@ -68,7 +70,7 @@ function ProjectSearch() {
       {hits.length ? (
         <ul className="mt-2 divide-y divide-slate-200">
           {hits.map(p => (
-            <li key={p.key}><a href={`#/owner/${p.key}`} className="flex min-h-12 items-center justify-between gap-3 py-2 text-[15px] font-medium text-slate-900 hover:underline" data-testid="project-hit">
+            <li key={p.key}><a href={`#/me/rentals/${p.key}`} className="flex min-h-12 items-center justify-between gap-3 py-2 text-[15px] font-medium text-slate-900 hover:underline" data-testid="project-hit">
               <span>{p.name}</span><span className="shrink-0 text-[13px] font-normal text-slate-600">{L(p.area)}</span></a></li>
           ))}
         </ul>
@@ -93,7 +95,7 @@ function AddUnit({ project, onDone }) {
     if (miss.length) return
     setState('sending')
     const r = await post({ action: 'create', project: project.key, ...f })
-    if (r.ok) { if (r.key) setOwnerKey(r.key); onDone(); return }
+    if (r.ok) { onDone(); return }
     if (r.fields) setBad(r.fields)
     setState(r.error)
   }
@@ -101,7 +103,7 @@ function AddUnit({ project, onDone }) {
     <form onSubmit={submit} noValidate className={`${card} space-y-5`} data-testid="owner-form">
       <div>
         <h2 className="text-[18px] font-semibold text-slate-900">{project.name}</h2>
-        <p className="text-[13px] text-slate-600">{L(project.area)} · <a href="#/owner" className="font-medium text-blue-700 hover:underline">{t('换楼盘', 'Change')}</a></p>
+        <p className="text-[13px] text-slate-600">{L(project.area)} · <a href="#/me/rentals" className="font-medium text-blue-700 hover:underline">{t('换楼盘', 'Change')}</a></p>
       </div>
       <Chips label={t('房型', 'Bedrooms')} options={ROOM_LABEL.map((l, i) => [i, l])} value={f.rooms} onChange={v => set('rooms', v)} error={bad.includes('rooms') && t('请选房型。', 'Choose the bedrooms.')} />
       <div>
@@ -180,61 +182,39 @@ function MyUnit({ u, onChange }) {
   )
 }
 
-function SaveLink({ ownerKey }) {
-  const { t } = useLang()
-  const [copied, setCopied] = useState(false)
-  const link = privateLink(ownerKey)
-  async function copy() {
-    try { await navigator.clipboard.writeText(link); setCopied(true) } catch { window.getSelection()?.selectAllChildren(document.getElementById('owner-link')) }
-  }
-  return (
-    <section className={card} data-testid="save-link">
-      <h2 className="text-[16px] font-semibold text-slate-900">{t('保存你的管理链接', 'Save your private link')}</h2>
-      <p className="mt-1 text-[13px] text-slate-700">{t('平台没有你的电话，换手机时只能靠这个链接管理单位。不要转发给别人，包括中介。', 'We do not have your phone number, so this link is the only way to manage your units on another phone. Do not share it with anyone, including agents.')}</p>
-      <code id="owner-link" className="mt-2 block break-all rounded-lg bg-slate-100 p-2.5 text-[12px] text-slate-800">{link}</code>
-      <button onClick={copy} className={`${quiet} mt-2`} data-testid="copy-link">{copied ? t('已复制', 'Copied') : t('复制链接', 'Copy link')}</button>
-    </section>
-  )
-}
-
-/** #/owner — pick a project, enter the unit, authorise an agent; then manage it. #/owner/<project> opens the form directly. */
-export default function OwnerPage({ project: projectKey }) {
-  const { t } = useLang()
-  const { key, incoming } = useOwnerKey()
-  const [mine, reload] = useRentals(key ? 'view=mine' : '', undefined, key)
-  const project = projectByKey(projectKey)
-  const units = mine?.ok && Array.isArray(mine.units) ? mine.units : []
+/** #/me/rentals — pick a project, enter the unit, authorise an agent; then manage it. #/me/rentals/<project> opens the form directly. */
+export default function OwnerPage({ project }) {
   return (
     <div className="min-h-full bg-[#f6f7f8] flex flex-col">
-      <AppNav active="owner" />
+      <AppNav active="me" />
       <main className="flex-1 max-w-2xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 space-y-3">
-        <div>
-          <h1 className="text-[22px] font-semibold text-slate-900">{t('出租你的单位，不用交出电话', 'Rent out your unit without giving your number')}</h1>
-          <p className="mt-1 text-[14px] text-slate-700">{t('我们不收你的姓名、电话和单位号码，所以没有东西可以被转卖。租客只会联系你授权的持牌中介。',
-            'We never ask for your name, phone or unit number, so there is nothing to resell. Tenants only reach the licensed agent you authorise.')}</p>
-        </div>
-        {incoming && (
-          <section className="rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200" data-testid="switch-key">
-            <p className="text-[14px] text-amber-950">{t('你打开了另一个管理链接。切换后，这台设备会改为管理那个链接的单位。请先确定已保存现在的链接。', 'You opened a different private link. If you switch, this device will manage the units on that link instead. Save your current link first.')}</p>
-            <div className="mt-2 flex gap-2">
-              <button onClick={() => setOwnerKey(incoming)} className="h-10 rounded-full bg-slate-900 px-4 text-[13px] font-medium text-white">{t('切换', 'Switch')}</button>
-              <button onClick={dismissIncoming} className={quiet}>{t('不切换', 'Keep current')}</button>
-            </div>
-          </section>
-        )}
-        {project ? <AddUnit project={project} onDone={() => { window.location.hash = '#/owner' }} /> : (<>
-          {key && mine && !mine.ok ? <p className={`${card} text-[14px] text-slate-700`} role="alert">{t('暂时读取不到你的单位，请稍后再试。', 'Your units are not available right now. Please try again later.')}</p> : null}
-          {units.length ? (
-            <section className={card} data-testid="my-units">
-              <h2 className="text-[17px] font-semibold text-slate-900">{t('我的出租单位', 'My units')}</h2>
-              <ul className="divide-y divide-slate-200">{units.map(u => <MyUnit key={u.id} u={u} onChange={reload} />)}</ul>
-            </section>
-          ) : null}
-          {units.length ? <SaveLink ownerKey={key} /> : null}
-          <ProjectSearch />
-        </>)}
+        <AccountGate><OwnerContent projectKey={project} /></AccountGate>
       </main>
       <Footer />
     </div>
+  )
+}
+
+function OwnerContent({ projectKey }) {
+  const { t } = useLang()
+  const [mine, reload] = useRentals('view=mine')
+  const project = projectByKey(projectKey)
+  const units = mine?.ok && Array.isArray(mine.units) ? mine.units : []
+  return (
+    <>
+      <a href="#/me" className="inline-flex items-center min-h-11 text-[14px] font-medium text-slate-600">← {t('我的', 'Me')}</a>
+      <h1 className="text-[22px] font-semibold text-slate-900">{t('业主出租', 'My rentals')}</h1>
+      {project ? <AddUnit project={project} onDone={() => { window.location.hash = '#/me/rentals' }} /> : (<>
+        {mine && !mine.ok ? <p className={card + ' text-[14px] text-slate-700'} role="alert">{t('暂时读取不到你的单位，请稍后再试。', 'Your units are not available right now. Please try again later.')}</p> : null}
+        {units.length ? (
+          <section className={card} data-testid="my-units">
+            <h2 className="text-[17px] font-semibold text-slate-900">{t('我的出租单位', 'My units')}</h2>
+            <ul className="divide-y divide-slate-200">{units.map(u => <MyUnit key={u.id} u={u} onChange={reload} />)}</ul>
+          </section>
+        ) : null}
+        <ProjectSearch />
+        <LegacyLink kind="owner" onDone={reload} />
+      </>)}
+    </>
   )
 }

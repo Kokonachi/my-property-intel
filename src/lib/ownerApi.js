@@ -14,7 +14,6 @@ export function setOwnerKey(k) {
 }
 export const dismissIncoming = () => set({ incoming: '' })
 export const useOwnerKey = () => useSyncExternalStore(f => { subs.add(f); return () => subs.delete(f) }, () => state, () => state)
-export const privateLink = key => `${location.origin}/#/owner?key=${key}`
 
 /** Takes the key out of a private link (#/owner?key=...) and out of the address bar, before analytics or history see it.
  *  A device that already holds another key keeps it until the person agrees to switch. */
@@ -27,8 +26,12 @@ export function takeOwnerKey() {
   else setOwnerKey(m[1])
 }
 
-export const ownerApi = (path, opts = {}) =>
-  api(path, { ...opts, auth: false, headers: state.key ? { Authorization: `Bearer ${state.key}` } : {} })
+export function clearOwnerKey() {
+  // If two legacy links are present, dismiss only the incoming one first.
+  if (state.incoming) { set({ incoming: '' }); return }
+  setOwnerKey('')
+}
+export const ownerApi = (path, opts = {}) => api(path, { ...opts, auth: false })
 export const post = body => ownerApi('/api/rentals', { method: 'POST', body })
 
 /** Fetches a rentals view; data is null while loading, { ok: false } on failure. */

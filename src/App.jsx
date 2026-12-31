@@ -12,6 +12,7 @@ const AgentPage = lazy(() => import('./pages/AgentPage.jsx'))
 const OwnerPage = lazy(() => import('./pages/OwnerPage.jsx'))
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage.jsx'))
+const MePage = lazy(() => import('./pages/MePage.jsx'))
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
 import { takeOwnerKey } from './lib/ownerApi.js'
@@ -38,11 +39,22 @@ export default function App() {
   const isMap = hash === '#/map' || hash.startsWith('#/map?')
   const isAll = hash === '#/all' || hash.startsWith('#/all?')
   const isLoan = /^#\/loan\/?(\?|$)/.test(hash)
-  const isAgent = hash === '#/agent' || hash.startsWith('#/agent?')
+  const isAgent = hash === '#/me/agent' || hash.startsWith('#/me/agent?')
   const isAdmin = hash === '#/admin' || hash.startsWith('#/admin?')
-  const owner = hash.match(/^#\/owner(?:\/((?:launch|property)-[A-Za-z0-9_-]{1,80}))?\/?(?:\?|$)/)
+  const owner = hash.match(/^#\/me\/rentals(?:\/((?:launch|property)-[A-Za-z0-9_-]{1,80}))?\/?(?:\?|$)/)
   const isOwner = Boolean(owner)
   const isPortfolio = Boolean(portfolio)
+  const isMe = isAgent || isOwner || /^#\/me\/?(?:\?|$)/.test(hash)
+  const legacyAgentRoute = /^#\/agent\/?(?:\?.*)?$/.test(hash)
+  const legacyOwnerRoute = hash.match(/^#\/owner(?:\/((?:launch|property)-[A-Za-z0-9_-]{1,80}))?\/?(?:\?.*)?$/)
+  const redirect = legacyAgentRoute ? '#/me/agent'
+    : legacyOwnerRoute ? '#/me/rentals' + (legacyOwnerRoute[1] ? '/' + legacyOwnerRoute[1] : '')
+    : null
+  useEffect(() => {
+    if (!redirect) return
+    window.history.replaceState(null, '', redirect)
+    window.dispatchEvent(new HashChangeEvent('hashchange'))
+  }, [redirect])
   useEffect(() => { initAnalytics() }, [])
   useEffect(() => { trackPage(hash) }, [hash])
   useEffect(() => { window.scrollTo(0, 0) }, [hash])
@@ -50,11 +62,12 @@ export default function App() {
   useEffect(() => {
     const meta = document.querySelector('meta[name="robots"]')
     if (!meta) return
-    if (isAgent || isAdmin || isOwner || isPortfolio) meta.setAttribute('content', 'noindex, nofollow')
+    if (isMe || isAdmin || isPortfolio) meta.setAttribute('content', 'noindex, nofollow')
     else meta.setAttribute('content', 'index, follow, max-snippet:-1, max-image-preview:large')
-  }, [isAgent, isAdmin, isOwner, isPortfolio])
+  }, [isMe, isAdmin, isPortfolio])
 
   let page = <LaunchHome />
+  if (redirect) return <div className="min-h-screen bg-[#f6f7f8]" aria-busy="true" />
   if (property) {
     const id = decodeURIComponent(property[1])
     const rp = realById(id)
@@ -80,6 +93,8 @@ export default function App() {
     page = <AgentPage />
   } else if (isOwner) {
     page = <OwnerPage key={owner[1] || ''} project={owner[1] || ''} />
+  } else if (isMe) {
+    page = <MePage />
   } else if (isAdmin) {
     page = <AdminPage />
   }

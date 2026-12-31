@@ -10,7 +10,7 @@
 import { randomBytes } from 'node:crypto'
 import { readBody, sha, clean, clientIp, queryOf } from './_lib/http.js'
 import { storeReady, getJSON, putJSON, listPaths, remove } from './_lib/store.js'
-import { agentFromReq, loadAgent, saveAgent, addPoints, publicAgent } from './_lib/agents.js'
+import { agentFromReq, agentForComment, loadAgent, saveAgent, addPoints, publicAgent } from './_lib/agents.js'
 import { getSession } from './_lib/session.js'
 import { POINTS, tierRank, canShowContact } from '../src/lib/agentTiers.js'
 
@@ -116,9 +116,18 @@ export async function visibleReviews(project, { includeHidden = false } = {}) {
 async function visibleUserComments(project, callerSubHash) {
   const paths = await listPaths(`${envPrefix()}comments/${project}/`)
   const rows = (await Promise.all(paths.map(p => getJSON(p)))).filter(Boolean)
-  return rows
+  const cache = new Map()
+  const agentLookup = hash => {
+    if (!hash) return null
+    if (!cache.has(hash)) cache.set(hash, agentForComment(hash))
+    return cache.get(hash)
+  }
+  const visible = rows
     .filter(c => !c.hidden)
-    .map(c => ({
+    .map(async c => {
+      const linked = await agentLookup(c.user_sub_hash)
+      const agent = linked?.status === 'approved' ? linked : null
+      return {
       id: c.id,
       kind: 'user',
       project: c.project,
@@ -129,13 +138,15 @@ async function visibleUserComments(project, callerSubHash) {
       updated_at: c.updated_at || c.created_at,
       canDelete: Boolean(callerSubHash && c.user_sub_hash === callerSubHash),
       author: {
-        name: c.author_name || '投资者',
-        role: c.is_owner ? 'owner' : 'user',
+        name: agent ? agent.name : (c.author_name || '投资者'),
+        role: agent ? 'agent' : c.is_owner ? 'owner' : 'user',
+        ...(agent ? { ren: agent.ren, agency: agent.agency } : {}),
         picture: c.author_picture || '',
-        theme: c.theme || pickUserTheme(c.user_sub_hash),
+        theme: agent ? 'emerald' : (c.theme || pickUserTheme(c.user_sub_hash)),
       },
-    }))
-    .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
+      };
+    })
+  return (await Promise.all(visible)).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
 }
 
 function reviewToComment(r) {

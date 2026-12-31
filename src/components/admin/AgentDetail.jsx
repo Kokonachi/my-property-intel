@@ -192,6 +192,7 @@ export function AgentDetail({ agent, comments, busy, act, onBack }) {
               <div><dt className="text-[13px] text-slate-600">{t('手机', 'Mobile')}</dt><dd><a className="text-blue-700 hover:underline" href={`tel:${String(agent.phone).replace(/[^\d+]/g, '')}`}>{agent.phone}</a></dd></div>
               <div><dt className="text-[13px] text-slate-600">WhatsApp</dt><dd><a className="text-blue-700 hover:underline" href={waLink(agent.whatsapp || agent.phone)} target="_blank" rel="noopener">{agent.whatsapp || agent.phone}</a></dd></div>
               <div className="min-w-0 sm:col-span-2"><dt className="text-[13px] text-slate-600">{t('邮箱', 'Email')}</dt><dd className="break-all"><a className="text-blue-700 hover:underline" href={`mailto:${agent.email}`}>{agent.email}</a></dd></div>
+              <div className="min-w-0 sm:col-span-2" data-testid="admin-google-account"><dt className="text-[13px] text-slate-600">Google</dt><dd className="break-all">{agent.google_linked ? agent.google_email : t('旧账号，尚未关联 Google', 'Legacy account, Google not linked')}</dd></div>
             </dl>
           </Section>
           {!pending && <Section title={t('证件', 'Documents')}>{check}</Section>}
