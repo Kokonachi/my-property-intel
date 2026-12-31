@@ -4,7 +4,7 @@ import { Footer } from '../components/ui.jsx'
 import ShareButton from '../components/ShareButton.jsx'
 import SubscribeBox from '../components/SubscribeBox.jsx'
 import UnitRentals from '../components/UnitRentals.jsx'
-import AgentReviews from '../components/AgentReviews.jsx'
+import AgentReviews, { DiscussionEntryBar } from '../components/AgentReviews.jsx'
 import { NoteChip } from '../components/NoteChip.jsx'
 import { useLang } from '../lib/i18n.jsx'
 import { typRentPsf, AREA_RENT_PSF } from '../data/launches.js'
@@ -443,6 +443,7 @@ export default function LaunchDetail({ p }) {
                 {facts.map(f => <KeyFact key={f.label} label={f.label} value={f.value} />)}
               </div>
             )}
+            <DiscussionEntryBar kind="launch" id={p.id} metrics={{ name: p.name, gross: scored?.v?.gross ?? null, rent: scored?.v?.rent ?? null, price: scored?.v?.price ?? null, areaMedian: null }} />
 
             <div className="mt-3 flex flex-wrap items-start gap-1.5">
               {p.price_conflict && (
@@ -613,7 +614,7 @@ export default function LaunchDetail({ p }) {
 
         <SubscribeBox source="launch" />
         <UnitRentals kind="launch" id={p.id} name={p.name} />
-        <AgentReviews kind="launch" id={p.id} />
+        <AgentReviews kind="launch" id={p.id} metrics={{ name: p.name, gross: scored?.v?.gross ?? null, rent: scored?.v?.rent ?? null, price: scored?.v?.price ?? null, areaMedian: null }} />
       </main>
       <Footer />
     </div>

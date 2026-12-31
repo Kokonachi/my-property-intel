@@ -1,0 +1,815 @@
+/* Polymarket-inspired project discussion UI (mobile-first 390px) */
+
+/* 1. Prominent Entry Bar on the project detail hero */
+.pm-entry {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(29, 78, 216, 0.16);
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 55%, #fff7ed 100%);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  text-align: left;
+  cursor: pointer;
+  min-height: 54px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.pm-entry:active {
+  transform: scale(0.99);
+}
+.pm-entry-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.pm-avatars {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.pm-mini-av {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  border: 2px solid #fff;
+  margin-left: -8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+}
+.pm-mini-av:first-child { margin-left: 0; }
+.pm-mini-av.em { background: linear-gradient(135deg, #059669, #10b981); }
+.pm-mini-av.am { background: linear-gradient(135deg, #ea580c, #f59e0b); }
+.pm-mini-av.bl { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
+
+.pm-entry-text {
+  min-width: 0;
+  flex: 1;
+}
+.pm-entry-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.pm-entry-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+}
+.pm-entry-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1d4ed8;
+  background: rgba(29, 78, 216, 0.12);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pm-entry-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #047857;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pm-entry-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: #1d4ed8;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.28);
+  white-space: nowrap;
+}
+
+/* 2. Full-height Polymarket Discussion Sheet */
+.pm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+@media (min-width: 768px) {
+  .pm-backdrop {
+    align-items: center;
+    padding: 20px;
+  }
+}
+.pm-sheet {
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  max-height: 100%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+@media (min-width: 768px) {
+  .pm-sheet {
+    height: min(88vh, 800px);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+  }
+}
+
+/* Pinned Top Header (Key Numbers + Yield Bar) */
+.pm-header {
+  flex-shrink: 0;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 10px 14px 12px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  z-index: 2;
+}
+.pm-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pm-header-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.pm-close-btn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pm-kpi-strip {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 8px;
+  align-items: end;
+}
+.pm-kpi-box {
+  min-width: 0;
+}
+.pm-kpi-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.1;
+}
+.pm-kpi-hero {
+  margin-top: 2px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #059669;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.pm-kpi-val {
+  margin-top: 3px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Segmented Yield Bar (echoes Polymarket's horizontal live bar) */
+.pm-gauge-wrap {
+  margin-top: 10px;
+}
+.pm-gauge-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+}
+.pm-gauge-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1d4ed8 0%, #059669 65%, #10b981 100%);
+  transition: width 0.3s ease;
+}
+.pm-gauge-meta {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+.pm-gauge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  font-weight: 700;
+}
+
+/* 3. Scrollable Comment Feed */
+.pm-feed {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #ffffff;
+}
+.pm-sample-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+.pm-sample-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Single Comment Row */
+.pm-comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.pm-ring {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  padding: 2.5px;
+  display: grid;
+  place-items: center;
+}
+.pm-ring.emerald { background: linear-gradient(135deg, #10b981, #047857, #34d399); }
+.pm-ring.amber { background: linear-gradient(135deg, #f97316, #ea580c, #facc15); }
+.pm-ring.blue { background: linear-gradient(135deg, #2563eb, #1d4ed8, #38bdf8); }
+.pm-ring.violet { background: linear-gradient(135deg, #8b5cf6, #6d28d9, #ec4899); }
+
+.pm-ring-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: #ffffff;
+  padding: 1.5px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.pm-avatar-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  object-fit: cover;
+}
+.pm-avatar-fill.emerald { background: #059669; }
+.pm-avatar-fill.amber { background: #ea580c; }
+.pm-avatar-fill.blue { background: #2563eb; }
+.pm-avatar-fill.violet { background: #7c3aed; }
+
+.pm-c-body {
+  min-width: 0;
+  flex: 1;
+}
+.pm-c-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  line-height: 1.25;
+}
+.pm-c-name {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.pm-c-name.emerald { color: #047857; }
+.pm-c-name.amber { color: #c2410c; }
+.pm-c-name.blue { color: #1d4ed8; }
+.pm-c-name.violet { color: #6d28d9; }
+
+.pm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.pm-badge.agent {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.pm-badge.owner {
+  background: #ffedd5;
+  color: #9a3412;
+}
+.pm-badge.user {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+.pm-badge.sample {
+  background: #fef3c7;
+  color: #92400e;
+}
+.pm-c-time {
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748b;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.pm-c-text {
+  margin-top: 4px;
+  font-size: 14.5px;
+  line-height: 1.42;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+/* 4. Embedded Rich Gradient Position Card (Signature Polymarket Element) */
+.pm-pos-card {
+  margin-top: 8px;
+  border-radius: 16px;
+  padding: 12px 14px;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+}
+.pm-pos-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+  background-size: 8px 8px;
+  pointer-events: none;
+}
+.pm-pos-card.emerald {
+  background: linear-gradient(135deg, #059669 0%, #047857 42%, #022c22 100%);
+}
+.pm-pos-card.amber {
+  background: linear-gradient(135deg, #d95b16 0%, #9a3412 45%, #2b0f04 100%);
+}
+.pm-pos-card.blue {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 48%, #07102e 100%);
+}
+.pm-pos-card.violet {
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 48%, #1c0836 100%);
+}
+.pm-pos-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pm-pos-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+.pm-pos-meta {
+  min-width: 0;
+  flex: 1;
+}
+.pm-pos-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pm-pos-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pm-pos-pill {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.pm-pos-nums {
+  position: relative;
+  z-index: 1;
+  margin-top: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pm-pos-col {
+  min-width: 0;
+}
+.pm-pos-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pm-pos-delta {
+  color: #4ade80;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.pm-pos-val {
+  margin-top: 2px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.pm-pos-val.accent {
+  color: #4ade80;
+}
+
+/* 5. Reaction Chips */
+.pm-reacts {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pm-react-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.pm-react-btn.active {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+.pm-del-btn {
+  margin-left: auto;
+  height: 32px;
+  padding: 0 8px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pm-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* 6. Sticky Bottom Composer */
+.pm-composer {
+  flex-shrink: 0;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 3;
+}
+.pm-attached-wrap {
+  position: relative;
+  margin-bottom: 10px;
+}
+.pm-attached-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(15, 23, 42, 0.55);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.pm-card-picker {
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+.pm-picker-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pm-picker-tab {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pm-picker-tab.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+.pm-picker-inputs {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+  align-items: center;
+}
+.pm-picker-inp {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+.pm-picker-add {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: none;
+  background: #059669;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pm-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pm-plus-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 22px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.pm-plus-btn.active {
+  background: #dbeafe;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+.pm-text-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 14.5px;
+  color: #0f172a;
+  outline: none;
+}
+.pm-text-input:focus {
+  background: #ffffff;
+  border-color: #2563eb;
+}
+.pm-send-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: none;
+  background: #1d4ed8;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.3);
+}
+.pm-send-btn:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Sign-in Composer Bar */
+.pm-signin-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pm-signin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pm-google-fallback {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: none;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.pm-ren-link {
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pm-err-note {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+/* Inline preview section at bottom of project page */
+.pm-inline-sec {
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+.pm-inline-head {
+  padding: 14px 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.pm-inline-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.pm-inline-open {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: none;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pm-inline-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}

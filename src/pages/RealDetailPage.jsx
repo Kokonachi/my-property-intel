@@ -4,7 +4,7 @@ import { REAL, REAL_META, isThinSample, rentSampleN, RANK_MIN_SAMPLES } from '..
 import { TYPE_LABEL, fmtRM, fmtRMk, AREAS } from '../data/properties.js'
 import { Footer, Logo } from '../components/ui.jsx'
 import UnitRentals from '../components/UnitRentals.jsx'
-import AgentReviews from '../components/AgentReviews.jsx'
+import AgentReviews, { DiscussionEntryBar } from '../components/AgentReviews.jsx'
 import ShareButton from '../components/ShareButton.jsx'
 import ProjectPhoto from '../components/ProjectPhoto.jsx'
 import { useLang, LangToggle } from '../lib/i18n.jsx'
@@ -359,6 +359,14 @@ export default function RealDetailPage({ p }) {
     .map(x => ({ x, v: cashOf(x, loan) })).filter(o => o.v).sort((a, b) => b.v.cash - a.v.cash).slice(0, 3)
 
   const txCount = p.tx?.count || 0
+  const areaStats = areaCompletedStats(p.area)
+  const discussMetrics = {
+    name: p.name,
+    gross: p.gross,
+    rent: p.net_costs?.ref_rent || p.rent || null,
+    price: p.net_costs?.ref_value || p.tx?.price_median || p.price || null,
+    areaMedian: areaStats?.medianGross ?? null,
+  }
   const facts = [
     ip ? { label: t(`同面积月租 · ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft`, `Same-size rent · ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft`), value: `${fmtRM(p.net_costs.ref_rent)}${t('/月', '/mo')}` } : null,
     ip ? { label: t(`iProperty 叫价 · ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft`, `iProperty asking · ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft`), value: fmtRM(p.net_costs.ref_value) } : null,
@@ -460,6 +468,7 @@ export default function RealDetailPage({ p }) {
               )}
               <p className="mt-2 text-[11px] text-slate-500" data-testid="advice-note">{t('按网上叫租估算，不是投资建议', 'Based on asking rents online · not investment advice')}</p>
             </section>
+            <div className="[&>.pm-entry]:mt-0">{!p.excluded && <DiscussionEntryBar kind="property" id={p.id} metrics={discussMetrics} />}</div>
           </>
         )}
 
@@ -771,8 +780,9 @@ export default function RealDetailPage({ p }) {
           </div>
         </details>
         )}
+        {view !== 'overview' && !p.excluded && <div className="[&>.pm-entry]:mt-0"><DiscussionEntryBar kind="property" id={p.id} metrics={discussMetrics} /></div>}
       <UnitRentals kind="property" id={p.id} name={p.name} />
-        <AgentReviews kind="property" id={p.id} />
+        <AgentReviews kind="property" id={p.id} metrics={discussMetrics} />
       {pro && <Footer />}
       </main>
         {isDesktop && p.lat != null && p.lng != null && (

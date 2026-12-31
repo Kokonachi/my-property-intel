@@ -11,6 +11,7 @@ const LoanCalculator = lazy(() => import('./pages/LoanCalculator.jsx'))
 const AgentPage = lazy(() => import('./pages/AgentPage.jsx'))
 const OwnerPage = lazy(() => import('./pages/OwnerPage.jsx'))
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
+const PortfolioPage = lazy(() => import('./pages/PortfolioPage.jsx'))
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
 import { takeOwnerKey } from './lib/ownerApi.js'
@@ -33,6 +34,7 @@ export default function App() {
   const property = hash.match(/^#\/property\/([^/?]+)/)
   const launch = hash.match(/^#\/launch\/([^/?]+)/)
   const explore = hash.match(/^#\/explore(?:\/([^/?]+))?\/?$/)
+  const portfolio = hash.match(/^#\/portfolio(?:\/([^?]*))?/)
   const isMap = hash === '#/map' || hash.startsWith('#/map?')
   const isAll = hash === '#/all' || hash.startsWith('#/all?')
   const isLoan = /^#\/loan\/?(\?|$)/.test(hash)
@@ -40,16 +42,17 @@ export default function App() {
   const isAdmin = hash === '#/admin' || hash.startsWith('#/admin?')
   const owner = hash.match(/^#\/owner(?:\/((?:launch|property)-[A-Za-z0-9_-]{1,80}))?\/?(?:\?|$)/)
   const isOwner = Boolean(owner)
+  const isPortfolio = Boolean(portfolio)
   useEffect(() => { initAnalytics() }, [])
   useEffect(() => { trackPage(hash) }, [hash])
   useEffect(() => { window.scrollTo(0, 0) }, [hash])
-  // Agent, owner and admin pages share the SPA document; keep them out of search indexes while open.
+  // Agent, owner, admin and personal portfolio pages share the SPA document; keep them out of search indexes while open.
   useEffect(() => {
     const meta = document.querySelector('meta[name="robots"]')
     if (!meta) return
-    if (isAgent || isAdmin || isOwner) meta.setAttribute('content', 'noindex, nofollow')
+    if (isAgent || isAdmin || isOwner || isPortfolio) meta.setAttribute('content', 'noindex, nofollow')
     else meta.setAttribute('content', 'index, follow, max-snippet:-1, max-image-preview:large')
-  }, [isAgent, isAdmin, isOwner])
+  }, [isAgent, isAdmin, isOwner, isPortfolio])
 
   let page = <LaunchHome />
   if (property) {
@@ -71,6 +74,8 @@ export default function App() {
     page = <AllLaunches />
   } else if (isLoan) {
     page = <LoanCalculator key={hash} />
+  } else if (isPortfolio) {
+    page = <PortfolioPage sub={portfolio[1] || ''} />
   } else if (isAgent) {
     page = <AgentPage />
   } else if (isOwner) {

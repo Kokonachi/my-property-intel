@@ -6,15 +6,16 @@ export function NavTabs({ active, className = '' }) {
   const { t } = useLang()
   const tab = (id, href, zh, en) => (
     <a href={href} data-testid={`nav-${id}`}
-      className={`shrink-0 text-center px-2.5 sm:px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap ${active === id ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
+      className={`shrink-0 text-center px-2 sm:px-3 py-1.5 rounded-full text-[12px] sm:text-[13px] font-semibold whitespace-nowrap ${active === id ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
       {t(zh, en)}
     </a>
   )
   return (
-    <nav className={`flex items-center gap-1 p-0.5 rounded-full bg-slate-100/80 border border-slate-200 overflow-x-auto no-scrollbar max-w-full ${className}`} aria-label={t('栏目', 'Sections')}>
+    <nav className={`flex items-center gap-0.5 sm:gap-1 p-0.5 rounded-full bg-slate-100/80 border border-slate-200 overflow-x-auto no-scrollbar max-w-full ${className}`} aria-label={t('栏目', 'Sections')}>
       {tab('launches', '#/', '新楼盘', 'New launches')}
-      {tab('all', '#/all', '全部新盘', 'All launches')}
       {tab('map', '#/map', '地图', 'Map')}
+      {tab('portfolio', '#/portfolio', '我的房产', 'My properties')}
+      {tab('all', '#/all', '全部新盘', 'All launches')}
       {tab('loan', '#/loan', '算月供', 'Loan')}
       {tab('owner', '#/owner', '业主出租', 'Owners')}
       {tab('agent', '#/agent', '中介专区', 'Agents')}
