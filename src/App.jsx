@@ -1,10 +1,13 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
 import LaunchHome from './pages/LaunchHome.jsx'
-// Map, detail and explore pages pull in Leaflet, MapLibre GL and Recharts; load them only when opened so the home page stays light.
+import ErrorBoundary from './components/ErrorBoundary.jsx'
+// Map, detail, explore, catalogue and loan pages pull in Leaflet, MapLibre GL and Recharts; load them only when opened so the home page stays light.
 const MapPage = lazy(() => import('./pages/MapPage.jsx'))
 const RealDetailPage = lazy(() => import('./pages/RealDetailPage.jsx'))
 const LaunchExplore = lazy(() => import('./pages/LaunchExplore.jsx'))
 const LaunchDetail = lazy(() => import('./pages/LaunchDetail.jsx'))
+const AllLaunches = lazy(() => import('./pages/AllLaunches.jsx'))
+const LoanCalculator = lazy(() => import('./pages/LoanCalculator.jsx'))
 const AgentPage = lazy(() => import('./pages/AgentPage.jsx'))
 const OwnerPage = lazy(() => import('./pages/OwnerPage.jsx'))
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
@@ -31,6 +34,8 @@ export default function App() {
   const launch = hash.match(/^#\/launch\/([^/?]+)/)
   const explore = hash.match(/^#\/explore(?:\/([^/?]+))?\/?$/)
   const isMap = hash === '#/map' || hash.startsWith('#/map?')
+  const isAll = hash === '#/all' || hash.startsWith('#/all?')
+  const isLoan = /^#\/loan\/?(\?|$)/.test(hash)
   const isAgent = hash === '#/agent' || hash.startsWith('#/agent?')
   const isAdmin = hash === '#/admin' || hash.startsWith('#/admin?')
   const owner = hash.match(/^#\/owner(?:\/((?:launch|property)-[A-Za-z0-9_-]{1,80}))?\/?(?:\?|$)/)
@@ -62,6 +67,10 @@ export default function App() {
     page = <LaunchExplore focusId={id} />
   } else if (isMap) {
     page = <MapPage />
+  } else if (isAll) {
+    page = <AllLaunches />
+  } else if (isLoan) {
+    page = <LoanCalculator key={hash} />
   } else if (isAgent) {
     page = <AgentPage />
   } else if (isOwner) {
@@ -70,8 +79,10 @@ export default function App() {
     page = <AdminPage />
   }
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#f6f7f8]" aria-busy="true" />}>
-      {page}
-    </Suspense>
+    <ErrorBoundary>
+      <Suspense fallback={<div className="min-h-screen bg-[#f6f7f8]" aria-busy="true" />}>
+        {page}
+      </Suspense>
+    </ErrorBoundary>
   )
 }

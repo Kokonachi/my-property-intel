@@ -123,3 +123,10 @@ export function trackLoanChange(from, to) {
     loanTimer = setTimeout(flushLoan, LOAN_DEBOUNCE_MS)
   } catch { /* ignore */ }
 }
+
+/** Generic event helper for feature components (subscribe, share, loan calculator, candidates). */
+export function track(name, props = {}) {
+  try {
+    vaTrack(name, { ...props, surface: 'app', ...sourceProps() })
+  } catch { /* ignore */ }
+}

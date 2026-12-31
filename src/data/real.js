@@ -3,10 +3,16 @@
 import raw from './real_projects.json' with { type: 'json' }
 import klBatch1 from './kl_batch1_site.json' with { type: 'json' }  // scraper/kl_expand.py site (Mudah rents only)
 import kvBatch2 from './kv_batch2_site.json' with { type: 'json' }  // scraper/kv_batch2.py build (Mudah rents, OSM points)
+import kvLanded from './kv_landed_site.json' with { type: 'json' }  // scraper/kv_landed.py build (landed: Mudah house rents, OSM points)
 import photos from './photos.json' with { type: 'json' }
 import strPilot from './str_pilot.json' with { type: 'json' }
 
-export const REAL_META = { generated_at: raw.generated_at, note: raw.note, summary: raw.summary }
+export const DATA_UPDATED = [raw.generated_at, klBatch1.generated_at, kvBatch2.generated_at, kvLanded.generated_at]
+  .filter(Boolean)
+  .map(d => String(d).slice(0, 10))
+  .sort()
+  .pop() || '2026-12-02'
+export const REAL_META = { generated_at: DATA_UPDATED, note: raw.note, summary: raw.summary }
 export const STR_META = {
   generated_at: strPilot.generated_at,
   assumptions: strPilot.assumptions,
@@ -25,7 +31,27 @@ export function yieldOf(p, rentMode, metric) {
 }
 
 
-export const REAL = [...raw.projects, ...klBatch1.projects, ...kvBatch2.projects].map((r, i) => {
+// Ids must be unique: two different Brickz records can share a project name (e.g. Residensi Vivo in Old Klang Road
+// and in KL City Centre). A repeated id breaks React list keys (stale rows out of sort order) and detail routing,
+// so a repeat gets its Brickz town appended.
+const seenIds = new Set()
+const slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const uniqueId = r => {
+  let id = r.id
+  if (seenIds.has(id)) id = `${r.id}-${slug(r.brickz_town || r.area_en) || 'b'}`
+  let k = 2
+  while (seenIds.has(id)) id = `${r.id}-${k++}`
+  seenIds.add(id)
+  return id
+}
+
+// Brickz names arrive title-cased ("The Manor Kl", "Residensi Trx 1", "Ss15"): restore common acronyms for display only.
+const ACRONYM = /\b(Kl|Klcc|Trx|Usj|Ttdi|Pkns|Ppr|Pj|Ii|Iii|Mk\d+|Ss\d+)\b/g
+const displayName = n => String(n || '').replace(ACRONYM, w => w.toUpperCase())
+
+export const REAL = [...raw.projects, ...klBatch1.projects, ...kvBatch2.projects, ...kvLanded.projects].map((r, i) => {
+  const id = uniqueId(r)
+  const own = id === r.id  // photo / STR data are keyed by the original id; never share them with a renamed repeat
   const c = r.net_costs
   const est = r.rent_estimate
   const size = c?.ref_size ?? r.ask_rent.size_median ?? null
@@ -37,12 +63,13 @@ export const REAL = [...raw.projects, ...klBatch1.projects, ...kvBatch2.projects
   const rooms = r.ask_rent.samples.map(s => s.rooms).filter(Boolean).sort((a, b) => a - b)
   return {
     ...r,
-    name: r.name.replace(/^Kl\b/, 'KL'),
+    id,
+    name: displayName(r.name),
     real: true,
     price, rent, psf, size, maint, otherCosts,
     gross: r.gross_yield, net: r.net_yield,
-    photo: photos[r.id] || null,
-    str: STR_BY_ID[r.id] || null,
+    photo: (own && photos[r.id]) || null,
+    str: (own && STR_BY_ID[r.id]) || null,
     beds: rooms.length ? rooms[Math.floor(rooms.length / 2)] : null,
     seed: 1000 + i,
   }
