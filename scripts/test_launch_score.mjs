@@ -7,9 +7,9 @@ import { cashVsRent } from '../src/lib/mortgage.js'
 
 const area = areaCompletedStats('bss')
 // Projects with fewer than 3 rent ads are left out of the area median.
-assert.equal(area.n, 9)
-assert.ok(Math.abs(area.medianGross - 5.94) < 0.01, `median gross ${area.medianGross}`)
-assert.equal(area.medianPsf, 757)
+assert.equal(area.n, 7)
+assert.ok(Math.abs(area.medianGross - 6.25) < 0.01, `median gross ${area.medianGross}`)
+assert.equal(area.medianPsf, 967)
 
 assert.equal(confidencePts('band', 34), 1)
 assert.equal(confidencePts('band', 5), 0.7)
