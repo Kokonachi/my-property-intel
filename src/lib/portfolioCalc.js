@@ -27,7 +27,8 @@ export const photoOf = p =>
 
 export const photoSrc = p => {
   const rel = photoOf(p)
-  return rel ? import.meta.env.BASE_URL + rel : ''
+  if (!rel) return ''
+  return /^https?:\/\//.test(rel) ? rel : import.meta.env.BASE_URL + rel
 }
 
 export function refRentOf(p) {
