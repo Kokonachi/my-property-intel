@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict'
+import DATA from '../src/data/all_launches.json' with { type: 'json' }
+import { CATALOG_LAUNCHES, catalogById, hasLocation, nameKey } from '../src/data/launchCatalog.js'
+import { CANDIDATES } from '../src/data/candidates.js'
+import { launchById } from '../src/data/launches.js'
+
+assert.equal(CATALOG_LAUNCHES.length, DATA.projects.length)
+assert.deepEqual(CATALOG_LAUNCHES.map(p => p.slug), DATA.projects.map(p => p.slug))
+assert.equal(new Set(CATALOG_LAUNCHES.map(p => p.id)).size, DATA.projects.length)
+for (const [i, p] of CATALOG_LAUNCHES.entries()) {
+  assert.equal(catalogById(p.id), p)
+  assert.equal(p.price_min, DATA.projects[i].price_min)
+  assert.equal(p.source_url, DATA.projects[i].source_url)
+  if (hasLocation(p)) {
+    const sources = [launchById(p.detail_id), ...CANDIDATES].filter(Boolean)
+    assert(sources.some(s => nameKey(s.name) === nameKey(p.name) && s.lat === p.lat && s.lng === p.lng), p.name)
+  } else {
+    assert.equal(p.lat, null)
+    assert.equal(p.lng, null)
+  }
+}
+const mapped = CATALOG_LAUNCHES.filter(hasLocation).length
+console.log('launch catalogue:', CATALOG_LAUNCHES.length, 'total,', mapped, 'mapped,', CATALOG_LAUNCHES.length - mapped, 'list only')

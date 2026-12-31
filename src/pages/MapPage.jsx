@@ -16,8 +16,9 @@ import { useLang, LangToggle } from '../lib/i18n.jsx'
 import { NavTabs } from '../components/AppNav.jsx'
 import { LAUNCHES } from '../data/launches.js'
 import { LaunchMarkers, LaunchCard } from '../components/LaunchPins.jsx'
-import { CANDIDATES, candidateById } from '../data/candidates.js'
-import { CandidateMarkers, CandidatePeek } from '../components/CandidatePins.jsx'
+import { CATALOG_LAUNCHES, catalogById, hasLocation } from '../data/launchCatalog.js'
+import { MapLaunchHead, MapLaunchList, MapLaunchPeek } from '../components/MapLaunchList.jsx'
+import { CandidateMarkers } from '../components/CandidatePins.jsx'
 import { TabBar, LoanSheet, LoansChoice, ModeSwitch } from '../components/Beginner.jsx'
 import { useMode } from '../lib/mode.js'
 import { useHolder } from '../lib/holderProfile.js'
@@ -400,18 +401,18 @@ export default function MapPage() {
   const [selected, setSelected] = useState(null)
   const [selectedLaunch, setSelectedLaunch] = useState(null)
   const [selectedCand, setSelectedCand] = useState(null)
-  const [showCand, setShowCand] = useState(false)
+  const [showCand, setShowCand] = useState(() => new URLSearchParams(window.location.hash.split('?')[1] || '').get('launches') === '1')
   const [layersOpen, setLayersOpen] = useState(false)
   const [basemap, setBasemap] = useState('map')
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const [snap, setSnap] = useState('peek')
+  const [snap, setSnap] = useState(() => new URLSearchParams(window.location.hash.split('?')[1] || '').get('launches') === '1' ? 'half' : 'peek')
   // Region filter for the list (set by tapping a district / sub-area; cleared by zooming back out to the whole-region view).
   const [region, setRegion] = useState(null)
   const [zoom, setZoom] = useState(null)
   const [loanOpen, setLoanOpen] = useState(false)
   const { holder } = useHolder()
   const { pro } = useMode()
-  useEffect(() => { if (!pro) setSnap('peek') }, [pro])
+  useEffect(() => { if (!pro && !showCand) setSnap('peek') }, [pro])
   const { loan } = useLoanAssumptions()
   const mapRef = useRef(null)
   const onRegionLevel = useCallback(level => { if (level === 'district') setRegion(null) }, [])
@@ -467,7 +468,41 @@ export default function MapPage() {
   const areaBase = useMemo(() => ALL.filter(p => onMapOk(p) && (region ? inRegion(p, region) : bounds ? bounds.contains([p.lat, p.lng]) : true)), [region, bounds])
   const st = useMemo(() => areaStats(areaBase, loan), [areaBase, loan])
   const asking = !holder.loansAnswered
-  const peekH = asking ? PEEK_ASK : pro ? PEEK_PRO : PEEK_REGION
+  const peekH = showCand ? 112 : asking ? PEEK_ASK : pro ? PEEK_PRO : PEEK_REGION
+  const mapLaunches = useMemo(() => {
+    const needle = q.trim().toLowerCase()
+    return CATALOG_LAUNCHES.filter(p => !needle || p.name.toLowerCase().includes(needle) || (p.area || '').toLowerCase().includes(needle))
+      .sort((a, b) => Number(hasLocation(b)) - Number(hasLocation(a)) || (a.price_min ?? 1e12) - (b.price_min ?? 1e12))
+  }, [q])
+  const toggleLaunches = () => {
+    setShowCand(!showCand)
+    setSelected(null); setSelectedLaunch(null); setSelectedCand(null)
+    setSnap(showCand ? 'peek' : 'half')
+  }
+  const closeLaunches = () => { setShowCand(false); setSelectedCand(null); setSnap('peek') }
+  const selectMapLaunch = p => {
+    setSelected(null); setSelectedLaunch(null); setSelectedCand(p.id); setSnap('half')
+    if (hasLocation(p) && mapRef.current) mapRef.current.setView([p.lat, p.lng], Math.max(mapRef.current.getZoom(), 13), { animate: false })
+  }
+  const launchHead = <MapLaunchHead items={mapLaunches} query={q.trim()} onClose={closeLaunches} />
+  // Put the launch pins in the part of the map that remains visible above the list.
+  useEffect(() => {
+    if (!showCand) return
+    const timer = setTimeout(() => {
+      const m = mapRef.current
+      if (!m?.getContainer()) return
+      const pts = CATALOG_LAUNCHES.filter(hasLocation).map(p => [p.lat, p.lng])
+      if (!pts.length) return
+      const h = m.getContainer().clientHeight
+      m.fitBounds(L.latLngBounds(pts), {
+        animate: false,
+        paddingTopLeft: [20, isMobile ? 112 : 30],
+        paddingBottomRight: [20, isMobile ? Math.max(24, h - Math.round(window.innerHeight * 0.4) + 12) : 30],
+      })
+    }, 150)
+    return () => clearTimeout(timer)
+  }, [showCand, isMobile])
+
   const regionTitle = region ? tl(regionName(region)) : (zoom != null && zoom < DISTRICT_ZOOM_MAX ? t('吉隆坡和雪兰莪', 'KL & Selangor') : t('地图范围内', 'In this map view'))
   const activeId = hover || selected
   const groupNoYield = sort === 'yd' || sort === 'ya'
@@ -534,9 +569,9 @@ export default function MapPage() {
 
   const mapControls = (
     <>
-      <button type="button" data-testid="toggle-candidates" data-map-obstacle="true" onClick={() => { setShowCand(v => !v); setSelectedCand(null) }}
+      <button type="button" data-testid="toggle-candidates" data-map-obstacle="true" onClick={toggleLaunches}
         className={`absolute z-[650] left-3 top-[74px] md:top-auto md:bottom-4 md:left-4 rounded-full px-3 h-9 text-[12px] font-semibold shadow-md border transition ${showCand ? 'bg-violet-600 text-white border-violet-700' : 'bg-white/95 text-slate-800 border-slate-200 hover:bg-slate-50'}`}>
-        {showCand ? t(`隐藏新盘 (${CANDIDATES.length})`, `Hide launches (${CANDIDATES.length})`) : t(`显示 ${CANDIDATES.length} 新盘`, `Show ${CANDIDATES.length} launches`)}
+        {showCand ? t(`隐藏新盘 (${CATALOG_LAUNCHES.length})`, `Hide launches (${CATALOG_LAUNCHES.length})`) : t(`显示 ${CATALOG_LAUNCHES.length} 新盘`, `Show ${CATALOG_LAUNCHES.length} launches`)}
       </button>
       <div className="hidden md:block absolute top-3 left-1/2 -translate-x-1/2 z-[650]">
         <div className="flex items-center gap-2 bg-white rounded-full shadow-[0_3px_12px_rgba(15,23,42,.18)] px-3.5 py-2 text-[13px] font-medium text-slate-800 whitespace-nowrap">
@@ -616,12 +651,14 @@ export default function MapPage() {
             }} />
         ))}
       </ClusterGroup>
-      {showCand && <CandidateMarkers items={CANDIDATES} selectedId={selectedCand} onSelect={id => { setSelected(null); setSelectedLaunch(null); setSelectedCand(id); setSnap('peek') }} />}
-      {pro && <LaunchMarkers launches={LAUNCHES} selectedId={selectedLaunch} onSelect={id => { setSelected(null); setSelectedCand(null); setSelectedLaunch(id); setSnap('peek') }} />}
+      {showCand && <CandidateMarkers items={mapLaunches.filter(hasLocation)} selectedId={selectedCand} onSelect={id => { setSelected(null); setSelectedLaunch(null); setSelectedCand(id); setSnap('half') }} />}
+      {pro && !showCand && <LaunchMarkers launches={LAUNCHES} selectedId={selectedLaunch} onSelect={id => { setSelected(null); setSelectedCand(null); setSelectedLaunch(id); setSnap('peek') }} />}
     </MapContainer>
   )
 
-  const countLabel = inView
+  const countLabel = showCand
+    ? t(CATALOG_LAUNCHES.length + ' 个新盘', CATALOG_LAUNCHES.length + ' new launches')
+    : inView
     ? t(`地图内 ${listed.length} / 共 ${REAL.length}`, `${listed.length} in map / ${REAL.length} total`)
     : t(`${listed.length} / 共 ${REAL.length} 个楼盘`, `${listed.length} / ${REAL.length} projects`)
 
@@ -635,10 +672,11 @@ export default function MapPage() {
         <ModeSwitch />
         <LangToggle />
       </header>
-      {pro && <div className="hidden md:flex items-center gap-2 px-6 py-3 border-b border-slate-100 overflow-x-auto no-scrollbar bg-white">{chips}</div>}
+      {pro && !showCand && <div className="hidden md:flex items-center gap-2 px-6 py-3 border-b border-slate-100 overflow-x-auto no-scrollbar bg-white">{chips}</div>}
 
       <div className="flex-1 flex min-h-0 relative">
         <section className="hidden md:block w-[55%] overflow-y-auto px-6 py-5">
+          {showCand ? <><div className="mb-4">{launchHead}</div><MapLaunchList items={mapLaunches} onSelect={selectMapLaunch} /></> : <>
           <div className="flex items-end justify-between mb-4">
             <div>
               <h2 className="text-[20px] font-bold text-slate-900">{countLabel}</h2>
@@ -650,6 +688,7 @@ export default function MapPage() {
           </div>
           {listBody(false)}
           <p className="text-[12px] text-slate-600 mt-8">{t('※ 数据来自公开网页的小规模抓取，叫租不等于实际租金；有地住宅租金为区域同类房源估算；净回报的费用为估算假设。不构成投资建议。', '※ Data from a small scrape of public pages; asking rents are not achieved rents; landed rents are area-level estimates; net-yield costs are estimated assumptions. Not investment advice.')} Map © OpenFreeMap / OpenMapTiles / OSM contributors; imagery © Esri.</p>
+          </>}
         </section>
 
         <div className="flex-1 relative md:p-4 md:pl-0">
@@ -659,7 +698,7 @@ export default function MapPage() {
             {(sel || selectedLaunch || selectedCand) && (
               <div data-map-obstacle className="absolute z-[1060] left-3 right-3 md:left-auto md:right-4 md:w-[380px] bottom-3 max-md:fixed max-md:bottom-[66px]">
                 {selectedCand ? (
-                  <CandidatePeek p={candidateById(selectedCand)} onClose={() => setSelectedCand(null)} />
+                  <MapLaunchPeek p={catalogById(selectedCand)} onClose={() => setSelectedCand(null)} />
                 ) : selectedLaunch ? (
                   <div className="relative" data-testid="launch-peek">
                     <button onClick={() => setSelectedLaunch(null)} aria-label="close" className="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-white/95 shadow text-slate-700 text-sm">✕</button>
@@ -681,7 +720,7 @@ export default function MapPage() {
           </div>
         </div>
 
-        {isMobile && !(sel || selectedLaunch || selectedCand) && <BottomSheet snap={snap} setSnap={setSnap} peekH={peekH} head={asking ? (
+        {isMobile && !(sel || selectedLaunch || selectedCand) && <BottomSheet snap={snap} setSnap={setSnap} peekH={peekH} head={showCand ? launchHead : asking ? (
           <div data-testid="loans-question" onPointerDown={e => e.stopPropagation()}><LoansChoice /></div>
         ) : (
           <div data-testid="region-card" data-mode={pro ? 'pro' : 'simple'}>
@@ -726,8 +765,9 @@ export default function MapPage() {
             </div>
             )}
           </div>
-        )} locked={!pro}>
-          {!asking && pro && <>
+        )} locked={!pro && !showCand}>
+          {showCand && <MapLaunchList items={mapLaunches} onSelect={selectMapLaunch} />}
+          {!showCand && !asking && pro && <>
           <AreaRows st={st} loan={loan} />
           {snap !== 'peek' && (
             <div className="relative mb-3 -mx-1">

@@ -1,6 +1,6 @@
 import { LegalLinks } from './ui.jsx'
 // Polymarket-inspired project discussion: REN agents + Google-signed-in users + embedded gradient position cards.
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useLang } from '../lib/i18n.jsx'
 import {
@@ -8,7 +8,7 @@ import {
   postUserComment, deleteUserComment, toggleReaction,
   fetchMe, getAgentToken,
 } from '../lib/agentApi.js'
-import { getAuth, signInWithGoogle, loadGoogleGsi } from '../lib/portfolioApi.js'
+import { getAuth } from '../lib/portfolioApi.js'
 import './Discussion.css'
 import { TIERS } from '../lib/agentTiers.js'
 
@@ -291,64 +291,16 @@ function CommentRow({ item, localReacts, onReact, onDelete, t }) {
   )
 }
 
-function ComposerGoogleSignIn({ auth, onSignedIn }) {
-  const { t, lang } = useLang()
-  const btnRef = useRef(null)
-  const [msg, setMsg] = useState('')
-
-  useEffect(() => {
-    if (!auth?.configured || !auth?.googleClientId || !btnRef.current) return
-    let cancelled = false
-    loadGoogleGsi()
-      .then(g => {
-        if (cancelled || !g?.accounts?.id || !btnRef.current) return
-        g.accounts.id.initialize({
-          client_id: auth.googleClientId,
-          callback: async resp => {
-            if (!resp?.credential) return
-            try {
-              const out = await signInWithGoogle(resp.credential)
-              onSignedIn(out.user)
-            } catch (e) {
-              setMsg(e.message || t('登录失败', 'Sign-in failed'))
-            }
-          },
-        })
-        btnRef.current.innerHTML = ''
-        g.accounts.id.renderButton(btnRef.current, {
-          theme: 'filled_black',
-          size: 'large',
-          shape: 'pill',
-          width: 224,
-          locale: lang === 'zh' ? 'zh_CN' : 'en',
-        })
-      })
-      .catch(() => {
-        if (!cancelled) setMsg(t('Google 登录加载失败', 'Google Sign-In failed to load'))
-      })
-    return () => { cancelled = true }
-  }, [auth?.configured, auth?.googleClientId, lang, onSignedIn, t])
-
+function ComposerGoogleSignIn({ kind, id }) {
+  const { t } = useLang()
+  const returnTo = '#/me?return=' + encodeURIComponent('#/' + kind + '/' + encodeURIComponent(id) + '?discuss=1')
   return (
     <div className="pm-signin-bar" data-testid="discussion-signin-bar">
-      {msg && <div className="pm-err-note">{msg}</div>}
       <div className="pm-signin-row">
-        {auth?.configured && auth?.googleClientId ? (
-          <div ref={btnRef} data-testid="discussion-google-gsi" style={{ minHeight: 40, display: 'flex', alignItems: 'center' }} />
-        ) : (
-          <button
-            type="button"
-            className="pm-google-fallback"
-            data-testid="discussion-google-btn"
-            onClick={() => setMsg(t('请先在我的房产完成 Google 登录', 'Sign in with Google via My Properties'))}
-          >
-            <GoogleG />
-            <span>{t('Google 登录发言', 'Sign in to comment')}</span>
-          </button>
-        )}
-        <a href="#/me/agent" className="pm-ren-link" data-testid="discussion-ren-link">
-          {t('REN 中介', 'REN Agent')}
-        </a>
+      <a href={returnTo} className="pm-google-fallback w-full" data-testid="discussion-me-link" style={{ flex: 'none', height: 44 }}>
+        <GoogleG />
+        <span>{t('去「我的」登录后发言', 'Sign in via Me to comment')}</span>
+      </a>
       </div>
       <LegalLinks className="flex items-center justify-center gap-4 text-[12px] text-slate-600 mt-2" />
     </div>
@@ -801,14 +753,7 @@ export default function AgentReviews({ kind, id, metrics }) {
                   </form>
                 </>
               ) : (
-                <ComposerGoogleSignIn
-                  auth={auth}
-                  onSignedIn={user => {
-                    setAuth(prev => ({ ...(prev || {}), user }))
-                    fetchMe().then(r => { if (r.ok) setAgentMe(r.agent?.status === 'approved' ? r.agent : null) }).catch(() => {})
-                    refresh()
-                  }}
-                />
+                <ComposerGoogleSignIn kind={kind} id={id} />
               )}
             </div>
           </div>

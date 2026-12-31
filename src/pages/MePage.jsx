@@ -4,6 +4,19 @@ import { AccountGate, MeIcons } from '../components/Account.jsx'
 import { useLang } from '../lib/i18n.jsx'
 import { signOut } from '../lib/portfolioApi.js'
 import { useAgent } from '../lib/agentApi.js'
+import { useSession } from '../lib/session.js'
+
+function ReturnToDiscussion() {
+  const { t } = useLang()
+  const { auth } = useSession()
+  const raw = new URLSearchParams(window.location.hash.split('?')[1] || '').get('return')
+  if (!raw || !/^#\/(launch|property)\/[^/?]+\?discuss=1$/.test(raw)) return null
+  return (
+    <a href={raw} data-testid="me-return-discussion" className={"mb-3 w-full h-11 rounded-full flex items-center justify-center text-[14px] font-semibold " + (auth?.user ? 'bg-indigo-600 text-white' : 'bg-white text-indigo-700 ring-1 ring-slate-200')}>
+      ← {t('返回讨论区', 'Back to discussion')}
+    </a>
+  )
+}
 
 function Entry({ href, icon, color, title, detail, testid }) {
   return (
@@ -42,7 +55,7 @@ function Hub({ user }) {
       </section>
       <Entry href="#/portfolio" icon={MeIcons.portfolio} color="bg-emerald-600" title={t('我的房产', 'My properties')} testid="me-portfolio" />
       <Entry href="#/me/rentals" icon={MeIcons.rentals} color="bg-blue-600" title={t('业主出租', 'My rentals')} testid="me-rentals" />
-      <Entry href="#/me/agent" icon={MeIcons.agent} color="bg-indigo-600" title={agent ? t('认证中介', 'Certified agent') : t('成为认证中介', 'Become a certified agent')} detail={status ? L(status) : error ? '!' : null} testid="me-agent" />
+      <Entry href="#/me/agent" icon={MeIcons.agent} color="bg-indigo-600" title={agent ? t('REN 认证中介', 'Certified REN agent') : t('成为认证中介', 'Become a certified agent')} detail={status ? L(status) : error ? '!' : 'REN'} testid="me-agent" />
       <button type="button" data-testid="me-logout" className="w-full h-12 mt-3 rounded-full text-[14px] font-medium text-slate-600 hover:bg-slate-200"
         onClick={async () => { try { await signOut() } catch { /* remain signed in */ } }}>{t('退出登录', 'Sign out')}</button>
     </div>
@@ -54,6 +67,7 @@ export default function MePage() {
     <div className="min-h-full bg-[#f6f7f8] flex flex-col" data-testid="me-page">
       <AppNav active="me" />
       <main className="flex-1 max-w-xl mx-auto w-full px-4 py-4 sm:py-6">
+        <ReturnToDiscussion />
         <AccountGate>{user => <Hub user={user} />}</AccountGate>
       </main>
       <footer className="py-5"><LegalLinks /></footer>

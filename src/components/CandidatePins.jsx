@@ -9,7 +9,7 @@ import { track } from '../lib/analytics.js'
 const k = v => (v >= 1e6 ? `RM${(v / 1e6).toFixed(v >= 1e7 ? 0 : 2)}m` : `RM${Math.round(v / 1000)}k`)
 
 function icon(p, active, badge) {
-  const price = fromPrice(p)
+  const price = p.catalog ? p.price_min : fromPrice(p)
   return L.divIcon({
     className: 'cand-pill' + (active ? ' active' : ''),
     html: `<div data-cid="${p.id}"><b>${badge}</b>${price ? k(price) : ''}</div>`,
