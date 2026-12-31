@@ -78,6 +78,8 @@ input[type=range] { accent-color: #2563eb; }
   padding: 5px; gap: 0; background: #fff;
   box-shadow: 0 0 0 1px rgba(15,23,42,.12), 0 1px 4px rgba(15,23,42,.18);
 }
+.ab-pill > div > i.hm, .ab-pill.nodata > div > i.hm { width: auto; height: auto; border: 0; border-radius: 0; background: none !important; display: inline-flex; }
+.ab-pill > div > i.hm svg { display: block; }
 .ab-pill.nodata > div > i { width: 10px; height: 10px; border-radius: 999px; background: transparent !important; border: 2px solid #64748b; }
 .chip-fade {
   pointer-events: none;
@@ -245,3 +247,109 @@ details[data-testid=how-calculated] > summary::-webkit-details-marker,
 details[data-testid=facilities] > summary::-webkit-details-marker,
 details[data-testid=first-buyer-note] > summary::-webkit-details-marker,
 details[data-testid=loan-assumptions-fold] > summary::-webkit-details-marker { display: none; }
+
+
+/* district choropleth (low zoom): hide pins/clusters, big name + big yield in the middle of each district */
+.district-mode .leaflet-marker-pane > :not(.cand-pill):not(.cand-dot), .district-mode .leaflet-shadow-pane { display: none; }
+.district-label { background: transparent; border: none; }
+.district-label .dl { display: inline-block; width: max-content; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.district-label .dl-name { font-size: 12px; font-weight: 700; color: #0f172a; }
+.district-label .dl-val { font-size: 21px; font-weight: 900; margin-top: 1px; }
+/* secondary place names from the basemap: smaller, softer, so our own area names stay the main read */
+.district-label .dl-name.dl-place { font-size: 11px; font-weight: 600; color: #475569; -webkit-text-stroke: 3px rgba(255,255,255,.9); }
+.district-label .dl-name, .district-label .dl-val { -webkit-text-stroke: 4px rgba(255,255,255,.92); paint-order: stroke fill; text-shadow: 0 0 3px #fff; }
+
+/* Redfin-style filled price tags: band colour, white number, pointer at the exact spot */
+.ab-pill.rf-tag > div {
+  background: var(--c); color: #fff; gap: 3px; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 800;
+  transform: translate(-50%, calc(-100% - 6px)); box-shadow: 0 1px 4px rgba(15,23,42,.35); text-shadow: 0 1px 1px rgba(15,23,42,.18);
+}
+.ab-pill.rf-tag > div::after {
+  content: ''; position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%);
+  border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid var(--c);
+}
+.ab-pill.rf-tag > div:hover, .ab-pill.rf-tag.active > div { background: #0f172a; color: #fff; transform: translate(-50%, calc(-100% - 6px)) scale(1.1); }
+.ab-pill.rf-tag > div:hover::after, .ab-pill.rf-tag.active > div::after { border-top-color: #0f172a; }
+@media (max-width: 767px) { .leaflet-bottom { bottom: calc(56px + var(--peek-h, 132px) + 12px); } }
+.yield-cluster.rf-cluster > div {
+  height: 38px; border-radius: 10px; border: 2px solid #fff; background: var(--c); color: #fff;
+  box-shadow: 0 2px 6px rgba(15,23,42,.35);
+}
+.yield-cluster.rf-cluster > div::after {
+  content: ''; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%);
+  border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid #fff;
+}
+.yield-cluster.rf-cluster b { font-size: 14px; font-weight: 800; }
+.yield-cluster.rf-cluster span { font-size: 10px; color: #fff; opacity: .9; margin-top: 1px; filter: none; font-weight: 700; }
+.yield-cluster.rf-cluster.nodata > div { background: #fff; color: #475569; border-color: #94a3b8; }
+.yield-cluster.rf-cluster.nodata span { color: #475569; }
+.yield-cluster.rf-cluster.nodata > div::after { border-top-color: #94a3b8; }
+
+/* Collision handling: a pill / cluster that would cover another number or a launch pin shrinks to a small dot */
+.ab-pill.collide-dot > div {
+  width: 16px; height: 16px; padding: 0 !important; gap: 0 !important; justify-content: center;
+  font-size: 0 !important; border-radius: 999px; background: #fff !important; color: transparent !important;
+  box-shadow: 0 0 0 1px rgba(15,23,42,.12), 0 1px 3px rgba(15,23,42,.18) !important;
+}
+.ab-pill.collide-dot > div > i { width: 8px !important; height: 8px !important; }
+.ab-pill.collide-dot > div > b { display: none; }
+.ab-pill.rf-tag.collide-dot > div::after { display: none; }
+.ab-pill.rf-tag.collide-dot > div { transform: translate(-50%, calc(-100% - 2px)); }
+.yield-cluster.collide-dot > div {
+  width: 16px !important; height: 16px !important; border-radius: 999px !important; border-width: 2px !important;
+  margin: 0 auto;
+}
+.yield-cluster.collide-dot > div > b, .yield-cluster.collide-dot > div > span, .yield-cluster.collide-dot > div::after { display: none; }
+
+/* Launch panel open (mobile): the map attribution sits at the panel's right edge and shows through /
+   beside the translucent panel as a cut-off "tors". Hide it only while the panel is open; it returns when closed. */
+@media (max-width: 767px) {
+  .explore-map:has(.launch-dock) .leaflet-control-attribution { display: none; }
+}
+
+
+
+/* Research-list new launches: white pill with a violet ring, same family as the white yield circles. */
+.cand-pill { background: transparent; border: none; }
+.cand-pill > div {
+  transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  background: #fff; color: #0f172a; font: 700 11px/1 Inter, system-ui, sans-serif; padding: 4px 8px 4px 4px; border-radius: 999px;
+  border: 2px solid #7c3aed; box-shadow: 0 2px 8px rgba(15,23,42,.22); cursor: pointer; font-variant-numeric: tabular-nums;
+  transition: transform .12s, background .12s, color .12s;
+}
+.cand-pill > div > b { background: #ede9fe; color: #6d28d9; border-radius: 999px; padding: 2px 5px; font-size: 9.5px; font-weight: 800; letter-spacing: .02em; }
+.cand-pill > div:hover, .cand-pill.active > div { background: #7c3aed; color: #fff; transform: translate(-50%, -50%) scale(1.06); }
+.cand-pill > div:hover > b, .cand-pill.active > div > b { background: #fff; color: #6d28d9; }
+.cand-group > div { font-size: 12px; padding: 6px 10px 6px 6px; }
+
+/* Research-list launches when zoomed out: small violet dot, no label. */
+.cand-dot { background: transparent; border: none; }
+.cand-dot > i {
+  display: block; width: 10px; height: 10px; border-radius: 999px; transform: translate(-50%, -50%);
+  background: #7c3aed; box-shadow: 0 0 0 2px #fff, 0 1px 3px rgba(15,23,42,.35); cursor: pointer;
+}
+.cand-dot.active > i { width: 14px; height: 14px; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #7c3aed; }
+.cand-mode .yield-cluster, .cand-mode .ab-pill, .cand-mode .yield-pill, .cand-mode .leaflet-interactive.heat-circle { display: none !important; }
+
+
+/* Loan calculator: the night tower (one floor = one loan year) */
+.loan-night { background: linear-gradient(180deg, #0b1526 0%, #14233c 58%, #22385c 100%); color: #fff; }
+.loan-night :where(button, a, [tabindex]):focus-visible { outline-color: #ffd166; }
+.loan-tower { cursor: pointer; display: block; touch-action: pan-y; }
+.loan-win { fill: #5a7199; transition: fill .25s ease-out; }
+.loan-win-lit { fill: #ffd166; transition: fill .25s ease-out; }
+.loan-crown, .loan-lens { transition: transform .25s cubic-bezier(.16,1,.3,1); }
+.loan-floor { transition: opacity .2s ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Lights come on floor by floor, once, when the page opens. */
+  .loan-floor .loan-win-lit { animation: loan-light .5s cubic-bezier(.16,1,.3,1) calc(var(--k) * 26ms) backwards; }
+  @keyframes loan-light { from { fill: #5a7199; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loan-win, .loan-win-lit, .loan-crown, .loan-lens, .loan-floor { transition: none; }
+}
+.loan-range { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; background: transparent; cursor: pointer; display: block; }
+.loan-range::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: linear-gradient(90deg, #2563eb var(--p), #e2e8f0 var(--p)); }
+.loan-range::-moz-range-track { height: 6px; border-radius: 99px; background: linear-gradient(90deg, #2563eb var(--p), #e2e8f0 var(--p)); }
+.loan-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 99px; background: #fff; border: 2px solid #2563eb; box-shadow: 0 2px 6px rgba(15,23,42,.18); }
+.loan-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 99px; background: #fff; border: 2px solid #2563eb; box-shadow: 0 2px 6px rgba(15,23,42,.18); }
