@@ -3,7 +3,7 @@ import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, Tooltip, ResponsiveContaine
 import { REAL, REAL_META, isThinSample, rentSampleN, RANK_MIN_SAMPLES } from '../data/real.js'
 import { TYPE_LABEL, fmtRM, fmtRMk } from '../data/properties.js'
 import { Footer, Logo } from '../components/ui.jsx'
-import AgentReviews from '../components/AgentReviews.jsx'
+import AgentReviews, { DiscussionEntryBar } from '../components/AgentReviews.jsx'
 import ProjectPhoto from '../components/ProjectPhoto.jsx'
 import { useLang, LangToggle } from '../lib/i18n.jsx'
 import { NavTabs } from '../components/AppNav.jsx'
@@ -367,6 +367,14 @@ export default function RealDetailPage({ p }) {
   const setQuotePrice = n => quote.setPrice(quoteKey, n)
 
   const txCount = p.tx?.count || 0
+  const areaStats = areaCompletedStats(p.area)
+  const discussMetrics = {
+    name: p.name,
+    gross: p.gross,
+    rent: p.net_costs?.ref_rent || p.rent || null,
+    price: p.net_costs?.ref_value || p.tx?.price_median || p.price || null,
+    areaMedian: areaStats?.medianGross ?? null,
+  }
   const facts = [
     ip ? { label: t(`同面积月租 · ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft`, `Same-size rent · ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft`), value: `${fmtRM(p.net_costs.ref_rent)}${t('/月', '/mo')}` } : null,
     ip ? { label: t(`iProperty 叫价 · ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft`, `iProperty asking · ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft`), value: fmtRM(p.net_costs.ref_value) } : null,
@@ -466,6 +474,7 @@ export default function RealDetailPage({ p }) {
                 {facts.map(f => <KeyFact key={f.label} label={f.label} value={f.value} />)}
               </div>
             )}
+            {!p.excluded && <DiscussionEntryBar kind="property" id={p.id} metrics={discussMetrics} />}
           </div>
         </section>
 
@@ -745,7 +754,7 @@ export default function RealDetailPage({ p }) {
             </section>
           </div>
         </details>
-        <AgentReviews kind="property" id={p.id} />
+        <AgentReviews kind="property" id={p.id} metrics={discussMetrics} />
       <Footer />
       </main>
         {isDesktop && p.lat != null && p.lng != null && (

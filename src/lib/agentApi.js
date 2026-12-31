@@ -34,7 +34,7 @@ export async function api(path, { method = 'GET', body, auth = true, headers = {
   if (body !== undefined) h['Content-Type'] = 'application/json'
   if (auth && token) h.Authorization = `Bearer ${token}`
   let r
-  try { r = await fetch(path, { method, headers: h, body: body === undefined ? undefined : JSON.stringify(body) }) } catch { return { ok: false, status: 0, error: 'network' } }
+  try { r = await fetch(path, { method, headers: h, credentials: 'same-origin', body: body === undefined ? undefined : JSON.stringify(body) }) } catch { return { ok: false, status: 0, error: 'network' } }
   try {
     const data = await r.json()
     if (!isRecord(data) || typeof data.ok !== 'boolean') return { ok: false, status: r.status, error: 'invalid_response' }
@@ -92,3 +92,14 @@ export async function shrinkImage(file) {
 }
 
 export const projectKey = (kind, id) => `${kind}-${String(id).replace(/[^A-Za-z0-9_-]/g, '_')}`
+
+export const fetchMe = () => api('/api/agents')
+export const listReviews = project => api(`/api/reviews?project=${encodeURIComponent(project)}`)
+export const postReview = payload => api('/api/reviews', { method: 'POST', body: payload })
+export const deleteReview = project => api(`/api/reviews?project=${encodeURIComponent(project)}`, { method: 'DELETE' })
+export const postUserComment = ({ project, text, card }) =>
+  api('/api/reviews', { method: 'POST', body: { action: 'user_comment', project, text, card } })
+export const deleteUserComment = id =>
+  api('/api/reviews', { method: 'POST', body: { action: 'delete_user_comment', id } })
+export const toggleReaction = (id, emoji) =>
+  api('/api/reviews', { method: 'POST', body: { action: 'react', id, emoji } })
