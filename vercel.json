@@ -1,17 +1,1 @@
-{
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "framework": "vite",
-  "redirects": [
-    {
-      "source": "/privacy",
-      "destination": "/privacy/",
-      "permanent": true
-    },
-    {
-      "source": "/terms",
-      "destination": "/terms/",
-      "permanent": true
-    }
-  ]
-}
+{ "buildCommand": "npm run build", "outputDirectory": "dist", "framework": "vite" }
