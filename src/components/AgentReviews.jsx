@@ -1,3 +1,4 @@
+import { LegalLinks } from './ui.jsx'
 // Polymarket-inspired project discussion: REN agents + Google-signed-in users + embedded gradient position cards.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -349,6 +350,7 @@ function ComposerGoogleSignIn({ auth, onSignedIn }) {
           {t('REN 中介', 'REN Agent')}
         </a>
       </div>
+      <LegalLinks className="flex items-center justify-center gap-4 text-[12px] text-slate-600 mt-2" />
     </div>
   )
 }

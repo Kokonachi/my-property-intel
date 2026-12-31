@@ -1,3 +1,4 @@
+import { LegalLinks } from '../components/ui.jsx'
 import { useState } from 'react'
 import { useLang } from '../lib/i18n.jsx'
 import { LAUNCHES } from '../data/launches.js'
@@ -172,6 +173,7 @@ export default function LaunchHome() {
         </p>
         </div>
       </main>
+      <footer className="py-5 border-t border-slate-200" data-testid="home-footer"><LegalLinks /></footer>
       {compareOpen && (
         <CompareTable items={rows} onClose={() => setCompareOpen(false)} />
       )}

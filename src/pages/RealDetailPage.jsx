@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
 import { REAL, REAL_META, isThinSample, rentSampleN, RANK_MIN_SAMPLES } from '../data/real.js'
 import { TYPE_LABEL, fmtRM, fmtRMk, AREAS } from '../data/properties.js'
-import { Footer, Logo } from '../components/ui.jsx'
+import { Footer, Logo, LegalLinks } from '../components/ui.jsx'
 import UnitRentals from '../components/UnitRentals.jsx'
 import AgentReviews, { DiscussionEntryBar } from '../components/AgentReviews.jsx'
 import ShareButton from '../components/ShareButton.jsx'
@@ -783,7 +783,7 @@ export default function RealDetailPage({ p }) {
         {view !== 'overview' && !p.excluded && <div className="[&>.pm-entry]:mt-0"><DiscussionEntryBar kind="property" id={p.id} metrics={discussMetrics} /></div>}
       <UnitRentals kind="property" id={p.id} name={p.name} />
         <AgentReviews kind="property" id={p.id} metrics={discussMetrics} />
-      {pro && <Footer />}
+      {pro ? <Footer /> : <footer className="py-5"><LegalLinks /></footer>}
       </main>
         {isDesktop && p.lat != null && p.lng != null && (
           <div className="hidden md:block flex-1 relative p-4 pl-0" data-testid="detail-sidemap">

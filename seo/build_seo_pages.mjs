@@ -11,6 +11,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { REAL, REAL_META, rentSampleN, RANK_MIN_SAMPLES } from '../src/data/real.js'
 import { LAUNCHES } from '../src/data/launches.js'
+import { legalPages, legalBody } from './legal_pages.mjs'
 import { areaCompletedStats } from '../src/lib/launchScore.js'
 
 const SITE = 'https://my-property-intel.vercel.app'
@@ -97,6 +98,7 @@ function layout({ title, desc, url, jsonld, body, ogImage = '/og.png' }) {
     '<nav aria-label="资料页 / Pages"><a href="/areas/">地区 Areas</a><a href="/projects/">楼盘 Projects</a><a href="/#/map">互动地图 Map</a></nav></header>\n<main>\n' +
     body + '\n</main>\n<footer><p>※ 数据来自公开网页（Brickz.my 成交中位价；部分吉隆坡楼盘用 iProperty 同面积叫价 + PropertyGuru / Mudah.my 叫租；有地住宅为区域同类房源估算）。净回报中的管理费、空置、门牌税等为估算假设。叫租不等于实际租金。不构成投资建议。</p>' +
     '<p>※ Data from public pages (Brickz.my transacted medians; some KL projects use iProperty same-size asking prices + PropertyGuru / Mudah.my asking rents; landed rents are area-level estimates). Net-yield costs (maintenance, vacancy, assessment etc.) are estimated assumptions. Asking rents are not achieved rents. Not investment advice.</p>' +
+    '<p><a href="/privacy/">隐私政策 Privacy Policy</a> · <a href="/terms/">使用条款 Terms of Use</a></p>' +
     '<p><a href="/">' + SITE_ZH + ' 首页 Home</a> · <a href="/areas/">地区 Areas</a> · <a href="/projects/">楼盘 Projects</a> · <a href="/llms.txt">llms.txt</a>' + (UPDATED ? ' · 数据更新 / Updated ' + UPDATED : '') + '</p></footer>\n<script defer src="/mpi-analytics.js"></script>\n</body>\n</html>\n'
 }
 const crumbs = items => ({ '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: SITE + it.url })) })
@@ -317,6 +319,15 @@ for (const l of launches) {
   addUrl(url, 0.8)
 }
 
+// ---------- legal pages ----------
+for (const page of legalPages) {
+  const url = '/' + page.slug + '/'
+  const html = layout({ title: page.title, desc: page.desc, url, body: legalBody(page, esc),
+    jsonld: { '@context': 'https://schema.org', '@type': 'WebPage', url: SITE + url, name: page.title, description: page.desc, inLanguage: ['zh-Hans', 'en'] } })
+  write(url, html)
+  addUrl(url, 0.3)
+}
+
 // ---------- sitemap ----------
 addUrl('/', 1.0)
 const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -337,7 +348,7 @@ const llms = '# ' + SITE_ZH + ' · ' + SITE_EN + '\n\n' +
   launches.map(l => '- [' + l.name + ' (new launch)](' + SITE + launchUrl(l) + ')').join('\n') + '\n\n' +
   '## Areas\n\n' +
   areas.map(a => '- [' + a.en + ' ' + a.zh + '](' + SITE + areaUrl(a) + '): ' + a.n + ' projects' + (a.grossMed != null ? ', median gross yield of comparable projects ' + pct(a.grossMed) : '')).join('\n') + '\n\n' +
-  '## Optional\n\n- [Full project list with URLs](' + SITE + '/llms-full.txt)\n- [Sitemap](' + SITE + '/sitemap.xml)\n'
+  '## Optional\n\n- [Privacy Policy / 隐私政策](' + SITE + '/privacy/)\n- [Terms of Use / 使用条款](' + SITE + '/terms/)\n- [Full project list with URLs](' + SITE + '/llms-full.txt)\n- [Sitemap](' + SITE + '/sitemap.xml)\n'
 fs.writeFileSync(path.join(DIST, 'llms.txt'), llms)
 const full = '# ' + SITE_ZH + ' · ' + SITE_EN + ' — project index\n\n' +
   areas.map(a => '## ' + a.en + ' ' + a.zh + '\n\n' + [...a.list].sort((x, y) => (y.gross ?? -1) - (x.gross ?? -1)).map(p => '- [' + p.name + '](' + SITE + projUrl(p) + ')' + (p.gross != null ? ': gross ' + pct(p.gross) + (p.net != null ? ', net ' + pct(p.net) : '') : ': no yield data')).join('\n')).join('\n\n') + '\n'

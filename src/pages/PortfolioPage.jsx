@@ -2,7 +2,7 @@
 // Replicates the approved v4 design pixel-faithfully; stores per-user data in private Vercel Blob.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLang, LangToggle } from '../lib/i18n.jsx'
-import { Logo } from '../components/ui.jsx'
+import { Logo, LegalLinks } from '../components/ui.jsx'
 import { NavTabs } from '../components/AppNav.jsx'
 import { REAL, realById } from '../data/real.js'
 import {
@@ -128,7 +128,10 @@ function Shell({ user, onLogout, children, action }) {
   return (
     <div className="pf">
       <Header user={user} onLogout={onLogout} />
-      <main className={'pf-main' + (action ? ' pf-has-dock' : '')}>{children}</main>
+      <main className={'pf-main' + (action ? ' pf-has-dock' : '')}>
+        {children}
+        {user && <footer className="py-5"><LegalLinks /></footer>}
+      </main>
       {action && <Dock>{action}</Dock>}
     </div>
   )
@@ -277,6 +280,7 @@ function SignInView({ auth, onSignedIn, onOpenDemo }) {
           </div>
         )}
         <GoogleSignInControl auth={auth} onSignedIn={onSignedIn} />
+        <LegalLinks />
         <button type="button" className="pf-signin-alt" data-testid="pf-demo-open" onClick={onOpenDemo}>
           {t('查看示例', 'View sample')}
         </button>
