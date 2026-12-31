@@ -177,3 +177,15 @@ Implemented the 2026-11-15 critique (`/workspace/critique/property-intel/`) with
 - EN: “1 sale” / “N sales”. “Kl Gateway” displays as “KL Gateway”.
 - Rent samples ≤2: text line, not a scatter. No-yield KPI: light “暂无” / “N/A”.
 - Detail KPIs state unit type: transacted price shows inferred size (price ÷ median psf) and bedrooms when a similar rent listing exists; asking rent shows beds + size. A “按户型对比” table pairs median rent with size-matched value (psf × size).
+
+## Licensed agent comments (REN) — 2026-12-20
+- Registered agents (REN) comment on any launch (`#/launch/:id`) or completed project (`#/property/:id`); section `src/components/AgentReviews.jsx`.
+- `#/agent` (`src/pages/AgentPage.jsx`): sign-up needs name, REN no., agency, phone, email, **REN card photo + business card photo** (shrunk in the browser to ≤1600px JPEG).
+  Returns an agent key (`<agentId>.<secret>`, kept in localStorage) used to sign in elsewhere. Then status, points, tier perks.
+- `#/admin` (`src/pages/AdminPage.jsx`, needs env `ADMIN_TOKEN` ≥16 chars): view uploads, check against BOVAEA (lppeh.gov.my), approve / reject / suspend,
+  feature / hide comments, adjust points. Only approved agents can post; one comment per agent per project (re-posting edits it).
+- Points and tiers in `src/lib/agentTiers.js` (shared by API + UI): comment +10 (once per project), each buyer "helpful" +2 (one per IP),
+  featured +30, hidden −10 and loses what it earned. Newcomer 0 / Bronze 50 (badge) / Silver 150 (WhatsApp button) / Gold 400 (pinned first + gold highlight).
+- API: `api/agents.js`, `api/reviews.js`, `api/admin.js`, helpers in `api/_lib/`. Storage = private Vercel Blob (`agents/`, `agent-docs/`, `reviews/<project>/<agentId>.json`, `votes/`).
+  Public API never returns email, phone, uploads or tokens. Optional env `VOTE_SALT`.
+- Local: `MPI_LOCAL_STORE=./.local-store ADMIN_TOKEN=... npm run dev` serves api/ from Vite and stores files locally.

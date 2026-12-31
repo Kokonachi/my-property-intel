@@ -3,3 +3,4 @@ dist
 .vercel
 scraper/.venv
 scraper/cache
+.local-store

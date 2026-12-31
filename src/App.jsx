@@ -6,6 +6,8 @@ import LaunchExplore from './pages/LaunchExplore.jsx'
 import LaunchDetail from './pages/LaunchDetail.jsx'
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
+import AgentPage from './pages/AgentPage.jsx'
+import AdminPage from './pages/AdminPage.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 import { initAnalytics, trackPage, track } from './lib/analytics.js'
 
@@ -27,6 +29,8 @@ export default function App() {
   const launch = hash.match(/^#\/launch\/([^/?]+)/)
   const explore = hash.match(/^#\/explore(?:\/([^/?]+))?\/?$/)
   const isMap = hash === '#/map' || hash.startsWith('#/map?')
+  const isAgent = hash === '#/agent' || hash.startsWith('#/agent?')
+  const isAdmin = hash === '#/admin'
   useEffect(() => {
     window.scrollTo(0, 0)
     trackPage(hash)
@@ -52,6 +56,10 @@ export default function App() {
     page = <LaunchExplore focusId={id} />
   } else if (isMap) {
     page = <MapPage />
+  } else if (isAgent) {
+    page = <AgentPage />
+  } else if (isAdmin) {
+    page = <AdminPage />
   }
   return (
     <ErrorBoundary resetKey={hash}>
