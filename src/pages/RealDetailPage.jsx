@@ -389,7 +389,7 @@ export default function RealDetailPage({ p }) {
     <div className="min-h-full md:h-full md:min-h-0 md:overflow-hidden bg-[#f6f7f8] md:bg-white flex flex-col">
       <header className="hidden md:flex h-[72px] shrink-0 items-center gap-4 px-6 border-b border-slate-200 bg-white z-[1100] relative">
         <Logo />
-        <NavTabs active="map" />
+        <NavTabs active="map" className="lg:shrink-0" />
         <div className="flex-1 max-w-[560px] mx-auto">
           <div className="flex items-center gap-2 rounded-full bg-white border border-slate-200 shadow-[0_3px_12px_rgba(15,23,42,.12)] pl-4 pr-1.5 py-1.5 w-full">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0f172a" strokeWidth="2"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg>

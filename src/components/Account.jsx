@@ -60,7 +60,7 @@ export function SignedOut() {
       <div className="mx-auto mb-5 w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-indigo-700 text-white grid place-items-center shadow-lg shadow-blue-600/20">
         <Icon className="w-10 h-10"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></Icon>
       </div>
-      <h1 className="text-[28px] font-bold text-slate-900 mb-6">{t('我的', 'Me')}</h1>
+      <h1 className="text-[28px] font-bold text-slate-900 mb-6">{t('注册 / 登录', 'Sign up / Sign in')}</h1>
       <GoogleSignIn />
     </section>
   )
