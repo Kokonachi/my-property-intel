@@ -102,81 +102,6 @@ function SendIcon() {
   )
 }
 
-/** Clearly marked sample comments shown only when a project has 0 real comments yet. */
-function buildSampleComments(metrics, t) {
-  const baseRent = metrics?.rent || 2400
-  const basePrice = metrics?.price || 420000
-  const baseGross = metrics?.gross != null ? metrics.gross : (baseRent * 12 / basePrice * 100)
-  const sampleRent = Math.round(baseRent / 50) * 50
-  const sampleBuy = Math.round((basePrice * 0.94) / 1000) * 1000
-  const sampleOwnerYield = sampleBuy > 0 ? ((sampleRent * 12) / sampleBuy * 100) : baseGross
-  const sampleDelta = Math.max(0.2, sampleOwnerYield - baseGross)
-
-  return [
-    {
-      id: 'sample-1',
-      kind: 'agent',
-      isSample: true,
-      created_at: new Date(Date.now() - 2 * 3600 * 1000).toISOString(),
-      author: { name: 'Jason Tan', role: 'agent', ren: 'REN 48291', agency: 'PropNex', theme: 'emerald' },
-      text: t(
-        '本周刚签一间全配 2 房，租客看房 3 天直接定，空置期短。',
-        'Just closed a fully furnished 2-bed this week — tenant signed in 3 days.'
-      ),
-      card: {
-        type: 'rent',
-        theme: 'emerald',
-        title: t('实盘月租报价', 'Recent Rent Quote'),
-        subtitle: t('全配整套 · 近期成交', 'Furnished whole unit · recent'),
-        label: t('实盘月租', 'Rent'),
-        value: rm(sampleRent),
-        subLabel: t('毛回报', 'Yield'),
-        subValue: pct(baseGross),
-        delta: '▲',
-        badge: t('示例', 'Sample'),
-      },
-      reactions: { up: 18, fire: 7, eyes: 4 },
-    },
-    {
-      id: 'sample-2',
-      kind: 'user',
-      isSample: true,
-      created_at: new Date(Date.now() - 6 * 3600 * 1000).toISOString(),
-      author: { name: 'Mei Ling', role: 'owner', theme: 'amber' },
-      text: t(
-        '持有两年续租涨了 RM 150，租金基本盖掉月供。',
-        'Held 2 years, renewal went up RM 150 — rent covers the mortgage.'
-      ),
-      card: {
-        type: 'holding',
-        theme: 'amber',
-        title: t('业主实盘持仓', 'Owner Position'),
-        subtitle: t('来自「我的房产」', 'From My Properties'),
-        label: t('买入价', 'Bought'),
-        value: rmK(sampleBuy),
-        subLabel: t('年回报', 'Yield'),
-        subValue: pct(sampleOwnerYield),
-        delta: `▲ +${sampleDelta.toFixed(1)}%`,
-        badge: t('示例', 'Sample'),
-      },
-      reactions: { up: 12, fire: 9, eyes: 3 },
-    },
-    {
-      id: 'sample-3',
-      kind: 'user',
-      isSample: true,
-      created_at: new Date(Date.now() - 19 * 3600 * 1000).toISOString(),
-      author: { name: 'Kenji', role: 'user', theme: 'blue' },
-      text: t(
-        '高峰期门口会塞一点，但步行能到商场的盘确实好租。',
-        'Peak-hour traffic at the exit, but walkable mall access keeps it easy to rent.'
-      ),
-      card: null,
-      reactions: { up: 6, fire: 2, eyes: 5 },
-    },
-  ]
-}
-
 function PositionCard({ card, onDismiss }) {
   if (!card) return null
   const theme = card.theme || 'emerald'
@@ -225,7 +150,7 @@ function CommentRow({ item, localReacts, onReact, onDelete, t }) {
   ]
 
   return (
-    <article className="pm-comment" data-testid={item.isSample ? 'sample-comment' : 'real-comment'}>
+    <article className="pm-comment" data-testid="real-comment">
       <div className={`pm-ring ${theme}`}>
         <div className="pm-ring-inner">
           {item.author?.picture ? (
@@ -247,9 +172,6 @@ function CommentRow({ item, localReacts, onReact, onDelete, t }) {
           )}
           {item.author?.role === 'user' && (
             <span className="pm-badge user">{t('投资者', 'Investor')}</span>
-          )}
-          {item.isSample && !item.card && (
-            <span className="pm-badge sample">{t('示例', 'Sample')}</span>
           )}
           <span className="pm-c-time">{relTime(item.created_at, t)}</span>
         </div>
@@ -335,22 +257,15 @@ export function DiscussionEntryBar({ kind, id, metrics }) {
     ? t('查看最新实盘报价与业主回报', 'See latest quotes & owner returns')
     : t('中介报价 · 业主实盘', 'REN quotes · Owner returns')
 
-  const badgeText = count > 0
-    ? t(`${count} 条`, `${count}`)
-    : t('示例 3', '3 sample')
+  const badgeText = count > 0 ? t(`${count} 条`, `${count}`) : t('欢迎首评', 'Be first')
 
   return (
     <button type="button" className="pm-entry" onClick={openSheet} data-testid="discussion-entry-bar">
       <div className="pm-entry-left">
-        <div className="pm-avatars" aria-hidden="true">
-          <span className="pm-mini-av em">J</span>
-          <span className="pm-mini-av am">M</span>
-          <span className="pm-mini-av bl">K</span>
-        </div>
         <div className="pm-entry-text">
           <div className="pm-entry-top">
             <span className="pm-entry-title">{t('实盘讨论区', 'Discussion')}</span>
-            <span className="pm-entry-count">{badgeText}</span>
+            {count != null && <span className="pm-entry-count">{badgeText}</span>}
           </div>
           <div className="pm-entry-sub">{highlight}</div>
         </div>
@@ -366,6 +281,7 @@ export default function AgentReviews({ kind, id, metrics }) {
   const [open, setOpen] = useState(() => typeof window !== 'undefined' && window.location.hash.includes('discuss=1'))
   const [realComments, setRealComments] = useState([])
   const [loaded, setLoaded] = useState(false)
+  const [loadFailed, setLoadFailed] = useState(false)
   const [viewer, setViewer] = useState({ signedIn: false, user: null, isOwner: false, ownerHolding: null })
   const [auth, setAuth] = useState(null)
   const [agentMe, setAgentMe] = useState(null)
@@ -389,8 +305,9 @@ export default function AgentReviews({ kind, id, metrics }) {
         if (r.viewer) setViewer(r.viewer)
         window.dispatchEvent(new CustomEvent('mpi-discussion-count', { detail: { project, count: list.length } }))
       }
+      setLoadFailed(!r.ok)
       setLoaded(true)
-    }).catch(() => setLoaded(true))
+    }).catch(() => { setLoadFailed(true); setLoaded(true) })
   }
 
   useEffect(() => {
@@ -425,9 +342,6 @@ export default function AgentReviews({ kind, id, metrics }) {
     }
   }, [open])
 
-  const sampleComments = useMemo(() => buildSampleComments(metrics, t), [metrics?.rent, metrics?.price, metrics?.gross, t])
-  const showingSample = loaded && realComments.length === 0
-  const feed = realComments.length > 0 ? realComments : sampleComments
   const canPost = Boolean(viewer.signedIn || auth?.user || agentMe)
 
   const yieldFillPct = useMemo(() => {
@@ -437,15 +351,6 @@ export default function AgentReviews({ kind, id, metrics }) {
   }, [metrics?.gross])
 
   const handleReact = async (item, emoji) => {
-    if (item.isSample) {
-      setLocalReacts(prev => {
-        const cur = prev[item.id] || {}
-        const nextActive = !cur[emoji]
-        item.reactions[emoji] = Math.max(0, (item.reactions[emoji] || 0) + (nextActive ? 1 : -1))
-        return { ...prev, [item.id]: { ...cur, [emoji]: nextActive } }
-      })
-      return
-    }
     const r = await toggleReaction(item.id, emoji)
     if (r.ok) {
       setRealComments(prev => prev.map(c => c.id === item.id ? { ...c, reactions: r.reactions } : c))
@@ -454,7 +359,6 @@ export default function AgentReviews({ kind, id, metrics }) {
   }
 
   const handleDelete = async item => {
-    if (item.isSample) return
     const r = item.kind === 'agent' ? await deleteReview(project) : await deleteUserComment(item.id)
     if (r.ok) refresh()
   }
@@ -536,6 +440,14 @@ export default function AgentReviews({ kind, id, metrics }) {
     setPickerOpen(false)
   }
 
+  const emptyNote = loaded && realComments.length === 0 && (
+    <p className="pm-empty" data-testid="discussion-empty">
+      {loadFailed
+        ? t('暂时读取不到评论，请稍后再试。', 'Comments could not be loaded. Please try again later.')
+        : t('还没有评论，欢迎第一个发言。', 'No comments yet. Be the first to post.')}
+    </p>
+  )
+
   const submit = async e => {
     e.preventDefault()
     const cleanText = text.trim()
@@ -579,16 +491,15 @@ export default function AgentReviews({ kind, id, metrics }) {
         <div className="pm-inline-head">
           <div className="pm-inline-title">
             <span>{t('实盘讨论区', 'Discussion')}</span>
-            <span className="pm-entry-count">
-              {realComments.length > 0 ? t(`${realComments.length} 条`, `${realComments.length}`) : t('示例', 'Sample')}
-            </span>
+            {realComments.length > 0 && <span className="pm-entry-count">{t(`${realComments.length} 条`, `${realComments.length}`)}</span>}
           </div>
           <button type="button" className="pm-inline-open" onClick={() => setOpen(true)} data-testid="open-discussion-inline">
             {t('打开讨论 / 发言', 'Open & Post')}
           </button>
         </div>
         <div className="pm-inline-body">
-          {feed.slice(0, 2).map(item => (
+          {emptyNote}
+          {realComments.slice(0, 2).map(item => (
             <CommentRow
               key={item.id}
               item={item}
@@ -650,14 +561,8 @@ export default function AgentReviews({ kind, id, metrics }) {
 
             {/* Scrollable Feed */}
             <div className="pm-feed" data-testid="discussion-feed">
-              {showingSample && (
-                <div className="pm-sample-banner" data-testid="sample-banner">
-                  <span>{t('以下为示例样式，登录后发第一条实盘看法', 'Sample preview — sign in to post the first real comment')}</span>
-                  <span className="pm-sample-tag">{t('示例', 'Sample')}</span>
-                </div>
-              )}
-
-              {feed.map(item => (
+              {emptyNote}
+              {realComments.map(item => (
                 <CommentRow
                   key={item.id}
                   item={item}

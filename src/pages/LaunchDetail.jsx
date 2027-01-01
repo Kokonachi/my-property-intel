@@ -3,6 +3,7 @@ import { AppNav } from '../components/AppNav.jsx'
 import { Footer } from '../components/ui.jsx'
 import ShareButton from '../components/ShareButton.jsx'
 import SubscribeBox from '../components/SubscribeBox.jsx'
+import { NOTIFICATIONS_READY } from '../lib/features.js'
 import UnitRentals from '../components/UnitRentals.jsx'
 import AgentReviews, { DiscussionEntryBar } from '../components/AgentReviews.jsx'
 import { NoteChip } from '../components/NoteChip.jsx'
@@ -612,7 +613,7 @@ export default function LaunchDetail({ p }) {
           </div>
         </details>
 
-        <SubscribeBox source="launch" />
+        {NOTIFICATIONS_READY && <SubscribeBox source="launch" />}
         <UnitRentals kind="launch" id={p.id} name={p.name} />
         <AgentReviews kind="launch" id={p.id} metrics={{ name: p.name, gross: scored?.v?.gross ?? null, rent: scored?.v?.rent ?? null, price: scored?.v?.price ?? null, areaMedian: null }} />
       </main>
