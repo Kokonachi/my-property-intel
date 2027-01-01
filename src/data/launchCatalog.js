@@ -1,4 +1,4 @@
-// Single public catalogue shared by All launches and the map.
+// Single public catalogue shared by the New page and the map.
 // Only reuse coordinates already recorded for the same named project.
 import DATA from './all_launches.json' with { type: 'json' }
 import { launchById } from './launches.js'
@@ -24,13 +24,5 @@ export const CATALOG_LAUNCHES = DATA.projects.map(p => {
 
 const BY_ID = new Map(CATALOG_LAUNCHES.map(p => [p.id, p]))
 export const catalogById = id => BY_ID.get(id)
-export const catalogHref = p => p.detail_id ? '#/launch/' + p.detail_id : p.source_url
 
-// Government affordable-housing schemes remain identifiable and visible by default.
-const AFFORDABLE = /selangorku|rsku|ppam|penjawat awam|idaman|kos rendah|madani|rumawip|wilayah/i
-export const isAffordable = p => {
-  const top = p.price_max ?? p.price_min
-  if (top == null) return AFFORDABLE.test(p.name)
-  if (AFFORDABLE.test(p.name)) return top <= 500000
-  return top <= 300000 && (p.beds_min ?? 0) >= 2
-}
+export { isAffordable } from '../lib/launchInfo.js'

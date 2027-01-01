@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-20",
-  "note": "Research list: PropLaunch.my area guides (2026-11 and 2026-12) + project pages. Locations approximate.",
+  "note": "Research list: public area guides (2026-11 and 2026-12) + project pages. Locations approximate.",
   "projects": [
     {
       "id": "nl-sjcc-east-one",
@@ -544,7 +544,7 @@
       "list_price_max": 4670000,
       "open_market_from_rm": 1870000,
       "open_market_from_size": 1648,
-      "open_market_from_type": "3-bed 1,648 sqft (size from agent listing; price uses PropLaunch list minimum)",
+      "open_market_from_type": "3-bed 1,648 sqft (size from agent listing; price uses the public launch listing minimum)",
       "entry_psf": 1135,
       "indicative_gross_pct": 5.2,
       "indicative_yield_caveat": null,

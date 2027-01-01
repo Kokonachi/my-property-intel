@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import { LangToggle, useLang } from '../lib/i18n.jsx'
 import { useSignedIn } from '../lib/session.js'
 import { Logo } from './ui.jsx'
-import { GoalToggle } from './HolderSheet.jsx'
 
 export function NavTabs({ active, className = '' }) {
   const { t, lang } = useLang()
@@ -25,7 +24,6 @@ export function NavTabs({ active, className = '' }) {
     <nav ref={ref} className={`flex items-center gap-0 sm:gap-1 p-0.5 rounded-full bg-slate-100/80 border border-slate-200 overflow-x-auto no-scrollbar max-w-full ${className}`} aria-label={t('栏目', 'Sections')}>
       {tab('launches', '#/', '新楼盘', 'New')}
       {tab('map', '#/map', '地图', 'Map')}
-      {tab('all', '#/all', '全部新盘', 'All launches')}
       {tab('loan', '#/loan', '贷款计算器', 'Loan calculator')}
       {signedIn ? tab('me', '#/me', '我的', 'Me') : tab('me', '#/me', '注册 / 登录', 'Sign up / Sign in')}
     </nav>
@@ -40,7 +38,6 @@ export function AppNav({ active, end, below, tabBar = false }) {
         <div className="hidden lg:block min-w-0"><NavTabs active={active} /></div>
         <div className="flex-1 min-w-0" />
         {end}
-        <div className={tabBar ? 'max-md:hidden' : ''}><GoalToggle /></div>
         <LangToggle />
       </div>
       <div className={`lg:hidden px-2 pb-2 ${tabBar ? 'hidden' : ''}`}>

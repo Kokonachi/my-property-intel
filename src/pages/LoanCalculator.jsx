@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { useLang } from '../lib/i18n.jsx'
 import { useLoanAssumptions, setLoanAssumptions } from '../lib/loanAssumptions.js'
-import { useHolder, GOALS, getHolder, ltvCapFor } from '../lib/holderProfile.js'
+import { useHolder, getHolder, ltvCapFor } from '../lib/holderProfile.js'
 import {
   LTV_MIN, RATE_MIN, RATE_MAX, YEARS_MIN, YEARS_MAX, LOAN_RATE_RANGE, SALARY_COMFORT, SALARY_TIGHT,
   cashVsRent, monthlyInstalment, parseMoney, salaryBurden,
@@ -383,7 +383,7 @@ function MatchCard({ price, loan, setPrice }) {
 export default function LoanCalculator() {
   const { t } = useLang()
   const { loan, setLoan } = useLoanAssumptions()
-  const { goal, ltvCap } = useHolder()
+  const { ltvCap } = useHolder()
   const [q] = useState(readQuery)
   const [price, setPriceRaw] = useState(() => initialPrice(q))
   const [extra, setExtra] = useState(() => (EXTRAS.includes(q.extra) ? q.extra : 0))
@@ -436,8 +436,8 @@ export default function LoanCalculator() {
 
         <div className="grid gap-3 min-w-0 grid-cols-[minmax(0,1fr)] lg:col-start-1 lg:gap-5 xl:grid-cols-2 xl:items-start">
           <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 lg:gap-5">
-            {goal === GOALS.invest ? <><RentCard price={price} loan={loan} /><AffordCard inst={base.inst} price={price} loan={loan} setPrice={setPrice} /></>
-              : <><AffordCard inst={base.inst} price={price} loan={loan} setPrice={setPrice} />{goal !== GOALS.home && <RentCard price={price} loan={loan} />}</>}
+            <AffordCard inst={base.inst} price={price} loan={loan} setPrice={setPrice} />
+            <RentCard price={price} loan={loan} />
             <RateCard loanAmt={loanAmt} loan={loan} />
           </div>
           <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 lg:gap-5">

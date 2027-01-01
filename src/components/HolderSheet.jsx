@@ -1,65 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useLang } from '../lib/i18n.jsx'
-import { GOALS, LOANS_MAX, THIRD_LOAN_LTV, useHolder } from '../lib/holderProfile.js'
+import { LOANS_MAX, THIRD_LOAN_LTV, useHolder } from '../lib/holderProfile.js'
 import { parseMoney } from '../lib/mortgage.js'
 import { IconInfo, IconKey, IconCalendar, IconHouse } from './icons.jsx'
-
-const GOAL_OPTIONS = [
-  { id: GOALS.home, zh: '自住', en: 'To live in' },
-  { id: GOALS.invest, zh: '投资', en: 'To invest' },
-]
-
-/** Compact two-way toggle for the header. Nothing is selected until the visitor picks. */
-export function GoalToggle({ className = '' }) {
-  const { t } = useLang()
-  const { goal, setGoal } = useHolder()
-  return (
-    <div className={`shrink-0 inline-flex items-center rounded-full border border-slate-200 bg-white p-0.5 ${className}`} role="radiogroup" aria-label={t('买房目的', 'Buying to')} data-testid="goal-toggle">
-      {GOAL_OPTIONS.map(o => {
-        const on = goal === o.id
-        return (
-          <button
-            key={o.id}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            data-testid={`goal-${o.id}`}
-            onClick={() => setGoal(o.id)}
-            className={`h-7 px-2.5 rounded-full text-[12px] font-medium whitespace-nowrap ${on ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'}`}
-          >
-            {t(o.zh, o.en)}
-          </button>
-        )
-      })}
-    </div>
-  )
-}
-
-/** In-page prompt shown until a goal is picked. It never blocks the content below. */
-export function GoalPrompt({ className = '' }) {
-  const { t } = useLang()
-  const { goal, setGoal } = useHolder()
-  if (goal) return null
-  const opts = [
-    { id: GOALS.home, title: t('买来自住', 'To live in'), body: t('入场要准备多少钱，每月供房比现在租房多多少。', 'Cash to enter, and how owning compares with your rent each month.') },
-    { id: GOALS.invest, title: t('买来投资', 'To invest'), body: t('出租后每月净现金流（已扣持有成本）和回报。', 'Net monthly cash flow if let (after holding costs) and yields.') },
-  ]
-  return (
-    <section className={`rounded-2xl bg-white p-3.5 ring-1 ring-slate-200/80 ${className}`} data-testid="goal-prompt">
-      <div className="text-[14px] font-semibold text-slate-900">{t('你买房是为了？', 'Why are you buying?')}</div>
-      <div className="mt-0.5 text-[12px] text-slate-500">{t('选一个，卡片会先显示你最关心的数字。随时可以在顶部切换。', 'Pick one and the cards lead with the numbers that matter to you. You can switch at the top any time.')}</div>
-      <div className="mt-2.5 grid grid-cols-2 gap-2">
-        {opts.map(o => (
-          <button key={o.id} type="button" data-testid={`goal-prompt-${o.id}`} onClick={() => setGoal(o.id)}
-            className="text-left rounded-xl border border-slate-200 px-3 py-2.5 hover:border-slate-900">
-            <div className="text-[14px] font-semibold text-slate-900">{o.title}</div>
-            <div className="mt-0.5 text-[11.5px] leading-snug text-slate-500">{o.body}</div>
-          </button>
-        ))}
-      </div>
-    </section>
-  )
-}
 
 /** Inline "what do you pay in rent now?" for owner-occupiers. Saves on blur / Enter. */
 export function RentPrompt({ className = '', compact = false }) {

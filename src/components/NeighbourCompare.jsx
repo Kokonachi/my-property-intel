@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useLang } from '../lib/i18n.jsx'
-import { GOALS } from '../lib/holderProfile.js'
 import { areaCompletedProjects } from '../lib/launchScore.js'
 import { launchRisks } from '../lib/launchRisk.js'
 import { cashVsRent, entryCost } from '../lib/mortgage.js'
@@ -150,10 +149,9 @@ function Stat({ value, label, color, testId }) {
 
 /** First screen of a launch, comparison-first: where its price sits among neighbours, then the same unit
  *  bought new, bought resale nearby, or (owner-occupier) kept renting. */
-export function NeighbourCompare({ p, s, entry, goal, loan, currentRent }) {
+export function NeighbourCompare({ p, s, entry, loan, currentRent }) {
   const { t, L } = useLang()
   if (!s?.v || !s.typ) return null
-  const home = goal === GOALS.home
   const typ = s.typ
   const v = s.v
   const median = s.area?.medianPsf || null
@@ -185,32 +183,25 @@ export function NeighbourCompare({ p, s, entry, goal, loan, currentRent }) {
   const cols = [
     { key: 'new', title: t('新盘', 'New'), bg: '#fef3c7', fg: AMBER_INK },
     { key: 'resale', title: t('同区二手', 'Resale'), bg: '#e0f2fe', fg: '#0369a1' },
-    ...(home ? [{ key: 'rent', title: t('继续租', 'Rent'), bg: '#f1f5f9', fg: '#475569' }] : []),
+    { key: 'rent', title: t('继续租', 'Rent'), bg: '#f1f5f9', fg: '#475569' },
   ]
   const soon = [year ?? 9999, 0, 0]
-  const rows = home
-    ? [
-        row('price', t('总价', 'Price'), [k(s.price), k(resalePrice), '—'], [s.price, resalePrice, null]),
-        row('entry', t('入场现金', 'Cash in'), [k(entry?.total), k(rEntry?.total), '0'], [entry?.total, rEntry?.total, 0]),
-        row('mo', hasRent ? t('每月', 'Per month') : t('每月 · 租按市价', 'Per month'), [money(own?.total), money(rOwn?.total), money(rentNow)], [own?.total, rOwn?.total, rentNow]),
-        row('in', t('入住', 'Move in'), [year || '—', t('现在', 'Now'), t('现在', 'Now')], soon),
-      ]
-    : [
-        row('price', t('总价', 'Price'), [k(s.price), k(resalePrice)], [s.price, resalePrice]),
-        row('entry', t('入场现金', 'Cash in'), [k(entry?.total), k(rEntry?.total)], [entry?.total, rEntry?.total]),
-        row('cash', t('每月净现金流', 'Net cash / mo'), [signed(v.cash), signed(rv?.cash)], [v.cash, rv?.cash], Math.max),
-        row('in', t('开始收租', 'Rent from'), [year || '—', t('现在', 'Now')], soon.slice(0, 2)),
-      ]
+  const rows = [
+    row('price', t('总价', 'Price'), [k(s.price), k(resalePrice), '—'], [s.price, resalePrice, null]),
+    row('entry', t('入场现金', 'Cash in'), [k(entry?.total), k(rEntry?.total), '0'], [entry?.total, rEntry?.total, 0]),
+    row('mo', hasRent ? t('每月', 'Per month') : t('每月 · 租按市价', 'Per month'), [money(own?.total), money(rOwn?.total), money(rentNow)], [own?.total, rOwn?.total, rentNow]),
+    row('in', t('入住', 'Move in'), [year || '—', t('现在', 'Now'), t('现在', 'Now')], soon),
+  ]
 
-  const gapMo = home ? (own && rOwn ? own.total - rOwn.total : null) : (rv ? v.cash - rv.cash : null)
+  const gapMo = own && rOwn ? own.total - rOwn.total : null
 
   return (
     <div className="mt-5 space-y-4" data-testid="neighbour-compare">
       <div className="grid grid-cols-2 gap-4" data-testid="compare-hero">
         <Stat testId="sum-premium" value={premium == null ? '—' : `${premium >= 0 ? '+' : '−'}${Math.round(Math.abs(premium))}%`} color={premium != null && premium > 0 ? AMBER_INK : GOOD}
           label={t('每平方尺比同区二手', 'Per sqft vs resale nearby')} />
-        <Stat testId="sum-monthly" value={gapMo == null ? '—' : signed(home ? gapMo : gapMo).replace(/^([+−]?)/, '$1RM')} color={(home ? gapMo > 0 : gapMo < 0) ? BAD : GOOD}
-          label={home ? t('每月比买二手多付', 'Per month vs buying resale') : t('每月现金流比二手', 'Monthly cash vs resale')} />
+        <Stat testId="sum-monthly" value={gapMo == null ? '—' : signed(gapMo).replace(/^([+−]?)/, '$1RM')} color={gapMo > 0 ? BAD : GOOD}
+          label={t('每月比买二手多付', 'Per month vs buying resale')} />
       </div>
 
       {median != null && <PsfStrip launchName={p.name} psf={s.psf} median={median} peers={peers} t={t} />}

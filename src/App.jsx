@@ -1,12 +1,11 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
 import LaunchHome from './pages/LaunchHome.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
-// Map, detail, explore, catalogue and loan pages pull in Leaflet, MapLibre GL and Recharts; load them only when opened so the home page stays light.
+// Map, detail, explore and loan pages pull in Leaflet, MapLibre GL and Recharts; load them only when opened so the home page stays light.
 const MapPage = lazy(() => import('./pages/MapPage.jsx'))
 const RealDetailPage = lazy(() => import('./pages/RealDetailPage.jsx'))
 const LaunchExplore = lazy(() => import('./pages/LaunchExplore.jsx'))
 const LaunchDetail = lazy(() => import('./pages/LaunchDetail.jsx'))
-const AllLaunches = lazy(() => import('./pages/AllLaunches.jsx'))
 const LoanCalculator = lazy(() => import('./pages/LoanCalculator.jsx'))
 const AgentPage = lazy(() => import('./pages/AgentPage.jsx'))
 const OwnerPage = lazy(() => import('./pages/OwnerPage.jsx'))
@@ -37,7 +36,8 @@ export default function App() {
   const explore = hash.match(/^#\/explore(?:\/([^/?]+))?\/?$/)
   const portfolio = hash.match(/^#\/portfolio(?:\/([^?]*))?/)
   const isMap = hash === '#/map' || hash.startsWith('#/map?')
-  const isAll = hash === '#/all' || hash.startsWith('#/all?')
+  // The separate catalogue page is now part of New; old links keep working, with any campaign parameters.
+  const legacyAll = hash.match(/^#\/all\/?(\?.*)?$/)
   const isLoan = /^#\/loan\/?(\?|$)/.test(hash)
   const isAgent = hash === '#/me/agent' || hash.startsWith('#/me/agent?')
   const isAdmin = hash === '#/admin' || hash.startsWith('#/admin?')
@@ -49,6 +49,7 @@ export default function App() {
   const legacyOwnerRoute = hash.match(/^#\/owner(?:\/((?:launch|property)-[A-Za-z0-9_-]{1,80}))?\/?(?:\?.*)?$/)
   const redirect = legacyAgentRoute ? '#/me/agent'
     : legacyOwnerRoute ? '#/me/rentals' + (legacyOwnerRoute[1] ? '/' + legacyOwnerRoute[1] : '')
+    : legacyAll ? '#/' + (legacyAll[1] || '')
     : null
   useEffect(() => {
     if (!redirect) return
@@ -83,8 +84,6 @@ export default function App() {
     page = <LaunchExplore focusId={id} />
   } else if (isMap) {
     page = <MapPage />
-  } else if (isAll) {
-    page = <AllLaunches />
   } else if (isLoan) {
     page = <LoanCalculator key={hash} />
   } else if (isPortfolio) {

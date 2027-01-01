@@ -1,6 +1,5 @@
 {
   "as_of": "2026-12-17",
-  "source": "PropLaunch (proplaunch.my) state listings for Kuala Lumpur and Selangor, high-rise only",
   "projects": [
     {
       "slug": "aetas-taman-desa",
@@ -18,8 +17,7 @@
       "units_left": null,
       "units_total": null,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/aetas-taman-desa"
+      "stage": "upcoming"
     },
     {
       "slug": "amiba-bukit-bintang",
@@ -37,8 +35,7 @@
       "units_left": null,
       "units_total": 440,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/amiba-bukit-bintang"
+      "stage": "upcoming"
     },
     {
       "slug": "aosis-mont-kiara",
@@ -56,8 +53,7 @@
       "units_left": 216,
       "units_total": 244,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/aosis-mont-kiara"
+      "stage": "selling"
     },
     {
       "slug": "residensi-aras",
@@ -75,8 +71,7 @@
       "units_left": 1170,
       "units_total": 1272,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-aras"
+      "stage": "selling"
     },
     {
       "slug": "residensi-aris",
@@ -94,8 +89,7 @@
       "units_left": 149,
       "units_total": 787,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-aris"
+      "stage": "selling"
     },
     {
       "slug": "armani-prestige",
@@ -113,8 +107,7 @@
       "units_left": 176,
       "units_total": 280,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/armani-prestige"
+      "stage": "selling"
     },
     {
       "slug": "arte-solaris",
@@ -132,8 +125,7 @@
       "units_left": 73,
       "units_total": 170,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/arte-solaris"
+      "stage": "selling"
     },
     {
       "slug": "arte-star-kuala-lumpur-phase-1a",
@@ -151,8 +143,7 @@
       "units_left": 120,
       "units_total": 846,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/arte-star-kuala-lumpur-phase-1a"
+      "stage": "selling"
     },
     {
       "slug": "arte-star-kuala-lumpur-phase-phase-2",
@@ -170,8 +161,7 @@
       "units_left": 799,
       "units_total": 996,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/arte-star-kuala-lumpur-phase-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "astoria-ceylon-hill",
@@ -189,8 +179,7 @@
       "units_left": null,
       "units_total": 528,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/astoria-ceylon-hill"
+      "stage": "selling"
     },
     {
       "slug": "aviera-bangsar-south",
@@ -209,7 +198,6 @@
       "units_total": 669,
       "launch_date": "5 Nov 2026",
       "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/aviera-bangsar-south",
       "detail_id": "nl-aviera"
     },
     {
@@ -228,8 +216,7 @@
       "units_left": 44,
       "units_total": 755,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-bukit-bamboo-kuala-lumpur-phase-2a"
+      "stage": "selling"
     },
     {
       "slug": "residensi-bukit-bamboo-kuala-lumpur-phase-2b",
@@ -247,8 +234,7 @@
       "units_left": 816,
       "units_total": 1762,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-bukit-bamboo-kuala-lumpur-phase-2b"
+      "stage": "selling"
     },
     {
       "slug": "beverly-residence-trx",
@@ -266,8 +252,7 @@
       "units_left": null,
       "units_total": 315,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/beverly-residence-trx"
+      "stage": "upcoming"
     },
     {
       "slug": "binastra-cochrane",
@@ -285,8 +270,7 @@
       "units_left": 240,
       "units_total": 830,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/binastra-cochrane"
+      "stage": "selling"
     },
     {
       "slug": "branniganz-suites-at-bukit-bintang",
@@ -304,8 +288,7 @@
       "units_left": 1,
       "units_total": 269,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/branniganz-suites-at-bukit-bintang"
+      "stage": "selling"
     },
     {
       "slug": "bukit-aster-sri-petaling-kuala-lumpur-phase-1",
@@ -323,8 +306,7 @@
       "units_left": 136,
       "units_total": 575,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/bukit-aster-sri-petaling-kuala-lumpur-phase-1"
+      "stage": "selling"
     },
     {
       "slug": "bukit-aster-sri-petaling-kuala-lumpur-phase-2",
@@ -342,8 +324,7 @@
       "units_left": 150,
       "units_total": 575,
       "launch_date": "11 Jul 2023",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/bukit-aster-sri-petaling-kuala-lumpur-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "cappella-embassy",
@@ -361,8 +342,7 @@
       "units_left": null,
       "units_total": 1099,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/cappella-embassy"
+      "stage": "selling"
     },
     {
       "slug": "cedar-bukit-damansara",
@@ -380,8 +360,7 @@
       "units_left": 7,
       "units_total": 70,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/cedar-bukit-damansara"
+      "stage": "completed_or_near"
     },
     {
       "slug": "clouthaus-residences",
@@ -399,8 +378,7 @@
       "units_left": 671,
       "units_total": 857,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/clouthaus-residences"
+      "stage": "selling"
     },
     {
       "slug": "dataran-pavilion-pavilion-square",
@@ -418,8 +396,7 @@
       "units_left": 185,
       "units_total": 960,
       "launch_date": "11 Sept 2024",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/dataran-pavilion-pavilion-square"
+      "stage": "selling"
     },
     {
       "slug": "divine-klcc",
@@ -437,8 +414,7 @@
       "units_left": 667,
       "units_total": 1033,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/divine-klcc"
+      "stage": "selling"
     },
     {
       "slug": "eden-taman-duta",
@@ -456,8 +432,7 @@
       "units_left": 95,
       "units_total": 146,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/eden-taman-duta"
+      "stage": "selling"
     },
     {
       "slug": "ekotitiwangsa",
@@ -475,8 +450,7 @@
       "units_left": 241,
       "units_total": 500,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/ekotitiwangsa"
+      "stage": "selling"
     },
     {
       "slug": "enlace-suites",
@@ -494,8 +468,7 @@
       "units_left": 163,
       "units_total": 438,
       "launch_date": "15 Mar 2025",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/enlace-suites"
+      "stage": "selling"
     },
     {
       "slug": "enlace-suites-2",
@@ -513,8 +486,7 @@
       "units_left": 232,
       "units_total": 290,
       "launch_date": "18 Apr 2026",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/enlace-suites-2"
+      "stage": "selling"
     },
     {
       "slug": "eskala-residence",
@@ -532,8 +504,7 @@
       "units_left": null,
       "units_total": 166,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/eskala-residence"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-j-rayon",
@@ -551,8 +522,7 @@
       "units_left": null,
       "units_total": 396,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-j-rayon"
+      "stage": "selling"
     },
     {
       "slug": "jendela-residensi",
@@ -570,8 +540,7 @@
       "units_left": 12,
       "units_total": 520,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/jendela-residensi"
+      "stage": "completed_or_near"
     },
     {
       "slug": "khaya-residences",
@@ -589,8 +558,7 @@
       "units_left": 750,
       "units_total": 795,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/khaya-residences"
+      "stage": "selling"
     },
     {
       "slug": "kiaramas-dedaun-kuala-lumpur-phase-1",
@@ -608,8 +576,7 @@
       "units_left": 84,
       "units_total": 436,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/kiaramas-dedaun-kuala-lumpur-phase-1"
+      "stage": "selling"
     },
     {
       "slug": "kiaramas-dedaun-kuala-lumpur-phase-2",
@@ -627,8 +594,7 @@
       "units_left": 47,
       "units_total": 225,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/kiaramas-dedaun-kuala-lumpur-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "residensi-dian",
@@ -646,8 +612,7 @@
       "units_left": 139,
       "units_total": 480,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-dian"
+      "stage": "selling"
     },
     {
       "slug": "kompleks-permaisuri-q",
@@ -665,8 +630,7 @@
       "units_left": 52,
       "units_total": 216,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/kompleks-permaisuri-q"
+      "stage": "selling"
     },
     {
       "slug": "latitud8",
@@ -684,8 +648,7 @@
       "units_left": 792,
       "units_total": 857,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/latitud8"
+      "stage": "selling"
     },
     {
       "slug": "residensi-laman-segar-hijau-lsh-segar",
@@ -703,8 +666,7 @@
       "units_left": 62,
       "units_total": 875,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/residensi-laman-segar-hijau-lsh-segar"
+      "stage": "completed_or_near"
     },
     {
       "slug": "residensi-sentul-ria",
@@ -722,8 +684,7 @@
       "units_left": 246,
       "units_total": 268,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-sentul-ria"
+      "stage": "selling"
     },
     {
       "slug": "residensi-lunar",
@@ -741,8 +702,7 @@
       "units_left": 474,
       "units_total": 483,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-lunar"
+      "stage": "selling"
     },
     {
       "slug": "residensi-m-aria",
@@ -760,8 +720,7 @@
       "units_left": 293,
       "units_total": 606,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-m-aria"
+      "stage": "selling"
     },
     {
       "slug": "residensi-m-aspira",
@@ -779,8 +738,7 @@
       "units_left": 534,
       "units_total": 1618,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-m-aspira"
+      "stage": "selling"
     },
     {
       "slug": "residensi-m-aurora",
@@ -798,8 +756,7 @@
       "units_left": 1063,
       "units_total": 1544,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-m-aurora"
+      "stage": "selling"
     },
     {
       "slug": "residensi-m-azura",
@@ -817,8 +774,7 @@
       "units_left": 290,
       "units_total": 1140,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-m-azura"
+      "stage": "selling"
     },
     {
       "slug": "residensi-m-mira",
@@ -836,8 +792,7 @@
       "units_left": 606,
       "units_total": 633,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-m-mira"
+      "stage": "selling"
     },
     {
       "slug": "maia-montkiara",
@@ -855,8 +810,7 @@
       "units_left": 268,
       "units_total": 495,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/maia-montkiara"
+      "stage": "selling"
     },
     {
       "slug": "menara-d-immersione",
@@ -874,8 +828,7 @@
       "units_left": 246,
       "units_total": 506,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/menara-d-immersione"
+      "stage": "completed_or_near"
     },
     {
       "slug": "menara-dutamas",
@@ -893,8 +846,7 @@
       "units_left": 408,
       "units_total": 476,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/menara-dutamas"
+      "stage": "selling"
     },
     {
       "slug": "menara-gd",
@@ -912,8 +864,7 @@
       "units_left": 706,
       "units_total": 785,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/menara-gd"
+      "stage": "selling"
     },
     {
       "slug": "menara-golden-eagle",
@@ -931,8 +882,7 @@
       "units_left": 414,
       "units_total": 490,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/menara-golden-eagle"
+      "stage": "selling"
     },
     {
       "slug": "menara-senja",
@@ -950,8 +900,7 @@
       "units_left": 9,
       "units_total": 492,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/menara-senja"
+      "stage": "selling"
     },
     {
       "slug": "menara-suria-kencana-phoeniz-suites-at-kl-city-centre",
@@ -969,8 +918,7 @@
       "units_left": null,
       "units_total": 394,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/menara-suria-kencana-phoeniz-suites-at-kl-city-centre"
+      "stage": "upcoming"
     },
     {
       "slug": "menara-sutera",
@@ -988,8 +936,7 @@
       "units_left": null,
       "units_total": 192,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/menara-sutera"
+      "stage": "upcoming"
     },
     {
       "slug": "menara-sutera-indah-hanaz-suites-at-kl-city-centre",
@@ -1007,8 +954,7 @@
       "units_left": 1,
       "units_total": 98,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/menara-sutera-indah-hanaz-suites-at-kl-city-centre"
+      "stage": "selling"
     },
     {
       "slug": "menara-sutera-ria-hugoz-suites-at-kl-city-centre",
@@ -1026,8 +972,7 @@
       "units_left": 1,
       "units_total": 320,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/menara-sutera-ria-hugoz-suites-at-kl-city-centre"
+      "stage": "selling"
     },
     {
       "slug": "mlima-kiara",
@@ -1045,8 +990,7 @@
       "units_left": 19,
       "units_total": 896,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/mlima-kiara"
+      "stage": "selling"
     },
     {
       "slug": "oaka-residences",
@@ -1064,8 +1008,7 @@
       "units_left": 129,
       "units_total": 350,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/oaka-residences"
+      "stage": "selling"
     },
     {
       "slug": "ophira-resort-residences",
@@ -1083,8 +1026,7 @@
       "units_left": null,
       "units_total": null,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/ophira-resort-residences"
+      "stage": "selling"
     },
     {
       "slug": "residensi-papirus-yakin",
@@ -1102,8 +1044,7 @@
       "units_left": 14,
       "units_total": 454,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-papirus-yakin"
+      "stage": "selling"
     },
     {
       "slug": "pavilion-bukit-jalil",
@@ -1121,8 +1062,7 @@
       "units_left": 47,
       "units_total": 453,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pavilion-bukit-jalil"
+      "stage": "selling"
     },
     {
       "slug": "parkcity-residences",
@@ -1140,8 +1080,7 @@
       "units_left": 72,
       "units_total": 433,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/parkcity-residences"
+      "stage": "selling"
     },
     {
       "slug": "parkside-residences-setia-federal-hill",
@@ -1159,8 +1098,7 @@
       "units_left": 434,
       "units_total": 693,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/parkside-residences-setia-federal-hill"
+      "stage": "selling"
     },
     {
       "slug": "pavilion-damansara-heights-imperial-residences",
@@ -1178,8 +1116,7 @@
       "units_left": 109,
       "units_total": 154,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pavilion-damansara-heights-imperial-residences"
+      "stage": "selling"
     },
     {
       "slug": "pavilion-damansara-heights-royal-suites",
@@ -1197,8 +1134,7 @@
       "units_left": 406,
       "units_total": 490,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pavilion-damansara-heights-royal-suites"
+      "stage": "selling"
     },
     {
       "slug": "pavilion-mont-kiara",
@@ -1216,8 +1152,7 @@
       "units_left": 5,
       "units_total": 341,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pavilion-mont-kiara"
+      "stage": "selling"
     },
     {
       "slug": "penchala-188-residency",
@@ -1235,8 +1170,7 @@
       "units_left": 76,
       "units_total": 188,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/penchala-188-residency"
+      "stage": "selling"
     },
     {
       "slug": "perumahan-penjawat-awam-malaysia-ppam-bandar-tun-razak",
@@ -1254,8 +1188,7 @@
       "units_left": 11,
       "units_total": 500,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/perumahan-penjawat-awam-malaysia-ppam-bandar-tun-razak"
+      "stage": "selling"
     },
     {
       "slug": "pinnacle-bangsar",
@@ -1273,8 +1206,7 @@
       "units_left": null,
       "units_total": null,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pinnacle-bangsar"
+      "stage": "selling"
     },
     {
       "slug": "residensi-platinum-melati",
@@ -1292,8 +1224,7 @@
       "units_left": 249,
       "units_total": 794,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-platinum-melati"
+      "stage": "selling"
     },
     {
       "slug": "ppam-brickfields",
@@ -1311,8 +1242,7 @@
       "units_left": 105,
       "units_total": 913,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/ppam-brickfields"
+      "stage": "selling"
     },
     {
       "slug": "ppam-kysa-kiara",
@@ -1330,8 +1260,7 @@
       "units_left": 528,
       "units_total": 812,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/ppam-kysa-kiara"
+      "stage": "selling"
     },
     {
       "slug": "residensi-platinum-saujana-violet-2-psv2",
@@ -1349,8 +1278,7 @@
       "units_left": 285,
       "units_total": 1500,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-platinum-saujana-violet-2-psv2"
+      "stage": "selling"
     },
     {
       "slug": "pusat-komersial-aurum",
@@ -1368,8 +1296,7 @@
       "units_left": 196,
       "units_total": 456,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pusat-komersial-aurum"
+      "stage": "selling"
     },
     {
       "slug": "residensi-pv-22",
@@ -1387,8 +1314,7 @@
       "units_left": 792,
       "units_total": 2082,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-pv-22"
+      "stage": "selling"
     },
     {
       "slug": "residensi-radium",
@@ -1406,8 +1332,7 @@
       "units_left": 345,
       "units_total": 988,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-radium"
+      "stage": "selling"
     },
     {
       "slug": "residensi-aetas-seputeh",
@@ -1425,8 +1350,7 @@
       "units_left": 1,
       "units_total": 126,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-aetas-seputeh"
+      "stage": "selling"
     },
     {
       "slug": "residensi-akasia-raya",
@@ -1444,8 +1368,7 @@
       "units_left": 49,
       "units_total": 702,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-akasia-raya"
+      "stage": "selling"
     },
     {
       "slug": "residensi-alamanda-kepong",
@@ -1463,8 +1386,7 @@
       "units_left": 351,
       "units_total": 388,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-alamanda-kepong"
+      "stage": "selling"
     },
     {
       "slug": "residensi-alderwood",
@@ -1482,8 +1404,7 @@
       "units_left": 102,
       "units_total": 186,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-alderwood"
+      "stage": "selling"
     },
     {
       "slug": "residensi-aman-madani",
@@ -1501,8 +1422,7 @@
       "units_left": 655,
       "units_total": 2516,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-aman-madani"
+      "stage": "selling"
     },
     {
       "slug": "residensi-ambien",
@@ -1520,8 +1440,7 @@
       "units_left": 7,
       "units_total": 482,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-ambien"
+      "stage": "selling"
     },
     {
       "slug": "residensi-ara-melati",
@@ -1539,8 +1458,7 @@
       "units_left": 601,
       "units_total": 725,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-ara-melati"
+      "stage": "selling"
     },
     {
       "slug": "residensi-armani-hallson-bukit-bintang",
@@ -1558,8 +1476,7 @@
       "units_left": 1068,
       "units_total": 1072,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-armani-hallson-bukit-bintang"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-armani-hallson-klcc",
@@ -1577,8 +1494,7 @@
       "units_left": 1603,
       "units_total": 2215,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-armani-hallson-klcc"
+      "stage": "selling"
     },
     {
       "slug": "residensi-armani-kepong",
@@ -1596,8 +1512,7 @@
       "units_left": 23,
       "units_total": 306,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-armani-kepong"
+      "stage": "selling"
     },
     {
       "slug": "residensi-armani-kg-baru-1",
@@ -1615,8 +1530,7 @@
       "units_left": 5,
       "units_total": 387,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-armani-kg-baru-1"
+      "stage": "selling"
     },
     {
       "slug": "residensi-asa",
@@ -1634,8 +1548,7 @@
       "units_left": 276,
       "units_total": 324,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-asa"
+      "stage": "selling"
     },
     {
       "slug": "residensi-aurum",
@@ -1653,8 +1566,7 @@
       "units_left": 2,
       "units_total": 661,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-aurum"
+      "stage": "selling"
     },
     {
       "slug": "residensi-awani-6",
@@ -1672,8 +1584,7 @@
       "units_left": 23,
       "units_total": 638,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-awani-6"
+      "stage": "selling"
     },
     {
       "slug": "residensi-ayanna-kuala-lumpur-phase-fasa-1",
@@ -1691,8 +1602,7 @@
       "units_left": 4,
       "units_total": 333,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-ayanna-kuala-lumpur-phase-fasa-1"
+      "stage": "selling"
     },
     {
       "slug": "residensi-ayanna-kuala-lumpur-phase-fasa-2",
@@ -1710,8 +1620,7 @@
       "units_left": 28,
       "units_total": 491,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-ayanna-kuala-lumpur-phase-fasa-2"
+      "stage": "selling"
     },
     {
       "slug": "residensi-bayu-kuala-lumpur",
@@ -1729,8 +1638,7 @@
       "units_left": 39,
       "units_total": 778,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-bayu-kuala-lumpur"
+      "stage": "selling"
     },
     {
       "slug": "residensi-brightwood-sungai-besi",
@@ -1748,8 +1656,7 @@
       "units_left": 184,
       "units_total": 204,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-brightwood-sungai-besi"
+      "stage": "selling"
     },
     {
       "slug": "residensi-bukit-miranda",
@@ -1767,8 +1674,7 @@
       "units_left": 1,
       "units_total": 552,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-bukit-miranda"
+      "stage": "selling"
     },
     {
       "slug": "residensi-cakerawala-the-skies",
@@ -1786,8 +1692,7 @@
       "units_left": 34,
       "units_total": 303,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-cakerawala-the-skies"
+      "stage": "selling"
     },
     {
       "slug": "residensi-curvo",
@@ -1805,8 +1710,7 @@
       "units_left": 174,
       "units_total": 830,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/residensi-curvo"
+      "stage": "completed_or_near"
     },
     {
       "slug": "residensi-desa-timur-kuala-lumpur-phase-1",
@@ -1824,8 +1728,7 @@
       "units_left": 42,
       "units_total": 1218,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-desa-timur-kuala-lumpur-phase-1"
+      "stage": "selling"
     },
     {
       "slug": "residensi-desa-timur-kuala-lumpur-phase-2",
@@ -1843,8 +1746,7 @@
       "units_left": 84,
       "units_total": 1218,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-desa-timur-kuala-lumpur-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "residensi-gen-bintang",
@@ -1862,8 +1764,7 @@
       "units_left": 4,
       "units_total": 360,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-gen-bintang"
+      "stage": "selling"
     },
     {
       "slug": "residensi-hana-kuala-lumpur",
@@ -1881,8 +1782,7 @@
       "units_left": 56,
       "units_total": 299,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-hana-kuala-lumpur"
+      "stage": "selling"
     },
     {
       "slug": "residensi-hanya-wahyu",
@@ -1900,8 +1800,7 @@
       "units_left": 1673,
       "units_total": 1816,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-hanya-wahyu"
+      "stage": "selling"
     },
     {
       "slug": "residensi-j-satin-kuala-lumpur-phase-1",
@@ -1919,8 +1818,7 @@
       "units_left": 204,
       "units_total": 2068,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-j-satin-kuala-lumpur-phase-1"
+      "stage": "selling"
     },
     {
       "slug": "residensi-j-satin-kuala-lumpur-phase-2",
@@ -1938,8 +1836,7 @@
       "units_left": 550,
       "units_total": 1532,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-j-satin-kuala-lumpur-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "residensi-j-satin-kuala-lumpur-phase-3",
@@ -1957,8 +1854,7 @@
       "units_left": 636,
       "units_total": 661,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-j-satin-kuala-lumpur-phase-3"
+      "stage": "selling"
     },
     {
       "slug": "residensi-kiara",
@@ -1976,8 +1872,7 @@
       "units_left": 4,
       "units_total": 410,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-kiara"
+      "stage": "selling"
     },
     {
       "slug": "residensi-kirana-salak-selatan",
@@ -1995,8 +1890,7 @@
       "units_left": 1293,
       "units_total": 1295,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-kirana-salak-selatan"
+      "stage": "selling"
     },
     {
       "slug": "residensi-legenda-99",
@@ -2014,8 +1908,7 @@
       "units_left": 927,
       "units_total": 1214,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-legenda-99"
+      "stage": "selling"
     },
     {
       "slug": "residensi-lentera-bangsar",
@@ -2033,8 +1926,7 @@
       "units_left": 30,
       "units_total": 180,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-lentera-bangsar"
+      "stage": "selling"
     },
     {
       "slug": "residensi-lofthill",
@@ -2052,8 +1944,7 @@
       "units_left": 13,
       "units_total": 653,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-lofthill"
+      "stage": "selling"
     },
     {
       "slug": "residensi-m-nova-kuala-lumpur-phase-1",
@@ -2071,8 +1962,7 @@
       "units_left": 17,
       "units_total": 1248,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-m-nova-kuala-lumpur-phase-1"
+      "stage": "selling"
     },
     {
       "slug": "residensi-m-nova-kuala-lumpur-phase-2",
@@ -2090,8 +1980,7 @@
       "units_left": 154,
       "units_total": 832,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-m-nova-kuala-lumpur-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "residensi-mahkota-bukit-jalil",
@@ -2109,8 +1998,7 @@
       "units_left": 511,
       "units_total": 1004,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-mahkota-bukit-jalil"
+      "stage": "selling"
     },
     {
       "slug": "residensi-maxim-d-parc",
@@ -2128,8 +2016,7 @@
       "units_left": 691,
       "units_total": 1116,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-maxim-d-parc"
+      "stage": "selling"
     },
     {
       "slug": "residensi-megah-kiara",
@@ -2147,8 +2034,7 @@
       "units_left": 143,
       "units_total": 237,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-megah-kiara"
+      "stage": "selling"
     },
     {
       "slug": "residensi-menerung-111",
@@ -2166,8 +2052,7 @@
       "units_left": 32,
       "units_total": 111,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-menerung-111"
+      "stage": "selling"
     },
     {
       "slug": "residensi-metropolitan-kepong",
@@ -2185,8 +2070,7 @@
       "units_left": 388,
       "units_total": 702,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-metropolitan-kepong"
+      "stage": "selling"
     },
     {
       "slug": "residensi-milla",
@@ -2204,8 +2088,7 @@
       "units_left": 721,
       "units_total": 1406,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-milla"
+      "stage": "selling"
     },
     {
       "slug": "residensi-opera",
@@ -2223,8 +2106,7 @@
       "units_left": 15,
       "units_total": 150,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-opera"
+      "stage": "selling"
     },
     {
       "slug": "residensi-padang",
@@ -2242,8 +2124,7 @@
       "units_left": 794,
       "units_total": 1226,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-padang"
+      "stage": "selling"
     },
     {
       "slug": "residensi-pantai-sentral-3",
@@ -2261,8 +2142,7 @@
       "units_left": 31,
       "units_total": 336,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-pantai-sentral-3"
+      "stage": "selling"
     },
     {
       "slug": "residensi-peel",
@@ -2280,8 +2160,7 @@
       "units_left": 114,
       "units_total": 406,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-peel"
+      "stage": "selling"
     },
     {
       "slug": "residensi-platinum",
@@ -2299,8 +2178,7 @@
       "units_left": 174,
       "units_total": 175,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-platinum"
+      "stage": "selling"
     },
     {
       "slug": "residensi-puncak-enklaf",
@@ -2318,8 +2196,7 @@
       "units_left": null,
       "units_total": 850,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-puncak-enklaf"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-radium-evara",
@@ -2337,8 +2214,7 @@
       "units_left": 663,
       "units_total": 797,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-radium-evara"
+      "stage": "selling"
     },
     {
       "slug": "residensi-renaisans-bukit-jalil",
@@ -2356,8 +2232,7 @@
       "units_left": 190,
       "units_total": 1260,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-renaisans-bukit-jalil"
+      "stage": "selling"
     },
     {
       "slug": "residensi-rimbun-sungai-besi",
@@ -2375,8 +2250,7 @@
       "units_left": null,
       "units_total": 537,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-rimbun-sungai-besi"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-satu-stonor",
@@ -2394,8 +2268,7 @@
       "units_left": null,
       "units_total": 285,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-satu-stonor"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-sejahtera-damai-veladaz-residences-at-bukit-jalil",
@@ -2413,8 +2286,7 @@
       "units_left": 1,
       "units_total": 508,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-sejahtera-damai-veladaz-residences-at-bukit-jalil"
+      "stage": "selling"
     },
     {
       "slug": "residensi-seputeh-1",
@@ -2432,8 +2304,7 @@
       "units_left": 317,
       "units_total": 383,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-seputeh-1"
+      "stage": "selling"
     },
     {
       "slug": "residensi-seri-lestari-the-vividz-at-bukit-jalil",
@@ -2451,8 +2322,7 @@
       "units_left": 447,
       "units_total": 1138,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-seri-lestari-the-vividz-at-bukit-jalil"
+      "stage": "selling"
     },
     {
       "slug": "residensi-seri-u-thant-2",
@@ -2470,8 +2340,7 @@
       "units_left": null,
       "units_total": 458,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-seri-u-thant-2"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-sfera-wangsa-maju",
@@ -2489,8 +2358,7 @@
       "units_left": 92,
       "units_total": 494,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/residensi-sfera-wangsa-maju"
+      "stage": "completed_or_near"
     },
     {
       "slug": "residensi-shang",
@@ -2508,8 +2376,7 @@
       "units_left": null,
       "units_total": 449,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-shang"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-skyline",
@@ -2527,8 +2394,7 @@
       "units_left": 17,
       "units_total": 1109,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-skyline"
+      "stage": "selling"
     },
     {
       "slug": "residensi-skyline-duta-ampang",
@@ -2546,8 +2412,7 @@
       "units_left": 2,
       "units_total": 432,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-skyline-duta-ampang"
+      "stage": "selling"
     },
     {
       "slug": "residensi-skyline-kuchai-kuala-lumpur-phase-fasa-1",
@@ -2565,8 +2430,7 @@
       "units_left": 3,
       "units_total": 941,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-skyline-kuchai-kuala-lumpur-phase-fasa-1"
+      "stage": "selling"
     },
     {
       "slug": "residensi-skyline-kuchai-kuala-lumpur-phase-fasa-2",
@@ -2584,8 +2448,7 @@
       "units_left": 9,
       "units_total": 897,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-skyline-kuchai-kuala-lumpur-phase-fasa-2"
+      "stage": "selling"
     },
     {
       "slug": "residensi-skysanctuary-2",
@@ -2603,8 +2466,7 @@
       "units_left": null,
       "units_total": 830,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-skysanctuary-2"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-suria-madani",
@@ -2622,8 +2484,7 @@
       "units_left": 66,
       "units_total": 800,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-suria-madani"
+      "stage": "selling"
     },
     {
       "slug": "residensi-tepian-tasik",
@@ -2641,8 +2502,7 @@
       "units_left": 685,
       "units_total": 1186,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-tepian-tasik"
+      "stage": "selling"
     },
     {
       "slug": "residensi-the-atas",
@@ -2660,8 +2520,7 @@
       "units_left": 69,
       "units_total": 624,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-the-atas"
+      "stage": "selling"
     },
     {
       "slug": "residensi-times-square-2",
@@ -2679,8 +2538,7 @@
       "units_left": 204,
       "units_total": 629,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-times-square-2"
+      "stage": "selling"
     },
     {
       "slug": "residensi-tuju",
@@ -2698,8 +2556,7 @@
       "units_left": 431,
       "units_total": 932,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-tuju"
+      "stage": "selling"
     },
     {
       "slug": "residensi-tun-razak-2",
@@ -2717,8 +2574,7 @@
       "units_left": 41,
       "units_total": 918,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/residensi-tun-razak-2"
+      "stage": "completed_or_near"
     },
     {
       "slug": "residensi-vesta",
@@ -2736,8 +2592,7 @@
       "units_left": 51,
       "units_total": 1001,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-vesta"
+      "stage": "selling"
     },
     {
       "slug": "residensi-warisan-salak-selatan",
@@ -2755,8 +2610,7 @@
       "units_left": 980,
       "units_total": 1310,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-warisan-salak-selatan"
+      "stage": "selling"
     },
     {
       "slug": "residensi-warisan-segambut",
@@ -2774,8 +2628,7 @@
       "units_left": 2,
       "units_total": 1269,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-warisan-segambut"
+      "stage": "selling"
     },
     {
       "slug": "residensi-wilayah-madani",
@@ -2793,8 +2646,7 @@
       "units_left": 368,
       "units_total": 1010,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-wilayah-madani"
+      "stage": "selling"
     },
     {
       "slug": "residensi-zig",
@@ -2812,8 +2664,7 @@
       "units_left": 305,
       "units_total": 1126,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-zig"
+      "stage": "selling"
     },
     {
       "slug": "residesi-aetas-taman-desa",
@@ -2831,8 +2682,7 @@
       "units_left": 207,
       "units_total": 217,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residesi-aetas-taman-desa"
+      "stage": "selling"
     },
     {
       "slug": "residensi-kerinchi-ria",
@@ -2850,8 +2700,7 @@
       "units_left": 2,
       "units_total": 336,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-kerinchi-ria"
+      "stage": "selling"
     },
     {
       "slug": "river-park-bangsar-south-phase-2a-2c",
@@ -2869,8 +2718,7 @@
       "units_left": 193,
       "units_total": 880,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/river-park-bangsar-south-phase-2a-2c"
+      "stage": "selling"
     },
     {
       "slug": "river-park-bangsar-south-phase-2b",
@@ -2889,7 +2737,6 @@
       "units_total": 452,
       "launch_date": null,
       "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/river-park-bangsar-south-phase-2b",
       "detail_id": "nl-river-park-2b"
     },
     {
@@ -2908,8 +2755,7 @@
       "units_left": 654,
       "units_total": 752,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/riveria-sentral"
+      "stage": "selling"
     },
     {
       "slug": "royal-garden",
@@ -2927,8 +2773,7 @@
       "units_left": 475,
       "units_total": 600,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/royal-garden"
+      "stage": "selling"
     },
     {
       "slug": "residensi-scp-westfield-residences-at-usj-1",
@@ -2946,8 +2791,7 @@
       "units_left": null,
       "units_total": null,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-scp-westfield-residences-at-usj-1"
+      "stage": "selling"
     },
     {
       "slug": "sentral-kuchai",
@@ -2965,8 +2809,7 @@
       "units_left": 496,
       "units_total": 941,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/sentral-kuchai"
+      "stage": "selling"
     },
     {
       "slug": "residensi-skyaman-1",
@@ -2984,8 +2827,7 @@
       "units_left": 241,
       "units_total": 510,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-skyaman-1"
+      "stage": "selling"
     },
     {
       "slug": "skyawani-prima-residences",
@@ -3003,8 +2845,7 @@
       "units_left": 23,
       "units_total": 492,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/skyawani-prima-residences"
+      "stage": "selling"
     },
     {
       "slug": "solasta-dutamas",
@@ -3022,8 +2863,7 @@
       "units_left": 392,
       "units_total": 1159,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/solasta-dutamas"
+      "stage": "completed_or_near"
     },
     {
       "slug": "starloft-residence",
@@ -3041,8 +2881,7 @@
       "units_left": null,
       "units_total": 1996,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/starloft-residence"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-riana-dutamas-3",
@@ -3060,8 +2899,7 @@
       "units_left": 973,
       "units_total": 1143,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-riana-dutamas-3"
+      "stage": "selling"
     },
     {
       "slug": "suite-canselor",
@@ -3079,8 +2917,7 @@
       "units_left": 554,
       "units_total": 944,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/suite-canselor"
+      "stage": "selling"
     },
     {
       "slug": "residensi-sunway-cochrane",
@@ -3098,8 +2935,7 @@
       "units_left": 534,
       "units_total": 1296,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-sunway-cochrane"
+      "stage": "selling"
     },
     {
       "slug": "sunway-flora-2",
@@ -3117,8 +2953,7 @@
       "units_left": 585,
       "units_total": 686,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/sunway-flora-2"
+      "stage": "selling"
     },
     {
       "slug": "sunway-velocity-3-tower-c",
@@ -3136,8 +2971,7 @@
       "units_left": 656,
       "units_total": 701,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/sunway-velocity-3-tower-c"
+      "stage": "selling"
     },
     {
       "slug": "sunway-velocity-3",
@@ -3155,8 +2989,7 @@
       "units_left": 50,
       "units_total": 1604,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/sunway-velocity-3"
+      "stage": "selling"
     },
     {
       "slug": "taman-bukit-bangsar",
@@ -3174,8 +3007,7 @@
       "units_left": 111,
       "units_total": 802,
       "launch_date": "8 Jul 2023",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/taman-bukit-bangsar"
+      "stage": "selling"
     },
     {
       "slug": "residensi-tangen",
@@ -3193,8 +3025,7 @@
       "units_left": 52,
       "units_total": 413,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-tangen"
+      "stage": "selling"
     },
     {
       "slug": "the-ashbourne",
@@ -3212,8 +3043,7 @@
       "units_left": null,
       "units_total": 458,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/the-ashbourne"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-connaught-1",
@@ -3231,8 +3061,7 @@
       "units_left": 76,
       "units_total": 1334,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-connaught-1"
+      "stage": "selling"
     },
     {
       "slug": "the-fiddlewoodz-at-kl-metropolis",
@@ -3250,8 +3079,7 @@
       "units_left": 340,
       "units_total": 679,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/the-fiddlewoodz-at-kl-metropolis"
+      "stage": "completed_or_near"
     },
     {
       "slug": "the-kingswoodz-at-bukit-jalil",
@@ -3269,8 +3097,7 @@
       "units_left": 3,
       "units_total": 1558,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/the-kingswoodz-at-bukit-jalil"
+      "stage": "selling"
     },
     {
       "slug": "tuan-straits-residency",
@@ -3288,8 +3115,7 @@
       "units_left": null,
       "units_total": null,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/tuan-straits-residency"
+      "stage": "selling"
     },
     {
       "slug": "varia-fletcher",
@@ -3307,8 +3133,7 @@
       "units_left": null,
       "units_total": 579,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/varia-fletcher"
+      "stage": "upcoming"
     },
     {
       "slug": "bangsar-hill-park-bangsar",
@@ -3326,8 +3151,7 @@
       "units_left": null,
       "units_total": 812,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/bangsar-hill-park-bangsar"
+      "stage": "selling"
     },
     {
       "slug": "residensi-vista-sentul",
@@ -3345,8 +3169,7 @@
       "units_left": 252,
       "units_total": 587,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-vista-sentul"
+      "stage": "selling"
     },
     {
       "slug": "adiwarna-kuala-langat-phase-2-and-3",
@@ -3364,8 +3187,7 @@
       "units_left": 6,
       "units_total": 368,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/adiwarna-kuala-langat-phase-2-and-3"
+      "stage": "selling"
     },
     {
       "slug": "adiwarna-2",
@@ -3383,8 +3205,7 @@
       "units_left": null,
       "units_total": 444,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/adiwarna-2"
+      "stage": "upcoming"
     },
     {
       "slug": "aman-at-sierramas",
@@ -3402,8 +3223,7 @@
       "units_left": null,
       "units_total": 540,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/aman-at-sierramas"
+      "stage": "upcoming"
     },
     {
       "slug": "aman-residensi",
@@ -3421,8 +3241,7 @@
       "units_left": 985,
       "units_total": 1120,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/aman-residensi"
+      "stage": "selling"
     },
     {
       "slug": "amanora-residences",
@@ -3440,8 +3259,7 @@
       "units_left": null,
       "units_total": 376,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/amanora-residences"
+      "stage": "upcoming"
     },
     {
       "slug": "amanria-residences",
@@ -3459,8 +3277,7 @@
       "units_left": 188,
       "units_total": 300,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/amanria-residences"
+      "stage": "selling"
     },
     {
       "slug": "amara-residences",
@@ -3478,8 +3295,7 @@
       "units_left": 249,
       "units_total": 412,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/amara-residences"
+      "stage": "selling"
     },
     {
       "slug": "ambang-residensi",
@@ -3497,8 +3313,7 @@
       "units_left": 475,
       "units_total": 618,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/ambang-residensi"
+      "stage": "selling"
     },
     {
       "slug": "astoria-ampang",
@@ -3516,8 +3331,7 @@
       "units_left": 345,
       "units_total": 506,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/astoria-ampang"
+      "stage": "completed_or_near"
     },
     {
       "slug": "aurora-residence",
@@ -3535,8 +3349,7 @@
       "units_left": 296,
       "units_total": 364,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/aurora-residence"
+      "stage": "selling"
     },
     {
       "slug": "astrum-ampang-phase-2",
@@ -3554,8 +3367,7 @@
       "units_left": null,
       "units_total": 115,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/astrum-ampang-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "astrum-ampang",
@@ -3573,8 +3385,7 @@
       "units_left": 105,
       "units_total": 1132,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/astrum-ampang"
+      "stage": "selling"
     },
     {
       "slug": "astrum-shah-alam-petaling-phase-1",
@@ -3592,8 +3403,7 @@
       "units_left": 29,
       "units_total": 858,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/astrum-shah-alam-petaling-phase-1"
+      "stage": "selling"
     },
     {
       "slug": "astrum-shah-alam-petaling-phase-2-tower-c",
@@ -3611,8 +3421,7 @@
       "units_left": 34,
       "units_total": 394,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/astrum-shah-alam-petaling-phase-2-tower-c"
+      "stage": "selling"
     },
     {
       "slug": "ativo-annexe-residensi-damansara-avenue-1",
@@ -3630,8 +3439,7 @@
       "units_left": 854,
       "units_total": 1268,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/ativo-annexe-residensi-damansara-avenue-1"
+      "stage": "selling"
     },
     {
       "slug": "alia",
@@ -3649,8 +3457,7 @@
       "units_left": 5,
       "units_total": 812,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/alia"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-bukit-alamanda",
@@ -3668,8 +3475,7 @@
       "units_left": 297,
       "units_total": 440,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-bukit-alamanda"
+      "stage": "selling"
     },
     {
       "slug": "residensi-ara-1",
@@ -3687,8 +3493,7 @@
       "units_left": 733,
       "units_total": 998,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-ara-1"
+      "stage": "selling"
     },
     {
       "slug": "ara-residence",
@@ -3706,8 +3511,7 @@
       "units_left": 506,
       "units_total": 639,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/ara-residence"
+      "stage": "selling"
     },
     {
       "slug": "residensi-armani-setia-alam-2",
@@ -3725,8 +3529,7 @@
       "units_left": 582,
       "units_total": 998,
       "launch_date": "23 May 2026",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-armani-setia-alam-2"
+      "stage": "selling"
     },
     {
       "slug": "arra-residences-phase-2",
@@ -3744,8 +3547,7 @@
       "units_left": 60,
       "units_total": 350,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/arra-residences-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "arra-residences-phase-3",
@@ -3763,8 +3565,7 @@
       "units_left": 318,
       "units_total": 500,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/arra-residences-phase-3"
+      "stage": "selling"
     },
     {
       "slug": "arra-residences-petaling",
@@ -3782,8 +3583,7 @@
       "units_left": null,
       "units_total": 425,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/arra-residences-petaling"
+      "stage": "upcoming"
     },
     {
       "slug": "bayu-ceria",
@@ -3801,8 +3601,7 @@
       "units_left": 367,
       "units_total": 737,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/bayu-ceria"
+      "stage": "selling"
     },
     {
       "slug": "residensi-bayu-petaling",
@@ -3820,8 +3619,7 @@
       "units_left": 172,
       "units_total": 841,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-bayu-petaling"
+      "stage": "selling"
     },
     {
       "slug": "bayu-selayang-heights",
@@ -3839,8 +3637,7 @@
       "units_left": 199,
       "units_total": 990,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/bayu-selayang-heights"
+      "stage": "selling"
     },
     {
       "slug": "bayu-timur",
@@ -3858,8 +3655,7 @@
       "units_left": 425,
       "units_total": 518,
       "launch_date": "15 Nov 2025",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/bayu-timur"
+      "stage": "selling"
     },
     {
       "slug": "caladia",
@@ -3877,8 +3673,7 @@
       "units_left": 604,
       "units_total": 762,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/caladia"
+      "stage": "selling"
     },
     {
       "slug": "residensi-kanopi-canopy-hills-2",
@@ -3896,8 +3691,7 @@
       "units_left": null,
       "units_total": 1796,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-kanopi-canopy-hills-2"
+      "stage": "selling"
     },
     {
       "slug": "casa-embun-at-cybersouth",
@@ -3915,8 +3709,7 @@
       "units_left": 6,
       "units_total": 505,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/casa-embun-at-cybersouth"
+      "stage": "selling"
     },
     {
       "slug": "cdb-arcadia-residences",
@@ -3934,8 +3727,7 @@
       "units_left": 99,
       "units_total": 630,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/cdb-arcadia-residences"
+      "stage": "selling"
     },
     {
       "slug": "cendana-residensi-at-selangorku",
@@ -3953,8 +3745,7 @@
       "units_left": null,
       "units_total": 1193,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/cendana-residensi-at-selangorku"
+      "stage": "upcoming"
     },
     {
       "slug": "pangsapuri-servis-ceria",
@@ -3972,8 +3763,7 @@
       "units_left": 167,
       "units_total": 286,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-servis-ceria"
+      "stage": "selling"
     },
     {
       "slug": "residensi-kanopi",
@@ -3991,8 +3781,7 @@
       "units_left": 80,
       "units_total": 499,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-kanopi"
+      "stage": "selling"
     },
     {
       "slug": "damansara-livista",
@@ -4010,8 +3799,7 @@
       "units_left": 63,
       "units_total": 700,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/damansara-livista"
+      "stage": "selling"
     },
     {
       "slug": "dataran-sentral-d-tessera-residences",
@@ -4029,8 +3817,7 @@
       "units_left": 7,
       "units_total": 671,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/dataran-sentral-d-tessera-residences"
+      "stage": "selling"
     },
     {
       "slug": "duta-shah-alam",
@@ -4048,8 +3835,7 @@
       "units_left": 311,
       "units_total": 479,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/duta-shah-alam"
+      "stage": "selling"
     },
     {
       "slug": "e-park-residence",
@@ -4067,8 +3853,7 @@
       "units_left": 138,
       "units_total": 144,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/e-park-residence"
+      "stage": "selling"
     },
     {
       "slug": "edusentral",
@@ -4086,8 +3871,7 @@
       "units_left": 17,
       "units_total": 378,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/edusentral"
+      "stage": "selling"
     },
     {
       "slug": "edusphere",
@@ -4105,8 +3889,7 @@
       "units_left": 496,
       "units_total": 591,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/edusphere"
+      "stage": "selling"
     },
     {
       "slug": "emerald-9-cheras",
@@ -4124,8 +3907,7 @@
       "units_left": 396,
       "units_total": 810,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/emerald-9-cheras"
+      "stage": "selling"
     },
     {
       "slug": "kondominium-erat",
@@ -4143,8 +3925,7 @@
       "units_left": 217,
       "units_total": 269,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/kondominium-erat"
+      "stage": "selling"
     },
     {
       "slug": "gaya-residency-hulu-langat-phase-1",
@@ -4162,8 +3943,7 @@
       "units_left": 151,
       "units_total": 494,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/gaya-residency-hulu-langat-phase-1"
+      "stage": "selling"
     },
     {
       "slug": "gaya-residency-hulu-langat-phase-2",
@@ -4181,8 +3961,7 @@
       "units_left": 433,
       "units_total": 494,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/gaya-residency-hulu-langat-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "grand-damansara",
@@ -4200,8 +3979,7 @@
       "units_left": 1,
       "units_total": 330,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/grand-damansara"
+      "stage": "selling"
     },
     {
       "slug": "greenwoods-amaria-at-salak-perdana",
@@ -4219,8 +3997,7 @@
       "units_left": null,
       "units_total": 538,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/greenwoods-amaria-at-salak-perdana"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-hana-gombak",
@@ -4238,8 +4015,7 @@
       "units_left": 56,
       "units_total": 297,
       "launch_date": "3 Jul 2024",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-hana-gombak"
+      "stage": "selling"
     },
     {
       "slug": "idaman-bayu",
@@ -4257,8 +4033,7 @@
       "units_left": 131,
       "units_total": 1176,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/idaman-bayu"
+      "stage": "selling"
     },
     {
       "slug": "idaman-cahaya-1",
@@ -4276,8 +4051,7 @@
       "units_left": 3,
       "units_total": 568,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/idaman-cahaya-1"
+      "stage": "selling"
     },
     {
       "slug": "idaman-cahaya-2",
@@ -4295,8 +4069,7 @@
       "units_left": 66,
       "units_total": 872,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/idaman-cahaya-2"
+      "stage": "completed_or_near"
     },
     {
       "slug": "idaman-cahaya-3",
@@ -4314,8 +4087,7 @@
       "units_left": 37,
       "units_total": 413,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/idaman-cahaya-3"
+      "stage": "selling"
     },
     {
       "slug": "idaman-kwasa-damansara-petaling-phase-fasa-1",
@@ -4333,8 +4105,7 @@
       "units_left": 97,
       "units_total": 834,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/idaman-kwasa-damansara-petaling-phase-fasa-1"
+      "stage": "selling"
     },
     {
       "slug": "idaman-kwasa-damansara-petaling-phase-2",
@@ -4352,8 +4123,7 @@
       "units_left": 18,
       "units_total": 835,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/idaman-kwasa-damansara-petaling-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "idaman-sari",
@@ -4371,8 +4141,7 @@
       "units_left": 2,
       "units_total": 513,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/idaman-sari"
+      "stage": "selling"
     },
     {
       "slug": "ilham-residensi-at-selangorku",
@@ -4390,8 +4159,7 @@
       "units_left": 504,
       "units_total": 1193,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/ilham-residensi-at-selangorku"
+      "stage": "selling"
     },
     {
       "slug": "interpoint",
@@ -4409,8 +4177,7 @@
       "units_left": 177,
       "units_total": 998,
       "launch_date": "6 Apr 2023",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/interpoint"
+      "stage": "selling"
     },
     {
       "slug": "kaia-heights",
@@ -4428,8 +4195,7 @@
       "units_left": 277,
       "units_total": 407,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/kaia-heights"
+      "stage": "completed_or_near"
     },
     {
       "slug": "kondominium-linari",
@@ -4447,8 +4213,7 @@
       "units_left": 52,
       "units_total": 496,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/kondominium-linari"
+      "stage": "selling"
     },
     {
       "slug": "kondominium-monterez",
@@ -4466,8 +4231,7 @@
       "units_left": 5,
       "units_total": 436,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/kondominium-monterez"
+      "stage": "completed_or_near"
     },
     {
       "slug": "kr7",
@@ -4485,8 +4249,7 @@
       "units_left": 213,
       "units_total": 215,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/kr7"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-kita-seri",
@@ -4504,8 +4267,7 @@
       "units_left": null,
       "units_total": 1171,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-kita-seri"
+      "stage": "selling"
     },
     {
       "slug": "laman-waringin",
@@ -4523,8 +4285,7 @@
       "units_left": null,
       "units_total": 398,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/laman-waringin"
+      "stage": "upcoming"
     },
     {
       "slug": "laverra-residences",
@@ -4542,8 +4303,7 @@
       "units_left": null,
       "units_total": null,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/laverra-residences"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-le-via",
@@ -4561,8 +4321,7 @@
       "units_left": 1289,
       "units_total": 1336,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-le-via"
+      "stage": "selling"
     },
     {
       "slug": "linkar-52",
@@ -4580,8 +4339,7 @@
       "units_left": 445,
       "units_total": 615,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/linkar-52"
+      "stage": "selling"
     },
     {
       "slug": "federal-avenue",
@@ -4599,8 +4357,7 @@
       "units_left": 544,
       "units_total": 751,
       "launch_date": "26 Jun 2025",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/federal-avenue"
+      "stage": "selling"
     },
     {
       "slug": "m-sinar-sepang-phase-1",
@@ -4618,8 +4375,7 @@
       "units_left": 99,
       "units_total": 500,
       "launch_date": "4 Jun 2024",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/m-sinar-sepang-phase-1"
+      "stage": "selling"
     },
     {
       "slug": "m-sinar-sepang-phase-2",
@@ -4637,8 +4393,7 @@
       "units_left": null,
       "units_total": 499,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/m-sinar-sepang-phase-2"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-m-terra",
@@ -4656,8 +4411,7 @@
       "units_left": 388,
       "units_total": 999,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-m-terra"
+      "stage": "selling"
     },
     {
       "slug": "maya",
@@ -4675,8 +4429,7 @@
       "units_left": 709,
       "units_total": 995,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/maya"
+      "stage": "selling"
     },
     {
       "slug": "residensi-sutera-vista",
@@ -4694,8 +4447,7 @@
       "units_left": 269,
       "units_total": 378,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-sutera-vista"
+      "stage": "selling"
     },
     {
       "slug": "mutiara-lake-puchong",
@@ -4713,8 +4465,7 @@
       "units_left": null,
       "units_total": null,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/mutiara-lake-puchong"
+      "stage": "selling"
     },
     {
       "slug": "myra-cove",
@@ -4732,8 +4483,7 @@
       "units_left": 162,
       "units_total": 421,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/myra-cove"
+      "stage": "selling"
     },
     {
       "slug": "myra-dahlia",
@@ -4751,8 +4501,7 @@
       "units_left": 261,
       "units_total": 480,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/myra-dahlia"
+      "stage": "selling"
     },
     {
       "slug": "myra-embun-phase-1",
@@ -4770,8 +4519,7 @@
       "units_left": 198,
       "units_total": 297,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/myra-embun-phase-1"
+      "stage": "selling"
     },
     {
       "slug": "myra-embun-phase-2",
@@ -4789,8 +4537,7 @@
       "units_left": null,
       "units_total": 297,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/myra-embun-phase-2"
+      "stage": "upcoming"
     },
     {
       "slug": "myra-idaman",
@@ -4808,8 +4555,7 @@
       "units_left": 500,
       "units_total": 616,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/myra-idaman"
+      "stage": "selling"
     },
     {
       "slug": "myra-senja",
@@ -4827,8 +4573,7 @@
       "units_left": 279,
       "units_total": 384,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/myra-senja"
+      "stage": "selling"
     },
     {
       "slug": "myra-yara",
@@ -4846,8 +4591,7 @@
       "units_left": null,
       "units_total": 219,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/myra-yara"
+      "stage": "upcoming"
     },
     {
       "slug": "nadi-1-at-eco-ardence",
@@ -4865,8 +4609,7 @@
       "units_left": 102,
       "units_total": 1019,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/nadi-1-at-eco-ardence"
+      "stage": "selling"
     },
     {
       "slug": "nadi-2",
@@ -4884,8 +4627,7 @@
       "units_left": 9,
       "units_total": 959,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/nadi-2"
+      "stage": "selling"
     },
     {
       "slug": "nara-at-shorea-park",
@@ -4903,8 +4645,7 @@
       "units_left": 184,
       "units_total": 709,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/nara-at-shorea-park"
+      "stage": "selling"
     },
     {
       "slug": "osk-sora",
@@ -4922,8 +4663,7 @@
       "units_left": null,
       "units_total": 433,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/osk-sora"
+      "stage": "upcoming"
     },
     {
       "slug": "pangsapuri-angsana",
@@ -4941,8 +4681,7 @@
       "units_left": 58,
       "units_total": 864,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-angsana"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-anja",
@@ -4960,8 +4699,7 @@
       "units_left": 911,
       "units_total": 923,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-anja"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-aster-selangorku",
@@ -4979,8 +4717,7 @@
       "units_left": 55,
       "units_total": 140,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-aster-selangorku"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-ayuna",
@@ -4998,8 +4735,7 @@
       "units_left": null,
       "units_total": 46,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-ayuna"
+      "stage": "upcoming"
     },
     {
       "slug": "pangsapuri-azalea",
@@ -5017,8 +4753,7 @@
       "units_left": 112,
       "units_total": 402,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-azalea"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-bayu-idaman",
@@ -5036,8 +4771,7 @@
       "units_left": 102,
       "units_total": 260,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-bayu-idaman"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-bayu-impian",
@@ -5055,8 +4789,7 @@
       "units_left": 273,
       "units_total": 561,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-bayu-impian"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-cendana",
@@ -5074,8 +4807,7 @@
       "units_left": 134,
       "units_total": 244,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-cendana"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-gemilang-twl",
@@ -5093,8 +4825,7 @@
       "units_left": 155,
       "units_total": 746,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-gemilang-twl"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-harmoni-twl",
@@ -5112,8 +4843,7 @@
       "units_left": 60,
       "units_total": 715,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-harmoni-twl"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-hillcrest-botaniq",
@@ -5131,8 +4861,7 @@
       "units_left": null,
       "units_total": 988,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-hillcrest-botaniq"
+      "stage": "upcoming"
     },
     {
       "slug": "pangsapuri-idaman-amani",
@@ -5150,8 +4879,7 @@
       "units_left": 374,
       "units_total": 1063,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-idaman-amani"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-idaman-casuarina-1",
@@ -5169,8 +4897,7 @@
       "units_left": 0,
       "units_total": 523,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-idaman-casuarina-1"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-idaman-kita",
@@ -5188,8 +4915,7 @@
       "units_left": null,
       "units_total": 1242,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-idaman-kita"
+      "stage": "upcoming"
     },
     {
       "slug": "pangsapuri-idaman-perdana",
@@ -5207,8 +4933,7 @@
       "units_left": 34,
       "units_total": 1048,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-idaman-perdana"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-indah-selangorku",
@@ -5226,8 +4951,7 @@
       "units_left": 71,
       "units_total": 296,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-indah-selangorku"
+      "stage": "completed_or_near"
     },
     {
       "slug": "pangsapuri-kimori",
@@ -5245,8 +4969,7 @@
       "units_left": null,
       "units_total": 526,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-kimori"
+      "stage": "upcoming"
     },
     {
       "slug": "pangsapuri-lagoon-perdana",
@@ -5264,8 +4987,7 @@
       "units_left": 4,
       "units_total": 359,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-lagoon-perdana"
+      "stage": "completed_or_near"
     },
     {
       "slug": "pangsapuri-mutiara-tasik",
@@ -5283,8 +5005,7 @@
       "units_left": 492,
       "units_total": 526,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-mutiara-tasik"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-nadayu-801",
@@ -5302,8 +5023,7 @@
       "units_left": 121,
       "units_total": 288,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-nadayu-801"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-putra-idaman",
@@ -5321,8 +5041,7 @@
       "units_left": 26,
       "units_total": 502,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-putra-idaman"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-rimba-utara-residensi",
@@ -5340,8 +5059,7 @@
       "units_left": 227,
       "units_total": 462,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-rimba-utara-residensi"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-saujana-idaman-sepang-phase-2",
@@ -5359,8 +5077,7 @@
       "units_left": 257,
       "units_total": 286,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-saujana-idaman-sepang-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-saujana-idaman-sepang-phase-1",
@@ -5378,8 +5095,7 @@
       "units_left": 261,
       "units_total": 286,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-saujana-idaman-sepang-phase-1"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-selangorku-at-laman-tasik",
@@ -5397,8 +5113,7 @@
       "units_left": null,
       "units_total": 296,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-selangorku-at-laman-tasik"
+      "stage": "upcoming"
     },
     {
       "slug": "pangsapuri-selangorku-at-sari",
@@ -5416,8 +5131,7 @@
       "units_left": 20,
       "units_total": 200,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-selangorku-at-sari"
+      "stage": "completed_or_near"
     },
     {
       "slug": "pangsapuri-selangorku-jati",
@@ -5435,8 +5149,7 @@
       "units_left": 914,
       "units_total": 942,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-selangorku-jati"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-selangorku-serasi",
@@ -5454,8 +5167,7 @@
       "units_left": 311,
       "units_total": 1010,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-selangorku-serasi"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-selangorku-suasana",
@@ -5473,8 +5185,7 @@
       "units_left": 9,
       "units_total": 1200,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-selangorku-suasana"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-selangorku-vista-azalea",
@@ -5492,8 +5203,7 @@
       "units_left": 154,
       "units_total": 208,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-selangorku-vista-azalea"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-anggerik",
@@ -5511,8 +5221,7 @@
       "units_left": 97,
       "units_total": 100,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-anggerik"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-seri-berlian",
@@ -5530,8 +5239,7 @@
       "units_left": 0,
       "units_total": 400,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-seri-berlian"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-vista-lavender",
@@ -5549,8 +5257,7 @@
       "units_left": 259,
       "units_total": 540,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-vista-lavender"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-xanadu-millennium",
@@ -5568,8 +5275,7 @@
       "units_left": 988,
       "units_total": 1245,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-xanadu-millennium"
+      "stage": "selling"
     },
     {
       "slug": "projek-perumahan-kos-rendah-dan-sederhana",
@@ -5587,8 +5293,7 @@
       "units_left": 43,
       "units_total": 528,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/projek-perumahan-kos-rendah-dan-sederhana"
+      "stage": "completed_or_near"
     },
     {
       "slug": "promenade-cyberjaya",
@@ -5606,8 +5311,7 @@
       "units_left": 113,
       "units_total": 349,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/promenade-cyberjaya"
+      "stage": "completed_or_near"
     },
     {
       "slug": "residensi-damai-petaling",
@@ -5625,8 +5329,7 @@
       "units_left": 123,
       "units_total": 308,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-damai-petaling"
+      "stage": "selling"
     },
     {
       "slug": "quayside-plaza",
@@ -5644,8 +5347,7 @@
       "units_left": 249,
       "units_total": 465,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/quayside-plaza"
+      "stage": "selling"
     },
     {
       "slug": "rain-tree-residence",
@@ -5663,8 +5365,7 @@
       "units_left": 553,
       "units_total": 612,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/rain-tree-residence"
+      "stage": "selling"
     },
     {
       "slug": "residensi-accent",
@@ -5682,8 +5383,7 @@
       "units_left": 233,
       "units_total": 258,
       "launch_date": "7 Nov 2026",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-accent"
+      "stage": "selling"
     },
     {
       "slug": "residensi-akasia-petaling",
@@ -5701,8 +5401,7 @@
       "units_left": 4,
       "units_total": 963,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-akasia-petaling"
+      "stage": "selling"
     },
     {
       "slug": "residensi-alam-armani",
@@ -5720,8 +5419,7 @@
       "units_left": 7,
       "units_total": 338,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-alam-armani"
+      "stage": "selling"
     },
     {
       "slug": "residensi-alam-impian",
@@ -5739,8 +5437,7 @@
       "units_left": 51,
       "units_total": 96,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-alam-impian"
+      "stage": "selling"
     },
     {
       "slug": "residensi-alora-petaling-phase-1",
@@ -5758,8 +5455,7 @@
       "units_left": 154,
       "units_total": 492,
       "launch_date": "1 Sept 2023",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-alora-petaling-phase-1"
+      "stage": "selling"
     },
     {
       "slug": "residensi-alora-petaling-phase-2",
@@ -5777,8 +5473,7 @@
       "units_left": 140,
       "units_total": 278,
       "launch_date": "21 May 2025",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-alora-petaling-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "residensi-amika",
@@ -5796,8 +5491,7 @@
       "units_left": 7,
       "units_total": 468,
       "launch_date": "21 Mar 2024",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-amika"
+      "stage": "selling"
     },
     {
       "slug": "residensi-anja-hulu-langat-phase-1",
@@ -5815,8 +5509,7 @@
       "units_left": 199,
       "units_total": 504,
       "launch_date": "20 Jun 2024",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-anja-hulu-langat-phase-1"
+      "stage": "selling"
     },
     {
       "slug": "residensi-anja-hulu-langat-phase-2",
@@ -5834,8 +5527,7 @@
       "units_left": null,
       "units_total": 396,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-anja-hulu-langat-phase-2"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-armani",
@@ -5853,8 +5545,7 @@
       "units_left": 190,
       "units_total": 328,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-armani"
+      "stage": "selling"
     },
     {
       "slug": "residensi-armani-petaling",
@@ -5872,8 +5563,7 @@
       "units_left": 41,
       "units_total": 315,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/residensi-armani-petaling"
+      "stage": "completed_or_near"
     },
     {
       "slug": "residensi-armani-putra",
@@ -5891,8 +5581,7 @@
       "units_left": 873,
       "units_total": 984,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-armani-putra"
+      "stage": "selling"
     },
     {
       "slug": "residensi-armani-setia-alam-1",
@@ -5910,8 +5599,7 @@
       "units_left": 68,
       "units_total": 648,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-armani-setia-alam-1"
+      "stage": "selling"
     },
     {
       "slug": "residensi-aurora",
@@ -5929,8 +5617,7 @@
       "units_left": null,
       "units_total": 1068,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-aurora"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-aurora-2-at-residensi-dwitara",
@@ -5948,8 +5635,7 @@
       "units_left": null,
       "units_total": 439,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-aurora-2-at-residensi-dwitara"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-avantro",
@@ -5967,8 +5653,7 @@
       "units_left": 26,
       "units_total": 842,
       "launch_date": "30 Nov 2023",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-avantro"
+      "stage": "selling"
     },
     {
       "slug": "residensi-ayu",
@@ -5986,8 +5671,7 @@
       "units_left": null,
       "units_total": 495,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-ayu"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-bayu-3",
@@ -6005,8 +5689,7 @@
       "units_left": 132,
       "units_total": 300,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-bayu-3"
+      "stage": "selling"
     },
     {
       "slug": "residensi-bayu-kuarza",
@@ -6024,8 +5707,7 @@
       "units_left": 214,
       "units_total": 287,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-bayu-kuarza"
+      "stage": "selling"
     },
     {
       "slug": "residensi-begonia",
@@ -6043,8 +5725,7 @@
       "units_left": 874,
       "units_total": 1085,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-begonia"
+      "stage": "selling"
     },
     {
       "slug": "residensi-bestari-phase-1a",
@@ -6062,8 +5743,7 @@
       "units_left": 663,
       "units_total": 733,
       "launch_date": "30 Jun 2026",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-bestari-phase-1a"
+      "stage": "selling"
     },
     {
       "slug": "residensi-boxwood",
@@ -6081,8 +5761,7 @@
       "units_left": null,
       "units_total": 307,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-boxwood"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-bukit-perdana",
@@ -6100,8 +5779,7 @@
       "units_left": 151,
       "units_total": 866,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-bukit-perdana"
+      "stage": "selling"
     },
     {
       "slug": "residensi-camelia-2",
@@ -6119,8 +5797,7 @@
       "units_left": 1,
       "units_total": 327,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-camelia-2"
+      "stage": "selling"
     },
     {
       "slug": "residensi-cemerlang",
@@ -6138,8 +5815,7 @@
       "units_left": 8,
       "units_total": 1699,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-cemerlang"
+      "stage": "selling"
     },
     {
       "slug": "residensi-citra",
@@ -6157,8 +5833,7 @@
       "units_left": null,
       "units_total": 816,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-citra"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-daffodil",
@@ -6176,8 +5851,7 @@
       "units_left": 135,
       "units_total": 354,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-daffodil"
+      "stage": "selling"
     },
     {
       "slug": "residensi-dahlia",
@@ -6195,8 +5869,7 @@
       "units_left": 347,
       "units_total": 356,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-dahlia"
+      "stage": "selling"
     },
     {
       "slug": "residensi-damai-gombak",
@@ -6214,8 +5887,7 @@
       "units_left": 199,
       "units_total": 306,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-damai-gombak"
+      "stage": "selling"
     },
     {
       "slug": "residensi-damai-mekar-the-aldenz",
@@ -6233,8 +5905,7 @@
       "units_left": 440,
       "units_total": 662,
       "launch_date": "4 Aug 2025",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-damai-mekar-the-aldenz"
+      "stage": "selling"
     },
     {
       "slug": "residensi-damaisari",
@@ -6252,8 +5923,7 @@
       "units_left": 475,
       "units_total": 924,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-damaisari"
+      "stage": "selling"
     },
     {
       "slug": "residensi-damaisari-2",
@@ -6271,8 +5941,7 @@
       "units_left": 322,
       "units_total": 928,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-damaisari-2"
+      "stage": "selling"
     },
     {
       "slug": "residensi-danau",
@@ -6290,8 +5959,7 @@
       "units_left": 183,
       "units_total": 428,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-danau"
+      "stage": "selling"
     },
     {
       "slug": "residensi-daya-petaling-phase-2",
@@ -6309,8 +5977,7 @@
       "units_left": 160,
       "units_total": 225,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-daya-petaling-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "residensi-dedaun",
@@ -6328,8 +5995,7 @@
       "units_left": 195,
       "units_total": 341,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-dedaun"
+      "stage": "selling"
     },
     {
       "slug": "residensi-embun-palma",
@@ -6347,8 +6013,7 @@
       "units_left": 346,
       "units_total": 349,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-embun-palma"
+      "stage": "selling"
     },
     {
       "slug": "residensi-era",
@@ -6366,8 +6031,7 @@
       "units_left": 3,
       "units_total": 531,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-era"
+      "stage": "selling"
     },
     {
       "slug": "residensi-flora-hijauan",
@@ -6385,8 +6049,7 @@
       "units_left": 1377,
       "units_total": 1677,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-flora-hijauan"
+      "stage": "selling"
     },
     {
       "slug": "residensi-foresthill",
@@ -6404,8 +6067,7 @@
       "units_left": 79,
       "units_total": 618,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-foresthill"
+      "stage": "selling"
     },
     {
       "slug": "residensi-galaksi-aurum-andaman",
@@ -6423,8 +6085,7 @@
       "units_left": 1318,
       "units_total": 2446,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-galaksi-aurum-andaman"
+      "stage": "selling"
     },
     {
       "slug": "horizon-27",
@@ -6442,8 +6103,7 @@
       "units_left": 1269,
       "units_total": 1272,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/horizon-27"
+      "stage": "selling"
     },
     {
       "slug": "residensi-impiana",
@@ -6461,8 +6121,7 @@
       "units_left": 69,
       "units_total": 668,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-impiana"
+      "stage": "selling"
     },
     {
       "slug": "residensi-kamelia",
@@ -6480,8 +6139,7 @@
       "units_left": 43,
       "units_total": 602,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-kamelia"
+      "stage": "selling"
     },
     {
       "slug": "residensi-kirana",
@@ -6499,8 +6157,7 @@
       "units_left": 291,
       "units_total": 796,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-kirana"
+      "stage": "selling"
     },
     {
       "slug": "residensi-lestari-1",
@@ -6518,8 +6175,7 @@
       "units_left": 106,
       "units_total": 109,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-lestari-1"
+      "stage": "selling"
     },
     {
       "slug": "residensi-lestari-1-klang",
@@ -6537,8 +6193,7 @@
       "units_left": 12,
       "units_total": 345,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-lestari-1-klang"
+      "stage": "selling"
     },
     {
       "slug": "residensi-lestari-2",
@@ -6556,8 +6211,7 @@
       "units_left": null,
       "units_total": 615,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-lestari-2"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-loftpark",
@@ -6575,8 +6229,7 @@
       "units_left": 1269,
       "units_total": 1275,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-loftpark"
+      "stage": "selling"
     },
     {
       "slug": "residensi-mori-2-scientex-rawang",
@@ -6594,8 +6247,7 @@
       "units_left": 18,
       "units_total": 489,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-mori-2-scientex-rawang"
+      "stage": "selling"
     },
     {
       "slug": "residensi-mori-3",
@@ -6613,8 +6265,7 @@
       "units_left": 92,
       "units_total": 498,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-mori-3"
+      "stage": "selling"
     },
     {
       "slug": "residensi-naluri-hulu-langat-phase-1",
@@ -6632,8 +6283,7 @@
       "units_left": 90,
       "units_total": 733,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-naluri-hulu-langat-phase-1"
+      "stage": "selling"
     },
     {
       "slug": "residensi-naluri-hulu-langat-phase-2",
@@ -6651,8 +6301,7 @@
       "units_left": 573,
       "units_total": 720,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-naluri-hulu-langat-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "residensi-newurban",
@@ -6670,8 +6319,7 @@
       "units_left": 544,
       "units_total": 922,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-newurban"
+      "stage": "selling"
     },
     {
       "slug": "residensi-nova",
@@ -6689,8 +6337,7 @@
       "units_left": 65,
       "units_total": 325,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-nova"
+      "stage": "selling"
     },
     {
       "slug": "residensi-palma-elit",
@@ -6708,8 +6355,7 @@
       "units_left": 9,
       "units_total": 232,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-palma-elit"
+      "stage": "selling"
     },
     {
       "slug": "residensi-pinang",
@@ -6727,8 +6373,7 @@
       "units_left": 97,
       "units_total": 177,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-pinang"
+      "stage": "selling"
     },
     {
       "slug": "residensi-ria-shah-alam",
@@ -6746,8 +6391,7 @@
       "units_left": 460,
       "units_total": 520,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-ria-shah-alam"
+      "stage": "selling"
     },
     {
       "slug": "residensi-rimba-flora",
@@ -6765,8 +6409,7 @@
       "units_left": 153,
       "units_total": 535,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-rimba-flora"
+      "stage": "selling"
     },
     {
       "slug": "residensi-rimbun-saujana",
@@ -6784,8 +6427,7 @@
       "units_left": 100,
       "units_total": 336,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-rimbun-saujana"
+      "stage": "selling"
     },
     {
       "slug": "residensi-rio-cheras-selatan",
@@ -6803,8 +6445,7 @@
       "units_left": 655,
       "units_total": 823,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-rio-cheras-selatan"
+      "stage": "selling"
     },
     {
       "slug": "residensi-safron",
@@ -6822,8 +6463,7 @@
       "units_left": 304,
       "units_total": 329,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-safron"
+      "stage": "selling"
     },
     {
       "slug": "residensi-selangorku-seri-sempurna",
@@ -6841,8 +6481,7 @@
       "units_left": null,
       "units_total": 123,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-selangorku-seri-sempurna"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-selangorku-vista-idaman",
@@ -6860,8 +6499,7 @@
       "units_left": 19,
       "units_total": 260,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-selangorku-vista-idaman"
+      "stage": "selling"
     },
     {
       "slug": "residensi-sena-petaling",
@@ -6879,8 +6517,7 @@
       "units_left": 760,
       "units_total": 2042,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-sena-petaling"
+      "stage": "selling"
     },
     {
       "slug": "residensi-senja-hulu-langat",
@@ -6898,8 +6535,7 @@
       "units_left": 77,
       "units_total": 1458,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-senja-hulu-langat"
+      "stage": "selling"
     },
     {
       "slug": "residensi-senja-bukit-jelutong",
@@ -6917,8 +6553,7 @@
       "units_left": null,
       "units_total": 499,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-senja-bukit-jelutong"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-senuri",
@@ -6936,8 +6571,7 @@
       "units_left": 67,
       "units_total": 521,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/residensi-senuri"
+      "stage": "completed_or_near"
     },
     {
       "slug": "residensi-sepoi",
@@ -6955,8 +6589,7 @@
       "units_left": 222,
       "units_total": 544,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-sepoi"
+      "stage": "selling"
     },
     {
       "slug": "residensi-seri-damansara",
@@ -6974,8 +6607,7 @@
       "units_left": 695,
       "units_total": 1008,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-seri-damansara"
+      "stage": "selling"
     },
     {
       "slug": "residensi-seri-merbah-d-evia-residences-at-kwasa-damansara",
@@ -6993,8 +6625,7 @@
       "units_left": 275,
       "units_total": 440,
       "launch_date": "2 Oct 2026",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-seri-merbah-d-evia-residences-at-kwasa-damansara"
+      "stage": "selling"
     },
     {
       "slug": "residensi-seri-nuri-d-nuri-residences-at-kwasa-damansara",
@@ -7012,8 +6643,7 @@
       "units_left": 73,
       "units_total": 492,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-seri-nuri-d-nuri-residences-at-kwasa-damansara"
+      "stage": "selling"
     },
     {
       "slug": "residensi-subang-16",
@@ -7031,8 +6661,7 @@
       "units_left": null,
       "units_total": 834,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-subang-16"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-suria",
@@ -7050,8 +6679,7 @@
       "units_left": 7,
       "units_total": 866,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-suria"
+      "stage": "selling"
     },
     {
       "slug": "residensi-suria-idaman",
@@ -7069,8 +6697,7 @@
       "units_left": 94,
       "units_total": 380,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-suria-idaman"
+      "stage": "selling"
     },
     {
       "slug": "residensi-tamu",
@@ -7088,8 +6715,7 @@
       "units_left": 833,
       "units_total": 946,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-tamu"
+      "stage": "selling"
     },
     {
       "slug": "residensi-tenun",
@@ -7107,8 +6733,7 @@
       "units_left": null,
       "units_total": 484,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-tenun"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-tiara-vista",
@@ -7126,8 +6751,7 @@
       "units_left": 32,
       "units_total": 662,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-tiara-vista"
+      "stage": "selling"
     },
     {
       "slug": "residensi-tiga-ara",
@@ -7145,8 +6769,7 @@
       "units_left": 14,
       "units_total": 450,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-tiga-ara"
+      "stage": "selling"
     },
     {
       "slug": "residensi-tujuh",
@@ -7164,8 +6787,7 @@
       "units_left": 400,
       "units_total": 573,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-tujuh"
+      "stage": "selling"
     },
     {
       "slug": "residensi-veridian",
@@ -7183,8 +6805,7 @@
       "units_left": 372,
       "units_total": 551,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-veridian"
+      "stage": "selling"
     },
     {
       "slug": "residensi-vista-amverton",
@@ -7202,8 +6823,7 @@
       "units_left": null,
       "units_total": 630,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/residensi-vista-amverton"
+      "stage": "upcoming"
     },
     {
       "slug": "residensi-vista-angsana",
@@ -7221,8 +6841,7 @@
       "units_left": 67,
       "units_total": 243,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-vista-angsana"
+      "stage": "selling"
     },
     {
       "slug": "riang",
@@ -7240,8 +6859,7 @@
       "units_left": 348,
       "units_total": 999,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/riang"
+      "stage": "selling"
     },
     {
       "slug": "rio-city",
@@ -7259,8 +6877,7 @@
       "units_left": 345,
       "units_total": 632,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/rio-city"
+      "stage": "selling"
     },
     {
       "slug": "rosalie-suite-ancubic-harmoni",
@@ -7278,8 +6895,7 @@
       "units_left": 339,
       "units_total": 499,
       "launch_date": "14 Dec 2025",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/rosalie-suite-ancubic-harmoni"
+      "stage": "selling"
     },
     {
       "slug": "rosedale",
@@ -7297,8 +6913,7 @@
       "units_left": 403,
       "units_total": 480,
       "launch_date": "24 Apr 2026",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/rosedale"
+      "stage": "selling"
     },
     {
       "slug": "ruby-idaman-at-selangorku",
@@ -7316,8 +6931,7 @@
       "units_left": 63,
       "units_total": 170,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/ruby-idaman-at-selangorku"
+      "stage": "selling"
     },
     {
       "slug": "rumah-selangorku-jenis-e-khas",
@@ -7335,8 +6949,7 @@
       "units_left": null,
       "units_total": 1044,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/rumah-selangorku-jenis-e-khas"
+      "stage": "upcoming"
     },
     {
       "slug": "runnymede-valley",
@@ -7354,8 +6967,7 @@
       "units_left": 315,
       "units_total": 317,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/runnymede-valley"
+      "stage": "selling"
     },
     {
       "slug": "residensi-serasi",
@@ -7373,8 +6985,7 @@
       "units_left": 4,
       "units_total": 1428,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-serasi"
+      "stage": "selling"
     },
     {
       "slug": "lakefront-residence",
@@ -7392,8 +7003,7 @@
       "units_left": 342,
       "units_total": 606,
       "launch_date": "6 Nov 2024",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/lakefront-residence"
+      "stage": "selling"
     },
     {
       "slug": "se-duduk",
@@ -7411,8 +7021,7 @@
       "units_left": 478,
       "units_total": 1220,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/se-duduk"
+      "stage": "selling"
     },
     {
       "slug": "se-ruma",
@@ -7430,8 +7039,7 @@
       "units_left": 155,
       "units_total": 483,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/se-ruma"
+      "stage": "selling"
     },
     {
       "slug": "seiring",
@@ -7449,8 +7057,7 @@
       "units_left": 122,
       "units_total": 264,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/seiring"
+      "stage": "selling"
     },
     {
       "slug": "taman-setia-eco-templer-fasa-1b",
@@ -7468,8 +7075,7 @@
       "units_left": 7,
       "units_total": 388,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/taman-setia-eco-templer-fasa-1b"
+      "stage": "selling"
     },
     {
       "slug": "taman-selayang-mutiara-residensi",
@@ -7487,8 +7093,7 @@
       "units_left": 166,
       "units_total": 260,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/taman-selayang-mutiara-residensi"
+      "stage": "selling"
     },
     {
       "slug": "residensi-sena",
@@ -7506,8 +7111,7 @@
       "units_left": 736,
       "units_total": 780,
       "launch_date": "30 Apr 2026",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-sena"
+      "stage": "selling"
     },
     {
       "slug": "sentral-elit",
@@ -7525,8 +7129,7 @@
       "units_left": 265,
       "units_total": 774,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/sentral-elit"
+      "stage": "selling"
     },
     {
       "slug": "simfoni-residensi",
@@ -7544,8 +7147,7 @@
       "units_left": 6,
       "units_total": 684,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/simfoni-residensi"
+      "stage": "selling"
     },
     {
       "slug": "residensi-ria-petaling",
@@ -7563,8 +7165,7 @@
       "units_left": 5,
       "units_total": 961,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-ria-petaling"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-skyria",
@@ -7582,8 +7183,7 @@
       "units_left": 216,
       "units_total": 608,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-skyria"
+      "stage": "selling"
     },
     {
       "slug": "southplace-2-shoppes-and-residences",
@@ -7601,8 +7201,7 @@
       "units_left": 62,
       "units_total": 553,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/southplace-2-shoppes-and-residences"
+      "stage": "selling"
     },
     {
       "slug": "stellar-at-ttdi-sentralis",
@@ -7620,8 +7219,7 @@
       "units_left": 186,
       "units_total": 260,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/stellar-at-ttdi-sentralis"
+      "stage": "selling"
     },
     {
       "slug": "kondominium-stellar-damansara",
@@ -7639,8 +7237,7 @@
       "units_left": 9,
       "units_total": 88,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/kondominium-stellar-damansara"
+      "stage": "selling"
     },
     {
       "slug": "residensi-sjcc-1",
@@ -7658,8 +7255,7 @@
       "units_left": 288,
       "units_total": 926,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/residensi-sjcc-1"
+      "stage": "selling"
     },
     {
       "slug": "sunway-serene-2",
@@ -7677,8 +7273,7 @@
       "units_left": 811,
       "units_total": 993,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/sunway-serene-2"
+      "stage": "selling"
     },
     {
       "slug": "sutera-embun",
@@ -7696,8 +7291,7 @@
       "units_left": 8,
       "units_total": 236,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/sutera-embun"
+      "stage": "selling"
     },
     {
       "slug": "temasya-prisma",
@@ -7715,8 +7309,7 @@
       "units_left": 113,
       "units_total": 216,
       "launch_date": null,
-      "stage": "completed_or_near",
-      "source_url": "https://proplaunch.my/projects/temasya-prisma"
+      "stage": "completed_or_near"
     },
     {
       "slug": "tamu-at-osk-mori-park",
@@ -7734,8 +7327,7 @@
       "units_left": null,
       "units_total": null,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/tamu-at-osk-mori-park"
+      "stage": "selling"
     },
     {
       "slug": "the-atera-petaling-phase-2",
@@ -7753,8 +7345,7 @@
       "units_left": 383,
       "units_total": 876,
       "launch_date": "9 Jun 2024",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/the-atera-petaling-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "the-ayu-residences",
@@ -7772,8 +7363,7 @@
       "units_left": null,
       "units_total": null,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/the-ayu-residences"
+      "stage": "selling"
     },
     {
       "slug": "the-chapter",
@@ -7791,8 +7381,7 @@
       "units_left": 106,
       "units_total": 610,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/the-chapter"
+      "stage": "selling"
     },
     {
       "slug": "the-lines",
@@ -7810,8 +7399,7 @@
       "units_left": null,
       "units_total": 999,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/the-lines"
+      "stage": "upcoming"
     },
     {
       "slug": "the-riva-residences",
@@ -7829,8 +7417,7 @@
       "units_left": 162,
       "units_total": 616,
       "launch_date": "22 Oct 2023",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/the-riva-residences"
+      "stage": "selling"
     },
     {
       "slug": "the-vybe-at-techzone",
@@ -7848,8 +7435,7 @@
       "units_left": 224,
       "units_total": 574,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/the-vybe-at-techzone"
+      "stage": "selling"
     },
     {
       "slug": "the-wyn-residences-petaling-phase-1",
@@ -7867,8 +7453,7 @@
       "units_left": 332,
       "units_total": 1055,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/the-wyn-residences-petaling-phase-1"
+      "stage": "selling"
     },
     {
       "slug": "the-wyn-residences-petaling-phase-2",
@@ -7886,8 +7471,7 @@
       "units_left": 136,
       "units_total": 491,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/the-wyn-residences-petaling-phase-2"
+      "stage": "selling"
     },
     {
       "slug": "tod-residences-1",
@@ -7905,8 +7489,7 @@
       "units_left": 43,
       "units_total": 601,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/tod-residences-1"
+      "stage": "selling"
     },
     {
       "slug": "pangsapuri-seri-aura",
@@ -7924,8 +7507,7 @@
       "units_left": 678,
       "units_total": 714,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/pangsapuri-seri-aura"
+      "stage": "selling"
     },
     {
       "slug": "trinity-one-pj",
@@ -7943,8 +7525,7 @@
       "units_left": null,
       "units_total": 1847,
       "launch_date": null,
-      "stage": "upcoming",
-      "source_url": "https://proplaunch.my/projects/trinity-one-pj"
+      "stage": "upcoming"
     },
     {
       "slug": "trybe-residences",
@@ -7962,8 +7543,7 @@
       "units_left": 899,
       "units_total": 998,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/trybe-residences"
+      "stage": "selling"
     },
     {
       "slug": "uptown-residences-2",
@@ -7981,8 +7561,7 @@
       "units_left": 419,
       "units_total": 652,
       "launch_date": "18 Dec 2024",
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/uptown-residences-2"
+      "stage": "selling"
     },
     {
       "slug": "viera-15",
@@ -8000,8 +7579,7 @@
       "units_left": null,
       "units_total": null,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/viera-15"
+      "stage": "selling"
     },
     {
       "slug": "vista-bayu",
@@ -8019,8 +7597,7 @@
       "units_left": 55,
       "units_total": 187,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/vista-bayu"
+      "stage": "selling"
     },
     {
       "slug": "zenia-petaling-phase-1c",
@@ -8038,8 +7615,7 @@
       "units_left": 427,
       "units_total": 643,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/zenia-petaling-phase-1c"
+      "stage": "selling"
     },
     {
       "slug": "zeya-residences",
@@ -8057,8 +7633,7 @@
       "units_left": 114,
       "units_total": 150,
       "launch_date": null,
-      "stage": "selling",
-      "source_url": "https://proplaunch.my/projects/zeya-residences"
+      "stage": "selling"
     }
   ]
 }
