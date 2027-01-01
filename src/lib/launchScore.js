@@ -133,9 +133,9 @@ export function launchScore(p, { rate = DEFAULT_RATE, years = DEFAULT_YEARS, ltv
   }
 }
 
-export function entryCostOf(s) {
+export function entryCostOf(s, firstHome = false) {
   if (!s) return null
-  return entryCost({ price: s.price, down: s.down, size: s.typ?.size })
+  return entryCost({ price: s.price, down: s.down, size: s.typ?.size, firstHome })
 }
 
 function missingLast(av, bv, dir = 1) {
@@ -151,8 +151,8 @@ export function rankedLaunches(launches, opts = {}) {
     .map(p => ({ p, s: launchScore(p, opts) }))
     .sort((a, b) => {
       if (sortBy === 'entry') {
-        const ae = entryCostOf(a.s)?.total
-        const be = entryCostOf(b.s)?.total
+        const ae = entryCostOf(a.s, opts.firstHome)?.total
+        const be = entryCostOf(b.s, opts.firstHome)?.total
         const d = missingLast(ae, be, 1)
         if (d) return d
       } else if (sortBy === 'net') {

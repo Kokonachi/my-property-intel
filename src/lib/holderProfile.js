@@ -36,6 +36,7 @@ const defaultState = () => ({
   loansAnswered: false,
   currentRent: null,
   salary: null,
+  firstHome: false,
 })
 
 function readStored() {
@@ -54,6 +55,7 @@ function readStored() {
       loansAnswered: o.loansAnswered != null ? !!o.loansAnswered : (o.count != null || (Number(o.loans) || 0) > 0),
       currentRent: moneyOrNull(o.currentRent),
       salary: moneyOrNull(o.salary),
+      firstHome: o.firstHome === true,
     }
   } catch {
     return defaultState()
@@ -101,6 +103,13 @@ export function setHolderBudget({ currentRent, salary } = {}) {
   return state
 }
 
+/** First-home stamp duty relief, ticked once and used by every cash figure. Off until the buyer says so. */
+export function setFirstHome(on) {
+  state = { ...state, firstHome: !!on }
+  persist()
+  return state
+}
+
 /** Clear everything (language kept), reset loan % to 90 (not manual). */
 export function resetProfile() {
   state = defaultState()
@@ -115,6 +124,8 @@ export function useHolder() {
   return {
     holder: current,
     ltvCap: ltvCapFor(current.loans),
+    firstHome: current.firstHome && !current.loans,
+    setFirstHome,
     setLoans,
     setBudget: setHolderBudget,
     restart: resetProfile,

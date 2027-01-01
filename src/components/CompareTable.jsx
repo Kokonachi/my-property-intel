@@ -1,4 +1,5 @@
 import { useLang } from '../lib/i18n.jsx'
+import { useHolder } from '../lib/holderProfile.js'
 import { fmtRM } from '../data/properties.js'
 import { entryCostOf } from '../lib/launchScore.js'
 import { COMPARE_MAX } from '../lib/compareDraft.js'
@@ -7,6 +8,7 @@ const rm = v => (v == null || Number.isNaN(v) ? '—' : fmtRM(v))
 
 export function CompareTable({ items, onClose, onRemove, onClear }) {
   const { t } = useLang()
+  const { firstHome } = useHolder()
   if (!items?.length) return null
 
   const rows = [
@@ -14,7 +16,7 @@ export function CompareTable({ items, onClose, onRemove, onClear }) {
     { key: 'psf', label: t('每尺价', 'Price psf'), render: it => it.s.psf ? `RM${Math.round(it.s.psf).toLocaleString('en-MY')}` : '—' },
     { key: 'net', label: t('净回报', 'Net yield'), render: it => it.s.yields?.net != null ? `${it.s.yields.net.toFixed(2)}%` : '—' },
     { key: 'gross', label: t('毛回报', 'Gross yield'), render: it => it.s.yields?.gross != null ? `${it.s.yields.gross.toFixed(2)}%` : '—' },
-    { key: 'entry', label: t('入场现金', 'Cash to enter'), render: it => rm(entryCostOf(it.s)?.total) },
+    { key: 'entry', label: t('入场现金', 'Cash to enter'), render: it => rm(entryCostOf(it.s, firstHome)?.total) },
     { key: 'inst', label: t('月供', 'Instalment'), render: it => it.s.v?.inst != null ? `${rm(it.s.v.inst)}${t('/月', '/mo')}` : '—' },
     { key: 'cash', label: t('每月净现金流', 'Net cash flow'), render: it => {
       const c = it.s.v?.cash

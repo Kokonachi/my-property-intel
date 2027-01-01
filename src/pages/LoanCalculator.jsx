@@ -5,14 +5,14 @@ import { useLang } from '../lib/i18n.jsx'
 import { useLoanAssumptions, setLoanAssumptions } from '../lib/loanAssumptions.js'
 import { useHolder, getHolder, ltvCapFor } from '../lib/holderProfile.js'
 import {
-  LTV_MIN, RATE_MIN, RATE_MAX, YEARS_MIN, YEARS_MAX, LOAN_RATE_RANGE, SALARY_COMFORT, SALARY_TIGHT,
+  LTV_MIN, RENO_PSF, RATE_MIN, RATE_MAX, YEARS_MIN, YEARS_MAX, LOAN_RATE_RANGE, SALARY_COMFORT, SALARY_TIGHT,
   cashVsRent, monthlyInstalment, parseMoney, salaryBurden,
 } from '../lib/mortgage.js'
-import { amortise, halfwayYear, cashToPrepare, priceForInstalment, FIRST_HOME_MAX } from '../lib/amortise.js'
+import { amortise, halfwayYear, cashToPrepare, priceForInstalment } from '../lib/amortise.js'
 import { LAUNCHES } from '../data/launches.js'
 import { CANDIDATES, fromPrice } from '../data/candidates.js'
 import { AppNav } from '../components/AppNav.jsx'
-import { LoansControl } from '../components/HolderSheet.jsx'
+import { FirstHomeCheck, LoansControl } from '../components/HolderSheet.jsx'
 import LoanTower, { Skyline } from '../components/LoanTower.jsx'
 import { drawPoster, sharePoster } from '../lib/loanPoster.js'
 import { Footer } from '../components/ui.jsx'
@@ -29,7 +29,7 @@ const card = 'rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-slate-200/80'
 function readQuery() {
   const q = new URLSearchParams(window.location.hash.split('?')[1] || '')
   const num = k => { const n = Number(q.get(k)); return q.get(k) && Number.isFinite(n) ? n : null }
-  return { price: num('p'), ltv: num('ltv'), rate: num('r'), years: num('y'), extra: num('x') }
+  return { price: num('p'), ltv: num('ltv'), rate: num('r'), years: num('y'), extra: num('x'), size: num('s') }
 }
 
 function initialPrice(q) {
@@ -282,12 +282,10 @@ function RentCard({ price, loan }) {
   )
 }
 
-function CashCard({ price, loanAmt }) {
+function CashCard({ price, loanAmt, size, setSize }) {
   const { t } = useLang()
-  const { holder } = useHolder()
-  const [first, setFirst] = useState(true)
-  const isFirst = first && !holder.loans
-  const c = cashToPrepare({ price, loan: loanAmt, firstHome: isFirst })
+  const { firstHome } = useHolder()
+  const c = cashToPrepare({ price, loan: loanAmt, size, firstHome })
   const rows = [
     [t('首付', 'Down payment'), c.down],
     [t('过户印花税', 'Transfer stamp duty'), c.spaStamp],
@@ -296,22 +294,20 @@ function CashCard({ price, loanAmt }) {
   ]
   return (
     <section className={card} data-testid="loan-cash">
-      <h2 className="text-[18px] font-semibold text-slate-900">{t('拿钥匙前，要准备多少现金？', 'How much cash do I need up front?')}</h2>
+      <h2 className="text-[18px] font-semibold text-slate-900">{t('要准备多少现金？', 'How much cash do I need?')}</h2>
       <div className="mt-2 text-[32px] font-semibold leading-none tracking-tight tabular-nums text-slate-900" data-testid="cash-total">{rm(c.total)}</div>
-      <label className="mt-3.5 flex items-start gap-2.5 text-[14px] leading-snug text-slate-800">
-        <input type="checkbox" data-testid="first-home" checked={isFirst} disabled={!!holder.loans} onChange={e => setFirst(e.target.checked)} className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-blue-600" />
-        <span>{t('我是马来西亚公民，这是第一间住宅', "I'm a Malaysian citizen and this is my first home")}
-          {isFirst && <span className={`block text-[13px] tabular-nums ${c.eligible ? 'text-emerald-700' : 'text-slate-500'}`} data-testid="first-home-saving">
-            {c.eligible ? t(`印花税省 ${rm(c.saved)}`, `Saves ${rm(c.saved)} in stamp duty`) : t(`房价超过 ${rm(FIRST_HOME_MAX)}，没有首购减免`, `No first-home relief above ${rm(FIRST_HOME_MAX)}`)}
-          </span>}
-        </span>
-      </label>
+      <FirstHomeCheck entry={c} className="mt-3.5" />
       <dl className="mt-3.5 divide-y divide-slate-100 border-t border-slate-100 text-[14px] tabular-nums">
         {rows.map(([k, v]) => <div key={k} className="flex justify-between gap-3 py-2"><dt className="text-slate-600">{k}</dt><dd className="font-medium text-slate-900">{rm(v)}</dd></div>)}
+        <div className="flex items-center justify-between gap-3 py-2" data-testid="cash-reno">
+          <dt className="text-slate-600"><span className="block">{t('装修预留，单位面积', 'Renovation, for a unit of')}</span>
+            <NumberBox format={v => Math.round(v).toLocaleString('en-MY')} parse={parseMoney} value={size} suffix="sqft" width="w-16" placeholder="800" label={t('单位面积（平方尺）', 'Unit size in sqft')} testId="loan-size" onCommit={setSize} /></dt>
+          <dd className={size ? 'font-medium text-slate-900' : 'text-[13px] text-amber-700'}>{size ? rm(c.renovation) : t('填面积才算进去', 'Add a size to include it')}</dd>
+        </div>
       </dl>
       <p className="mt-2 text-[12px] leading-snug text-slate-500">
-        {t('首购减免按 2027 年 1 月 1 日起签买卖合约的新规则估算，正式法令以政府宪报为准，服务式公寓是否符合请先问律师。不含装修和估价费；外国买家印花税更高。',
-          'First-home relief follows the rules for sale agreements signed from 1 Jan 2027, subject to the gazetted order. Ask your lawyer whether a serviced residence qualifies. Excludes renovation and valuation fees; foreign buyers pay higher duty.')}
+        {t(`装修按每平方尺 RM${RENO_PSF} 预留，和楼盘页同一套算法。不含估价费；外国买家印花税更高。`,
+          `Renovation is set aside at RM${RENO_PSF} per sqft, the same method as the project pages. Excludes valuation fees; foreign buyers pay higher duty.`)}
       </p>
     </section>
   )
@@ -366,7 +362,7 @@ function MatchCard({ price, loan, setPrice }) {
                   <div className="truncate text-[14px] font-semibold text-slate-900">{p.href ? <a href={p.href} className="underline decoration-slate-300 hover:decoration-slate-900">{p.name}</a> : p.name}</div>
                   <div className="text-[12.5px] text-slate-500 tabular-nums">{t(p.zh, p.en)} · {t(`${rm(p.from)} 起`, `from ${rm(p.from)}`)}{p.size ? ` · ${p.size.toLocaleString()} sqft` : ''}</div>
                 </div>
-                <button type="button" onClick={() => { setPrice(p.from); window.scrollTo({ top: 0, behavior: 'smooth' }) }} aria-label={t(`用 ${p.name} 的价格算`, `Use ${p.name}'s price`)}
+                <button type="button" onClick={() => { setPrice(p.from, p.size); window.scrollTo({ top: 0, behavior: 'smooth' }) }} aria-label={t(`用 ${p.name} 的价格算`, `Use ${p.name}'s price`)}
                   className="h-9 shrink-0 rounded-full border border-slate-300 px-3 text-[13px] font-semibold tabular-nums text-slate-900 hover:bg-slate-50">
                   {t(`月供 ${rm(monthlyInstalment(p.from * loan.ltv / 100, loan.rate, loan.years))}`, `${rm(monthlyInstalment(p.from * loan.ltv / 100, loan.rate, loan.years))}/mo`)}
                 </button>
@@ -387,6 +383,8 @@ export default function LoanCalculator() {
   const [q] = useState(readQuery)
   const [price, setPriceRaw] = useState(() => initialPrice(q))
   const [extra, setExtra] = useState(() => (EXTRAS.includes(q.extra) ? q.extra : 0))
+  const [size, setSizeRaw] = useState(() => (q.size >= 100 && q.size <= 20000 ? Math.round(q.size) : null))
+  const setSize = v => setSizeRaw(v ? clamp(Math.round(v), 100, 20000) : null)
   const setPrice = v => { if (v) setPriceRaw(clamp(Math.round(v), PRICE_MIN, PRICE_MAX)) }
 
   // A shared link carries its own rate, tenure and loan %; this buyer's loan cap still applies.
@@ -405,7 +403,7 @@ export default function LoanCalculator() {
   const plan = useMemo(() => amortise(loanAmt, loan.rate, loan.years, extra), [loanAmt, loan.rate, loan.years, extra])
   const minDown = 100 - ltvCap
   const setDownPct = v => setLoan({ ltv: 100 - clamp(Math.round(v), minDown, 100 - LTV_MIN) }, { source: 'user' })
-  const shareUrl = () => `${window.location.origin}${window.location.pathname}#/loan?p=${price}&ltv=${loan.ltv}&r=${loan.rate}&y=${loan.years}${extra ? `&x=${extra}` : ''}`
+  const shareUrl = () => `${window.location.origin}${window.location.pathname}#/loan?p=${price}&ltv=${loan.ltv}&r=${loan.rate}&y=${loan.years}${extra ? `&x=${extra}` : ''}${size ? `&s=${size}` : ''}`
   const num = v => { const n = Number(String(v).replace(/,/g, '')); return v.trim() && Number.isFinite(n) ? n : null }
   const downShown = Math.round(100 - loan.ltv)
 
@@ -441,8 +439,8 @@ export default function LoanCalculator() {
             <RateCard loanAmt={loanAmt} loan={loan} />
           </div>
           <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 lg:gap-5">
-            <CashCard price={price} loanAmt={loanAmt} />
-            <MatchCard price={price} loan={loan} setPrice={setPrice} />
+            <CashCard price={price} loanAmt={loanAmt} size={size} setSize={setSize} />
+            <MatchCard price={price} loan={loan} setPrice={(v, s) => { setPrice(v); setSize(s) }} />
           </div>
         </div>
         <p className="px-1 text-[12px] leading-relaxed text-slate-500 lg:col-start-1">

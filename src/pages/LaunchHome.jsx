@@ -40,9 +40,9 @@ function PremiumTag({ psf, area }) {
 
 function RankCard({ p, s }) {
   const { t } = useLang()
-  const { holder } = useHolder()
+  const { holder, firstHome } = useHolder()
   const photo = p.render?.src || p.render?.card || p.render?.pin
-  const entry = entryCostOf(s)
+  const entry = entryCostOf(s, firstHome)
   const inst = s.v?.inst
   const area = s.area
 
@@ -83,9 +83,10 @@ function RankCard({ p, s }) {
 export default function LaunchHome() {
   const { t } = useLang()
   const { loan } = useLoanAssumptions()
+  const { firstHome } = useHolder()
   const [compareOpen, setCompareOpen] = useState(false)
   const catalog = useCatalog()
-  const rows = rankedLaunches(LAUNCHES.filter(p => catalog.detailIds.has(p.id)), { rate: loan.rate, years: loan.years, ltv: loan.ltv, sortBy: 'entry' })
+  const rows = rankedLaunches(LAUNCHES.filter(p => catalog.detailIds.has(p.id)), { rate: loan.rate, years: loan.years, ltv: loan.ltv, sortBy: 'entry', firstHome })
   const areaN = REAL.filter(p => p.area === 'bss').length
   const area = areaCompletedStats('bss')
 

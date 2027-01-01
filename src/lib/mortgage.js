@@ -180,14 +180,32 @@ export function parseMoney(raw) {
   return Number.isFinite(n) && n >= 0 ? n : null
 }
 
-/** Cash to enter: down payment + SPA/loan stamp + legal fees (incl. SST) + renovation allowance. */
-export function entryCost({ price, down, size }) {
+/** First-home stamp duty relief for Malaysian citizens, sale agreements signed 1 Jan 2027 – 31 Dec 2030.
+ *  LHDN, 3 Dec 2026: homes up to RM500k are fully exempt; from RM500k to RM750k the first RM500k is exempt and duty on
+ *  the rest is halved, for both the transfer and the loan agreement. LHDN example: a RM750k home with a RM750k loan pays
+ *  RM3,750 + RM625. The order was due to be gazetted by 31 Dec 2026; not
+ *  confirmed as of 1 Jan 2027, and the earlier relief leaves out serviced apartments, so this never applies by default. */
+export const FIRST_HOME_FULL = 500000
+export const FIRST_HOME_MAX = 750000
+
+export function stampDuties({ price, loan, firstHome = false }) {
+  const spaFull = spaStampDuty(price) || 0
+  const loanFull = loanStampDuty(loan)
+  const eligible = firstHome && Number(price) <= FIRST_HOME_MAX
+  if (!eligible) return { spa: spaFull, loan: loanFull, saved: 0, eligible }
+  const spa = (spaFull - (spaStampDuty(Math.min(price, FIRST_HOME_FULL)) || 0)) / 2
+  const loanDuty = (loanFull - loanStampDuty(Math.min(loan, FIRST_HOME_FULL))) / 2
+  return { spa, loan: loanDuty, saved: spaFull + loanFull - spa - loanDuty, eligible }
+}
+
+/** Cash to enter: down payment + SPA/loan stamp + legal fees (incl. SST) + renovation allowance.
+ *  The one formula behind every "cash to prepare" figure on the site. Without a size, renovation is 0. */
+export function entryCost({ price, down, size, firstHome = false }) {
   if (!(Number(price) > 0) || down == null || Number.isNaN(Number(down))) return null
   const priceN = Number(price)
   const downN = Number(down)
   const loan = Math.max(0, priceN - downN)
-  const spaStamp = spaStampDuty(priceN) || 0
-  const loanStamp = loanStampDuty(loan)
+  const { spa: spaStamp, loan: loanStamp, saved, eligible } = stampDuties({ price: priceN, loan, firstHome })
   const legalEx = sroLegalFee(priceN) + sroLegalFee(loan)
   const legal = legalEx * (1 + LEGAL_SST)
   const stamp = spaStamp + loanStamp
@@ -199,6 +217,8 @@ export function entryCost({ price, down, size }) {
     spaStamp,
     loanStamp,
     stamp,
+    saved,
+    eligible,
     legalEx,
     legal,
     fees,

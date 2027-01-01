@@ -15,7 +15,7 @@ import { REAL_META } from '../data/real.js'
 import { LoanAssumptionsBar, LoanPctControl, LoanRateYears } from '../components/LtvVerdict.jsx'
 import { useLoanAssumptions } from '../lib/loanAssumptions.js'
 import { launchScore, entryCostOf } from '../lib/launchScore.js'
-import { FirstBuyerNote, RentPrompt } from '../components/HolderSheet.jsx'
+import { FirstBuyerNote, FirstHomeCheck, RentPrompt } from '../components/HolderSheet.jsx'
 import { useHolder } from '../lib/holderProfile.js'
 import { cashVsRent, entryCost, salaryBurden, parseMoney } from '../lib/mortgage.js'
 import { salaryBandCopy } from '../lib/plainCopy.js'
@@ -52,6 +52,7 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
   const { psf, band } = typRentPsf(typ)
   const list = typ.price_from
   const d = draft || { mode: list ? 'pct' : 'price', pct: '', price: '' }
+  const { firstHome } = useHolder()
   const after = workingPrice({ listPrice: list, mode: d.mode, pct: d.pct, netPrice: d.price })
   const before = list ? typYields({ size: typ.size, price: list, rentPsf: psf, maintPsf: p.maint_psf }) : null
   const afterY = after ? typYields({ size: typ.size, price: after, rentPsf: psf, maintPsf: p.maint_psf }) : null
@@ -69,7 +70,7 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
   const v = price && impliedRent
     ? cashVsRent({ price, rentMo: impliedRent, ltv: loan.ltv, rate: loan.rate, years: loan.years, maintMo: (p.maint_psf || 0) * typ.size })
     : null
-  const typEntry = v ? entryCost({ price, down: v.down, size: typ.size }) : null
+  const typEntry = v ? entryCost({ price, down: v.down, size: typ.size, firstHome }) : null
 
   return (
     <section className="rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)]" data-testid={`typ-${typ.id}`}>
@@ -209,7 +210,7 @@ function SalaryBox({ inst, salary, onSave, t }) {
 export default function LaunchDetail({ p }) {
   const { t } = useLang()
   const { loan } = useLoanAssumptions()
-  const { holder, setBudget } = useHolder()
+  const { holder, setBudget, firstHome } = useHolder()
   const [drafts, setDrafts] = useState(() => Object.fromEntries(p.typologies.map(ty => [ty.id, { mode: ty.price_from ? 'pct' : 'price', pct: '', price: '' }])))
   const setDraft = (id, d) => setDrafts(s => ({ ...s, [id]: { ...s[id], ...d } }))
   const [selTypId, setSelTypId] = useState(null)
@@ -217,9 +218,10 @@ export default function LaunchDetail({ p }) {
 
   const pricedTyp = useMemo(() => p.typologies.find(ty => ty.price_from), [p])
   const scored = useMemo(() => launchScore(p, { rate: loan.rate, years: loan.years, ltv: loan.ltv }), [p, loan.rate, loan.years, loan.ltv])
-  const entry = entryCostOf(scored)
+  const entry = entryCostOf(scored, firstHome)
   const selTyp = selTypId ?? scored.typ?.id ?? p.typologies[0]?.id
-  const selPrice = p.typologies.find(ty => ty.id === selTyp)?.price_from
+  const selRow = p.typologies.find(ty => ty.id === selTyp)
+  const selPrice = selRow?.price_from
 
   const tenureLabel = /freehold/i.test(p.tenure)
     ? t('永久地契', 'Freehold')
@@ -277,7 +279,7 @@ export default function LaunchDetail({ p }) {
             <p className="mt-1 text-[13px] text-slate-500">{metaLine}</p>
             <p className="mt-0.5 text-[13px] text-slate-500">{p.developer}{p.developer_parent ? ` · ${p.developer_parent}` : ''}</p>
 
-            <NeighbourCompare p={p} s={scored} entry={entry} loan={loan} currentRent={holder.currentRent} />
+            <NeighbourCompare p={p} s={scored} entry={entry} loan={loan} currentRent={holder.currentRent} firstHome={firstHome} />
 
             {entry && (
               <div className="mt-4 rounded-2xl bg-slate-50 px-3.5 py-3.5" data-testid="entry-cost">
@@ -298,6 +300,7 @@ export default function LaunchDetail({ p }) {
                   </details>
                 </div>
                 <EntryStack entry={entry} t={t} className="mt-3" />
+                <FirstHomeCheck entry={entry} serviced={/servic|suite/i.test(p.property_type || '')} className="mt-3" />
                 {scored.v?.inst != null ? (
                   <div className="mt-3 pt-3 border-t border-slate-200/80">
                     <div className="flex items-center gap-2 text-slate-900">
@@ -346,7 +349,7 @@ export default function LaunchDetail({ p }) {
 
         <LoanAssumptionsBar end={<FirstBuyerNote compact />} />
         {selPrice ? (
-          <a href={`#/loan?p=${selPrice}`} data-testid="to-loan" className="block px-1 text-[13px] font-semibold text-blue-700 hover:underline">
+          <a href={`#/loan?p=${selPrice}${selRow.size ? `&s=${selRow.size}` : ''}`} data-testid="to-loan" className="block px-1 text-[13px] font-semibold text-blue-700 hover:underline">
             {t(`用 ${fmtRM(selPrice)} 算完整房贷：利息、多还能省多少 →`, `Full loan breakdown at ${fmtRM(selPrice)}: interest and overpaying →`)}
           </a>
         ) : null}

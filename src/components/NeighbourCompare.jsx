@@ -149,7 +149,7 @@ function Stat({ value, label, color, testId }) {
 
 /** First screen of a launch, comparison-first: where its price sits among neighbours, then the same unit
  *  bought new, bought resale nearby, or (owner-occupier) kept renting. */
-export function NeighbourCompare({ p, s, entry, loan, currentRent }) {
+export function NeighbourCompare({ p, s, entry, loan, currentRent, firstHome = false }) {
   const { t, L } = useLang()
   if (!s?.v || !s.typ) return null
   const typ = s.typ
@@ -161,7 +161,7 @@ export function NeighbourCompare({ p, s, entry, loan, currentRent }) {
 
   const resalePrice = median ? median * typ.size : null
   const rv = resalePrice ? cashVsRent({ price: resalePrice, rentMo: v.rentMo, ltv: loan.ltv, rate: loan.rate, years: loan.years, maintMo: v.maintMo }) : null
-  const rEntry = resalePrice ? entryCost({ price: resalePrice, down: resalePrice * (1 - loan.ltv / 100), size: typ.size }) : null
+  const rEntry = resalePrice ? entryCost({ price: resalePrice, down: resalePrice * (1 - loan.ltv / 100), size: typ.size, firstHome }) : null
   const own = ownerMonthly(v)
   const rOwn = rv ? ownerMonthly(rv) : null
   const hasRent = Number(currentRent) > 0
