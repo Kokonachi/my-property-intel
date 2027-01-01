@@ -1,5 +1,5 @@
 // Rental units entered by owners: rentals/<project>/<unit>.json
-//   { id, project, owner_id, rooms, rent, agent_id, created_at, expires_at }
+//   { id, project, owner_id, rooms, rent, agent_id, created_at, expires_at, hidden? }   hidden = taken down by an admin
 // Privacy by design: there is no field for the owner's name, phone, email or unit number, so none can leak or be resold.
 // The owner is known only by a random key kept on their own device; the server stores a hash of it.
 // Pointer files make "my units" and "units authorised to me" cheap to list:
@@ -51,7 +51,7 @@ export async function linkLegacyOwner(owner, key) {
 }
 
 export const expiry = () => new Date(Date.now() + DAYS_LIVE * 864e5).toISOString()
-export const isLive = u => Date.parse(u.expires_at) > Date.now()
+export const isLive = u => !u.hidden && Date.parse(u.expires_at) > Date.now()
 
 export async function loadUnit(id) {
   const ref = parseUnitId(id)
@@ -73,6 +73,9 @@ export async function deleteUnit(u) {
   await remove(ownerPtr(u.owner_id, ref))
   if (u.agent_id) await remove(agentPtr(u.agent_id, ref))
 }
+
+/** Every unit, expired and hidden ones too. Admin only. */
+export const allUnits = () => readAll('rentals/')
 
 const readAll = async prefix => (await Promise.all((await listPaths(prefix)).map(getJSON))).filter(Boolean)
 const follow = async prefix => (await Promise.all((await readAll(prefix)).map(p => loadUnit(p.id)))).filter(Boolean)

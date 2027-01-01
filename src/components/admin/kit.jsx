@@ -20,6 +20,7 @@ export const IcEye = icon('M2.8 12S6 5.8 12 5.8 21.2 12 21.2 12 18 18.2 12 18.2 
 export const IcEyeOff = icon('M4 4l16 16', 'M9.8 6c.7-.15 1.4-.2 2.2-.2 6 0 9.2 6.2 9.2 6.2a15 15 0 0 1-2.5 3.3', 'M6.3 7.7A14.5 14.5 0 0 0 2.8 12S6 18.2 12 18.2c1.6 0 3-.4 4.2-1.1', 'M10.2 10.2a2.7 2.7 0 0 0 3.7 3.7')
 export const IcRotate = icon('M19.5 12a7.5 7.5 0 1 1-2.4-5.5', 'M19.5 3.5v4.5H15')
 export const IcLogout = icon('M10 4.5H6a1.5 1.5 0 0 0-1.5 1.5v12A1.5 1.5 0 0 0 6 19.5h4', 'M15 8l4 4-4 4', 'M19 12H9.5')
+export const IcHome = icon('M4 11.5L12 4.5l8 7', 'M6 10v9.5h12V10', 'M10 19.5v-5h4v5')
 export const IcThumb = icon('M7.5 11v8.5H4.5V11z', 'M7.5 11l3.7-7c1.5 0 2.4 1.1 2.1 2.5L12.7 9.5h5.2a1.8 1.8 0 0 1 1.8 2.2l-1.4 6.3a2 2 0 0 1-2 1.5H7.5')
 
 const VARIANT = {
@@ -78,7 +79,7 @@ export function pointsReason(reason, t) {
   const name = projectOf(rest).name
   switch (kind) {
     case 'review': return t(`发表评语：${name}`, `Comment on ${name}`)
-    case 'helpful': return t(`买家点了有帮助：${name}`, `Marked helpful: ${name}`)
+    case 'helpful': return t(`有人点了 👍：${name}`, `👍 on your comment: ${name}`)
     case 'feature': return t(`被选为精选：${name}`, `Featured: ${name}`)
     case 'hide': return t(`评语被隐藏：${name}`, `Comment hidden: ${name}`)
     case 'unhide': return t(`评语恢复显示：${name}`, `Comment restored: ${name}`)

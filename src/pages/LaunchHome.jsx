@@ -137,7 +137,7 @@ export default function LaunchHome() {
           {t(`看孟沙南 ${areaN} 个已建成楼盘的租金回报 →`, `See yields at ${areaN} completed Bangsar South projects →`)}
         </a>
         <p className="text-center text-[11px] text-slate-400 pb-1" data-testid="data-updated">
-          {t(`数据更新：${DATA_UPDATED} · 部分楼盘 iProperty 叫价 ${IPROP_DATE}`, `Data updated ${DATA_UPDATED} · iProperty asking prices for some projects ${IPROP_DATE}`)}
+          {t(`数据更新：${DATA_UPDATED} · 部分楼盘用叫价 ${IPROP_DATE}`, `Data updated ${DATA_UPDATED} · asking prices for some projects ${IPROP_DATE}`)}
         </p>
         </div>
       </main>

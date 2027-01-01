@@ -20,7 +20,7 @@ const PROJECT = /^(launch|property)-[A-Za-z0-9_-]{1,80}$/
 const MAX_UNITS = 20       // per owner key
 const MAX_PER_DAY = 10     // new units per network address per day
 
-const ownerUnit = (u, cards) => ({ ...publicUnit(u, cards), expires_at: u.expires_at, live: isLive(u) })
+const ownerUnit = (u, cards) => ({ ...publicUnit(u, cards), expires_at: u.expires_at, live: isLive(u), hidden: Boolean(u.hidden) })
 
 async function get(req, res, q) {
   if (q.view === 'mine') {
@@ -91,6 +91,7 @@ async function ownerAction(req, res, b) {
   const u = await loadUnit(b.id)
   if (!u || !owner.ids.includes(u.owner_id)) return res.status(404).json({ ok: false, error: 'not_found' })
   if (b.action === 'remove') { await deleteUnit(u); return res.status(200).json({ ok: true }) }
+  if (u.hidden) return res.status(403).json({ ok: false, error: 'hidden_by_admin' })
   const prev = u.agent_id
   if (b.action === 'authorise') {
     const id = b.agent_id ? String(b.agent_id) : null

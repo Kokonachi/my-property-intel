@@ -175,6 +175,7 @@ function CommentRow({ item, localReacts, onReact, onDelete, t }) {
           )}
           <span className="pm-c-time">{relTime(item.created_at, t)}</span>
         </div>
+        {item.represents && <p className="pm-represents" data-testid="represents">{t('代理这个楼盘的中介', 'This agent sells this project')}</p>}
 
         <p className="pm-c-text">{item.text}</p>
 
@@ -296,6 +297,7 @@ export default function AgentReviews({ kind, id, metrics }) {
   const [inpMain, setInpMain] = useState('')
   const [inpSub, setInpSub] = useState('')
   const [attachedCard, setAttachedCard] = useState(null)
+  const [represents, setRepresents] = useState(false)
 
   const refresh = () => {
     listReviews(project).then(r => {
@@ -341,6 +343,10 @@ export default function AgentReviews({ kind, id, metrics }) {
       window.removeEventListener('keydown', onKey)
     }
   }, [open])
+
+  // Each agent has one comment per project, so start from what they declared last time.
+  const declared = Boolean(agentMe && realComments.some(c => c.kind === 'agent' && c.represents && c.author?.ren === agentMe.ren))
+  useEffect(() => { setRepresents(declared) }, [declared, project])
 
   const canPost = Boolean(viewer.signedIn || auth?.user || agentMe)
 
@@ -465,7 +471,7 @@ export default function AgentReviews({ kind, id, metrics }) {
           setBusy(false)
           return
         }
-        r = await postReview({ project, text: cleanText, stance: 'invest', represents: false, card: attachedCard })
+        r = await postReview({ project, text: cleanText, represents, card: attachedCard })
       } else {
         r = await postUserComment({ project, text: cleanText, card: attachedCard })
       }
@@ -629,6 +635,12 @@ export default function AgentReviews({ kind, id, metrics }) {
                     </div>
                   )}
 
+                  {agentMe && (
+                    <label className="pm-declare">
+                      <input type="checkbox" checked={represents} onChange={e => setRepresents(e.target.checked)} data-testid="composer-represents" />
+                      <span>{t('我代理这个楼盘（会公开显示在评语上）', 'I sell this project (shown publicly on my comment)')}</span>
+                    </label>
+                  )}
                   <form className="pm-input-row" onSubmit={submit}>
                     <button
                       type="button"

@@ -641,6 +641,27 @@
   white-space: nowrap;
 }
 
+.pm-declare {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 13px;
+  color: #334155;
+  cursor: pointer;
+}
+.pm-declare input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: #1d4ed8;
+}
+.pm-represents {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9a3412;
+}
 .pm-input-row {
   display: flex;
   align-items: center;

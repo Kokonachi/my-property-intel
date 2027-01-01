@@ -15731,7 +15731,7 @@
       "geo_source": "nominatim",
       "geo_detail": null,
       "on_map": true,
-      "excluded": "Industrial park (Sime UEP Industrial Park): Brickz files these lots under terrace houses, but there is no residential rental market for them on PropertyGuru/Mudah, so no yield is shown.",
+      "excluded": "Industrial park (Sime UEP Industrial Park): sale records file these lots under terrace houses, but there is no residential rental market for them, so no yield is shown.",
       "rent_method": null,
       "rent_estimate": null,
       "tenure": "Freehold",

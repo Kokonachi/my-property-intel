@@ -1,0 +1,32 @@
+{
+ "note": "Internal provenance only. Never import this from src/: the site must not show other portals or link out to them.",
+ "projects": {
+  "nl-aviera": [
+   {
+    "name": "Official site",
+    "url": "https://aviera.com.my/"
+   },
+   {
+    "name": "Tan & Tan project page",
+    "url": "https://www.tantan.com/project/aviera/"
+   },
+   {
+    "name": "The Edge, 19–25 Oct 2026",
+    "url": "https://theedgemalaysia.com/node/822031"
+   }
+  ],
+  "nl-river-park-2b": [
+   {
+    "name": "Official site (permit footer)",
+    "url": "https://riverpark.com.my/"
+   }
+  ]
+ },
+ "named_sources": {
+  "nl-aviera": {
+   "price_and_fee_quotes": "The Edge City & Country, 19-25 Oct 2026 (developer interview)",
+   "maintenance_fee_other_figure": "PropertySifu lists RM0.55 psf (not used)",
+   "typ_table": "Affirm Plus typ table"
+  }
+ }
+}
