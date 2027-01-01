@@ -585,7 +585,7 @@ export default function LaunchDetail({ p }) {
                 {(p.handover_note_zh || p.handover_note) ? <p>{t('交房', 'Handover')}: {t(p.handover_note_zh || p.handover_note, p.handover_note)}</p> : null}
                 {(p.total_units_note || p.total_units_note_zh) ? <p>{t(p.total_units_note_zh || p.total_units_note, p.total_units_note)}</p> : null}
                 {p.transit?.[0] ? <p>{t('轨道交通', 'Transit')}: {t(p.transit[0].zh, p.transit[0].en)}{p.transit[0].official ? ` · ${p.transit[0].official}` : ''}</p> : null}
-                {p.abdullah_hukum ? <p>{t('到 Abdullah Hukum LRT：官网写 3.8 km，PropLaunch 写 1.0 km，这里以官网为准并记下差异。', p.abdullah_hukum.note)}</p> : null}
+                {p.abdullah_hukum ? <p>{t('到 Abdullah Hukum LRT：官网写 3.8 km，公开新盘清单写 1.0 km，这里以官网为准并记下差异。', p.abdullah_hukum.note)}</p> : null}
                 {p.mid_valley ? <p>{t('到 Mid Valley', 'To Mid Valley')}: {t(p.mid_valley.zh, p.mid_valley.en)}{p.mid_valley.source ? ` · ${p.mid_valley.source}` : ''}</p> : null}
                 {p.title_note ? <p>{p.title_note}</p> : null}
               </div>

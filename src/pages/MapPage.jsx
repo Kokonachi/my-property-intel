@@ -17,6 +17,7 @@ import { NavTabs } from '../components/AppNav.jsx'
 import { LAUNCHES } from '../data/launches.js'
 import { LaunchMarkers, LaunchCard } from '../components/LaunchPins.jsx'
 import { CATALOG_LAUNCHES, catalogById, hasLocation } from '../data/launchCatalog.js'
+import { matchesQuery } from '../lib/launchInfo.js'
 import { MapLaunchHead, MapLaunchList, MapLaunchPeek } from '../components/MapLaunchList.jsx'
 import { CandidateMarkers } from '../components/CandidatePins.jsx'
 import { TabBar, LoanSheet, LoansChoice, ModeSwitch } from '../components/Beginner.jsx'
@@ -470,8 +471,7 @@ export default function MapPage() {
   const asking = !holder.loansAnswered
   const peekH = showCand ? 112 : asking ? PEEK_ASK : pro ? PEEK_PRO : PEEK_REGION
   const mapLaunches = useMemo(() => {
-    const needle = q.trim().toLowerCase()
-    return CATALOG_LAUNCHES.filter(p => !needle || p.name.toLowerCase().includes(needle) || (p.area || '').toLowerCase().includes(needle))
+    return CATALOG_LAUNCHES.filter(p => matchesQuery(p, q))
       .sort((a, b) => Number(hasLocation(b)) - Number(hasLocation(a)) || (a.price_min ?? 1e12) - (b.price_min ?? 1e12))
   }, [q])
   const toggleLaunches = () => {

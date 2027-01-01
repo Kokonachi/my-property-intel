@@ -3,10 +3,9 @@ import { useState } from 'react'
 import { useLang } from '../lib/i18n.jsx'
 import { LAUNCHES } from '../data/launches.js'
 import { REAL, DATA_UPDATED } from '../data/real.js'
-import ALL_LAUNCHES from '../data/all_launches.json' with { type: 'json' }
+import { useCatalog, CatalogSearch, CatalogList } from '../components/LaunchCatalog.jsx'
 import SubscribeBox from '../components/SubscribeBox.jsx'
 import { NOTIFICATIONS_READY } from '../lib/features.js'
-const ALL_LAUNCH_COUNT = ALL_LAUNCHES.projects.length
 import { fmtRM } from '../data/properties.js'
 import { useLoanAssumptions } from '../lib/loanAssumptions.js'
 import { rankedLaunches, scoreBand, entryCostOf, areaCompletedStats } from '../lib/launchScore.js'
@@ -115,7 +114,8 @@ export default function LaunchHome() {
   const { goal, holder } = useHolder()
   const [compareOpen, setCompareOpen] = useState(false)
   const home = goal === GOALS.home
-  const rows = rankedLaunches(LAUNCHES, { rate: loan.rate, years: loan.years, ltv: loan.ltv, sortBy: home ? 'entry' : 'score' })
+  const catalog = useCatalog()
+  const rows = rankedLaunches(LAUNCHES.filter(p => catalog.detailIds.has(p.id)), { rate: loan.rate, years: loan.years, ltv: loan.ltv, sortBy: home ? 'entry' : 'score' })
   const areaN = REAL.filter(p => p.area === 'bss').length
   const area = areaCompletedStats('bss')
 
@@ -127,25 +127,32 @@ export default function LaunchHome() {
         <aside className="space-y-2.5 lg:sticky lg:top-[88px]" data-testid="home-controls">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-[24px] sm:text-[28px] font-semibold text-slate-900 leading-[1.1] tracking-[-0.02em]">{t('孟沙南新楼盘', 'New launches in Bangsar South')}</h1>
-            <p className="mt-1.5 text-[13px] text-slate-500 leading-snug" data-testid="scope-line">
-              {t(`收录 ${LAUNCHES.length} 个新盘，拿同区已建成楼盘做对照：二手成交中位 RM${area.medianPsf} psf（${area.n} 个楼盘）。`,
-                `${LAUNCHES.length} launches, checked against completed projects nearby: resale median RM${area.medianPsf} psf (${area.n} projects).`)}
-            </p>
+            <h1 className="text-[24px] sm:text-[28px] font-semibold text-slate-900 leading-[1.1] tracking-[-0.02em]">{t('吉隆坡和雪兰莪新楼盘', 'New launches in KL & Selangor')}</h1>
           </div>
           {home && <FirstBuyerNote compact />}
         </div>
 
+        <CatalogSearch c={catalog} />
+
         <GoalPrompt />
 
-        <section className="rounded-2xl bg-white p-2.5 ring-1 ring-slate-200/80 space-y-2" data-testid="assumptions">
+        {rows.length > 0 && <section className="rounded-2xl bg-white p-2.5 ring-1 ring-slate-200/80 space-y-2" data-testid="assumptions">
           <LoanPctControl variant="header" className="rounded-xl bg-slate-50 border border-slate-200/80 px-2 py-1" />
           <LoansControl className="px-1" />
           {home && <RentPrompt compact />}
-        </section>
+        </section>}
         </aside>
 
         <div className="space-y-2.5" data-testid="home-results">
+        {rows.length > 0 && (
+          <div className="px-1" data-testid="scope-line">
+            <h2 className="text-[17px] font-semibold text-slate-900">{t(`有详细分析的 ${rows.length} 个`, `${rows.length} with full analysis`)}</h2>
+            <p className="mt-0.5 text-[12px] text-slate-500 leading-snug">
+              {t(`都在孟沙南，拿同区已建成楼盘做对照：二手成交中位 RM${area.medianPsf} psf（${area.n} 个楼盘）。`,
+                `In Bangsar South, checked against completed projects nearby: resale median RM${area.medianPsf} psf (${area.n} projects).`)}
+            </p>
+          </div>
+        )}
         <div className="flex flex-col gap-4">
           {rows.map(({ p, s }) => <RankCard key={p.id} p={p} s={s} goal={goal} />)}
         </div>
@@ -156,16 +163,10 @@ export default function LaunchHome() {
             {t(`并排对比这 ${rows.length} 个新盘`, `Compare these ${rows.length} side by side`)}
           </button>
         )}
-        <a href="#/all" data-testid="to-all-launches" className="flex items-center justify-between gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200/80 hover:ring-slate-300 transition">
-          <div>
-            <div className="text-[14px] font-semibold text-slate-900">{t(`浏览吉隆坡与雪兰莪 ${ALL_LAUNCH_COUNT} 个新楼盘目录`, `Browse ${ALL_LAUNCH_COUNT} KL & Selangor new launches`)}</div>
-            <div className="text-[12px] text-slate-500 mt-0.5">{t('按地区、类型、地契与价格筛选搜索', 'Filter and search by area, type, tenure & price')}</div>
-          </div>
-          <span className="shrink-0 text-[14px] font-semibold text-slate-700">→</span>
-        </a>
+        <CatalogList c={catalog} />
         {NOTIFICATIONS_READY && <SubscribeBox source="home" />}
         <a href="#/map" className="block text-center text-[13px] font-medium text-slate-600 hover:text-slate-900 py-1" data-testid="to-map">
-          {t(`看同区 ${areaN} 个已建成楼盘的租金回报 →`, `See yields at ${areaN} completed projects nearby →`)}
+          {t(`看孟沙南 ${areaN} 个已建成楼盘的租金回报 →`, `See yields at ${areaN} completed Bangsar South projects →`)}
         </a>
         <p className="text-center text-[11px] text-slate-400 pb-1" data-testid="data-updated">
           {t(`数据更新：${DATA_UPDATED} · 部分楼盘 iProperty 叫价 ${IPROP_DATE}`, `Data updated ${DATA_UPDATED} · iProperty asking prices for some projects ${IPROP_DATE}`)}
