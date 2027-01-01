@@ -4,6 +4,7 @@ import { Footer } from '../components/ui.jsx'
 import { TierBadge } from '../components/AgentReviews.jsx'
 import { ROOM_LABEL, rm, useUnitText } from '../components/UnitRentals.jsx'
 import { useLang } from '../lib/i18n.jsx'
+import { track } from '../lib/analytics.js'
 import { post, useRentals, waLink } from '../lib/ownerApi.js'
 import { AccountGate } from '../components/Account.jsx'
 import LegacyLink from '../components/LegacyLink.jsx'
@@ -171,7 +172,7 @@ function MyUnit({ u, onChange }) {
         <div className="mt-3 flex flex-wrap gap-2">
           {!u.live && <button onClick={() => send({ action: 'renew' })} disabled={busy} className={quiet} data-testid="renew">{t('还在出租，续 60 天', 'Still for rent, renew 60 days')}</button>}
           {u.agent && <a href={waLink(u.agent.whatsapp, t(`你好，我是 ${name} 的业主，刚在平台授权你出租我的单位：${unitText(u)}，${rm(u.rent)}/月。`, `Hi, I own a unit at ${name} and have just authorised you on the site to let it: ${unitText(u)}, ${rm(u.rent)}/month.`))}
-            target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-full bg-emerald-700 px-4 text-[13px] font-medium text-white" data-testid="tell-agent">{t('WhatsApp 联系中介', 'WhatsApp the agent')}</a>}
+            target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-full bg-emerald-700 px-4 text-[13px] font-medium text-white" data-testid="tell-agent" onClick={() => track('agent_contact', { from: 'owner' })}>{t('WhatsApp 联系中介', 'WhatsApp the agent')}</a>}
           <button onClick={() => setMode('agent')} className={quiet} data-testid="change-agent">{u.agent ? t('更换或取消授权', 'Change or cancel') : t('授权中介', 'Authorise an agent')}</button>
           <button onClick={() => setMode('remove')} className={quiet} data-testid="remove">{t('已租出 / 下架', 'Rented / take down')}</button>
         </div>

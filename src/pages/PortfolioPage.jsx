@@ -15,6 +15,7 @@ import {
   photoSrc, refMaintOf, refRentOf, refSizeOf, sizeChoicesOf,
   computeHolding, summarizePortfolio, TRACKABLE_PROJECTS, DEMO_HOLDINGS,
 } from '../lib/portfolioCalc.js'
+import { track } from '../lib/analytics.js'
 import './PortfolioPage.css'
 
 const AREA_NAMES = {
@@ -1022,6 +1023,7 @@ export default function PortfolioPage({ sub = '' }) {
     const res = payload.id
       ? await updateHolding(payload.id, payload)
       : await addHolding(payload)
+    if (!payload.id) track('holding_saved')  // count only, nothing about the property
     setHoldings(res.holdings || [])
     setEditing(null)
     go('')

@@ -1,5 +1,6 @@
 import { useLang } from '../lib/i18n.jsx'
 import { api } from '../lib/agentApi.js'
+import { track } from '../lib/analytics.js'
 import { useRentals, waLink, projectKey } from '../lib/ownerApi.js'
 
 export const ROOM_LABEL = [
@@ -49,7 +50,7 @@ export default function UnitRentals({ kind, id, name }) {
                 </div>
                 {u.agent?.whatsapp ? (
                   <a href={waLink(u.agent.whatsapp, t(`你好，我想看 ${name} 的出租单位：${unitText(u)}，${rm(u.rent)}/月。`, `Hi, I'd like to view a unit for rent at ${name}: ${unitText(u)}, ${rm(u.rent)}/month.`))}
-                    target="_blank" rel="noopener noreferrer" data-testid="rental-whatsapp"
+                    target="_blank" rel="noopener noreferrer" data-testid="rental-whatsapp" onClick={() => track('agent_contact', { from: 'rental' })}
                     className="shrink-0 inline-flex h-10 items-center rounded-full bg-emerald-700 px-4 text-[14px] font-medium text-white hover:bg-emerald-800">{t('约看房', 'Book viewing')}</a>
                 ) : null}
               </li>
