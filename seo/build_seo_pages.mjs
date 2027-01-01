@@ -96,8 +96,8 @@ function layout({ title, desc, url, jsonld, body, ogImage = '/og.png' }) {
     (jsonld ? '<script type="application/ld+json">' + JSON.stringify(jsonld).replace(/</g, '\\u003c') + '<\/script>\n' : '') +
     '</head>\n<body>\n<header class="top"><a class="brand" href="/"><span class="logo">MY</span><span><b>' + SITE_ZH + '</b><small>' + SITE_EN + '</small></span></a>' +
     '<nav aria-label="资料页 / Pages"><a href="/areas/">地区 Areas</a><a href="/projects/">楼盘 Projects</a><a href="/#/map">互动地图 Map</a></nav></header>\n<main>\n' +
-    body + '\n</main>\n<footer><p>※ 数据来自公开网页（Brickz.my 成交中位价；部分吉隆坡楼盘用 iProperty 同面积叫价 + PropertyGuru / Mudah.my 叫租；有地住宅为区域同类房源估算）。净回报中的管理费、空置、门牌税等为估算假设。叫租不等于实际租金。不构成投资建议。</p>' +
-    '<p>※ Data from public pages (Brickz.my transacted medians; some KL projects use iProperty same-size asking prices + PropertyGuru / Mudah.my asking rents; landed rents are area-level estimates). Net-yield costs (maintenance, vacancy, assessment etc.) are estimated assumptions. Asking rents are not achieved rents. Not investment advice.</p>' +
+    body + '\n</main>\n<footer><p>※ 数据整理自公开资料，仅供参考（房价用成交中位价，部分吉隆坡楼盘用同面积叫价；租金用叫租，有地住宅为区域同类房源估算）。净回报中的管理费、空置、门牌税等为估算假设。叫租不等于实际租金。不构成投资建议。</p>' +
+    '<p>※ Compiled from public information, for reference only (prices are transacted medians, or same-size asking prices for some KL projects; rents are asking rents; landed rents are area-level estimates). Net-yield costs (maintenance, vacancy, assessment etc.) are estimated assumptions. Asking rents are not achieved rents. Not investment advice.</p>' +
     '<p><a href="/privacy/">隐私政策 Privacy Policy</a> · <a href="/terms/">使用条款 Terms of Use</a></p>' +
     '<p><a href="/">' + SITE_ZH + ' 首页 Home</a> · <a href="/areas/">地区 Areas</a> · <a href="/projects/">楼盘 Projects</a> · <a href="/llms.txt">llms.txt</a>' + (UPDATED ? ' · 数据更新 / Updated ' + UPDATED : '') + '</p></footer>\n<script defer src="/mpi-analytics.js"></script>\n</body>\n</html>\n'
 }
@@ -141,7 +141,7 @@ for (const p of projects) {
     zhBits.push('毛回报 ' + pct(p.gross) + (p.net != null ? '，净回报 ' + pct(p.net) : '') + '。')
     if (ip && p.net_costs?.ref_rent != null) zhBits.push('同面积（' + num(p.net_costs.ref_size) + ' sqft）叫租中位 ' + rm(p.net_costs.ref_rent) + '/月。')
     else if (p.rent != null) zhBits.push((landed ? '区域估算月租 ' : '叫租中位 ') + rm(p.rent) + '/月' + (rentN ? '（' + rentN + ' 则' + (landed ? '区域租盘' : '租盘') + '）' : '') + '。')
-    if (ip && p.price != null) zhBits.push('回报按 ' + num(p.size) + ' sqft 单位计算，估值用 iProperty 叫价 ' + rm(p.price) + '（同面积最便宜 3 个挂牌的中间价，' + p.value_source.date + '），不是成交价。')
+    if (ip && p.price != null) zhBits.push('回报按 ' + num(p.size) + ' sqft 单位计算，估值用叫价 ' + rm(p.price) + '（同面积最便宜 3 个挂牌的中间价，' + p.value_source.date + '），不是成交价。')
     else if (p.size) zhBits.push('回报按 ' + num(p.size) + ' sqft 单位计算' + (p.price != null ? '，估值 ' + rm(p.price) : '') + '。')
   } else {
     zhBits.push(p.excluded ? '此楼盘不计算回报。' : '没有租金数据，暂不能计算回报。')
@@ -156,7 +156,7 @@ for (const p of projects) {
     enBits.push('Gross rental yield ' + pct(p.gross) + (p.net != null ? ', net yield ' + pct(p.net) : '') + '.')
     if (ip && p.net_costs?.ref_rent != null) enBits.push('Median asking rent at the same size (' + num(p.net_costs.ref_size) + ' sqft) ' + rm(p.net_costs.ref_rent) + '/month.')
     else if (p.rent != null) enBits.push((landed ? 'Area-estimated rent ' : 'Median asking rent ') + rm(p.rent) + '/month' + (rentN ? ' (' + rentN + (landed ? ' area rent listings' : ' rent ads') + ')' : '') + '.')
-    if (ip && p.price != null) enBits.push('Yield is calculated for a ' + num(p.size) + ' sqft unit, valued at the iProperty asking price of ' + rm(p.price) + ' (middle of the 3 cheapest listings at this size, ' + p.value_source.date + '), not a transacted price.')
+    if (ip && p.price != null) enBits.push('Yield is calculated for a ' + num(p.size) + ' sqft unit, valued at the asking price of ' + rm(p.price) + ' (middle of the 3 cheapest listings at this size, ' + p.value_source.date + '), not a transacted price.')
     else if (p.size) enBits.push('Yield is calculated for a ' + num(p.size) + ' sqft unit' + (p.price != null ? ', value used ' + rm(p.price) : '') + '.')
   } else {
     enBits.push(p.excluded ? 'No yield is shown for this project.' : 'No rent data, so yield cannot be calculated.')
@@ -167,7 +167,7 @@ for (const p of projects) {
 
   const title = p.name + ' 租金回报' + (p.gross != null ? ' ' + pct(p.gross) : '') + ' · ' + a.en + ' | ' + SITE_EN
   const desc = (p.gross != null ? p.name + '（' + a.zh + '）毛回报 ' + pct(p.gross) + (p.net != null ? '，净回报 ' + pct(p.net) : '') + '。' : p.name + '（' + a.zh + '）成交价与租金资料。') +
-    (ip && p.price != null ? '估值用 iProperty 叫价 ' + rm(p.price) + '。' : !ip && p.psf != null ? '成交中位 RM ' + num(p.psf) + ' psf。' : '') + ' ' + enBits.slice(1, 2).join(' ')
+    (ip && p.price != null ? '估值用叫价 ' + rm(p.price) + '。' : !ip && p.psf != null ? '成交中位 RM ' + num(p.psf) + ' psf。' : '') + ' ' + enBits.slice(1, 2).join(' ')
   const photo = p.photo?.src ? '/' + p.photo.src : null
   const others = a.list.filter(x => x !== p)
   const body = '<nav class="bc" aria-label="breadcrumb"><a href="/">首页 Home</a> › <a href="/areas/">地区 Areas</a> › <a href="' + areaUrl(a) + '">' + esc(a.zh) + ' ' + esc(a.en) + '</a> › <span>' + esc(p.name) + '</span></nav>\n' +
@@ -178,7 +178,7 @@ for (const p of projects) {
       stat('净回报 Net yield', p.net != null ? pct(p.net) : null) +
       (ip
         ? stat('同面积月租 Same-size rent', p.net_costs?.ref_rent != null ? rm(p.net_costs.ref_rent) : null, p.net_costs?.ref_size ? num(p.net_costs.ref_size) + ' sqft' : '') +
-          stat('iProperty 叫价 iProperty asking', p.price != null ? rm(p.price) : null, (p.size ? num(p.size) + ' sqft · ' : '') + p.value_source.date)
+          stat('叫价 Asking price', p.price != null ? rm(p.price) : null, (p.size ? num(p.size) + ' sqft · ' : '') + p.value_source.date)
         : stat(landed ? '区域估算月租 Area rent' : '中位月租 Median rent', p.rent != null ? rm(p.rent) : null, rentN ? rentN + ' 则租盘 rent ads' : '') +
           stat('成交 psf Transacted psf', p.psf != null ? 'RM ' + num(p.psf) : null, p.tx?.count ? p.tx.count + ' 宗成交 sales' : '') +
           stat('成交中位价 Median sale price', p.tx?.price_median != null ? rm(p.tx.price_median) : null) +
@@ -188,7 +188,7 @@ for (const p of projects) {
     '<section lang="en"><h2>Summary</h2><p>' + esc(enBits.join(' ')) + '</p></section>' +
     (p.excluded ? '<p class="note">' + esc(p.excluded) + '</p>' : '') +
     (!ip && period ? '<p class="note">成交记录期间 / Transaction period: ' + period + '</p>' : '') +
-    (ip ? '<p class="note">估值来源 / Value source: iProperty 叫价 asking price, ' + esc(p.value_source.date) + (p.value_source.cheapest3?.length ? ' · 最便宜 3 个 / 3 cheapest: ' + p.value_source.cheapest3.map(x => rm(x.price)).join(' / ') : '') + '</p>' : '') +
+    (ip ? '<p class="note">估值 / Value used: 叫价 asking price, ' + esc(p.value_source.date) + (p.value_source.cheapest3?.length ? ' · 最便宜 3 个 / 3 cheapest: ' + p.value_source.cheapest3.map(x => rm(x.price)).join(' / ') : '') + '</p>' : '') +
     (p.scraped_at ? '<p class="note">本楼盘资料收集于 / Data collected ' + esc(String(p.scraped_at).slice(0, 10)) + '</p>' : '') +
     (UPDATED ? '<p class="note">数据更新 / Updated: ' + UPDATED + '</p>' : '') +
     '<p class="cta"><a class="btn" href="' + p._app + '">在互动页面查看月供与租金对比 · Open interactive page (instalment vs rent)</a></p>' +
@@ -213,7 +213,7 @@ for (const p of projects) {
             p.net != null ? { '@type': 'PropertyValue', name: 'Net rental yield', value: +(+p.net).toFixed(2), unitText: '%' } : null,
             ip && p.net_costs?.ref_rent != null ? { '@type': 'PropertyValue', name: 'Median asking monthly rent at the same size', value: Math.round(p.net_costs.ref_rent), unitText: 'MYR/month' }
               : p.rent != null ? { '@type': 'PropertyValue', name: landed ? 'Area-estimated monthly rent' : 'Median asking monthly rent', value: Math.round(p.rent), unitText: 'MYR/month' } : null,
-            ip && p.price != null ? { '@type': 'PropertyValue', name: 'iProperty asking price used for yield (' + p.value_source.date + ')', value: Math.round(p.price), unitText: 'MYR' } : null,
+            ip && p.price != null ? { '@type': 'PropertyValue', name: 'Asking price used for yield (' + p.value_source.date + ')', value: Math.round(p.price), unitText: 'MYR' } : null,
             !ip && p.psf != null ? { '@type': 'PropertyValue', name: 'Median transacted price per sqft', value: Math.round(p.psf), unitText: 'MYR/sqft' } : null,
             !ip && p.tx?.count != null ? { '@type': 'PropertyValue', name: 'Recorded transactions', value: p.tx.count } : null,
             p.tenure ? { '@type': 'PropertyValue', name: 'Tenure', value: p.tenure } : null,
@@ -339,7 +339,7 @@ fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sm)
 const llms = '# ' + SITE_ZH + ' · ' + SITE_EN + '\n\n' +
   '> 吉隆坡与雪兰莪 ' + projects.length + ' 个已建成楼盘（' + areas.length + ' 个地区）的成交价、租金、毛回报与净回报，以及 ' + launches.length + ' 个孟沙南新楼盘的价格、月供与租金对比。中英双语。\n' +
   '> Rental yields (gross and net), transacted prices and rents for ' + projects.length + ' completed projects in ' + areas.length + ' areas of Kuala Lumpur and Selangor, Malaysia, plus ' + launches.length + ' new launches in Bangsar South. Chinese and English.\n\n' +
-  'Data: transacted prices from Brickz.my; some KL projects are valued at iProperty same-size asking prices (2026-12-13) instead of transacted prices; asking rents from PropertyGuru and Mudah.my (landed rents are area-level estimates). Net yield deducts estimated maintenance, vacancy (1 month a year), assessment, quit rent and insurance. Asking rents are not achieved rents. Not investment advice.' + (UPDATED ? ' Data updated ' + UPDATED + '.' : '') + '\n\n' +
+  'Data: compiled from public information, for reference only. Prices are transacted medians; some KL projects are valued at same-size asking prices (2026-12-13) instead; rents are asking rents (landed rents are area-level estimates). Net yield deducts estimated maintenance, vacancy (1 month a year), assessment, quit rent and insurance. Asking rents are not achieved rents. Not investment advice.' + (UPDATED ? ' Data updated ' + UPDATED + '.' : '') + '\n\n' +
   'The interactive app lives at ' + SITE + '/ and uses hash routes (#/map, #/property/<id>, #/launch/<id>). The pages below are static HTML versions that can be read without JavaScript.\n\n' +
   '## Key pages\n\n' +
   '- [Interactive app (home)](' + SITE + '/): new launches in Bangsar South, loan settings, yield map\n' +

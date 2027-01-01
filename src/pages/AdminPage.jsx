@@ -5,10 +5,11 @@ import { DocLoader } from '../components/admin/Docs.jsx'
 import { AgentDetail } from '../components/admin/AgentDetail.jsx'
 import { AgentRows, Filters, Search, STATUS_ORDER } from '../components/admin/AgentList.jsx'
 import { Comments } from '../components/admin/Comments.jsx'
-import { Btn, field, STATUS, IcShield, IcUsers, IcComment, IcRotate, IcLogout, IcExternal, IcCopy, IcCheck, IcEye, IcEyeOff, sinceText } from '../components/admin/kit.jsx'
+import { Rentals } from '../components/admin/Rentals.jsx'
+import { Btn, field, STATUS, IcShield, IcUsers, IcComment, IcHome, IcRotate, IcLogout, IcExternal, IcCopy, IcCheck, IcEye, IcEyeOff, sinceText } from '../components/admin/kit.jsx'
 
 const KEY = 'mpi-admin-token'
-const VIEWS = ['pending', 'agents', 'reviews']
+const VIEWS = ['pending', 'agents', 'reviews', 'rentals']
 
 /** One call to /api/admin. Returns { ok, status, ...data }; error is always set when ok is false. */
 async function request(tok, query, body) {
@@ -68,7 +69,7 @@ function Login({ onLogin, busy, problem, lockedUntil }) {
         <div className="flex items-start justify-between gap-3">
           <h1 className="text-[20px] font-semibold text-slate-900">{t('登录后台', 'Sign in to the back office')}</h1><LangToggle className="shadow-none" />
         </div>
-        <p className="mt-1 text-[14px] text-slate-600">{t('审核中介、管理评语和积分。', 'Review agents, moderate comments and manage points.')}</p>
+        <p className="mt-1 text-[14px] text-slate-600">{t('审核中介，管理评论、出租登记和积分。', 'Review agents, moderate comments and rental listings, manage points.')}</p>
         <label htmlFor="admin-key" className="mt-5 block text-[13px] font-medium text-slate-800">{t('管理员密钥', 'Admin key')}</label>
         <div className="relative mt-1.5">
           <input id="admin-key" type={show ? 'text' : 'password'} value={key} onChange={e => setKey(e.target.value)} autoComplete="current-password" autoFocus aria-invalid={!!message} aria-describedby={message ? 'admin-login-msg' : undefined} className={`${field} h-11 pr-12`} data-testid="admin-token" />
@@ -146,7 +147,7 @@ export default function AdminPage() {
   const text = useProblemText()
   const route = useRoute()
   const [tok, setTok] = useState(() => { try { return sessionStorage.getItem(KEY) || '' } catch { return '' } })
-  const [data, setData] = useState(null) // { agents, reviews }
+  const [data, setData] = useState(null) // { agents, reviews (agents' and users' comments), units }
   const [problem, setProblem] = useState('')
   const [lockedUntil, setLockedUntil] = useState(0)
   const [busy, setBusy] = useState(false)
@@ -167,16 +168,20 @@ export default function AdminPage() {
   }
   async function load(key, why = 'expired') {
     setLoading(true)
-    // One after the other, so a wrong key counts as one failed attempt, not two.
+    // Agents first and the rest after it, so a wrong key counts as one failed attempt, not four.
     const a = await request(key, '?view=agents')
-    const r = a.ok ? await request(key, '?view=reviews') : a
+    const more = a.ok ? await Promise.all(['reviews', 'comments', 'rentals'].map(v => request(key, `?view=${v}`))) : [a]
+    const r = more.find(x => !x.ok) || more[0]
     setLoading(false)
     if (refused(r, why)) return false
     if (!r.ok) { setProblem(r.error); return false }
     setProblem('')
+    const rows = v => (Array.isArray(v) ? v : []).filter(x => isRecord(x) && typeof x.id === 'string' && typeof x.project === 'string')
     setData({
       agents: (Array.isArray(a.agents) ? a.agents : []).map(safeAgent).filter(Boolean),
-      reviews: (Array.isArray(r.reviews) ? r.reviews : []).filter(x => isRecord(x) && typeof x.id === 'string' && typeof x.text === 'string' && typeof x.project === 'string'),
+      reviews: [...rows(more[0].reviews), ...rows(more[1].comments).map(c => ({ ...c, kind: 'user', helpful: c.likes }))]
+        .filter(x => typeof x.text === 'string').sort((x, y) => String(y.updated_at).localeCompare(String(x.updated_at))),
+      units: rows(more[2].units),
     })
     return true
   }
@@ -226,6 +231,7 @@ export default function AdminPage() {
       approve: t(`已通过 ${who}`, `${who} approved`), reject: t(`已拒绝 ${who}`, `${who} rejected`), suspend: t(`已暂停 ${who}`, `${who} suspended`),
       points: t(`已更新 ${who} 的积分`, `Points updated for ${who}`), feature: t('已设为精选', 'Comment featured'), unfeature: t('已取消精选', 'Comment unfeatured'),
       hide: t('已隐藏，买家看不到了', 'Hidden from buyers'), unhide: t('已恢复显示', 'Comment restored'),
+      hide_unit: t('已隐藏，租客看不到了', 'Hidden from tenants'), unhide_unit: t('已恢复显示', 'Listing restored'),
     }[body.action] })
     // The queue moves on by itself: next in line on a computer, back to the list on a phone.
     if (route.view === 'pending' && route.id) go('pending')
@@ -238,12 +244,12 @@ export default function AdminPage() {
   const oldest = waiting.map(a => a.submitted_at || a.created_at).filter(Boolean).sort()[0]
   const title = {
     pending: waiting.length ? t(`${waiting.length} 位中介等你审核`, `${waiting.length} agent${waiting.length > 1 ? 's' : ''} waiting for you`) : t('待审核', 'To review'),
-    agents: t('全部中介', 'All agents'), reviews: t('评语管理', 'Comments'),
+    agents: t('全部中介', 'All agents'), reviews: t('评论管理', 'Comments'), rentals: t('出租登记', 'Rental listings'),
   }[route.view]
   const note = route.view === 'pending' && oldest ? t(`最久的等了 ${sinceText(oldest, t)}`, `Longest wait: ${sinceText(oldest, t)}`) : ''
-  const nav = [['pending', IcShield, t('待审核', 'To review')], ['agents', IcUsers, t('中介', 'Agents')], ['reviews', IcComment, t('评语', 'Comments')]]
+  const nav = [['pending', IcShield, t('待审核', 'To review')], ['agents', IcUsers, t('中介', 'Agents')], ['reviews', IcComment, t('评论', 'Comments')], ['rentals', IcHome, t('出租', 'Rentals')]]
   const count = n => n > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#fde047] px-1.5 text-[12px] font-semibold tabular-nums text-slate-900" data-testid="admin-pending-count">{n}</span>
-  const inDetail = !!route.id && route.view !== 'reviews'
+  const inDetail = !!route.id && !['reviews', 'rentals'].includes(route.view)
 
   return (
     <DocLoader.Provider value={loadDoc}>
@@ -281,11 +287,12 @@ export default function AdminPage() {
           <div className="min-h-0 flex-1">
             {!data ? (loading && <Loading />) : route.view === 'reviews'
               ? <Comments key={route.agent || ''} reviews={data.reviews} agents={data.agents} agentId={route.agent} busy={busy} act={act} />
+              : route.view === 'rentals' ? <Rentals units={data.units} agents={data.agents} busy={busy} act={act} />
               : <Agents key={route.view} view={route.view} all={data.agents} reviews={data.reviews} route={route} busy={busy} act={act} />}
           </div>
         </main>
 
-        {!inDetail && <nav aria-label={t('后台栏目', 'Back office sections')} className="grid shrink-0 grid-cols-3 bg-slate-900 pb-[env(safe-area-inset-bottom)] lg:hidden">
+        {!inDetail && <nav aria-label={t('后台栏目', 'Back office sections')} className="grid shrink-0 grid-cols-4 bg-slate-900 pb-[env(safe-area-inset-bottom)] lg:hidden">
           {nav.map(([id, Ic, label]) => (
             <a key={id} href={`#/admin?view=${id}`} aria-current={route.view === id ? 'page' : undefined}
               className={`flex h-14 items-center justify-center gap-1.5 text-[14px] font-medium ${route.view === id ? 'text-white' : 'text-slate-400'}`}>

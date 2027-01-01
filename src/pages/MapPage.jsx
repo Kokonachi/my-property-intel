@@ -680,14 +680,14 @@ export default function MapPage() {
           <div className="flex items-end justify-between mb-4">
             <div>
               <h2 className="text-[20px] font-bold text-slate-900">{countLabel}</h2>
-              <div className="text-[13px] text-slate-600">{metric === 'gross' ? t('平均毛回报', 'Avg gross yield') : t('平均净回报', 'Avg net yield')} <b className="text-slate-900">{avg.toFixed(2)}%</b> · {t('Brickz 成交 / iProperty 叫价 + PropertyGuru/Mudah 租盘', 'Brickz transactions / iProperty asking + PropertyGuru/Mudah rent ads')}</div>
+              <div className="text-[13px] text-slate-600">{metric === 'gross' ? t('平均毛回报', 'Avg gross yield') : t('平均净回报', 'Avg net yield')} <b className="text-slate-900">{avg.toFixed(2)}%</b> · {t('按成交价或叫价，以及叫租计算', 'Based on sale or asking prices, and asking rents')}</div>
             </div>
             <select value={sort} onChange={e => setSort(e.target.value)} className="rounded-full border border-slate-300 px-3 py-1.5 text-[13px] bg-white" aria-label="sort">
               {SORTS.map(s => <option key={s.id} value={s.id}>{tl(s)}</option>)}
             </select>
           </div>
           {listBody(false)}
-          <p className="text-[12px] text-slate-600 mt-8">{t('※ 数据来自公开网页的小规模抓取，叫租不等于实际租金；有地住宅租金为区域同类房源估算；净回报的费用为估算假设。不构成投资建议。', '※ Data from a small scrape of public pages; asking rents are not achieved rents; landed rents are area-level estimates; net-yield costs are estimated assumptions. Not investment advice.')} Map © OpenFreeMap / OpenMapTiles / OSM contributors; imagery © Esri.</p>
+          <p className="text-[12px] text-slate-600 mt-8">{t('※ 数据整理自公开资料，仅供参考；叫租不等于实际租金；有地住宅租金为区域同类房源估算；净回报的费用为估算假设。不构成投资建议。', '※ Compiled from public information, for reference only; asking rents are not achieved rents; landed rents are area-level estimates; net-yield costs are estimated assumptions. Not investment advice.')} Map © OpenFreeMap / OpenMapTiles / OSM contributors; imagery © Esri.</p>
           </>}
         </section>
 

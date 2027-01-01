@@ -4,13 +4,12 @@
 // POST   /api/reviews  { action: 'user_comment', project, text, card? }  (Google session cookie)
 // POST   /api/reviews  { action: 'delete_user_comment', project, id }    (Google session cookie)
 // POST   /api/reviews  { action: 'react', id, emoji }                    (up | fire | eyes)
-// POST   /api/reviews  { action: 'helpful', id }                         (legacy REN helpful vote)
 // POST   /api/reviews  (Bearer agent token) { project, text, stance, represents, card? }
 // DELETE /api/reviews?project=...  (Bearer agent token)
 import { randomBytes } from 'node:crypto'
 import { readBody, sha, clean, clientIp, queryOf } from './_lib/http.js'
 import { storeReady, getJSON, putJSON, listPaths, remove } from './_lib/store.js'
-import { agentFromReq, agentForComment, loadAgent, saveAgent, addPoints, publicAgent } from './_lib/agents.js'
+import { agentFromReq, agentForUser, agentForComment, loadAgent, saveAgent, addPoints, publicAgent } from './_lib/agents.js'
 import { getSession } from './_lib/session.js'
 import { POINTS, tierRank, canShowContact } from '../src/lib/agentTiers.js'
 
@@ -32,6 +31,7 @@ function envPrefix() {
 export const reviewPath = (project, agentId) => `${envPrefix()}reviews/${project}/${agentId}.json`
 const userCommentPath = (project, cid) => `${envPrefix()}comments/${project}/${cid}.json`
 const reactionVotePath = (safeId, emoji, voter) => `${envPrefix()}reactions/${safeId}/${emoji}/${voter}.json`
+const likePaidPath = (safeId, voter) => `${envPrefix()}likes-paid/${safeId}/${voter}.json`
 const userRatePath = subHash => `${envPrefix()}rate/ucomment-${subHash}.json`
 
 function parseReviewId(id) {
@@ -246,6 +246,8 @@ export default async function handler(req, res) {
     if (!a) return res.status(401).json({ ok: false, error: 'not_signed_in' })
     const project = String(q.project || '')
     if (!PROJECT.test(project)) return res.status(400).json({ ok: false, error: 'invalid_project' })
+    // A comment an admin hid stays on record, so it cannot be deleted and posted again.
+    if ((await getJSON(reviewPath(project, a.id)))?.hidden) return res.status(403).json({ ok: false, error: 'hidden_by_admin' })
     await remove(reviewPath(project, a.id))
     return res.status(200).json({ ok: true })
   }
@@ -355,31 +357,20 @@ export default async function handler(req, res) {
       active = true
     }
     doc.reactions = reactions
-    if (emoji === 'up' && rRef) doc.helpful = reactions.up
+    if (emoji === 'up' && rRef) {
+      doc.helpful = reactions.up
+      // A like pays the agent once per signed-in person. The marker stays after an un-like, so like/un-like cannot pay twice.
+      if (active && session?.sub && (await agentForUser(session))?.id !== rRef.agentId
+        && await putJSON(likePaidPath(safeId, voter), { at: new Date().toISOString() }, { overwrite: false })) {
+        await addPoints(rRef.agentId, POINTS.helpful, `helpful:${rRef.project}`)
+        doc.helpful_paid = (doc.helpful_paid || 0) + 1
+      }
+    }
     await putJSON(targetPath, doc)
     return res.status(200).json({ ok: true, reactions, active })
   }
 
-  // 4) Legacy REN helpful vote
-  if (b.action === 'helpful') {
-    const ref = parseReviewId(b.id)
-    if (!ref) return res.status(400).json({ ok: false, error: 'invalid_id' })
-    const path = reviewPath(ref.project, ref.agentId)
-    const r = await getJSON(path)
-    if (!r || r.hidden) return res.status(404).json({ ok: false, error: 'not_found' })
-    const me = await agentFromReq(req)
-    if (me && me.id === ref.agentId) return res.status(400).json({ ok: false, error: 'own_review' })
-    const voter = sha(`${clientIp(req)}|${process.env.VOTE_SALT || 'mpi'}`, 32)
-    const fresh = await putJSON(`${envPrefix()}votes/${ref.project}~${ref.agentId}/${voter}.json`, { at: new Date().toISOString() }, { overwrite: false })
-    if (!fresh) return res.status(200).json({ ok: true, already: true, helpful: r.helpful || 0 })
-    r.helpful = (r.helpful || 0) + 1
-    r.reactions = { up: r.helpful, fire: r.reactions?.fire || 0, eyes: r.reactions?.eyes || 0 }
-    await putJSON(path, r)
-    await addPoints(ref.agentId, POINTS.helpful, `helpful:${r.project}`)
-    return res.status(200).json({ ok: true, helpful: r.helpful })
-  }
-
-  // 5) REN agent posts/edits a review (now also supports optional embedded position card)
+  // 4) REN agent posts/edits a review (now also supports optional embedded position card)
   const a = await agentFromReq(req)
   if (!a) return res.status(401).json({ ok: false, error: 'not_signed_in' })
   if (a.status !== 'approved') return res.status(403).json({ ok: false, error: 'not_verified', status: a.status })

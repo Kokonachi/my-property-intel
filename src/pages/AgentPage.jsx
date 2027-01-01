@@ -171,8 +171,8 @@ function Dashboard({ agent }) {
         </div>
         <div className="mt-3 text-[13px] text-slate-700">
           {t('怎么赚积分：', 'How to earn: ')}
-          {t(`发表一条楼盘评语 +${POINTS.review}，每位买家点“有帮助” +${POINTS.helpful}，被选为编辑精选 +${POINTS.featured}。违规被隐藏 ${POINTS.hidden}，并扣回该评语所得积分。`,
-            `post a comment on a project +${POINTS.review}, each buyer who marks it helpful +${POINTS.helpful}, picked as featured +${POINTS.featured}. A comment hidden for breaking the rules costs ${POINTS.hidden} and loses what it earned.`)}
+          {t(`发表一条楼盘评语 +${POINTS.review}，每位登录用户给你的评语点 👍 +${POINTS.helpful}（每人每条只算一次），被选为编辑精选 +${POINTS.featured}。违规被隐藏 ${POINTS.hidden}，并扣回该评语所得积分。`,
+            `post a comment on a project +${POINTS.review}, each signed-in person who gives it a 👍 +${POINTS.helpful} (once per person per comment), picked as featured +${POINTS.featured}. A comment hidden for breaking the rules costs ${POINTS.hidden} and loses what it earned.`)}
         </div>
         <ul className="mt-3 grid sm:grid-cols-2 gap-2">
           {TIERS.map(x => (

@@ -3,10 +3,13 @@
 
 export const POINTS = {
   review: 10,        // first published comment on a project (editing it later earns nothing more)
-  helpful: 2,        // each buyer who marks the comment helpful (one vote per buyer per comment)
+  helpful: 2,        // each signed-in person who gives the comment a 👍 (paid once per person per comment)
   featured: 30,      // admin picks the comment as featured
   hidden: -10,       // admin hides the comment (its earned points are also removed)
 }
+
+/** Points an agent loses when a comment is hidden: the penalty plus what it earned. helpful_paid = likes that paid points. */
+export const hideDelta = r => POINTS.hidden - POINTS.review - (r.helpful_paid || 0) * POINTS.helpful - (r.featured_paid ? POINTS.featured : 0)
 
 export const TIERS = [
   { id: 'new', min: 0, zh: '新人', en: 'Newcomer', color: 'bg-slate-100 text-slate-700',

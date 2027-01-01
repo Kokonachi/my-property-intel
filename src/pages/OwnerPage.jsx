@@ -153,9 +153,11 @@ function MyUnit({ u, onChange }) {
           <a href={p?.href || '#/map'} className="text-[16px] font-semibold text-slate-900 hover:underline">{name}</a>
           <div className="text-[14px] text-slate-700">{rm(u.rent)}{t('/月', '/month')} · {unitText(u)}</div>
         </div>
-        <span className={`shrink-0 rounded-full px-2.5 py-1 text-[12px] font-semibold ${u.live ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-900'}`}>{u.live ? t('出租中', 'For rent') : t('已过期', 'Expired')}</span>
+        <span className={`shrink-0 rounded-full px-2.5 py-1 text-[12px] font-semibold ${u.live ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-900'}`}>{u.live ? t('出租中', 'For rent') : u.hidden ? t('平台已下架', 'Taken down') : t('已过期', 'Expired')}</span>
       </div>
-      <p className="mt-1.5 text-[13px] text-slate-700" data-testid="my-unit-agent">{u.agent
+      <p className="mt-1.5 text-[13px] text-slate-700" data-testid="my-unit-agent">{u.hidden
+        ? t('平台审核后下架了这条登记，租客看不到它。你可以删除它。', 'The site took this listing down after a review, so tenants cannot see it. You can delete it.')
+        : u.agent
         ? t(`已授权 ${u.agent.name}（${u.agent.ren}）代你回复租客和带看房。`, `${u.agent.name} (${u.agent.ren}) answers tenants and does viewings for you.`)
         : t('还没有授权中介，租客暂时联系不到这个单位。', 'No agent authorised, so tenants cannot ask about this unit yet.')}</p>
       {mode === 'agent' ? (
@@ -170,14 +172,14 @@ function MyUnit({ u, onChange }) {
         </div>
       ) : (
         <div className="mt-3 flex flex-wrap gap-2">
-          {!u.live && <button onClick={() => send({ action: 'renew' })} disabled={busy} className={quiet} data-testid="renew">{t('还在出租，续 60 天', 'Still for rent, renew 60 days')}</button>}
-          {u.agent && <a href={waLink(u.agent.whatsapp, t(`你好，我是 ${name} 的业主，刚在平台授权你出租我的单位：${unitText(u)}，${rm(u.rent)}/月。`, `Hi, I own a unit at ${name} and have just authorised you on the site to let it: ${unitText(u)}, ${rm(u.rent)}/month.`))}
+          {!u.live && !u.hidden && <button onClick={() => send({ action: 'renew' })} disabled={busy} className={quiet} data-testid="renew">{t('还在出租，续 60 天', 'Still for rent, renew 60 days')}</button>}
+          {u.agent && !u.hidden && <a href={waLink(u.agent.whatsapp, t(`你好，我是 ${name} 的业主，刚在平台授权你出租我的单位：${unitText(u)}，${rm(u.rent)}/月。`, `Hi, I own a unit at ${name} and have just authorised you on the site to let it: ${unitText(u)}, ${rm(u.rent)}/month.`))}
             target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-full bg-emerald-700 px-4 text-[13px] font-medium text-white" data-testid="tell-agent" onClick={() => track('agent_contact', { from: 'owner' })}>{t('WhatsApp 联系中介', 'WhatsApp the agent')}</a>}
-          <button onClick={() => setMode('agent')} className={quiet} data-testid="change-agent">{u.agent ? t('更换或取消授权', 'Change or cancel') : t('授权中介', 'Authorise an agent')}</button>
-          <button onClick={() => setMode('remove')} className={quiet} data-testid="remove">{t('已租出 / 下架', 'Rented / take down')}</button>
+          {!u.hidden && <button onClick={() => setMode('agent')} className={quiet} data-testid="change-agent">{u.agent ? t('更换或取消授权', 'Change or cancel') : t('授权中介', 'Authorise an agent')}</button>}
+          <button onClick={() => setMode('remove')} className={quiet} data-testid="remove">{u.hidden ? t('删除', 'Delete') : t('已租出 / 下架', 'Rented / take down')}</button>
         </div>
       )}
-      {u.agent && !mode && <p className="mt-2 text-[12px] text-slate-600">{t('只有你按 WhatsApp 联系，中介才会看到你的号码。', 'The agent sees your number only if you choose to WhatsApp them.')}</p>}
+      {u.agent && !u.hidden && !mode && <p className="mt-2 text-[12px] text-slate-600">{t('只有你按 WhatsApp 联系，中介才会看到你的号码。', 'The agent sees your number only if you choose to WhatsApp them.')}</p>}
       {state === 'error' && <p className="mt-2 text-[13px] text-rose-700" role="alert">{t('没有成功，请再试一次。', 'That did not work. Please try again.')}</p>}
     </li>
   )
