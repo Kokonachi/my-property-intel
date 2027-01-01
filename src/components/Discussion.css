@@ -263,29 +263,12 @@
   gap: 16px;
   background: #ffffff;
 }
-.pm-sample-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  font-size: 12px;
-  font-weight: 600;
-  color: #334155;
-}
-.pm-sample-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: #fef3c7;
-  color: #92400e;
-  font-size: 11px;
-  font-weight: 800;
-  flex-shrink: 0;
+.pm-empty {
+  margin: 0;
+  padding: 20px 12px;
+  text-align: center;
+  font-size: 14px;
+  color: #475569;
 }
 
 /* Single Comment Row */
@@ -377,10 +360,6 @@
 .pm-badge.user {
   background: #f3e8ff;
   color: #6b21a8;
-}
-.pm-badge.sample {
-  background: #fef3c7;
-  color: #92400e;
 }
 .pm-c-time {
   font-size: 11px;

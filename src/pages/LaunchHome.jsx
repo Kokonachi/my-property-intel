@@ -5,6 +5,7 @@ import { LAUNCHES } from '../data/launches.js'
 import { REAL, DATA_UPDATED } from '../data/real.js'
 import ALL_LAUNCHES from '../data/all_launches.json' with { type: 'json' }
 import SubscribeBox from '../components/SubscribeBox.jsx'
+import { NOTIFICATIONS_READY } from '../lib/features.js'
 const ALL_LAUNCH_COUNT = ALL_LAUNCHES.projects.length
 import { fmtRM } from '../data/properties.js'
 import { useLoanAssumptions } from '../lib/loanAssumptions.js'
@@ -162,7 +163,7 @@ export default function LaunchHome() {
           </div>
           <span className="shrink-0 text-[14px] font-semibold text-slate-700">→</span>
         </a>
-        <SubscribeBox source="home" />
+        {NOTIFICATIONS_READY && <SubscribeBox source="home" />}
         <a href="#/map" className="block text-center text-[13px] font-medium text-slate-600 hover:text-slate-900 py-1" data-testid="to-map">
           {t(`看同区 ${areaN} 个已建成楼盘的租金回报 →`, `See yields at ${areaN} completed projects nearby →`)}
         </a>
