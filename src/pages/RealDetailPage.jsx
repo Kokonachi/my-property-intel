@@ -323,7 +323,8 @@ export default function RealDetailPage({ p }) {
 
   const quote = useQuoteOverrides(p.id)
   const fallbackKey = defaultTypKey(buckets, p)
-  const userPicked = !!(quote.selected && (buckets.some(b => typKey(b) === quote.selected && (!ip || b.value)) || quote.selected === 'default'))
+  // 'default' (saved when the headline price is edited before a unit type is picked) matches no row, so it is not a pick.
+  const userPicked = !!quote.selected && buckets.some(b => typKey(b) === quote.selected && (!ip || b.value))
   const selectedKey = userPicked ? quote.selected : fallbackKey
   const selectedRow = buckets.find(b => typKey(b) === selectedKey) || null
   // Until the user picks a unit type, cash-flow uses the same size/rent/value as the yield (net_costs.ref_*).
