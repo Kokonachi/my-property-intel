@@ -13,7 +13,7 @@ import DistrictLayer from '../components/DistrictLayer.jsx'
 import { REGION_BOUNDS, inRegion, regionName } from '../lib/districts.js'
 import Basemap from '../components/Basemap.jsx'
 import { useLang, LangToggle } from '../lib/i18n.jsx'
-import { NavTabs } from '../components/AppNav.jsx'
+import { AccountButtons, NavTabs } from '../components/AppNav.jsx'
 import { LAUNCHES } from '../data/launches.js'
 import { LaunchMarkers, LaunchCard } from '../components/LaunchPins.jsx'
 import { CATALOG_LAUNCHES, catalogById, hasLocation } from '../data/launchCatalog.js'
@@ -664,12 +664,13 @@ export default function MapPage() {
 
   return (
     <div className="h-full flex flex-col bg-white" style={{ '--peek-h': `${(sel || selectedLaunch || selectedCand) ? PEEK_REGION : peekH}px` }}>
-      <header className="hidden md:flex h-[72px] shrink-0 items-center gap-4 px-6 border-b border-slate-200 bg-white z-[1100] relative">
+      <header className="hidden md:flex h-[72px] shrink-0 items-center gap-2 lg:gap-4 px-6 border-b border-slate-200 bg-white z-[1100] relative">
         <Logo />
-        <NavTabs active="map" className="lg:shrink-0" />
-        <div className="flex-1 max-w-[560px] mx-auto">{searchBar}</div>
+        <NavTabs active="map" className="shrink-0" />
+        <div className="flex-1 min-w-0 max-w-[560px] mx-auto">{searchBar}</div>
         <div className="hidden xl:block text-[12px] text-slate-600 text-right leading-tight">{countLabel}<br />{t('更新', 'Updated')} {REAL_META.generated_at?.slice(0, 10)}</div>
         <ModeSwitch />
+        <AccountButtons />
         <LangToggle />
       </header>
       {pro && !showCand && <div className="hidden md:flex items-center gap-2 px-6 py-3 border-b border-slate-100 overflow-x-auto no-scrollbar bg-white">{chips}</div>}

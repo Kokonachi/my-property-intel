@@ -8,7 +8,7 @@ import AgentReviews, { DiscussionEntryBar } from '../components/AgentReviews.jsx
 import ShareButton from '../components/ShareButton.jsx'
 import ProjectPhoto from '../components/ProjectPhoto.jsx'
 import { useLang, LangToggle } from '../lib/i18n.jsx'
-import { NavTabs } from '../components/AppNav.jsx'
+import { AccountButtons, NavTabs } from '../components/AppNav.jsx'
 import YieldMapPane from '../components/YieldMapPane.jsx'
 import { areaCompletedStats } from '../lib/launchScore.js'
 import { LoanPctControl, LoanRateYears, LtvCompare } from '../components/LtvVerdict.jsx'
@@ -368,18 +368,19 @@ export default function RealDetailPage({ p }) {
 
   return (
     <div className="min-h-full md:h-full md:min-h-0 md:overflow-hidden bg-[#f6f7f8] md:bg-white flex flex-col">
-      <header className="hidden md:flex h-[72px] shrink-0 items-center gap-4 px-6 border-b border-slate-200 bg-white z-[1100] relative">
+      <header className="hidden md:flex h-[72px] shrink-0 items-center gap-2 lg:gap-4 px-6 border-b border-slate-200 bg-white z-[1100] relative">
         <Logo />
-        <NavTabs active="map" className="lg:shrink-0" />
-        <div className="flex-1 max-w-[560px] mx-auto">
+        <NavTabs active="map" className="shrink-0" />
+        <div className="max-lg:overflow-hidden max-lg:invisible flex-1 min-w-0 max-w-[560px] mx-auto">
           <div className="flex items-center gap-2 rounded-full bg-white border border-slate-200 shadow-[0_3px_12px_rgba(15,23,42,.12)] pl-4 pr-1.5 py-1.5 w-full">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0f172a" strokeWidth="2"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg>
             <input onKeyDown={goMap} readOnly onFocus={() => { window.location.hash = '#/map' }} placeholder={t('搜索楼盘或地区', 'Search project or area')} className="flex-1 min-w-0 bg-transparent text-sm outline-none py-1 cursor-pointer" data-testid="search" aria-label={t('搜索楼盘或地区', 'Search project or area')} />
           </div>
         </div>
-        <div className="text-[12px] text-slate-600 text-right leading-tight whitespace-nowrap shrink-0">{t('更新', 'Updated')} {UPDATED}</div>
+        <div className="hidden 2xl:block text-[12px] text-slate-600 text-right leading-tight whitespace-nowrap shrink-0">{t('更新', 'Updated')} {UPDATED}</div>
         <ModeSwitch />
         <ShareButton title={p.name} kind="completed" id={p.id} />
+        <AccountButtons />
         <LangToggle />
       </header>
 

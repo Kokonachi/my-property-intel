@@ -31,6 +31,11 @@ function subscribe(fn) {
   }
   return () => subs.delete(fn)
 }
+/** Which button brought a signed-out visitor to the account page: 'signup', 'signin' or null. */
+export function accountMode() {
+  const mode = new URLSearchParams(window.location.hash.split('?')[1] || '').get('mode')
+  return mode === 'signup' || mode === 'signin' ? mode : null
+}
 export const useSignedIn = () => useSyncExternalStore(subscribe, () => signedIn)
 
 export function useSession() {

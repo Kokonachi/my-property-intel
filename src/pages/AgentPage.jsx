@@ -213,7 +213,7 @@ function AgentContent({ user }) {
   const { agent, loading, error, reload } = useAgent()
   return (
     <>
-      <a href="#/me" className="inline-flex items-center min-h-11 text-[14px] font-medium text-slate-600">← {t('我的', 'Me')}</a>
+      <a href="#/me" className="inline-flex items-center min-h-11 text-[14px] font-medium text-slate-600">← {t('我的账户', 'My account')}</a>
       <h1 className="text-[22px] font-semibold text-slate-900">{t('认证中介', 'Certified agent')}</h1>
       {loading ? <div className="h-40 rounded-2xl bg-white ring-1 ring-slate-200 animate-pulse" />
         : error ? <button onClick={reload} className="h-12 rounded-xl bg-white text-slate-800" role="alert">{t('读取失败，重试', 'Could not load. Retry')}</button>

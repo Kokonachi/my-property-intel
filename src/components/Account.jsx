@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../lib/i18n.jsx'
-import { useSession } from '../lib/session.js'
+import { accountMode, useSession } from '../lib/session.js'
 import { loadGoogleGsi, signInWithGoogle } from '../lib/portfolioApi.js'
 import { LegalLinks } from './ui.jsx'
 
-function GoogleSignIn() {
+function GoogleSignIn({ mode }) {
   const { t, lang } = useLang()
   const { auth } = useSession()
   const ref = useRef(null)
@@ -24,13 +24,13 @@ function GoogleSignIn() {
       })
       ref.current.innerHTML = ''
       g.accounts.id.renderButton(ref.current, {
-        theme: 'filled_black', size: 'large', shape: 'pill',
+        text: mode === 'signup' ? 'signup_with' : 'signin_with', theme: 'filled_black', size: 'large', shape: 'pill',
         width: Math.min(310, Math.floor(ref.current.clientWidth || 310)),
         locale: lang === 'zh' ? 'zh_CN' : 'en',
       })
     }).catch(() => { if (!cancelled) setMsg(t('无法加载 Google 登录组件', 'Could not load Google Sign-In')) })
     return () => { cancelled = true }
-  }, [auth?.configured, auth?.googleClientId, lang, t])
+  }, [auth?.configured, auth?.googleClientId, lang, t, mode])
 
   return (
     <div className="space-y-4">
@@ -55,13 +55,14 @@ export const MeIcons = {
 
 export function SignedOut() {
   const { t } = useLang()
+  const mode = accountMode()
   return (
     <section className="mt-6 rounded-3xl bg-white p-6 sm:p-10 text-center shadow-[0_8px_30px_-16px_rgba(15,23,42,.25)]" data-testid="me-signed-out">
       <div className="mx-auto mb-5 w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-indigo-700 text-white grid place-items-center shadow-lg shadow-blue-600/20">
         <Icon className="w-10 h-10"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></Icon>
       </div>
-      <h1 className="text-[28px] font-bold text-slate-900 mb-6">{t('注册 / 登录', 'Sign up / Sign in')}</h1>
-      <GoogleSignIn />
+      <h1 className="text-[28px] font-bold text-slate-900 mb-6">{mode === 'signup' ? t('注册', 'Sign up') : mode === 'signin' ? t('登录', 'Sign in') : t('注册 / 登录', 'Sign up / Sign in')}</h1>
+      <GoogleSignIn mode={mode} />
     </section>
   )
 }

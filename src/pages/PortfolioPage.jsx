@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLang, LangToggle } from '../lib/i18n.jsx'
 import { Logo, LegalLinks } from '../components/ui.jsx'
-import { NavTabs } from '../components/AppNav.jsx'
+import { AccountButtons, NavTabs } from '../components/AppNav.jsx'
 import { REAL, realById } from '../data/real.js'
 import {
   getAuth, signInWithGoogle, signOut,
@@ -114,6 +114,7 @@ function Header({ user, onLogout }) {
             )}
           </div>
         )}
+        <AccountButtons active />
         <LangToggle />
       </div>
       <div className="sm:hidden -mx-2 pb-2">
