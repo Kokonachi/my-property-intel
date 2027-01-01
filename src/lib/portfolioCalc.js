@@ -53,6 +53,11 @@ export function sizeChoicesOf(p) {
   return [...set].sort((a, b) => a - b).slice(0, 3)
 }
 
+// Monthly maintenance + sinking fund estimate, used until the owner enters their own bill.
+export function refMaintOf(p, sqft) {
+  return (p?.net_costs?.maint_psf ?? 0.35) * sqft
+}
+
 // Compute a single holding using the exact approved v4 formula:
 // 总投入 = 首付 + 印花税与律师费 (entryCost)
 // 账面增值 = 平台参考估值 - 买入价
@@ -69,7 +74,7 @@ export function computeHolding(h) {
   const rent = h.rent != null && h.rent !== '' ? Number(h.rent) : refRent
   const loan = buy * ltv / 100
   const inst = monthlyInstalment(loan, LOAN_RATE, LOAN_YEARS) || 0
-  const maint = (p.net_costs?.maint_psf ?? 0.35) * sqft
+  const maint = h.maint != null && h.maint !== '' ? Number(h.maint) : refMaintOf(p, sqft)
   const hold = holdingCosts({ rentMo: rent, maintMo: maint }).total
   const out = Math.round(inst + hold)
   const net = rent - out
@@ -88,6 +93,8 @@ export function computeHolding(h) {
     ltv,
     sqft,
     rent,
+    maintMo: maint,
+    usingRefMaint: h.maint == null || h.maint === '',
     usingRefRent: h.rent == null || h.rent === '',
     inst,
     hold,
