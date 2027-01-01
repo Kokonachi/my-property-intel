@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLang } from '../lib/i18n.jsx'
 import { LOANS_MAX, THIRD_LOAN_LTV, useHolder } from '../lib/holderProfile.js'
-import { parseMoney } from '../lib/mortgage.js'
+import { parseMoney, FIRST_HOME_MAX } from '../lib/mortgage.js'
 import { IconInfo, IconKey, IconCalendar, IconHouse } from './icons.jsx'
 
 /** Inline "what do you pay in rent now?" for owner-occupiers. Saves on blur / Enter. */
@@ -26,6 +26,29 @@ export function RentPrompt({ className = '', compact = false }) {
         onBlur={save}
         onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur() }}
       />
+    </label>
+  )
+}
+
+/** "This is my first home": one shared answer behind every cash figure. `serviced` adds the serviced-apartment warning. */
+export function FirstHomeCheck({ entry, serviced, className = '' }) {
+  const { t } = useLang()
+  const { holder, firstHome, setFirstHome } = useHolder()
+  const rm = n => `RM${Math.round(n).toLocaleString('en-MY')}`
+  return (
+    <label className={`flex items-start gap-2.5 text-left text-[14px] leading-snug text-slate-800 ${className}`}>
+      <input type="checkbox" data-testid="first-home" checked={firstHome} disabled={!!holder.loans} onChange={e => setFirstHome(e.target.checked)} className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-blue-600" />
+      <span>{t('我是马来西亚公民，这是我的第一间住宅', "I'm a Malaysian citizen and this is my first home")}
+        {firstHome && entry && <span className={`block text-[13px] tabular-nums ${entry.eligible ? 'text-emerald-700' : 'text-slate-500'}`} data-testid="first-home-saving">
+          {entry.eligible ? t(`印花税预计省 ${rm(entry.saved)}`, `Expected to save ${rm(entry.saved)} in stamp duty`) : t(`房价超过 ${rm(FIRST_HOME_MAX)}，没有首购减免`, `No first-home relief above ${rm(FIRST_HOME_MAX)}`)}
+        </span>}
+        {firstHome && entry?.eligible && <span className="block text-[12px] text-slate-500" data-testid="first-home-note">
+          {t('按 2027 年 1 月 1 日起签约的新规则估算，以政府宪报为准。', 'Estimated on the rules for agreements signed from 1 Jan 2027, subject to the gazetted order.')}{' '}
+          {serviced
+            ? t('这是服务式公寓，之前的首购减免不包括这类，签约前请问律师。', 'This is a serviced apartment, a type the earlier relief left out. Ask your lawyer before signing.')
+            : serviced === false ? null : t('服务式公寓之前不在减免范围，请先问律师。', 'The earlier relief left out serviced apartments, so ask your lawyer.')}
+        </span>}
+      </span>
     </label>
   )
 }

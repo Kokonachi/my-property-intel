@@ -57,9 +57,9 @@ export function AccountButtons({ active = false }) {
   )
 }
 
-export function AppNav({ active, end, below, tabBar = false }) {
+export function AppNav({ active, end, below, className = '' }) {
   return (
-    <header className="sticky top-0 z-[1100] border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className={`sticky top-0 z-[1100] border-b border-slate-200 bg-white/95 backdrop-blur ${className}`}>
       <div className="flex items-center gap-2 sm:gap-3 px-4 sm:px-6 h-14 sm:h-[72px]">
         <Logo compact />
         <div className="hidden lg:block min-w-0"><NavTabs active={active} /></div>
@@ -68,7 +68,7 @@ export function AppNav({ active, end, below, tabBar = false }) {
         <AccountButtons active={active === 'me'} />
         <LangToggle />
       </div>
-      <div className={`lg:hidden px-2 pb-2 ${tabBar ? 'hidden' : ''}`}>
+      <div className="lg:hidden px-2 pb-2">
         <NavTabs active={active} className="sm:w-fit sm:mx-4" />
       </div>
       {below ? <div className="px-4 sm:px-6 pb-2 max-w-xl mx-auto w-full">{below}</div> : null}

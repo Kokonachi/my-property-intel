@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { LAUNCHES } from '../src/data/launches.js'
 import { rankedLaunches, entryCostOf, launchScore } from '../src/lib/launchScore.js'
 import { entryCost, spaStampDuty, loanStampDuty, sroLegalFee, LEGAL_SST, RENO_PSF, salaryBurden, parseMoney } from '../src/lib/mortgage.js'
+import { cashToPrepare } from '../src/lib/amortise.js'
 import { setLoanAssumptions, getLoanAssumptions } from '../src/lib/loanAssumptions.js'
 import { setLoans, ltvCapFor, clampLoans, LOANS_MAX, getHolder, setHolderBudget, resetProfile } from '../src/lib/holderProfile.js'
 
@@ -24,6 +25,14 @@ assert.equal(Math.round(cost.loanStamp), 2997)
 assert.equal(Math.round(cost.legal), Math.round((6328 + 5795.2) * (1 + LEGAL_SST)))
 assert.equal(Math.round(cost.renovation), 543 * 40)
 assert.equal(Math.round(cost.total), Math.round(66600 + cost.stamp + cost.legal + cost.renovation))
+// One method everywhere: the loan calculator and the launch page agree for the same unit, with and without the first-home tick.
+for (const firstHome of [false, true]) {
+  const a = entryCost({ price: 666000, down: 66600, size: 543, firstHome })
+  const b = cashToPrepare({ price: 666000, loan: 599400, size: 543, firstHome })
+  assert.equal(Math.round(a.total), Math.round(b.total))
+}
+assert.equal(getHolder().firstHome, false, 'relief is never assumed')
+assert.equal(entryCost({ price: 666000, down: 66600, size: 543, firstHome: true }).spaStamp, 2490)
 const burdenEasy = salaryBurden(2500, 10000)
 assert.equal(burdenEasy.band, 'comfortable')
 assert.ok(burdenEasy.pct < 30)

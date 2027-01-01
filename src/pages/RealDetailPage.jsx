@@ -8,13 +8,17 @@ import AgentReviews, { DiscussionEntryBar } from '../components/AgentReviews.jsx
 import ShareButton from '../components/ShareButton.jsx'
 import ProjectPhoto from '../components/ProjectPhoto.jsx'
 import { useLang, LangToggle } from '../lib/i18n.jsx'
-import { AccountButtons, NavTabs } from '../components/AppNav.jsx'
+import { AccountButtons, AppNav, NavTabs } from '../components/AppNav.jsx'
 import YieldMapPane from '../components/YieldMapPane.jsx'
 import { areaCompletedStats } from '../lib/launchScore.js'
 import { LoanPctControl, LoanRateYears, LtvCompare } from '../components/LtvVerdict.jsx'
 import QuotePrice, { typKey, defaultTypKey, useQuoteOverrides } from '../components/QuotePrice.jsx'
 import { useLoanAssumptions } from '../lib/loanAssumptions.js'
 import { trustOf, cashOf, TRUST } from '../lib/beginner.js'
+import { monthlyInstalment, entryCost } from '../lib/mortgage.js'
+import { useHolder } from '../lib/holderProfile.js'
+import { EntryStack } from '../components/CompareTiles.jsx'
+import { FirstHomeCheck } from '../components/HolderSheet.jsx'
 import { useMode } from '../lib/mode.js'
 import { ModeSwitch } from '../components/Beginner.jsx'
 import { yieldBand } from '../data/properties.js'
@@ -330,6 +334,9 @@ export default function RealDetailPage({ p }) {
   const [nearOpen, setNearOpen] = useState(false)
   // Hero number = the cash-flow card's number (same unit, price and loan); confidence from sample size.
   const { loan } = useLoanAssumptions()
+  const { firstHome } = useHolder()
+  const ownInst = calcPrice > 0 ? monthlyInstalment(calcPrice * loan.ltv / 100, loan.rate, loan.years) : null
+  const ownEntry = entryCost({ price: calcPrice, down: calcPrice * (1 - loan.ltv / 100), size: calcSize, firstHome })
   const trust = trustOf(p)
   const heroV = (!p.excluded && p.gross != null) ? cashOf(p, loan, { price: calcPrice, rentMo: calcRent, maintMo: calcMaint, fixedRmYr: p.net_costs?.fixed_rm_yr }) : null
   // While the card is on the yield's own unit and price, quote the project's net yield (same method as gross) so the
@@ -384,12 +391,11 @@ export default function RealDetailPage({ p }) {
         <LangToggle />
       </header>
 
-      <header className="md:hidden sticky top-0 z-50 h-14 bg-white/95 backdrop-blur flex items-center gap-2 px-3">
-        <a href="#/map" aria-label={t('返回地图', 'Back to map')} className="shrink-0 h-10 w-10 rounded-full border border-slate-200 bg-white grid place-items-center text-[18px] text-slate-700" data-testid="back">←</a>
-        <div className="min-w-0 flex-1 text-center font-semibold text-[15px] text-slate-900 truncate" data-testid="sticky-name">{p.name}</div>
+      <AppNav active="map" className="md:hidden" end={<ShareButton title={p.name} kind="completed" id={p.id} />} />
+      <div className="md:hidden flex items-center justify-between gap-2 px-3 pt-3">
+        <a href="#/map" className="text-[13px] font-medium text-slate-600" data-testid="back">{t('← 返回地图', '← Back to map')}</a>
         <ModeSwitch className="!shadow-none" />
-        <LangToggle className="shrink-0 !shadow-none" />
-      </header>
+      </div>
 
       <div className="flex-1 flex min-h-0 relative md:overflow-hidden">
       <main className="w-full md:w-[55%] md:overflow-y-auto max-w-2xl mx-auto md:max-w-none md:mx-0 px-3 sm:px-5 py-3 sm:py-5 md:px-6 md:py-5 space-y-3">
@@ -411,6 +417,24 @@ export default function RealDetailPage({ p }) {
                 </div>
               </div>
             </section>
+            {!pro && ownInst > 0 && (
+              <section className="rounded-2xl bg-white ring-1 ring-slate-200/80 px-4 py-4" data-testid="own-card">
+                <h2 className="text-[13px] font-semibold text-slate-700">{t('买来自住，每月供款', 'To live in, you pay the bank each month')}</h2>
+                <div className="mt-1.5 text-[40px] font-bold tabular-nums tracking-tight leading-none text-slate-900" data-testid="own-inst">{fmtRM(Math.round(ownInst))}<span className="text-[18px] font-semibold">{t('/月', '/mo')}</span></div>
+                <p className="mt-1.5 text-[13px] leading-snug text-slate-600 tabular-nums" data-testid="own-basis">
+                  {t(`房价 ${fmtRM(calcPrice)}，借 ${loan.ltv}%，利率 ${loan.rate}%，${loan.years} 年还清。`, `Price ${fmtRM(calcPrice)}, ${loan.ltv}% loan at ${loan.rate}% over ${loan.years} years.`)}
+                  {calcMaint > 0 && t(`管理费另计，约 ${fmtRM(Math.round(calcMaint))}/月。`, ` Maintenance is extra, about ${fmtRM(Math.round(calcMaint))}/mo.`)}
+                </p>
+                <div className="mt-4 border-t border-slate-100 pt-3.5">
+                  <h2 className="text-[13px] font-semibold text-slate-700">{t('要准备的现金', 'Cash to prepare')}</h2>
+                  <div className="mt-1 text-[28px] font-bold tabular-nums tracking-tight leading-none text-slate-900" data-testid="own-cash">{fmtRM(Math.round(ownEntry.total))}</div>
+                  <EntryStack entry={ownEntry} t={t} className="mt-3" />
+                  <FirstHomeCheck entry={ownEntry} serviced={p.type === 'Serviced Residence'} className="mt-3" />
+                  <p className="mt-2 text-[12px] leading-snug text-slate-500">{t('律师费、印花税和装修都是估算。', 'Legal fees, stamp duty and renovation are estimates.')}{ownEntry.renovation > 0 ? '' : t('没有面积资料，还没算装修。', ' No unit size on record, so renovation is not included.')}</p>
+                </div>
+                <a href={`#/loan?p=${Math.round(calcPrice)}${calcSize ? `&s=${Math.round(calcSize)}` : ''}`} data-testid="own-loan" className="mt-3.5 grid h-12 place-items-center rounded-xl bg-blue-600 text-[15px] font-semibold text-white">{t('看我供不供得起', 'See if I can afford it')}</a>
+              </section>
+            )}
             <section className="rounded-2xl bg-white ring-1 ring-slate-200/80 px-4 pt-4 pb-4 text-center" data-testid="estimate-card">
               <div className="text-[13px] font-semibold text-slate-700">{t('出租后，每月', 'If you let it out, each month')}</div>
               <button type="button" onClick={() => setTab('calc')} className="mt-2 inline-flex items-center gap-1.5 text-[14px] text-slate-700" data-testid="trust-pill" data-trust={trust.level}>
@@ -436,7 +460,7 @@ export default function RealDetailPage({ p }) {
               )}
               <button type="button" data-testid="primary-cta" aria-expanded={pro ? undefined : nearOpen}
                 onClick={() => (pro ? document.getElementById('peers')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) : setNearOpen(o => !o))}
-                className="mt-4 w-full h-12 rounded-xl bg-blue-600 text-white text-[15px] font-semibold">{t('比较附近的楼盘', 'Compare nearby projects')}</button>
+                className={`mt-4 w-full h-12 rounded-xl text-[15px] font-semibold ${pro || !(ownInst > 0) ? 'bg-blue-600 text-white' : 'border border-slate-300 bg-white text-slate-900'}`}>{t('比较附近的楼盘', 'Compare nearby projects')}</button>
               {!pro && nearOpen && (
                 <div className="mt-3 text-left divide-y divide-slate-100 rounded-xl ring-1 ring-slate-200" data-testid="simple-nearby">
                   {nearby.length ? nearby.map(({ x, v }) => (

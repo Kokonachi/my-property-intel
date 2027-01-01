@@ -13,26 +13,28 @@ import DistrictLayer from '../components/DistrictLayer.jsx'
 import { REGION_BOUNDS, inRegion, regionName } from '../lib/districts.js'
 import Basemap from '../components/Basemap.jsx'
 import { useLang, LangToggle } from '../lib/i18n.jsx'
-import { AccountButtons, NavTabs } from '../components/AppNav.jsx'
+import { AccountButtons, AppNav, NavTabs } from '../components/AppNav.jsx'
 import { LAUNCHES } from '../data/launches.js'
 import { LaunchMarkers, LaunchCard } from '../components/LaunchPins.jsx'
 import { CATALOG_LAUNCHES, catalogById, hasLocation } from '../data/launchCatalog.js'
 import { matchesQuery } from '../lib/launchInfo.js'
 import { MapLaunchHead, MapLaunchList, MapLaunchPeek } from '../components/MapLaunchList.jsx'
+import { MapSearchResults } from '../components/MapSearchResults.jsx'
+import { detailHref, loanHref } from '../lib/launchInfo.js'
 import { CandidateMarkers } from '../components/CandidatePins.jsx'
-import { TabBar, LoanSheet, LoansChoice, ModeSwitch } from '../components/Beginner.jsx'
+import { LoanSheet, LoansChoice, ModeSwitch } from '../components/Beginner.jsx'
 import { useMode } from '../lib/mode.js'
 import { useHolder } from '../lib/holderProfile.js'
 import { useLoanAssumptions } from '../lib/loanAssumptions.js'
-import { trustOf, cashOf, areaStats, TRUST } from '../lib/beginner.js'
+import { monthlyInstalment } from '../lib/mortgage.js'
+import { trustOf, cashOf, yieldBasis, areaStats, TRUST } from '../lib/beginner.js'
 import { DISTRICT_ZOOM_MAX, SUB_ZOOM_MAX, DISTRICTS, SUBAREAS } from '../lib/districts.js'
 import { houseSvg, isLanded } from '../lib/pinMark.js'
 
-// Mobile chrome sizes (px): tab bar, top bar (search + legend row), sheet peek heights.
-const TAB_H = 56
+// Mobile chrome sizes (px): top bar (search + legend row), sheet peek heights.
 const TOP_PAD = 104
-const PEEK_REGION = 132 // simple: title + two big numbers
-const PEEK_PRO = 178 // pro: title + line + 2x2 chips
+const PEEK_REGION = 144 // simple: title + two big numbers
+const PEEK_PRO = 190 // pro: title + line + 2x2 chips
 const PEEK_ASK = 136
 const cashText = n => { const v = Math.round(n); const b = `RM${Math.abs(v).toLocaleString('en-MY')}`; return v > 0 ? `+${b}` : v < 0 ? `−${b}` : b }
 const pct0 = v => `${Math.round(v * 100)}%`
@@ -172,15 +174,15 @@ function MapEvents({ onMove, onClick, onFocus }) {
     const sub = sk ? SUBAREAS.find(a => a.code === sk) : null
     const subParent = sub ? (dist ? dist.name : sub.district) : null
     if (sub && subParent) {
-      map.fitBounds(L.latLngBounds(sub.latlngs.flat(2)), { animate: false, paddingTopLeft: [16, isM ? TOP_PAD : 16], paddingBottomRight: [16, isM ? TAB_H + PEEK_PRO + 8 : 16] })
+      map.fitBounds(L.latLngBounds(sub.latlngs.flat(2)), { animate: false, paddingTopLeft: [16, isM ? TOP_PAD : 16], paddingBottomRight: [16, isM ? PEEK_PRO + 8 : 16] })
       if (map.getZoom() < SUB_ZOOM_MAX) map.setZoom(SUB_ZOOM_MAX, { animate: false })
       onFocus?.({ level: 'district', key: subParent })
     } else if (dist) {
-      map.fitBounds(L.latLngBounds(dist.latlngs.flat(2)), { animate: false, paddingTopLeft: [16, isM ? TOP_PAD : 16], paddingBottomRight: [16, isM ? TAB_H + PEEK_PRO + 8 : 16] })
+      map.fitBounds(L.latLngBounds(dist.latlngs.flat(2)), { animate: false, paddingTopLeft: [16, isM ? TOP_PAD : 16], paddingBottomRight: [16, isM ? PEEK_PRO + 8 : 16] })
       if (map.getZoom() < DISTRICT_ZOOM_MAX + 0.25) map.setZoom(DISTRICT_ZOOM_MAX + 0.25, { animate: false })
       onFocus?.({ level: 'district', key: dist.name })
     } else {
-      map.fitBounds(REGION_BOUNDS, { animate: false, paddingTopLeft: [8, isM ? TOP_PAD : 16], paddingBottomRight: [8, isM ? TAB_H + PEEK_REGION + 8 : 16] })
+      map.fitBounds(REGION_BOUNDS, { animate: false, paddingTopLeft: [8, isM ? TOP_PAD : 16], paddingBottomRight: [8, isM ? PEEK_REGION + 8 : 16] })
     }
     onMove(map.getBounds(), map.getZoom())
     window.__map = map
@@ -281,6 +283,8 @@ function PeekCard({ p, metric, rentMode, onClose, pro = false }) {
   const noYield = yieldOf(p, rentMode, metric) == null
   const v = noYield ? null : cashOf(p, loan)
   const tr = trustOf(p)
+  const price = yieldBasis(p).price
+  const inst = price > 0 ? monthlyInstalment(price * loan.ltv / 100, loan.rate, loan.years) : null
   return (
     <div className="relative bg-white rounded-2xl shadow-[0_8px_28px_rgba(15,23,42,.28)] overflow-hidden flex" data-testid="peek-card">
       <button onClick={onClose} aria-label="close" className="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-white/95 shadow text-slate-700 text-sm">✕</button>
@@ -291,12 +295,15 @@ function PeekCard({ p, metric, rentMode, onClose, pro = false }) {
         <div className="p-3 min-w-0 flex-1">
           <div className="font-semibold text-slate-900 text-[15px] leading-tight pr-7 truncate">{p.name}</div>
           {pro && <div className="text-[12px] text-slate-500 truncate">{tl({ zh: p.area_zh, en: p.area_en })} · {tl(TYPE_LABEL[p.type])}</div>}
+          {!pro && inst > 0 && (
+            <div className="mt-1 text-[24px] font-bold tabular-nums leading-tight text-slate-900" data-testid="peek-inst">{fmtRM(Math.round(inst))}<span className="text-[13px] font-semibold">{t('/月 供款', '/mo instalment')}</span></div>
+          )}
           {noYield || !v ? (
             <div className="text-[13px] text-slate-600 mt-2">{noYieldText(p, rentMode, t)}</div>
           ) : (
             <>
-              <div className={`mt-1 text-[24px] font-bold tabular-nums leading-tight ${v.cash >= 0 ? 'text-[#176b45]' : 'text-[#9f1239]'}`} data-testid="peek-cash">
-                {cashText(v.cash)}<span className="text-[13px] font-semibold">{t('/月', '/mo')}</span>
+              <div className={pro || !inst ? `mt-1 text-[24px] font-bold tabular-nums leading-tight ${v.cash >= 0 ? 'text-[#176b45]' : 'text-[#9f1239]'}` : 'mt-0.5 text-[13px] tabular-nums text-slate-700'} data-testid="peek-cash">
+                {!pro && inst ? t('出租后每月 ', 'If let, ') : ''}{cashText(v.cash)}<span className={pro || !inst ? 'text-[13px] font-semibold' : ''}>{t('/月', '/mo')}</span>
               </div>
               {pro && <div className="text-[12px] text-slate-500">{t(`出租后每月 · 贷款 ${loan.ltv}%`, `Each month if let · ${loan.ltv}% loan`)}</div>}
               <div className="mt-1 inline-flex items-center gap-1.5 text-[13px] text-slate-700" data-testid="peek-trust">
@@ -361,7 +368,7 @@ function BottomSheet({ head, children, snap, setSnap, peekH, locked = false }) {
   const vh = () => (window.visualViewport?.height || window.innerHeight || 800)
   const [H, setH] = useState(vh)
   useEffect(() => { const f = () => setH(vh()); f(); window.addEventListener('resize', f); window.visualViewport?.addEventListener('resize', f); return () => { window.removeEventListener('resize', f); window.visualViewport?.removeEventListener('resize', f) } }, [])
-  const pos = { peek: H - TAB_H - peekH, half: Math.round(H * 0.4), full: 64 }
+  const pos = { peek: H - peekH, half: Math.round(H * 0.4), full: 112 }
   const [dy, setDy] = useState(null)
   const y = dy ?? pos[snap]
   const start = e => { drag.current = { y0: e.clientY, base: pos[snap], moved: false }; e.currentTarget.setPointerCapture?.(e.pointerId) }
@@ -376,7 +383,7 @@ function BottomSheet({ head, children, snap, setSnap, peekH, locked = false }) {
   return (
     <div ref={ref} data-map-obstacle data-testid="sheet" data-snap={snap}
       className="md:hidden fixed left-0 right-0 z-[1050] overflow-x-hidden bg-white rounded-t-3xl shadow-[0_-6px_24px_rgba(15,23,42,.18)] flex flex-col"
-      style={{ top: y, bottom: TAB_H, transition: dy == null ? 'top .28s cubic-bezier(.2,.8,.2,1)' : 'none' }}>
+      style={{ top: y, bottom: 0, transition: dy == null ? 'top .28s cubic-bezier(.2,.8,.2,1)' : 'none' }}>
       {locked ? <div className="h-7" /> : <div className="pt-2 pb-2 touch-none cursor-grab select-none" onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} data-testid="sheet-handle">
         <div className="mx-auto w-10 h-1.5 rounded-full bg-slate-300" />
       </div>}
@@ -388,6 +395,7 @@ function BottomSheet({ head, children, snap, setSnap, peekH, locked = false }) {
 
 export default function MapPage() {
   const [q, setQ] = useState('')
+  const [searching, setSearching] = useState(false) // phone: results list open under the search box
   const [minYield, setMinYield] = useState(0)
   const [types, setTypes] = useState([])
   const [tenure, setTenure] = useState('all')
@@ -424,7 +432,7 @@ export default function MapPage() {
     const map = mapRef.current
     if (!map?.fitBounds) return
     const isM = map.getContainer().clientWidth < 768
-    map.fitBounds(REGION_BOUNDS, { animate: true, paddingTopLeft: [8, isM ? TOP_PAD : 16], paddingBottomRight: [8, isM ? TAB_H + PEEK_REGION + 8 : 16] })
+    map.fitBounds(REGION_BOUNDS, { animate: true, paddingTopLeft: [8, isM ? TOP_PAD : 16], paddingBottomRight: [8, isM ? PEEK_REGION + 8 : 16] })
   }, [])
   const { t, L: tl } = useLang()
   const clusterRef = useRef(null)
@@ -484,10 +492,25 @@ export default function MapPage() {
     setSelected(null); setSelectedLaunch(null); setSelectedCand(p.id); setSnap('half')
     if (hasLocation(p) && mapRef.current) mapRef.current.setView([p.lat, p.lng], Math.max(mapRef.current.getZoom(), 13), { animate: false })
   }
+  const resultsOpen = isMobile && searching && q.trim().length > 0
+  const pickResult = (kind, p) => {
+    const located = p.lat != null && p.lng != null
+    if (!located) {
+      const href = kind === 'launch' ? detailHref(p) || loanHref(p) : `#/property/${p.id}`
+      if (href) { window.location.hash = href; return }
+    }
+    setSearching(false); setQ(p.name); setRegion(null)
+    if (kind === 'launch') { setShowCand(true); selectMapLaunch(p); return }
+    // A filter chip set earlier must not hide the project someone just picked.
+    setMinYield(0); setTypes([]); setTenure('all'); setPrice('all')
+    setShowCand(false); setSelectedLaunch(null); setSelectedCand(null); setSnap('peek'); setSelected(p.id)
+    mapRef.current?.setView([p.lat, p.lng], Math.max(mapRef.current.getZoom(), 15), { animate: false })
+  }
   const launchHead = <MapLaunchHead items={mapLaunches} query={q.trim()} onClose={closeLaunches} />
   // Put the launch pins in the part of the map that remains visible above the list.
   useEffect(() => {
-    if (!showCand) return
+    // A launch picked from search opens this layer already centred on itself.
+    if (!showCand || selectedCand) return
     const timer = setTimeout(() => {
       const m = mapRef.current
       if (!m?.getContainer()) return
@@ -535,7 +558,8 @@ export default function MapPage() {
   const searchBar = (
     <div className="flex items-center gap-2 rounded-full bg-white border border-slate-200 shadow-[0_3px_12px_rgba(15,23,42,.12)] pl-4 pr-1.5 py-1.5 w-full">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0f172a" strokeWidth="2"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg>
-      <input value={q} onChange={e => setQ(e.target.value)} placeholder={t('搜索楼盘或地区', 'Search')} aria-label={t('搜索楼盘或地区', 'Search project or area')} className="flex-1 min-w-0 bg-transparent text-sm outline-none py-1" data-testid="search" />
+      <input value={q} onChange={e => { setQ(e.target.value); setSearching(true) }} onFocus={() => setSearching(true)} onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur() }} enterKeyHint="search" autoComplete="off" autoCorrect="off" placeholder={t('搜索楼盘或地区', 'Search')} aria-label={t('搜索楼盘或地区', 'Search project or area')} className="flex-1 min-w-0 bg-transparent text-[16px] md:text-sm outline-none py-1" data-testid="search" />
+      {q && <button type="button" onClick={() => { setQ(''); setSearching(false) }} aria-label={t('清除搜索', 'Clear search')} data-testid="search-clear" className="shrink-0 w-8 h-8 rounded-full text-slate-500 hover:bg-slate-100">✕</button>}
     </div>
   )
 
@@ -613,7 +637,7 @@ export default function MapPage() {
           <button className="w-9 h-9 text-lg hover:bg-slate-100 border-t border-slate-100" onClick={() => mapRef.current?.zoomOut()} aria-label="zoom out">−</button>
         </div>
       </div>
-      <div data-map-obstacle className="absolute left-3 bottom-3 max-md:bottom-auto max-md:top-[60px] z-[640] bg-white/95 rounded-full md:rounded-xl shadow px-3 md:px-2.5 py-1.5 max-md:h-9 flex flex-wrap items-center gap-x-2.5 md:gap-x-2 gap-y-1 text-[12px] text-slate-700 md:text-slate-600 max-w-[calc(100%-1.5rem)] max-md:max-w-[calc(100%-4.5rem)] max-md:flex-nowrap" data-testid="legend" hidden={zoom == null || zoom < SUB_ZOOM_MAX}>
+      <div data-map-obstacle className="absolute left-3 bottom-3 max-md:bottom-auto max-md:top-[118px] z-[640] bg-white/95 rounded-full md:rounded-xl shadow px-3 md:px-2.5 py-1.5 max-md:h-9 flex flex-wrap items-center gap-x-2.5 md:gap-x-2 gap-y-1 text-[12px] text-slate-700 md:text-slate-600 max-w-[calc(100%-1.5rem)] max-md:max-w-[calc(100%-4.5rem)] max-md:flex-nowrap" data-testid="legend" hidden={zoom == null || zoom < SUB_ZOOM_MAX}>
         {BANDS.map(b => <span key={b.key} className="flex items-center gap-1"><i className="w-2 h-2 rounded-full inline-block" style={{ background: b.color }} />{b.label}</span>)}
         <span className="max-md:hidden flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full inline-block bg-white border-2 border-slate-500" />{t('暂无回报', 'No yield')}</span>
         <span className="max-md:hidden flex items-center gap-1" data-testid="legend-landed"><HouseGlyph />{t('有地', 'Landed')}</span>
@@ -627,7 +651,7 @@ export default function MapPage() {
     <MapContainer ref={mapRef} center={REGIONS.kv.center} zoom={11.75} zoomSnap={0.25} zoomDelta={0.5} maxZoom={19} minZoom={5} className="absolute inset-0" zoomControl={false} attributionControl>
       <Basemap kind={basemap} />
       <CollisionResolver />
-      <MapEvents onMove={onMove} onFocus={setRegion} onClick={() => { setSelected(null); setSelectedLaunch(null); setLayersOpen(false) }} />
+      <MapEvents onMove={onMove} onFocus={setRegion} onClick={() => { setSelected(null); setSelectedLaunch(null); setLayersOpen(false); setSearching(false) }} />
       {heat && AREAS.map(a => {
         const st = realAreaStats(a.id, rentMode); const v = metric === 'gross' ? st.gross : st.net
         if (v == null) return null
@@ -638,7 +662,7 @@ export default function MapPage() {
         )
       })}
       {basemap === 'map' && <KlHaloLabel enabled />}
-      <DistrictLayer onSelect={r => { setRegion(r); setSelected(null); setSnap('peek') }} onLevel={onRegionLevel} selected={region} padT={TOP_PAD} padB={TAB_H + peekH + 8} />
+      <DistrictLayer onSelect={r => { setRegion(r); setSelected(null); setSnap('peek') }} onLevel={onRegionLevel} selected={region} padT={TOP_PAD} padB={peekH + 8} />
       <ClusterGroup ref={clusterRef}>
         {filtered.filter(onMapOk).map(p => (
           <Marker key={p.id} position={[p.lat, p.lng]} icon={pillIcon(p, yieldOf(p, rentMode, metric), activeId === p.id)}
@@ -664,6 +688,7 @@ export default function MapPage() {
 
   return (
     <div className="h-full flex flex-col bg-white" style={{ '--peek-h': `${(sel || selectedLaunch || selectedCand) ? PEEK_REGION : peekH}px` }}>
+      <AppNav active="map" className="md:hidden shrink-0" />
       <header className="hidden md:flex h-[72px] shrink-0 items-center gap-2 lg:gap-4 px-6 border-b border-slate-200 bg-white z-[1100] relative">
         <Logo />
         <NavTabs active="map" className="shrink-0" />
@@ -696,8 +721,8 @@ export default function MapPage() {
           <div className="absolute inset-0 md:inset-4 md:left-0 md:rounded-2xl overflow-hidden">
             {map}
             {mapControls}
-            {(sel || selectedLaunch || selectedCand) && (
-              <div data-map-obstacle className="absolute z-[1060] left-3 right-3 md:left-auto md:right-4 md:w-[380px] bottom-3 max-md:fixed max-md:bottom-[66px]">
+            {!resultsOpen && (sel || selectedLaunch || selectedCand) && (
+              <div data-map-obstacle className="absolute z-[1060] left-3 right-3 md:left-auto md:right-4 md:w-[380px] bottom-3 max-md:fixed max-md:bottom-[max(12px,env(safe-area-inset-bottom))]">
                 {selectedCand ? (
                   <MapLaunchPeek p={catalogById(selectedCand)} onClose={() => setSelectedCand(null)} />
                 ) : selectedLaunch ? (
@@ -716,12 +741,12 @@ export default function MapPage() {
             <div className="flex items-center gap-2 pointer-events-auto">
               <div className="flex-1 min-w-0">{searchBar}</div>
               <ModeSwitch />
-              <LangToggle className="h-10" />
             </div>
+            {resultsOpen && <div className="pointer-events-auto"><MapSearchResults query={q} onPick={pickResult} /></div>}
           </div>
         </div>
 
-        {isMobile && !(sel || selectedLaunch || selectedCand) && <BottomSheet snap={snap} setSnap={setSnap} peekH={peekH} head={showCand ? launchHead : asking ? (
+        {isMobile && !resultsOpen && !(sel || selectedLaunch || selectedCand) && <BottomSheet snap={snap} setSnap={setSnap} peekH={peekH} head={showCand ? launchHead : asking ? (
           <div data-testid="loans-question" onPointerDown={e => e.stopPropagation()}><LoansChoice /></div>
         ) : (
           <div data-testid="region-card" data-mode={pro ? 'pro' : 'simple'}>
@@ -730,6 +755,7 @@ export default function MapPage() {
                 <div className="text-[19px] font-bold text-slate-900 leading-tight truncate" data-testid="region-title">{regionTitle}</div>
                 {pro && <div className="mt-0.5 text-[12px] text-slate-500 truncate" data-testid="region-sub">{t(`按贷款 ${loan.ltv}% · ${st.n} 个楼盘有租金数据`, `At ${loan.ltv}% loan · ${st.n} projects with rent data`)}</div>}
               </div>
+              <button type="button" data-testid="map-loan" onPointerDown={e => e.stopPropagation()} onClick={() => setLoanOpen(true)} className="ml-auto shrink-0 h-8 px-3 rounded-full border border-slate-300 bg-white text-[13px] font-semibold text-slate-900 whitespace-nowrap">{t(`贷款 ${loan.ltv}% · 改`, `${loan.ltv}% loan · Edit`)}</button>
               {region && <button type="button" data-testid="region-clear" onClick={clearRegion} aria-label={t('清除区域', 'Clear area')} className="shrink-0 w-8 h-8 rounded-full bg-slate-100 text-slate-700 text-[15px]">✕</button>}
             </div>
             {!pro ? (
@@ -785,7 +811,6 @@ export default function MapPage() {
           {listBody(true)}
           </>}
         </BottomSheet>}
-        <TabBar active="map" onLoan={() => setLoanOpen(true)} />
         {loanOpen && <LoanSheet onClose={() => setLoanOpen(false)} />}
       </div>
 

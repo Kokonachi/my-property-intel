@@ -270,7 +270,7 @@ details[data-testid=loan-assumptions-fold] > summary::-webkit-details-marker { d
 }
 .ab-pill.rf-tag > div:hover, .ab-pill.rf-tag.active > div { background: #0f172a; color: #fff; transform: translate(-50%, calc(-100% - 6px)) scale(1.1); }
 .ab-pill.rf-tag > div:hover::after, .ab-pill.rf-tag.active > div::after { border-top-color: #0f172a; }
-@media (max-width: 767px) { .leaflet-bottom { bottom: calc(56px + var(--peek-h, 132px) + 12px); } }
+@media (max-width: 767px) { .leaflet-bottom { bottom: calc(var(--peek-h, 144px) + 12px); } }
 .yield-cluster.rf-cluster > div {
   height: 38px; border-radius: 10px; border: 2px solid #fff; background: var(--c); color: #fff;
   box-shadow: 0 2px 6px rgba(15,23,42,.35);
@@ -353,3 +353,8 @@ details[data-testid=loan-assumptions-fold] > summary::-webkit-details-marker { d
 .loan-range::-moz-range-track { height: 6px; border-radius: 99px; background: linear-gradient(90deg, #2563eb var(--p), #e2e8f0 var(--p)); }
 .loan-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 99px; background: #fff; border: 2px solid #2563eb; box-shadow: 0 2px 6px rgba(15,23,42,.18); }
 .loan-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 99px; background: #fff; border: 2px solid #2563eb; box-shadow: 0 2px 6px rgba(15,23,42,.18); }
+
+/* iPhone Safari zooms the whole page when a text field under 16px gets focus, and leaves it wider than the screen. */
+@media (max-width: 767px) and (pointer: coarse) {
+  input:not([type=range], [type=checkbox], [type=radio], [class*="text-[2"], .pf *), select, textarea { font-size: 16px !important; }
+}
