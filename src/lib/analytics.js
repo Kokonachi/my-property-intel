@@ -4,6 +4,9 @@
  *   - traffic_source once per page load: external referrer host, utm_source / utm_medium / utm_campaign / utm_content
  *   - project_detail when a completed project (#/property/<id>) or new launch (#/launch/<id>) is opened
  *   - loan_pct_change when the visitor changes the loan %, debounced so a slider drag sends one event
+ *   - agent_contact when a WhatsApp link to an agent is tapped (from: review | rental | owner)
+ *   - holding_saved when a new property is saved in the portfolio (no property details)
+ *  Automated browsers (navigator.webdriver) are not counted.
  *  UTM links (posts.md) put the parameters before the hash, e.g. /?utm_source=...#/map, so they are read from
  *  location.search; parameters after the hash (#/map?utm_...) are read as a fallback.
  *  Nothing here can throw into the UI.
@@ -82,6 +85,7 @@ let started = false
 export function initAnalytics() {
   if (started || typeof window === 'undefined') return
   started = true
+  if (navigator.webdriver) return
   try {
     inject({ disableAutoTrack: true, framework: 'vite-react', beforeSend: privateAnalyticsEvent })
     vaTrack('traffic_source', { surface: 'app', landing: routeOf(location.hash), ...sourceProps() })

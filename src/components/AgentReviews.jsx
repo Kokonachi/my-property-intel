@@ -9,6 +9,7 @@ import {
   fetchMe, getAgentToken,
 } from '../lib/agentApi.js'
 import { getAuth } from '../lib/portfolioApi.js'
+import { track } from '../lib/analytics.js'
 import './Discussion.css'
 import { TIERS } from '../lib/agentTiers.js'
 
@@ -198,6 +199,7 @@ function CommentRow({ item, localReacts, onReact, onDelete, t }) {
               href={`https://wa.me/${String(item.author.whatsapp).replace(/\D/g, '')}`}
               target="_blank"
               rel="noreferrer"
+              onClick={() => track('agent_contact', { from: 'review' })}
             >
               WhatsApp
             </a>
