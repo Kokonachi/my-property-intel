@@ -12,7 +12,7 @@ import {
 } from '../lib/portfolioApi.js'
 import {
   digits, rm, signed, returnPct, formatInput, parseInput,
-  photoSrc, refRentOf, refSizeOf, sizeChoicesOf,
+  photoSrc, refMaintOf, refRentOf, refSizeOf, sizeChoicesOf,
   computeHolding, summarizePortfolio, TRACKABLE_PROJECTS, DEMO_HOLDINGS,
 } from '../lib/portfolioCalc.js'
 import './PortfolioPage.css'
@@ -38,6 +38,7 @@ const PATHS = {
   key: <><circle cx="8" cy="15" r="4" /><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2" /></>,
   back: <path d="m15 5-7 7 7 7" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  tool: <path d="M14.5 6.5a4 4 0 0 1 5-3.9l-2.6 2.6 1.9 1.9 2.6-2.6a4 4 0 0 1-5.3 4.9L8 17.5a2.1 2.1 0 0 1-3-3l8.1-8.1" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
 }
 
@@ -149,11 +150,11 @@ function Breakdown({ rent, mortgage, fees, net }) {
   return (
     <div className="pf-bd" role="img" aria-label={[t('月租', 'Rent') + ' +' + rm(rent), ...parts.map(c => c.label + ' ' + c.v)].join(', ')}>
       <div className="pf-bd-head">
-        <span><i className="pf-sw rent" />{t('月租', 'Rent')}</span>
+        <span className="pf-bd-rent"><i className="pf-sw in" />{t('月租', 'Rent')}</span>
         <b>+{rm(rent)}</b>
       </div>
       <div className="pf-bd-bar">
-        {parts.map(c => c.w > 0 && <span key={c.k} className={'pf-bd-seg ' + c.k} style={{ width: c.w + '%' }} />)}
+        {parts.map(c => c.w > 0 && <span key={c.k} className={'pf-seg ' + c.k} style={{ width: c.w + '%' }} />)}
       </div>
       <div className="pf-bd-legend">
         {parts.map(c => (
@@ -310,7 +311,9 @@ function HoldingSheet({ item, onClose, onEdit, onDelete, busy }) {
           <div><span>{t('总收益', 'Total gain')}</span><b>{signed(item.profit)}</b></div>
           <div><span>{t('月净赚', 'Net / mo')}</span><b>{signed(item.net)}</b></div>
           <div><span>{t('贷款 / 面积', 'Loan / Area')}</span><b>{item.ltv}% · {item.sqft} ft²</b></div>
-          <div><span>{t('月租 / 日期', 'Rent / Date')}</span><b>{rm(item.rent)} · {item.buyDate || '—'}</b></div>
+          <div><span>{t('买入月份', 'Purchase month')}</span><b>{item.buyDate || '—'}</b></div>
+          <div><span>{t('月租', 'Rent')}</span><b>{rm(item.rent)}</b></div>
+          <div><span>{item.usingRefMaint ? t('管理费（估算）', 'Mgmt fee (est.)') : t('管理费', 'Mgmt fee')}</span><b>{rm(item.maintMo)}</b></div>
         </div>
         <div className="pf-sheet-actions">
           <button type="button" className="pf-primary" data-testid="pf-edit-holding" disabled={busy} onClick={() => onEdit(item)}>
@@ -663,6 +666,7 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
     date: editing?.buyDate || thisMonth(),
     ltv: String(editing?.ltv ?? 90),
     rent: formatInput(editing?.rent ?? refRentOf(initProject)),
+    maint: editing?.maint == null ? null : formatInput(editing.maint), // null or '' = use the estimate
   }))
 
   const update = patch => setDraft(d => ({ ...d, ...patch }))
@@ -673,6 +677,7 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
       sqft: String(refSizeOf(p)),
       buy: formatInput(p.price || 430000),
       rent: formatInput(refRentOf(p)),
+      maint: null,
     }))
   }
 
@@ -692,13 +697,15 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
   const sqftVal = Number(draft.sqft) || refSizeOf(p)
   const ltvVal = parseInput(draft.ltv)
   const rentVal = parseInput(draft.rent)
+  const maintEst = Math.round(refMaintOf(p, sqftVal))
+  const maintVal = draft.maint ? parseInput(draft.maint) : null
   const loanValid = draft.ltv !== '' && ltvVal >= 0 && ltvVal <= 95
   const stepValid = step === 1 ? Boolean(draft.projectId)
     : step === 2 ? (buyVal >= 20000 && Boolean(draft.date))
       : (loanValid && buyVal >= 20000)
 
   const preview = step === 3 && stepValid
-    ? computeHolding({ projectId: draft.projectId, sqft: sqftVal, buyPrice: buyVal, buyDate: draft.date, ltv: ltvVal, rent: rentVal })
+    ? computeHolding({ projectId: draft.projectId, sqft: sqftVal, buyPrice: buyVal, buyDate: draft.date, ltv: ltvVal, rent: rentVal, maint: maintVal })
     : null
   const mortgage = preview ? Math.round(preview.inst) : 0
 
@@ -715,6 +722,7 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
         buyDate: draft.date,
         ltv: ltvVal,
         rent: rentVal,
+        maint: maintVal,
       })
     } catch (e) {
       setErr(e.message || t('保存失败', 'Save failed'))
@@ -838,6 +846,18 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
             <Tile icon="key" tone="green" label={t('月租', 'Rent')}>
               <span className="pf-currency">RM</span>
               <AutoInput value={draft.rent} label={t('月租', 'Rent')} testId="pf-input-rent" onChange={v => update({ rent: formatInput(v) })} />
+            </Tile>
+            <Tile
+              icon="tool"
+              tone="violet"
+              className="pf-tile-wide"
+              label={t('管理费（每月）', 'Management fee / mo')}
+              hint={draft.maint === null
+                ? t('这是估算（含维修基金），请改成你账单上的金额', 'Estimate, including sinking fund. Change it to the amount on your bill.')
+                : draft.maint === '' && t('留空会按估算 ' + rm(maintEst) + ' 计算', 'Left blank, we use our estimate of ' + rm(maintEst) + '.')}
+            >
+              <span className="pf-currency">RM</span>
+              <AutoInput value={draft.maint ?? formatInput(maintEst)} label={t('管理费（每月）', 'Management fee per month')} testId="pf-input-maint" onChange={v => update({ maint: formatInput(v) })} />
             </Tile>
           </div>
           {preview && (

@@ -137,6 +137,7 @@
 .pf-auto { position: relative; display: inline-grid; align-items: center; min-width: 0; max-width: 100%; min-height: 44px; }
 .pf-auto > span { visibility: hidden; grid-area: 1 / 1; font-size: 24px; font-weight: 800; line-height: 30px; white-space: pre; padding: 0 1px; font-variant-numeric: tabular-nums; letter-spacing: -.4px; }
 .pf-auto > input { grid-area: 1 / 1; position: absolute; inset: 0; width: 100%; height: 100%; text-align: left; padding: 0 1px; font-size: 24px; font-weight: 800; letter-spacing: -.4px; }
+.pf-tile-wide { grid-column: 1 / -1; }
 .pf-tile-hint { color: #92400e; font-size: 13px; line-height: 18px; font-weight: 600; }
 .pf-month-tile { border: 0; text-align: left; color: var(--ink); cursor: pointer; }
 .pf-month-value { min-height: 44px; display: flex; align-items: center; font-size: 22px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; }

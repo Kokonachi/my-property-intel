@@ -58,6 +58,15 @@ function validateHoldingInput(body) {
     }
     rent = r
   }
+  // null = no bill entered, so the site keeps using its own estimate
+  let maint = null
+  if (body?.maint !== null && body?.maint !== undefined && body?.maint !== '') {
+    const m = Math.round(Number(body.maint))
+    if (!Number.isFinite(m) || m < 0 || m > 50000) {
+      return { error: 'Management fee must be between 0 and RM 50,000' }
+    }
+    maint = m
+  }
   return {
     value: {
       projectId,
@@ -66,6 +75,7 @@ function validateHoldingInput(body) {
       buyDate: buyDate || new Date().toISOString().slice(0, 7),
       ltv,
       rent,
+      maint,
     },
   }
 }
