@@ -2,17 +2,11 @@ import { useMemo, useState } from 'react'
 import { AppNav } from '../components/AppNav.jsx'
 import { useLang } from '../lib/i18n.jsx'
 import DATA from '../data/all_launches.json' with { type: 'json' }
+import { isAffordable } from '../data/launchCatalog.js'
 
 // Government affordable-housing schemes (PPAM, Rumah Selangorku, Rumah Idaman, RUMAWIP / Madani)
 // sell only to eligible buyers. Flagged by scheme name (priced up to RM500k), or a top price of RM300k
 // on 2-bed-plus units. This is a heuristic, so each flagged row says so rather than claiming it.
-const AFFORDABLE = /selangorku|rsku|ppam|penjawat awam|idaman|kos rendah|madani|rumawip|wilayah/i
-const isAffordable = p => {
-  const top = p.price_max ?? p.price_min
-  if (top == null) return AFFORDABLE.test(p.name)
-  if (AFFORDABLE.test(p.name)) return top <= 500000
-  return top <= 300000 && (p.beds_min ?? 0) >= 2 // capped price, family-size units
-}
 const ALL = DATA.projects.map(p => ({ ...p, affordable: isAffordable(p) }))
 const PAGE = 30
 const TYPE_ZH = { 'Condominium or apartment': '公寓', 'Serviced residence': '服务式公寓', 'Serviced suite': '服务式套房', 'SoHo': 'SoHo', 'Mixed development': '综合发展' }
@@ -107,7 +101,7 @@ export default function AllLaunches() {
   const [price, setPrice] = useState('any')
   const [ready, setReady] = useState('any')
   const [showUpcoming, setShowUpcoming] = useState(true)
-  const [showAffordable, setShowAffordable] = useState(false)
+  const [showAffordable, setShowAffordable] = useState(true)
   const [sort, setSort] = useState('price')
   const [limit, setLimit] = useState(PAGE)
 
@@ -141,10 +135,15 @@ export default function AllLaunches() {
       <AppNav active="all" />
       <main className="flex-1 w-full max-w-3xl mx-auto px-3 sm:px-5 py-4 sm:py-8">
         <h1 className="text-[24px] sm:text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-slate-900">{t('吉隆坡和雪兰莪全部新盘', 'All new launches in KL and Selangor')}</h1>
-        <p className="mt-1.5 text-[13px] text-slate-500" data-testid="all-scope">
-          {t(`${ALL.length} 个在卖或即将开卖的高楼项目（吉隆坡 ${nKL} 个，雪兰莪 ${nSel} 个）。价格和剩余单位来自 PropLaunch，截至 2026 年 12 月 17 日；这里只做清单，不打分。`,
-            `${ALL.length} high-rise projects on sale or coming soon (${nKL} in KL, ${nSel} in Selangor). Prices and units left from PropLaunch as of 17 Dec 2026. Listed, not scored.`)}
-        </p>
+        <div className="mt-3 flex items-center gap-4 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 px-4 py-3 text-white" data-testid="all-scope">
+          <b className="text-[38px] leading-none font-bold tabular-nums" data-testid="all-total">{ALL.length}</b>
+          <div className="flex-1 min-w-0 text-[13px] font-medium leading-snug">{t('个新盘', 'new launches')}<div className="mt-0.5 text-[12px] font-normal text-white/90">{t('吉隆坡 ' + nKL + ' · 雪兰莪 ' + nSel, 'KL ' + nKL + ' · Selangor ' + nSel)}</div></div>
+          <a href="#/map?launches=1" data-testid="all-to-map" className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white px-3 py-2 text-[13px] font-semibold text-violet-700">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+            {t('地图', 'Map')}
+          </a>
+        </div>
+        <p className="mt-1.5 text-[11px] text-slate-500">{'PropLaunch · ' + DATA.as_of}</p>
 
         <section className="mt-4 space-y-2.5 rounded-2xl bg-white p-3 ring-1 ring-slate-200/80" aria-label={t('筛选', 'Filters')}>
           <input type="search" value={q} onChange={e => { setQ(e.target.value); reset() }}
