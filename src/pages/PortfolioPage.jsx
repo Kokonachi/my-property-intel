@@ -15,6 +15,7 @@ import {
   photoSrc, refMaintOf, refRentOf, refSizeOf, sizeChoicesOf,
   computeHolding, summarizePortfolio, TRACKABLE_PROJECTS, DEMO_HOLDINGS,
 } from '../lib/portfolioCalc.js'
+import { NOTIFICATIONS_READY } from '../lib/features.js'
 import './PortfolioPage.css'
 
 const AREA_NAMES = {
@@ -367,8 +368,8 @@ function OverviewView({ user, onLogout, holdings, demo, onExitDemo, onEnterDemo,
             <button type="button" className="pf-primary" data-testid="pf-add-btn" onClick={onStartAdd}>
               <Icon name="plus" />{t('添加', 'Add')}
             </button>
-            <button type="button" className="pf-dock-icon" data-testid="pf-alerts-btn" aria-label={t('提醒', 'Alerts')} onClick={() => go('alerts')}>
-              <Icon name="bell" />
+            <button type="button" className="pf-dock-icon" data-testid="pf-alerts-btn" aria-label={NOTIFICATIONS_READY ? t('提醒', 'Alerts') : t('按条件找楼盘', 'Find homes')} onClick={() => go('alerts')}>
+              <Icon name={NOTIFICATIONS_READY ? 'bell' : 'search'} />
             </button>
           </div>
         }
@@ -413,8 +414,8 @@ function OverviewView({ user, onLogout, holdings, demo, onExitDemo, onEnterDemo,
               <button type="button" className="pf-primary" data-testid="pf-add-btn" onClick={onStartAdd}>
                 <Icon name="plus" />{t('添加', 'Add')}
               </button>
-              <button type="button" className="pf-dock-icon" data-testid="pf-alerts-btn" aria-label={t('提醒', 'Alerts')} onClick={() => go('alerts')}>
-                <Icon name="bell" />
+              <button type="button" className="pf-dock-icon" data-testid="pf-alerts-btn" aria-label={NOTIFICATIONS_READY ? t('提醒', 'Alerts') : t('按条件找楼盘', 'Find homes')} onClick={() => go('alerts')}>
+                <Icon name={NOTIFICATIONS_READY ? 'bell' : 'search'} />
               </button>
             </div>
           )
@@ -915,7 +916,7 @@ function AlertsView({ user, onLogout, alerts, onChangeAlerts }) {
         <button type="button" className="pf-icon-btn" aria-label={t('返回', 'Back')} onClick={() => go('')}>
           <Icon name="back" size={22} />
         </button>
-        <div className="pf-hero-label" style={{ color: '#0f172a', background: '#e2e8f0' }}>{t('筛选提醒', 'Alerts')}</div>
+        <div className="pf-hero-label" style={{ color: '#0f172a', background: '#e2e8f0' }}>{NOTIFICATIONS_READY ? t('筛选提醒', 'Alerts') : t('按条件找楼盘', 'Find homes')}</div>
         <span className="pf-step-sample" />
       </div>
 
@@ -943,10 +944,10 @@ function AlertsView({ user, onLogout, alerts, onChangeAlerts }) {
           <span className="pf-countlabel">{t('楼盘', 'Homes')}</span>
         </div>
 
-        <div className="pf-toggles">
+        {NOTIFICATIONS_READY && <div className="pf-toggles">
           {toggle(local.push, 'push', 'bell', t('提醒', 'Alerts'), 'blue')}
           {toggle(local.email, 'email', 'mail', t('邮件', 'Email'), 'violet')}
-        </div>
+        </div>}
       </section>
 
       <section className="pf-alertlist">
