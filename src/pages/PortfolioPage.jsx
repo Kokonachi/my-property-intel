@@ -542,7 +542,7 @@ function AutoInput({ value, onChange, label, invalid, loan = false, testId }) {
   )
 }
 
-function Tile({ icon, tone, label, children, invalid, className = '' }) {
+function Tile({ icon, tone, label, children, invalid, hint, className = '' }) {
   return (
     <label className={'pf-tile ' + className}>
       <span className="pf-tile-head">
@@ -550,8 +550,92 @@ function Tile({ icon, tone, label, children, invalid, className = '' }) {
         <span className="pf-tile-label">{label}</span>
       </span>
       <span className="pf-tile-value">{children}</span>
+      {hint && !invalid && <span className="pf-tile-hint" data-testid="pf-tile-hint">{hint}</span>}
       {invalid && <span className="pf-error" role="alert">{invalid}</span>}
     </label>
+  )
+}
+
+// Local calendar month as YYYY-MM (toISOString would give last month early on the 1st in Malaysia).
+const thisMonth = () => {
+  const d = new Date()
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')
+}
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const OLDEST_YEAR = 1980
+
+// Own month picker: desktop Safari and Firefox have no popup for <input type="month">.
+function MonthField({ value, onChange, label }) {
+  const { t } = useLang()
+  const [open, setOpen] = useState(false)
+  const [selYear, selMonth] = (value || thisMonth()).split('-').map(Number)
+  const [year, setYear] = useState(selYear)
+  const trigger = useRef(null)
+  const panel = useRef(null)
+  const now = thisMonth()
+  const lastYear = Math.max(Number(now.slice(0, 4)), selYear)
+  const firstYear = Math.min(OLDEST_YEAR, selYear)
+  const monthName = m => t(m + '月', MONTHS_EN[m - 1])
+  const text = t(selYear + '年' + selMonth + '月', MONTHS_EN[selMonth - 1] + ' ' + selYear)
+
+  useEffect(() => {
+    if (open) panel.current?.scrollIntoView({ block: 'nearest' })
+  }, [open])
+
+  const close = () => { setOpen(false); trigger.current?.focus() }
+  const closeOnEscape = e => { if (open && e.key === 'Escape') close() }
+
+  return (
+    <>
+      <button
+        ref={trigger}
+        type="button"
+        className="pf-tile pf-month-tile"
+        data-testid="pf-input-date"
+        aria-expanded={open}
+        aria-label={label + ' ' + text}
+        onClick={() => { setYear(selYear); setOpen(o => !o) }}
+        onKeyDown={closeOnEscape}
+      >
+        <span className="pf-tile-head">
+          <span className="pf-ico blue"><Icon name="cal" /></span>
+          <span className="pf-tile-label">{label}</span>
+        </span>
+        <span className="pf-month-value">{text}</span>
+      </button>
+      {open && (
+        <div ref={panel} className="pf-month-panel" role="group" aria-label={label} data-testid="pf-month-panel" onKeyDown={closeOnEscape}>
+          <div className="pf-month-year">
+            <button type="button" aria-label={t('上一年', 'Previous year')} disabled={year <= firstYear} onClick={() => setYear(year - 1)}>
+              <Icon name="back" />
+            </button>
+            <select aria-label={t('年份', 'Year')} value={year} onChange={e => setYear(Number(e.target.value))}>
+              {Array.from({ length: lastYear - firstYear + 1 }, (_, i) => lastYear - i).map(y => <option key={y} value={y}>{y}</option>)}
+            </select>
+            <button type="button" aria-label={t('下一年', 'Next year')} disabled={year >= lastYear} onClick={() => setYear(year + 1)}>
+              <Icon name="back" style={{ transform: 'scaleX(-1)' }} />
+            </button>
+          </div>
+          <div className="pf-month-grid">
+            {MONTHS_EN.map((_, i) => {
+              const ym = year + '-' + String(i + 1).padStart(2, '0')
+              return (
+                <button
+                  key={ym}
+                  type="button"
+                  aria-pressed={ym === value}
+                  className={ym === value ? 'selected' : ''}
+                  disabled={ym > now && ym !== value}
+                  onClick={() => { onChange(ym); close() }}
+                >
+                  {monthName(i + 1)}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+    </>
   )
 }
 
@@ -576,7 +660,7 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
     projectId: initProject?.id || 'real-laurel-residence',
     sqft: String(editing?.sqft || refSizeOf(initProject)),
     buy: formatInput(editing?.buyPrice || initProject?.price || 430000),
-    date: editing?.buyDate || new Date().toISOString().slice(0, 7),
+    date: editing?.buyDate || thisMonth(),
     ltv: String(editing?.ltv ?? 90),
     rent: formatInput(editing?.rent ?? refRentOf(initProject)),
   }))
@@ -604,6 +688,7 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
   const rest = matches.filter(x => x.id !== sel?.id).slice(0, 9)
 
   const buyVal = parseInput(draft.buy)
+  const isReferencePrice = !editing && buyVal === p.price
   const sqftVal = Number(draft.sqft) || refSizeOf(p)
   const ltvVal = parseInput(draft.ltv)
   const rentVal = parseInput(draft.rent)
@@ -727,24 +812,17 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
             </div>
           </div>
           <div className="pf-tiles2">
-            <Tile icon="tag" tone="amber" label={t('买入价', 'Price')} invalid={buyVal < 20000 && t('必填', 'Required')}>
+            <Tile
+              icon="tag"
+              tone="amber"
+              label={t('买入价', 'Purchase price')}
+              invalid={buyVal < 20000 && t('必填', 'Required')}
+              hint={isReferencePrice && t('这是参考价，请改成你的实际买入价', 'Reference price. Change it to what you paid.')}
+            >
               <span className="pf-currency">RM</span>
-              <AutoInput value={draft.buy} label={t('买入价', 'Price')} testId="pf-input-buy" invalid={buyVal < 20000} onChange={v => update({ buy: formatInput(v) })} />
+              <AutoInput value={draft.buy} label={t('买入价', 'Purchase price')} testId="pf-input-buy" invalid={buyVal < 20000} onChange={v => update({ buy: formatInput(v) })} />
             </Tile>
-            <Tile icon="cal" tone="blue" label={t('日期', 'Date')}>
-              <span className="pf-date-wrap">
-                <span aria-hidden="true">{draft.date || '—'}</span>
-                <input
-                  className="pf-date"
-                  type="month"
-                  data-testid="pf-input-date"
-                  aria-label={t('日期', 'Date')}
-                  value={draft.date}
-                  onChange={e => update({ date: e.target.value })}
-                  required
-                />
-              </span>
-            </Tile>
+            <MonthField value={draft.date} label={t('买入月份', 'Purchase month')} onChange={date => update({ date })} />
           </div>
         </>
       )}

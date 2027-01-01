@@ -137,8 +137,17 @@
 .pf-auto { position: relative; display: inline-grid; align-items: center; min-width: 0; max-width: 100%; min-height: 44px; }
 .pf-auto > span { visibility: hidden; grid-area: 1 / 1; font-size: 24px; font-weight: 800; line-height: 30px; white-space: pre; padding: 0 1px; font-variant-numeric: tabular-nums; letter-spacing: -.4px; }
 .pf-auto > input { grid-area: 1 / 1; position: absolute; inset: 0; width: 100%; height: 100%; text-align: left; padding: 0 1px; font-size: 24px; font-weight: 800; letter-spacing: -.4px; }
-.pf-date-wrap { position: relative; flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
-.pf .pf-date-wrap input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; }
+.pf-tile-hint { color: #92400e; font-size: 13px; line-height: 18px; font-weight: 600; }
+.pf-month-tile { border: 0; text-align: left; color: var(--ink); cursor: pointer; }
+.pf-month-value { min-height: 44px; display: flex; align-items: center; font-size: 22px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; }
+.pf-month-panel { grid-column: 1 / -1; background: #fff; border-radius: 22px; padding: 14px; box-shadow: var(--sh); scroll-margin-bottom: 110px; }
+.pf-month-year { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.pf-month-year button { width: 44px; height: 44px; border: 0; border-radius: 14px; background: #f1f5f9; color: #334155; display: grid; place-items: center; }
+.pf-month-year select { min-height: 44px; border: 0; border-radius: 14px; background: #f1f5f9; color: var(--ink); padding: 0 12px; font-size: 18px; font-weight: 800; }
+.pf-month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pf-month-grid button { min-height: 48px; border: 0; border-radius: 14px; background: #f1f5f9; color: #334155; font-size: 16px; font-weight: 700; }
+.pf-month-grid button.selected { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; }
+.pf-month-year button:disabled, .pf-month-grid button:disabled { background: transparent; color: #94a3b8; cursor: default; }
 .pf-size-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .pf-size-options button { min-height: 56px; border: 0; background: #f1f5f9; border-radius: 16px; color: #334155; font-size: 20px; font-weight: 800; text-align: center; white-space: nowrap; padding: 0 4px; }
 .pf-size-options button span { margin-left: 3px; font-size: 12px; font-weight: 600; }
@@ -206,7 +215,7 @@
  .pf-hero-value { font-size: 52px; line-height: 60px; }
  .pf-wf-lab b { font-size: 11px; }
  .pf-auto > span, .pf-auto > input { font-size: 19px; }
- .pf-date-wrap { font-size: 18px; }
+ .pf-month-value { font-size: 18px; }
  .pf-tiles2 { gap: 8px; }
  .pf-tile { padding: 12px 10px; }
 }
