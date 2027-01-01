@@ -299,7 +299,7 @@ function ComposerGoogleSignIn({ kind, id }) {
       <div className="pm-signin-row">
       <a href={returnTo} className="pm-google-fallback w-full" data-testid="discussion-me-link" style={{ flex: 'none', height: 44 }}>
         <GoogleG />
-        <span>{t('去「我的」登录后发言', 'Sign in via Me to comment')}</span>
+        <span>{t('注册 / 登录后发言', 'Sign up / Sign in to comment')}</span>
       </a>
       </div>
       <LegalLinks className="flex items-center justify-center gap-4 text-[12px] text-slate-600 mt-2" />

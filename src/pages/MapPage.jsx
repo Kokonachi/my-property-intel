@@ -666,9 +666,9 @@ export default function MapPage() {
     <div className="h-full flex flex-col bg-white" style={{ '--peek-h': `${(sel || selectedLaunch || selectedCand) ? PEEK_REGION : peekH}px` }}>
       <header className="hidden md:flex h-[72px] shrink-0 items-center gap-4 px-6 border-b border-slate-200 bg-white z-[1100] relative">
         <Logo />
-        <NavTabs active="map" />
+        <NavTabs active="map" className="lg:shrink-0" />
         <div className="flex-1 max-w-[560px] mx-auto">{searchBar}</div>
-        <div className="text-[12px] text-slate-600 text-right leading-tight">{countLabel}<br />{t('更新', 'Updated')} {REAL_META.generated_at?.slice(0, 10)}</div>
+        <div className="hidden xl:block text-[12px] text-slate-600 text-right leading-tight">{countLabel}<br />{t('更新', 'Updated')} {REAL_META.generated_at?.slice(0, 10)}</div>
         <ModeSwitch />
         <LangToggle />
       </header>

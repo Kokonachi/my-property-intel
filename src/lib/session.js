@@ -1,8 +1,37 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { getAuth } from './portfolioApi.js'
 
 export const AUTH_EVENT = 'mpi-auth-changed'
 export const notifyAuth = () => window.dispatchEvent(new Event(AUTH_EVENT))
+
+// Signed-in flag shared by every menu on the page, so they make one request between them.
+// The last known answer is remembered so the label does not flip while the session loads.
+const HINT = 'mpi-signed-in'
+const subs = new Set()
+let signedIn = false
+try { signedIn = localStorage.getItem(HINT) === '1' } catch { /* storage blocked */ }
+let started = false
+let checkSeq = 0
+function setSignedIn(next) {
+  if (next === signedIn) return
+  signedIn = next
+  try { next ? localStorage.setItem(HINT, '1') : localStorage.removeItem(HINT) } catch { /* storage blocked */ }
+  subs.forEach(fn => fn())
+}
+function checkSignedIn() {
+  const cur = ++checkSeq
+  getAuth().then(auth => { if (cur === checkSeq) setSignedIn(!!auth?.user) }).catch(() => { /* keep last known */ })
+}
+function subscribe(fn) {
+  subs.add(fn)
+  if (!started) {
+    started = true
+    window.addEventListener(AUTH_EVENT, checkSignedIn)
+    checkSignedIn()
+  }
+  return () => subs.delete(fn)
+}
+export const useSignedIn = () => useSyncExternalStore(subscribe, () => signedIn)
 
 export function useSession() {
   const [state, setState] = useState({ loading: true, auth: null, error: false })
@@ -17,7 +46,7 @@ export function useSession() {
     }
     load()
     window.addEventListener(AUTH_EVENT, load)
-    return () => { live = false }
+    return () => { live = false; window.removeEventListener(AUTH_EVENT, load) }
   }, [n])
   return { ...state, reload: () => setN(x => x + 1) }
 }
