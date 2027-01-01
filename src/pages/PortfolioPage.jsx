@@ -12,7 +12,7 @@ import {
 } from '../lib/portfolioApi.js'
 import {
   digits, rm, signed, returnPct, formatInput, parseInput,
-  photoSrc, refRentOf, refSizeOf, sizeChoicesOf,
+  photoSrc, refMaintOf, refRentOf, refSizeOf, sizeChoicesOf,
   computeHolding, summarizePortfolio, TRACKABLE_PROJECTS, DEMO_HOLDINGS,
 } from '../lib/portfolioCalc.js'
 import './PortfolioPage.css'
@@ -38,6 +38,7 @@ const PATHS = {
   key: <><circle cx="8" cy="15" r="4" /><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2" /></>,
   back: <path d="m15 5-7 7 7 7" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  tool: <path d="M14.5 6.5a4 4 0 0 1 5-3.9l-2.6 2.6 1.9 1.9 2.6-2.6a4 4 0 0 1-5.3 4.9L8 17.5a2.1 2.1 0 0 1-3-3l8.1-8.1" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
 }
 
@@ -149,11 +150,11 @@ function Breakdown({ rent, mortgage, fees, net }) {
   return (
     <div className="pf-bd" role="img" aria-label={[t('月租', 'Rent') + ' +' + rm(rent), ...parts.map(c => c.label + ' ' + c.v)].join(', ')}>
       <div className="pf-bd-head">
-        <span><i className="pf-sw rent" />{t('月租', 'Rent')}</span>
+        <span className="pf-bd-rent"><i className="pf-sw in" />{t('月租', 'Rent')}</span>
         <b>+{rm(rent)}</b>
       </div>
       <div className="pf-bd-bar">
-        {parts.map(c => c.w > 0 && <span key={c.k} className={'pf-bd-seg ' + c.k} style={{ width: c.w + '%' }} />)}
+        {parts.map(c => c.w > 0 && <span key={c.k} className={'pf-seg ' + c.k} style={{ width: c.w + '%' }} />)}
       </div>
       <div className="pf-bd-legend">
         {parts.map(c => (
@@ -310,7 +311,9 @@ function HoldingSheet({ item, onClose, onEdit, onDelete, busy }) {
           <div><span>{t('总收益', 'Total gain')}</span><b>{signed(item.profit)}</b></div>
           <div><span>{t('月净赚', 'Net / mo')}</span><b>{signed(item.net)}</b></div>
           <div><span>{t('贷款 / 面积', 'Loan / Area')}</span><b>{item.ltv}% · {item.sqft} ft²</b></div>
-          <div><span>{t('月租 / 日期', 'Rent / Date')}</span><b>{rm(item.rent)} · {item.buyDate || '—'}</b></div>
+          <div><span>{t('买入月份', 'Purchase month')}</span><b>{item.buyDate || '—'}</b></div>
+          <div><span>{t('月租', 'Rent')}</span><b>{rm(item.rent)}</b></div>
+          <div><span>{item.usingRefMaint ? t('管理费（估算）', 'Mgmt fee (est.)') : t('管理费', 'Mgmt fee')}</span><b>{rm(item.maintMo)}</b></div>
         </div>
         <div className="pf-sheet-actions">
           <button type="button" className="pf-primary" data-testid="pf-edit-holding" disabled={busy} onClick={() => onEdit(item)}>
@@ -542,7 +545,7 @@ function AutoInput({ value, onChange, label, invalid, loan = false, testId }) {
   )
 }
 
-function Tile({ icon, tone, label, children, invalid, className = '' }) {
+function Tile({ icon, tone, label, children, invalid, hint, className = '' }) {
   return (
     <label className={'pf-tile ' + className}>
       <span className="pf-tile-head">
@@ -550,8 +553,92 @@ function Tile({ icon, tone, label, children, invalid, className = '' }) {
         <span className="pf-tile-label">{label}</span>
       </span>
       <span className="pf-tile-value">{children}</span>
+      {hint && !invalid && <span className="pf-tile-hint" data-testid="pf-tile-hint">{hint}</span>}
       {invalid && <span className="pf-error" role="alert">{invalid}</span>}
     </label>
+  )
+}
+
+// Local calendar month as YYYY-MM (toISOString would give last month early on the 1st in Malaysia).
+const thisMonth = () => {
+  const d = new Date()
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')
+}
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const OLDEST_YEAR = 1980
+
+// Own month picker: desktop Safari and Firefox have no popup for <input type="month">.
+function MonthField({ value, onChange, label }) {
+  const { t } = useLang()
+  const [open, setOpen] = useState(false)
+  const [selYear, selMonth] = (value || thisMonth()).split('-').map(Number)
+  const [year, setYear] = useState(selYear)
+  const trigger = useRef(null)
+  const panel = useRef(null)
+  const now = thisMonth()
+  const lastYear = Math.max(Number(now.slice(0, 4)), selYear)
+  const firstYear = Math.min(OLDEST_YEAR, selYear)
+  const monthName = m => t(m + '月', MONTHS_EN[m - 1])
+  const text = t(selYear + '年' + selMonth + '月', MONTHS_EN[selMonth - 1] + ' ' + selYear)
+
+  useEffect(() => {
+    if (open) panel.current?.scrollIntoView({ block: 'nearest' })
+  }, [open])
+
+  const close = () => { setOpen(false); trigger.current?.focus() }
+  const closeOnEscape = e => { if (open && e.key === 'Escape') close() }
+
+  return (
+    <>
+      <button
+        ref={trigger}
+        type="button"
+        className="pf-tile pf-month-tile"
+        data-testid="pf-input-date"
+        aria-expanded={open}
+        aria-label={label + ' ' + text}
+        onClick={() => { setYear(selYear); setOpen(o => !o) }}
+        onKeyDown={closeOnEscape}
+      >
+        <span className="pf-tile-head">
+          <span className="pf-ico blue"><Icon name="cal" /></span>
+          <span className="pf-tile-label">{label}</span>
+        </span>
+        <span className="pf-month-value">{text}</span>
+      </button>
+      {open && (
+        <div ref={panel} className="pf-month-panel" role="group" aria-label={label} data-testid="pf-month-panel" onKeyDown={closeOnEscape}>
+          <div className="pf-month-year">
+            <button type="button" aria-label={t('上一年', 'Previous year')} disabled={year <= firstYear} onClick={() => setYear(year - 1)}>
+              <Icon name="back" />
+            </button>
+            <select aria-label={t('年份', 'Year')} value={year} onChange={e => setYear(Number(e.target.value))}>
+              {Array.from({ length: lastYear - firstYear + 1 }, (_, i) => lastYear - i).map(y => <option key={y} value={y}>{y}</option>)}
+            </select>
+            <button type="button" aria-label={t('下一年', 'Next year')} disabled={year >= lastYear} onClick={() => setYear(year + 1)}>
+              <Icon name="back" style={{ transform: 'scaleX(-1)' }} />
+            </button>
+          </div>
+          <div className="pf-month-grid">
+            {MONTHS_EN.map((_, i) => {
+              const ym = year + '-' + String(i + 1).padStart(2, '0')
+              return (
+                <button
+                  key={ym}
+                  type="button"
+                  aria-pressed={ym === value}
+                  className={ym === value ? 'selected' : ''}
+                  disabled={ym > now && ym !== value}
+                  onClick={() => { onChange(ym); close() }}
+                >
+                  {monthName(i + 1)}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+    </>
   )
 }
 
@@ -576,9 +663,10 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
     projectId: initProject?.id || 'real-laurel-residence',
     sqft: String(editing?.sqft || refSizeOf(initProject)),
     buy: formatInput(editing?.buyPrice || initProject?.price || 430000),
-    date: editing?.buyDate || new Date().toISOString().slice(0, 7),
+    date: editing?.buyDate || thisMonth(),
     ltv: String(editing?.ltv ?? 90),
     rent: formatInput(editing?.rent ?? refRentOf(initProject)),
+    maint: editing?.maint == null ? null : formatInput(editing.maint), // null or '' = use the estimate
   }))
 
   const update = patch => setDraft(d => ({ ...d, ...patch }))
@@ -589,6 +677,7 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
       sqft: String(refSizeOf(p)),
       buy: formatInput(p.price || 430000),
       rent: formatInput(refRentOf(p)),
+      maint: null,
     }))
   }
 
@@ -604,16 +693,19 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
   const rest = matches.filter(x => x.id !== sel?.id).slice(0, 9)
 
   const buyVal = parseInput(draft.buy)
+  const isReferencePrice = !editing && buyVal === p.price
   const sqftVal = Number(draft.sqft) || refSizeOf(p)
   const ltvVal = parseInput(draft.ltv)
   const rentVal = parseInput(draft.rent)
+  const maintEst = Math.round(refMaintOf(p, sqftVal))
+  const maintVal = draft.maint ? parseInput(draft.maint) : null
   const loanValid = draft.ltv !== '' && ltvVal >= 0 && ltvVal <= 95
   const stepValid = step === 1 ? Boolean(draft.projectId)
     : step === 2 ? (buyVal >= 20000 && Boolean(draft.date))
       : (loanValid && buyVal >= 20000)
 
   const preview = step === 3 && stepValid
-    ? computeHolding({ projectId: draft.projectId, sqft: sqftVal, buyPrice: buyVal, buyDate: draft.date, ltv: ltvVal, rent: rentVal })
+    ? computeHolding({ projectId: draft.projectId, sqft: sqftVal, buyPrice: buyVal, buyDate: draft.date, ltv: ltvVal, rent: rentVal, maint: maintVal })
     : null
   const mortgage = preview ? Math.round(preview.inst) : 0
 
@@ -630,6 +722,7 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
         buyDate: draft.date,
         ltv: ltvVal,
         rent: rentVal,
+        maint: maintVal,
       })
     } catch (e) {
       setErr(e.message || t('保存失败', 'Save failed'))
@@ -727,24 +820,17 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
             </div>
           </div>
           <div className="pf-tiles2">
-            <Tile icon="tag" tone="amber" label={t('买入价', 'Price')} invalid={buyVal < 20000 && t('必填', 'Required')}>
+            <Tile
+              icon="tag"
+              tone="amber"
+              label={t('买入价', 'Purchase price')}
+              invalid={buyVal < 20000 && t('必填', 'Required')}
+              hint={isReferencePrice && t('这是参考价，请改成你的实际买入价', 'Reference price. Change it to what you paid.')}
+            >
               <span className="pf-currency">RM</span>
-              <AutoInput value={draft.buy} label={t('买入价', 'Price')} testId="pf-input-buy" invalid={buyVal < 20000} onChange={v => update({ buy: formatInput(v) })} />
+              <AutoInput value={draft.buy} label={t('买入价', 'Purchase price')} testId="pf-input-buy" invalid={buyVal < 20000} onChange={v => update({ buy: formatInput(v) })} />
             </Tile>
-            <Tile icon="cal" tone="blue" label={t('日期', 'Date')}>
-              <span className="pf-date-wrap">
-                <span aria-hidden="true">{draft.date || '—'}</span>
-                <input
-                  className="pf-date"
-                  type="month"
-                  data-testid="pf-input-date"
-                  aria-label={t('日期', 'Date')}
-                  value={draft.date}
-                  onChange={e => update({ date: e.target.value })}
-                  required
-                />
-              </span>
-            </Tile>
+            <MonthField value={draft.date} label={t('买入月份', 'Purchase month')} onChange={date => update({ date })} />
           </div>
         </>
       )}
@@ -760,6 +846,18 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
             <Tile icon="key" tone="green" label={t('月租', 'Rent')}>
               <span className="pf-currency">RM</span>
               <AutoInput value={draft.rent} label={t('月租', 'Rent')} testId="pf-input-rent" onChange={v => update({ rent: formatInput(v) })} />
+            </Tile>
+            <Tile
+              icon="tool"
+              tone="violet"
+              className="pf-tile-wide"
+              label={t('管理费（每月）', 'Management fee / mo')}
+              hint={draft.maint === null
+                ? t('这是估算（含维修基金），请改成你账单上的金额', 'Estimate, including sinking fund. Change it to the amount on your bill.')
+                : draft.maint === '' && t('留空会按估算 ' + rm(maintEst) + ' 计算', 'Left blank, we use our estimate of ' + rm(maintEst) + '.')}
+            >
+              <span className="pf-currency">RM</span>
+              <AutoInput value={draft.maint ?? formatInput(maintEst)} label={t('管理费（每月）', 'Management fee per month')} testId="pf-input-maint" onChange={v => update({ maint: formatInput(v) })} />
             </Tile>
           </div>
           {preview && (
