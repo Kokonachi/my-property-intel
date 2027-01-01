@@ -47,7 +47,7 @@ function Hub({ user }) {
             {user.picture ? <img src={user.picture} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover" /> : initial}
           </div>
           <div className="min-w-0">
-            <h1 className="text-[26px] leading-tight font-bold break-words" data-testid="me-name">{user.name || t('我的', 'Me')}</h1>
+            <h1 className="text-[26px] leading-tight font-bold break-words" data-testid="me-name">{user.name || t('我的账户', 'My account')}</h1>
             <p className="mt-1 text-[13px] text-white/90 break-all">{user.email}</p>
           </div>
         </div>

@@ -203,7 +203,7 @@ function OwnerContent({ projectKey }) {
   const units = mine?.ok && Array.isArray(mine.units) ? mine.units : []
   return (
     <>
-      <a href="#/me" className="inline-flex items-center min-h-11 text-[14px] font-medium text-slate-600">← {t('我的', 'Me')}</a>
+      <a href="#/me" className="inline-flex items-center min-h-11 text-[14px] font-medium text-slate-600">← {t('我的账户', 'My account')}</a>
       <h1 className="text-[22px] font-semibold text-slate-900">{t('业主出租', 'My rentals')}</h1>
       {project ? <AddUnit project={project} onDone={() => { window.location.hash = '#/me/rentals' }} /> : (<>
         {mine && !mine.ok ? <p className={card + ' text-[14px] text-slate-700'} role="alert">{t('暂时读取不到你的单位，请稍后再试。', 'Your units are not available right now. Please try again later.')}</p> : null}
