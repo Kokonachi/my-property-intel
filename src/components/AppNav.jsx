@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import { LangToggle, useLang } from '../lib/i18n.jsx'
 import { useSignedIn } from '../lib/session.js'
 import { Logo } from './ui.jsx'
-import { GoalToggle } from './HolderSheet.jsx'
 
 export function NavTabs({ active, className = '' }) {
   const { t, lang } = useLang()
@@ -39,7 +38,6 @@ export function AppNav({ active, end, below, tabBar = false }) {
         <div className="hidden lg:block min-w-0"><NavTabs active={active} /></div>
         <div className="flex-1 min-w-0" />
         {end}
-        <div className={tabBar ? 'max-md:hidden' : ''}><GoalToggle /></div>
         <LangToggle />
       </div>
       <div className={`lg:hidden px-2 pb-2 ${tabBar ? 'hidden' : ''}`}>

@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useLang } from '../lib/i18n.jsx'
-import { useHolder } from '../lib/holderProfile.js'
 import { track } from '../lib/analytics.js'
 
 const WHATSAPP_URL = import.meta.env.VITE_WHATSAPP_URL
@@ -8,7 +7,6 @@ const WHATSAPP_URL = import.meta.env.VITE_WHATSAPP_URL
 /** Retention entry: weekly area price & rent brief by email (optional WhatsApp channel link). */
 export default function SubscribeBox({ source = 'home', className = '' }) {
   const { t, lang } = useLang()
-  const { goal } = useHolder()
   const [email, setEmail] = useState('')
   const [hp, setHp] = useState('')
   const [state, setState] = useState('idle') // idle | sending | done | error | invalid
@@ -21,12 +19,12 @@ export default function SubscribeBox({ source = 'home', className = '' }) {
     try {
       const r = await fetch('/api/subscribe', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: v, lang, source, goal, website: hp }),
+        body: JSON.stringify({ email: v, lang, source, website: hp }),
       })
       if (r.status === 400) { setState('invalid'); return }
       if (!r.ok) throw new Error(String(r.status))
       setState('done')
-      track('subscribe', { source, goal: goal || 'none' })
+      track('subscribe', { source })
     } catch { setState('error') }
   }
 

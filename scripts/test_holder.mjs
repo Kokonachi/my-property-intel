@@ -3,7 +3,7 @@ import { LAUNCHES } from '../src/data/launches.js'
 import { rankedLaunches, entryCostOf, launchScore } from '../src/lib/launchScore.js'
 import { entryCost, spaStampDuty, loanStampDuty, sroLegalFee, LEGAL_SST, RENO_PSF, salaryBurden, parseMoney } from '../src/lib/mortgage.js'
 import { setLoanAssumptions, getLoanAssumptions } from '../src/lib/loanAssumptions.js'
-import { GOALS, setGoal, setLoans, ltvCapFor, clampLoans, LOANS_MAX, currentSegment, getHolder, setHolderBudget, resetProfile } from '../src/lib/holderProfile.js'
+import { setLoans, ltvCapFor, clampLoans, LOANS_MAX, getHolder, setHolderBudget, resetProfile } from '../src/lib/holderProfile.js'
 
 assert.equal(ltvCapFor(0), 90)
 assert.equal(ltvCapFor(1), 90)
@@ -31,15 +31,8 @@ assert.equal(salaryBurden(3500, 10000).band, 'tight')
 assert.equal(salaryBurden(4500, 10000).band, 'stretched')
 assert.equal(salaryBurden(2500, null), null)
 
-// Nothing is asked up front: an empty profile is the investor view with no goal.
-assert.equal(getHolder().goal, null)
-assert.equal(currentSegment(), 'few')
-setGoal(GOALS.home)
-assert.equal(currentSegment(), 'zero')
-setGoal(GOALS.invest)
-assert.equal(currentSegment(), 'few')
-setGoal('nonsense')
-assert.equal(getHolder().goal, null)
+// There is no live-in / invest choice any more.
+assert.equal('goal' in getHolder(), false)
 
 // Loans only move the loan %: default follows the cap, a manual choice above the cap is pulled down to it.
 setLoanAssumptions({ rate: 4.3, years: 35, ltv: 90, ltvManual: false })
@@ -67,7 +60,6 @@ assert.ok(byScore[0].s.score >= byScore[1].s.score)
 const aviera = launchScore(LAUNCHES.find(p => p.id === 'nl-aviera'), { rate: 4.3, years: 35, ltv: 90 })
 assert.ok(entryCostOf(aviera).total > aviera.down)
 
-setGoal(GOALS.home)
 setHolderBudget({ currentRent: 'RM 2,500', salary: 8000 })
 assert.equal(getHolder().currentRent, 2500)
 assert.equal(getHolder().salary, 8000)
@@ -77,7 +69,6 @@ assert.equal(getHolder().salary, 8000, 'salary untouched')
 
 setLoanAssumptions({ ltv: 80, rate: 4.3, years: 35 }, { source: 'user' })
 resetProfile()
-assert.equal(getHolder().goal, null)
 assert.equal(getHolder().loans, 0)
 assert.equal(getHolder().currentRent, null)
 assert.equal(getHolder().salary, null)

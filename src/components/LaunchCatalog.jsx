@@ -177,11 +177,11 @@ export function CatalogSearch({ c }) {
         <span data-testid="all-count" aria-live="polite">
           {c.active
             ? t(`找到 ${c.total} 个新盘`, `${c.total} ${c.total === 1 ? 'launch' : 'launches'} found`)
-            : t(`共 ${ALL.length} 个：吉隆坡 ${N_KL} · 雪兰莪 ${ALL.length - N_KL}`, `${ALL.length} launches: KL ${N_KL} · Selangor ${ALL.length - N_KL}`)}
+            : t(`共 ${ALL.length} 个：吉隆坡 ${N_KL} · 雪兰莪 ${ALL.length - N_KL}`, `KL ${N_KL} · Selangor ${ALL.length - N_KL}`)}
         </span>
         {c.active
           ? <button type="button" onClick={c.clear} className="-my-2 py-2 font-semibold text-blue-700" data-testid="clear-filters">{t('清除', 'Clear')}</button>
-          : <a href="#/map?launches=1" data-testid="all-to-map" className="-my-2 py-2 font-semibold text-blue-700">{t('在地图上看 →', 'See on map →')}</a>}
+          : <a href="#/map?launches=1" data-testid="all-to-map" className="-my-2 shrink-0 whitespace-nowrap py-2 font-semibold text-blue-700">{t('在地图上看 →', 'See on map →')}</a>}
       </div>
     </section>
   )
@@ -201,10 +201,10 @@ export function CatalogList({ c }) {
   if (!rows.length) return null
   return (
     <section data-testid="catalog">
-      <div className="flex items-center justify-between gap-3 px-1 pt-3">
+      <div className={`flex items-center justify-between gap-3 px-1 ${c.detailIds.size ? 'pt-3' : ''}`}>
         <h2 className="text-[17px] font-semibold text-slate-900">{c.detailIds.size ? t(`其他新盘 ${rows.length} 个`, `${rows.length} other launches`) : t(`新盘 ${rows.length} 个`, `${rows.length} ${rows.length === 1 ? 'launch' : 'launches'}`)}</h2>
         <label className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[13px] text-slate-600">
-          {t('排序', 'Sort')}
+          <span className="max-sm:sr-only">{t('排序', 'Sort')}</span>
           <select value={f.sort} onChange={e => set({ sort: e.target.value })} className="h-9 rounded-lg bg-white px-2 text-[13px] ring-1 ring-slate-200">
             {SORTS.map(s => <option key={s.id} value={s.id}>{t(s.zh, s.en)}</option>)}
           </select>
