@@ -12,7 +12,7 @@ export function RentPrompt({ className = '', compact = false }) {
   useEffect(() => { setRaw(holder.currentRent != null ? String(Math.round(holder.currentRent)) : '') }, [holder.currentRent])
   const save = () => setBudget({ currentRent: parseMoney(raw) })
   return (
-    <label className={`flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 ${compact ? 'py-1.5' : 'py-2'} ${className}`} data-testid="rent-prompt">
+    <label className={`flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 min-h-11 sm:min-h-0 ${compact ? 'py-1.5' : 'py-2'} ${className}`} data-testid="rent-prompt">
       <span className="shrink-0 text-[12px] text-slate-500">{t('你现在每月租金', 'Your rent now')}</span>
       <span className="text-[12px] text-slate-400">RM</span>
       <input
@@ -60,13 +60,13 @@ export function LoansControl({ className = '' }) {
   const n = holder.loans || 0
   return (
     <div className={`flex items-center gap-2 ${className}`} data-testid="loans-control">
-      <span className="text-[11px] font-medium text-slate-500 whitespace-nowrap">{t('名下已有房贷', 'Housing loans now')}</span>
+      <span className="text-[12px] font-medium text-slate-500 whitespace-nowrap">{t('名下已有房贷', 'Housing loans now')}</span>
       <button type="button" data-testid="loans-dec" aria-label={t('减少', 'Fewer')} disabled={n <= 0} onClick={() => setLoans(n - 1)}
-        className="h-7 w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30">−</button>
+        className="shrink-0 h-11 w-11 sm:h-7 sm:w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30">−</button>
       <span className="min-w-[1.25rem] text-center text-[13px] font-semibold tabular-nums text-slate-900" data-testid="loans-count">{n}</span>
       <button type="button" data-testid="loans-inc" aria-label={t('增加', 'More')} disabled={n >= LOANS_MAX} onClick={() => setLoans(n + 1)}
-        className="h-7 w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30">+</button>
-      <span className="min-w-0 text-[11px] leading-tight text-slate-500" data-testid="loans-cap">
+        className="shrink-0 h-11 w-11 sm:h-7 sm:w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30">+</button>
+      <span className="min-w-0 text-[12px] leading-tight text-slate-500" data-testid="loans-cap">
         {ltvCap <= THIRD_LOAN_LTV
           ? t(`这是第 ${n + 1} 笔房贷，最多贷 ${THIRD_LOAN_LTV}%`, `Loan no. ${n + 1}: capped at ${THIRD_LOAN_LTV}%`)
           : t('第 3 笔房贷起最多贷 70%', 'From the 3rd loan the cap is 70%')}
@@ -84,7 +84,7 @@ export function FirstBuyerNote({ compact = false } = {}) {
   ]
   return (
     <details className={compact ? 'relative' : 'rounded-2xl bg-white ring-1 ring-slate-200/80 px-4 py-3'} data-testid="first-buyer-note">
-      <summary className={`cursor-pointer list-none flex items-center ${compact ? 'justify-center h-8 w-8 rounded-full ring-1 ring-slate-200 bg-white text-slate-500 hover:text-slate-800' : 'justify-between gap-3 text-[13px] font-medium text-slate-800'}`} aria-label={t('说明', 'About')}>
+      <summary className={`cursor-pointer list-none flex items-center ${compact ? 'justify-center h-11 w-11 sm:h-8 sm:w-8 rounded-full ring-1 ring-slate-200 bg-white text-slate-500 hover:text-slate-800' : 'justify-between gap-3 text-[13px] font-medium text-slate-800'}`} aria-label={t('说明', 'About')}>
         {compact ? <IconInfo size={16} /> : (
           <>
             <span>{t('第一次买房，先看这三件事', 'Buying for the first time? Start with these three things')}</span>
@@ -93,7 +93,7 @@ export function FirstBuyerNote({ compact = false } = {}) {
         )}
       </summary>
       <div className={compact
-        ? 'absolute right-0 top-9 z-20 w-[min(20rem,calc(100vw-2rem))] rounded-xl bg-white p-3 ring-1 ring-slate-200 shadow-[0_8px_24px_rgba(15,23,42,.12)] space-y-2'
+        ? 'absolute right-0 top-12 sm:top-9 z-20 w-[min(20rem,calc(100vw-2rem))] rounded-xl bg-white p-3 ring-1 ring-slate-200 shadow-[0_8px_24px_rgba(15,23,42,.12)] space-y-2'
         : 'mt-2 space-y-1.5 text-[13px] text-slate-600 leading-snug border-t border-slate-100 pt-2'}>
         {items.map((item, i) => (
           <div key={i} className="flex items-start gap-2 text-[13px] text-slate-600 leading-snug">

@@ -59,7 +59,7 @@ export default function UnitRentals({ kind, id, name }) {
         </>
       ) : <p className="mt-2 text-[14px] text-slate-700">{data ? t('还没有业主登记出租单位。', 'No owner has entered a unit yet.') : t('读取中…', 'Loading…')}</p>}
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <a href={`#/me/rentals/${project}`} data-testid="owner-cta" className="inline-flex h-10 items-center rounded-full bg-slate-900 px-5 text-[14px] font-medium text-white">{t('我是业主，登记出租', "I'm an owner, list my unit")}</a>
+        <a href={`#/me/rentals/${project}`} data-testid="owner-cta" className="inline-flex h-11 items-center rounded-full bg-slate-900 px-5 text-[14px] font-medium text-white">{t('我是业主，登记出租', "I'm an owner, list my unit")}</a>
         <span className="text-[12px] text-slate-600">{t('不需要姓名、电话或单位号码。数量由业主自行登记，未经核实。', 'No name, phone or unit number needed. Counts are entered by owners and not verified.')}</span>
       </div>
     </section>

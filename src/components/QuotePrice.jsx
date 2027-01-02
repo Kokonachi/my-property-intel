@@ -124,7 +124,7 @@ export default function QuotePrice({
       </button>
       {open && (
         <label className="inline-flex items-center gap-0.5 rounded-md border border-slate-300 bg-white px-1.5 py-0.5 shadow-sm">
-          <span className="text-[11px] font-semibold text-slate-500">RM</span>
+          <span className="text-[12px] font-semibold text-slate-500">RM</span>
           <input
             ref={inputRef}
             type="text"
@@ -156,7 +156,7 @@ export default function QuotePrice({
           onClick={reset}
           data-testid={`${testId}-reset`}
           aria-label={t('恢复市价', 'Reset to market price')}
-          className="shrink-0 rounded-full px-1.5 h-5 text-[11px] font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+          className="shrink-0 rounded-full px-1.5 h-5 text-[12px] font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
         >{t('重置', 'Reset')}</button>
       )}
     </span>

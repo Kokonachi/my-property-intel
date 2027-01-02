@@ -15,7 +15,7 @@ export function NavTabs({ active, className = '' }) {
   }, [active, lang])
   const tab = (id, href, zh, en) => (
     <a href={href} data-testid={`nav-${id}`} aria-current={active === id ? 'page' : undefined}
-      className={`shrink-0 flex-auto sm:flex-none text-center px-0.5 min-[375px]:px-1 sm:px-2 xl:px-3 py-1.5 rounded-full text-[12px] sm:text-[13px] font-semibold whitespace-nowrap ${active === id ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
+      className={`shrink-0 flex-auto sm:flex-none text-center px-0.5 min-[375px]:px-1 sm:px-2 xl:px-3 py-[13px] sm:py-1.5 leading-[18px] rounded-full text-[12px] sm:text-[13px] font-semibold whitespace-nowrap ${active === id ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
       {t(zh, en)}
     </a>
   )
@@ -44,7 +44,7 @@ export function AccountButtons({ active = false }) {
   const mode = active ? accountMode() : null
   const button = (id, href, label, solid, current) => (
     <a href={href} data-testid={`account-${id}`} aria-current={current ? 'page' : undefined}
-      className={`shrink-0 inline-flex items-center h-9 px-2.5 sm:px-3 lg:px-3.5 rounded-full border text-[12px] sm:text-[13px] font-semibold whitespace-nowrap ${solid ? 'border-blue-600 bg-blue-600 text-white hover:bg-blue-700' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'}`}>
+      className={`shrink-0 inline-flex items-center h-11 sm:h-9 px-2.5 sm:px-3 lg:px-3.5 rounded-full border text-[12px] sm:text-[13px] font-semibold whitespace-nowrap ${solid ? 'border-blue-600 bg-blue-600 text-white hover:bg-blue-700' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'}`}>
       {label}
     </a>
   )

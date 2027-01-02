@@ -19,12 +19,10 @@ import { track } from '../lib/analytics.js'
 import { NOTIFICATIONS_READY } from '../lib/features.js'
 import './PortfolioPage.css'
 
-const AREA_NAMES = {
-  bss: 'Bangsar South', mk: 'Mont Kiara', klcc: 'KLCC', bb: 'Bukit Bintang',
-  bs: 'Bangsar', sj: 'Subang Jaya', pj: 'Petaling Jaya', ch: 'Cheras',
-  sr: 'Setapak', kl: 'Kuala Lumpur',
-}
-const areaName = code => AREA_NAMES[code] || code
+// Names come from the project data, so a new area never shows its internal code. KLCC rows spell the name three ways.
+const AREA_NAMES = new Map(REAL.filter(p => p.area).map(p => [p.area, { zh: p.area_zh, en: p.area_en }]))
+AREA_NAMES.set('klcc', { zh: '吉隆坡城中城', en: 'KLCC' })
+const areaName = (code, L) => AREA_NAMES.has(code) ? L(AREA_NAMES.get(code)) : code
 
 const go = sub => { window.location.hash = '#/portfolio' + (sub ? '/' + sub : '') }
 
@@ -311,7 +309,7 @@ function HoldingSheet({ item, onClose, onEdit, onDelete, busy }) {
         <div className="pf-sheet-meta">
           <div><span>{t('买入价', 'Bought')}</span><b>{rm(item.buy)}</b></div>
           <div><span>{t('参考估值', 'Value')}</span><b>{rm(item.value)}</b></div>
-          <div><span>{t('总收益', 'Total gain')}</span><b>{signed(item.profit)}</b></div>
+          <div><span>{t('推算总收益', 'Estimated gain')}</span><b>{signed(item.profit)}</b></div>
           <div><span>{t('月净赚', 'Net / mo')}</span><b>{signed(item.net)}</b></div>
           <div><span>{t('贷款 / 面积', 'Loan / Area')}</span><b>{item.ltv}% · {item.sqft} ft²</b></div>
           <div><span>{t('买入月份', 'Purchase month')}</span><b>{item.buyDate || '—'}</b></div>
@@ -433,7 +431,7 @@ function OverviewView({ user, onLogout, holdings, demo, onExitDemo, onEnterDemo,
 
         <section className={'pf-hero pf4-hero' + (all.profit < 0 ? ' neg' : '')} data-testid="pf-overview-hero">
           <div className="pf-hero-top">
-            <span className="pf-hero-label pf4-title">{t('总回报', 'Total return')}</span>
+            <span className="pf-hero-label pf4-title">{t('推算总回报', 'Estimated return')}</span>
             <div className="pf4-top-right">
               <div className="pf4-stack" aria-label={computed.length + t('个楼盘', ' properties')}>
                 {computed.slice(0, 4).map(u => <img key={u.id} src={photoSrc(u.p)} alt="" />)}
@@ -455,6 +453,7 @@ function OverviewView({ user, onLogout, holdings, demo, onExitDemo, onEnterDemo,
               </div>
             ))}
           </dl>
+          <p className="pf4-basis" data-testid="pf-return-basis">{t('按平台估值和一年租金推算，不是已经到手的钱。', 'Estimated from our valuation and one year of rent, not money already received.')}</p>
         </section>
 
         <section className="pf4-contrib" aria-label={t('各盘收益', 'Return contribution')}>
@@ -497,8 +496,8 @@ function OverviewView({ user, onLogout, holdings, demo, onExitDemo, onEnterDemo,
             >
               <div className="pf-prop-photo">
                 <img src={photoSrc(u.p)} alt="" />
-                <span className={'pf4-return ' + (u.ret < 0 ? 'neg' : 'pos')} aria-label={t('总回报', 'Total return') + ' ' + returnPct(u.ret)}>
-                  {returnPct(u.ret)}
+                <span className={'pf4-return ' + (u.ret < 0 ? 'neg' : 'pos')} aria-label={t('推算总回报', 'Estimated total return') + ' ' + returnPct(u.ret)}>
+                  {returnPct(u.ret)}<small>{t('推算', 'est.')}</small>
                 </span>
               </div>
               <div className="pf-prop-body">
@@ -688,7 +687,7 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase()
     const list = q
-      ? TRACKABLE_PROJECTS.filter(x => x.name.toLowerCase().includes(q) || (x.area || '').toLowerCase().includes(q))
+      ? TRACKABLE_PROJECTS.filter(x => `${x.name} ${x.area_en || ''} ${x.area_zh || ''}`.toLowerCase().includes(q))
       : TRACKABLE_PROJECTS
     return list.slice(0, 13)
   }, [query])
@@ -877,11 +876,12 @@ function AddWizard({ user, onLogout, editing, onSave, onCancel }) {
 }
 
 function AlertsView({ user, onLogout, alerts, onChangeAlerts }) {
-  const { t } = useLang()
+  const { t, L, lang } = useLang()
   const [local, setLocal] = useState(alerts)
   useEffect(() => { setLocal(alerts) }, [alerts])
 
-  const areas = useMemo(() => [...new Set(REAL.filter(p => !p.excluded && p.area).map(p => p.area))].sort(), [])
+  const areas = useMemo(() => [...new Set(REAL.filter(p => !p.excluded && p.area).map(p => p.area))]
+    .map(id => ({ id, name: areaName(id, L) })).sort((a, b) => a.name.localeCompare(b.name, lang === 'zh' ? 'zh-CN' : 'en')), [lang])
   const matches = useMemo(() => {
     return REAL.filter(p => !p.excluded && p.price > 0 && p.gross > 0)
       .filter(p => (!local.area || local.area === 'All' || p.area === local.area || (local.area === 'Bangsar South' && p.area === 'bss')))
@@ -925,7 +925,7 @@ function AlertsView({ user, onLogout, alerts, onChangeAlerts }) {
       <section className="pf-alerthead">
         <div className="pf-alerthead-top">
           <div className="pf-chips">
-            <span className="pf-chip blue"><Icon name="pin" size={16} />{local.area === 'All' ? t('全部区域', 'All areas') : areaName(local.area)}</span>
+            <span className="pf-chip blue"><Icon name="pin" size={16} />{local.area === 'All' ? t('全部区域', 'All areas') : areaName(local.area, L)}</span>
             <span className="pf-chip amber">{t('价格', 'Price')} <b>&lt; {rm(local.maxPrice)}</b></span>
             <span className="pf-chip green">{t('年回报', 'Yield')} <b>≥ {local.minYield}%</b></span>
           </div>
@@ -934,7 +934,7 @@ function AlertsView({ user, onLogout, alerts, onChangeAlerts }) {
         <div className="pf-filter-edit">
           <select className="pf-filter-select" aria-label={t('区域', 'Area')} value={local.area} onChange={e => patch({ area: e.target.value })}>
             <option value="All">{t('全部区域', 'All areas')}</option>
-            {areas.map(a => <option key={a} value={a}>{areaName(a)}</option>)}
+            {areas.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
           </select>
           <select className="pf-filter-select" aria-label={t('最高价', 'Max price')} value={local.maxPrice} onChange={e => patch({ maxPrice: Number(e.target.value) })}>
             {[350000, 500000, 700000, 1000000].map(v => <option key={v} value={v}>&lt; {rm(v)}</option>)}

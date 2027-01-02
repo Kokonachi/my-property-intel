@@ -25,13 +25,14 @@ function PremiumTag({ psf, area }) {
   if (!psf || !area?.medianPsf) return null
   const d = (psf / area.medianPsf - 1) * 100
   const up = d >= 0
+  const near = Math.abs(d) < 2 // rounds to 0% or 1%: too close to call either way
   return (
     <span
-      className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ${up ? 'bg-amber-50 text-amber-800 ring-amber-200' : 'bg-emerald-50 text-emerald-800 ring-emerald-200'}`}
+      className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[12px] font-medium ring-1 ${near ? 'bg-slate-100 text-slate-700 ring-slate-200' : up ? 'bg-amber-50 text-amber-800 ring-amber-200' : 'bg-emerald-50 text-emerald-800 ring-emerald-200'}`}
       data-testid="premium-tag"
       title={t(`表价 RM${Math.round(psf)} psf；同区已建成楼盘成交中位 RM${area.medianPsf} psf（${area.n} 个楼盘）`, `List RM${Math.round(psf)} psf; completed projects nearby transact at a median RM${area.medianPsf} psf (${area.n} projects)`)}
     >
-      {up
+      {near ? t('和同区二手差不多', 'About the same as resale nearby') : up
         ? t(`比同区二手贵 ${Math.round(d)}%`, `${Math.round(d)}% above resale nearby`)
         : t(`比同区二手便宜 ${Math.round(-d)}%`, `${Math.round(-d)}% below resale nearby`)}
     </span>
@@ -56,7 +57,7 @@ function RankCard({ p, s }) {
             <div className="w-full h-full grid place-items-center text-[13px] text-slate-400">{t('暂无效果图', 'No render yet')}</div>
           )}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent" />
-          <span className="pointer-events-none absolute top-3 left-3 rounded-md bg-white text-slate-900 text-[11px] font-semibold tracking-wide px-2 py-1">{t('新盘', 'NEW')}</span>
+          <span className="pointer-events-none absolute top-3 left-3 rounded-md bg-white text-slate-900 text-[12px] font-semibold tracking-wide px-2 py-1">{t('新盘', 'NEW')}</span>
           <div className="absolute inset-x-0 bottom-0 px-4 pb-3.5 sm:px-5 sm:pb-4 text-white">
             <h2 className="text-[24px] sm:text-[28px] font-semibold leading-[1.1] tracking-[-0.02em]">{p.card_name || p.name}</h2>
             <div className="mt-1 text-[14px] sm:text-[15px] tabular-nums text-white/90">
@@ -134,10 +135,10 @@ export default function LaunchHome() {
         )}
         <CatalogList c={catalog} />
         {NOTIFICATIONS_READY && <SubscribeBox source="home" />}
-        <a href="#/map" className="block text-center text-[13px] font-medium text-slate-600 hover:text-slate-900 py-1" data-testid="to-map">
+        <a href="#/map" className="block text-center text-[13px] font-medium text-slate-600 hover:text-slate-900 py-3" data-testid="to-map">
           {t(`看孟沙南 ${areaN} 个已建成楼盘的租金回报 →`, `See yields at ${areaN} completed Bangsar South projects →`)}
         </a>
-        <p className="text-center text-[11px] text-slate-400 pb-1" data-testid="data-updated">
+        <p className="text-center text-[12px] text-slate-400 pb-1" data-testid="data-updated">
           {t(`数据更新：${DATA_UPDATED} · 部分楼盘用叫价 ${IPROP_DATE}`, `Data updated ${DATA_UPDATED} · asking prices for some projects ${IPROP_DATE}`)}
         </p>
         </div>

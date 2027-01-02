@@ -41,7 +41,7 @@ function KeyFact({ label, value }) {
   if (value == null || value === '' || value === '—') return null
   return (
     <div className="min-w-0">
-      <div className="text-[11px] text-slate-500">{label}</div>
+      <div className="text-[12px] text-slate-500">{label}</div>
       <div className="mt-0.5 text-[15px] font-semibold tabular-nums text-slate-900 leading-snug">{value}</div>
     </div>
   )
@@ -76,21 +76,21 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
     <section className="rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)]" data-testid={`typ-${typ.id}`}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          {typ.tower ? <div className="text-[11px] text-slate-500">{typ.tower}</div> : null}
+          {typ.tower ? <div className="text-[12px] text-slate-500">{typ.tower}</div> : null}
           <h3 className="font-semibold text-slate-900 leading-snug">{t(typ.type_zh, typ.type)}</h3>
           <div className="text-[12px] text-slate-500 mt-0.5">{bits.join(' · ')}</div>
         </div>
         {list ? (
           <div className="text-right shrink-0">
-            <div className="text-[11px] text-slate-500">{discounted ? t('折后价', 'After discount') : t('表价起', 'List from')}</div>
+            <div className="text-[12px] text-slate-500">{discounted ? t('折后价', 'After discount') : t('表价起', 'List from')}</div>
             <div className="text-[16px] font-semibold text-slate-900 tabular-nums leading-tight">{rm(discounted ? after : list)}</div>
-            {discounted ? <div className="text-[11px] text-slate-400 tabular-nums line-through">{rm(list)}</div> : null}
+            {discounted ? <div className="text-[12px] text-slate-400 tabular-nums line-through">{rm(list)}</div> : null}
             {!discounted && typ.price_to && typ.price_to !== list ? (
-              <div className="text-[11px] text-slate-400 tabular-nums">{rm(list)}–{rm(typ.price_to)}</div>
+              <div className="text-[12px] text-slate-400 tabular-nums">{rm(list)}–{rm(typ.price_to)}</div>
             ) : null}
           </div>
         ) : (
-          <div className="text-right shrink-0 text-[11px] text-slate-500">{t('暂无表价', 'No list price')}</div>
+          <div className="text-right shrink-0 text-[12px] text-slate-500">{t('暂无表价', 'No list price')}</div>
         )}
       </div>
 
@@ -98,7 +98,7 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
         <EntryFacts entry={typEntry} inst={v?.inst} className="mt-3" />
       )}
       {thin && impliedRent ? (
-        <div className="mt-3 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] leading-snug text-amber-900 ring-1 ring-amber-200" data-testid={`rent-estimated-${typ.id}`}>
+        <div className="mt-3 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[12px] leading-snug text-amber-900 ring-1 ring-amber-200" data-testid={`rent-estimated-${typ.id}`}>
           {t(`租金 ${rm(impliedRent)}/月是推算：附近同面积租盘不足，改用区域中位 RM${psf.toFixed(2)} psf。小户型每尺租金通常更高，这个数字可能偏低。`,
             `Rent ${rm(impliedRent)}/mo is estimated: too few same-size ads nearby, so the area median of RM${psf.toFixed(2)} psf is used. Small units usually rent for more per sqft, so this may be low.`)}
           {band?.listings?.length
@@ -117,7 +117,7 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
           data-testid={`disc-toggle-${typ.id}`}
           aria-expanded={discOpen || discounted}
           onClick={() => setDiscOpen(v => !v)}
-          className="text-[13px] font-medium text-slate-700"
+          className="-my-3 py-3 text-[13px] font-medium text-slate-700"
         >
           {t('有销售报价？填写折扣', 'Have a sales quote? Enter discount')}
           {discounted ? <span className="ml-1.5 font-semibold tabular-nums text-slate-500">{rm(after)}</span> : null}
@@ -128,7 +128,7 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
               {list ? (
                 <>
                   <label className={`flex-1 min-w-[8rem] rounded-xl border bg-white px-3 py-2 ${d.mode === 'pct' ? 'border-slate-900' : 'border-slate-200'}`}>
-                    <div className="text-[11px] text-slate-500">{t('折扣 %', 'Discount %')}</div>
+                    <div className="text-[12px] text-slate-500">{t('折扣 %', 'Discount %')}</div>
                     <div className="flex items-center gap-1">
                       <input inputMode="decimal" data-testid={`disc-pct-${typ.id}`} className="w-full bg-transparent outline-none font-semibold tabular-nums"
                         placeholder={t('例如 8', 'e.g. 8')} value={d.mode === 'pct' ? d.pct : ''}
@@ -140,7 +140,7 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
                 </>
               ) : null}
               <label className={`flex-[1.3] min-w-[10rem] rounded-xl border bg-white px-3 py-2 ${d.mode === 'price' || !list ? 'border-slate-900' : 'border-slate-200'}`}>
-                <div className="text-[11px] text-slate-500">{t('折后价（RM）', 'Net price (RM)')}</div>
+                <div className="text-[12px] text-slate-500">{t('折后价（RM）', 'Net price (RM)')}</div>
                 <input inputMode="decimal" data-testid={`disc-price-${typ.id}`} className="w-full bg-transparent outline-none font-semibold tabular-nums"
                   placeholder={list ? t(`表价 ${list.toLocaleString('en-MY')}`, `List ${list.toLocaleString('en-MY')}`) : t('例如 850000', 'e.g. 850000')}
                   value={d.mode === 'price' ? d.price : (discounted && after ? String(Math.round(after)) : '')}
@@ -169,7 +169,7 @@ function SalaryBox({ inst, salary, onSave, t }) {
 
   return (
     <section className="rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)]" data-testid="salary-box">
-      <div className="text-[11px] text-slate-500">{t('月供占工资的比例', 'Instalment as a share of salary')}</div>
+      <div className="text-[12px] text-slate-500">{t('月供占工资的比例', 'Instalment as a share of salary')}</div>
       {burden ? (
         <>
           <div className="mt-0.5 flex items-end gap-3">
@@ -186,7 +186,7 @@ function SalaryBox({ inst, salary, onSave, t }) {
       )}
       <label className="mt-3 flex items-end gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
         <div className="flex-1 min-w-0">
-          <div className="text-[11px] text-slate-500">{t('每月工资（RM）', 'Monthly salary (RM)')}</div>
+          <div className="text-[12px] text-slate-500">{t('每月工资（RM）', 'Monthly salary (RM)')}</div>
           <div className="flex items-baseline gap-1">
             <span className="text-[13px] text-slate-400">RM</span>
             <input
@@ -201,7 +201,7 @@ function SalaryBox({ inst, salary, onSave, t }) {
           </div>
         </div>
         <button type="button" data-testid="inline-salary-save" onClick={() => onSave(parseMoney(raw))}
-          className="shrink-0 h-8 px-3 rounded-full bg-slate-900 text-white text-[12px] font-medium">{t('保存', 'Save')}</button>
+          className="shrink-0 h-11 sm:h-8 px-4 sm:px-3 rounded-full bg-slate-900 text-white text-[12px] font-medium">{t('保存', 'Save')}</button>
       </label>
     </section>
   )
@@ -257,8 +257,8 @@ export default function LaunchDetail({ p }) {
       <AppNav active="launches" end={<ShareButton title={p.name} kind="launch" id={p.id} />} />
       <main className="flex-1 max-w-2xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 space-y-3">
         <div className="flex flex-wrap items-center gap-3 text-[13px] font-medium text-slate-600">
-          <a href="#/" className="hover:text-slate-900">{t('← 全部新楼盘', '← All new launches')}</a>
-          <a href={`#/explore/${p.id}`} className="hover:text-slate-900">{t('在地图上看', 'See on the map')}</a>
+          <a href="#/" className="-my-3 py-3 hover:text-slate-900">{t('← 全部新楼盘', '← All new launches')}</a>
+          <a href={`#/explore/${p.id}`} className="-my-3 py-3 hover:text-slate-900">{t('在地图上看', 'See on the map')}</a>
         </div>
 
         <section className="rounded-2xl bg-white overflow-hidden ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)]">
@@ -269,7 +269,7 @@ export default function LaunchDetail({ p }) {
           ) : (
             <div className="h-28 sm:h-32 bg-slate-800 text-white grid place-items-center px-4">
               <div className="text-center">
-                <div className="text-[11px] uppercase tracking-wide text-slate-300">{t('暂无官方效果图', 'No official render yet')}</div>
+                <div className="text-[12px] uppercase tracking-wide text-slate-300">{t('暂无官方效果图', 'No official render yet')}</div>
                 <div className="font-semibold text-lg mt-1">{p.name}</div>
               </div>
             </div>
@@ -291,7 +291,7 @@ export default function LaunchDetail({ p }) {
                     </div>
                   </div>
                   <details className="relative shrink-0">
-                    <summary className="cursor-pointer list-none grid place-items-center h-7 w-7 rounded-full text-slate-400 hover:text-slate-700" aria-label={t('说明', 'About')}>
+                    <summary className="cursor-pointer list-none grid place-items-center h-11 w-11 -my-2 sm:my-0 sm:h-7 sm:w-7 rounded-full text-slate-400 hover:text-slate-700" aria-label={t('说明', 'About')}>
                       <IconInfo size={15} />
                     </summary>
                     <p className="absolute right-0 top-8 z-20 w-64 rounded-xl bg-white p-3 text-[12px] leading-snug text-slate-600 ring-1 ring-slate-200 shadow-[0_8px_24px_rgba(15,23,42,.12)]">
@@ -349,7 +349,7 @@ export default function LaunchDetail({ p }) {
 
         <LoanAssumptionsBar end={<FirstBuyerNote compact />} />
         {selPrice ? (
-          <a href={`#/loan?p=${selPrice}${selRow.size ? `&s=${selRow.size}` : ''}`} data-testid="to-loan" className="block px-1 text-[13px] font-semibold text-blue-700 hover:underline">
+          <a href={`#/loan?p=${selPrice}${selRow.size ? `&s=${selRow.size}` : ''}`} data-testid="to-loan" className="block px-1 py-3 -my-2 text-[13px] font-semibold text-blue-700 hover:underline">
             {t(`用 ${fmtRM(selPrice)} 算完整房贷：利息、多还能省多少 →`, `Full loan breakdown at ${fmtRM(selPrice)}: interest and overpaying →`)}
           </a>
         ) : null}
@@ -361,7 +361,7 @@ export default function LaunchDetail({ p }) {
             const label = [roomsLabel(typ.beds, t), `${typ.size.toLocaleString()} sqft`].filter(Boolean).join(' · ')
             return (
               <button key={typ.id} type="button" role="tab" aria-selected={on} data-testid={`typ-tab-${typ.id}`} onClick={() => setSelTypId(typ.id)}
-                className={`shrink-0 rounded-full px-3 h-8 text-[12px] font-medium whitespace-nowrap ${on ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'}`}>
+                className={`shrink-0 rounded-full px-3.5 sm:px-3 h-11 sm:h-8 text-[13px] sm:text-[12px] font-medium whitespace-nowrap ${on ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'}`}>
                 {label}
               </button>
             )

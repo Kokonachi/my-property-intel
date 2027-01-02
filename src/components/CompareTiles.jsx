@@ -31,7 +31,7 @@ function Metric({ icon, tone = 'flat', label, testId, className = '', children }
         >
           {icon}
         </span>
-        {label ? <span className="text-[11px] leading-none font-medium text-slate-500 whitespace-nowrap">{label}</span> : null}
+        {label ? <span className="text-[12px] leading-none font-medium text-slate-500 whitespace-nowrap">{label}</span> : null}
       </span>
       <span className="min-w-0 font-semibold tabular-nums tracking-tight leading-none whitespace-nowrap text-[15px] sm:text-[16px]">
         {children}
@@ -127,9 +127,9 @@ export function CompareTiles({ inst, currentRent, rentMo, cash, v = null, compac
           style={{ color: pal.text }}
           data-testid="tile-rental"
         >
-          {hero}<span className={`font-medium ${big ? 'text-[14px]' : compact ? 'text-[11px]' : 'text-[13px]'}`}>{t('/月', '/mo')}</span>
+          {hero}<span className={`font-medium ${big ? 'text-[14px]' : compact ? 'text-[12px]' : 'text-[13px]'}`}>{t('/月', '/mo')}</span>
         </div>
-        <span className={`shrink-0 font-medium text-slate-500 ${big ? 'text-[12px]' : 'text-[11px]'}`} data-testid="tile-rental-label">
+        <span className={`shrink-0 font-medium text-slate-500 ${big ? 'text-[12px]' : 'text-[12px]'}`} data-testid="tile-rental-label">
           {holdMo > 0 ? t('出租后净现金流', 'Net cash flow if let') : t('租金 − 月供', 'Rent − instalment')}
         </span>
       </div>
@@ -150,7 +150,7 @@ export function CompareTiles({ inst, currentRent, rentMo, cash, v = null, compac
           />
         )}
       </div>
-      <div className={`flex items-baseline justify-between gap-2 text-slate-500 tabular-nums ${big ? 'mt-1.5 text-[12px]' : compact ? 'mt-1 text-[11px]' : 'mt-1.5 text-[11px]'}`}>
+      <div className={`flex items-baseline justify-between gap-2 text-slate-500 tabular-nums ${big ? 'mt-1.5 text-[12px]' : compact ? 'mt-1 text-[12px]' : 'mt-1.5 text-[12px]'}`}>
         {over ? <span className="min-w-0 truncate">{t('租金', 'Rent')} {fmtRM(model.rentMo)}</span> : null}
         <span className={`min-w-0 truncate ${over ? 'text-right' : ''}`}>
           {holdMo > 0
@@ -172,7 +172,7 @@ export function HoldBreakdown({ v, t, className = '' }) {
   const h = v.hold
   const r = n => fmtRM(Math.round(n))
   return (
-    <div className={`mt-2 border-t border-slate-200/80 pt-2 space-y-1 text-[11px] leading-snug text-slate-500 tabular-nums ${className}`} data-testid="hold-breakdown">
+    <div className={`mt-2 border-t border-slate-200/80 pt-2 space-y-1 text-[12px] leading-snug text-slate-500 tabular-nums ${className}`} data-testid="hold-breakdown">
       <div>
         {t(
           `持有成本 ${r(h.total)}/月：管理费 ${r(h.maint)} · 空置（每年 1 个月）${r(h.vacancy)} · 门牌税 ${r(h.assessment)} · 地税和保险 ${r(h.fixed)}`,
@@ -218,11 +218,11 @@ export function BuyVsRent({ v, currentRent, compact = false, className = '' }) {
       <div className={`rounded-xl bg-slate-50 px-3 ${compact ? 'py-2' : 'py-2.5'} ${className}`} data-testid="buy-vs-rent">
         <div className="flex items-baseline justify-between gap-2">
           <div className={`font-semibold tabular-nums tracking-tight leading-none text-slate-900 ${compact ? 'text-[20px]' : 'text-[26px]'}`}>
-            {r(own.total)}<span className={`font-medium ${compact ? 'text-[11px]' : 'text-[13px]'}`}>{t('/月', '/mo')}</span>
+            {r(own.total)}<span className={`font-medium ${compact ? 'text-[12px]' : 'text-[13px]'}`}>{t('/月', '/mo')}</span>
           </div>
-          <span className={`shrink-0 font-medium text-slate-500 text-[11px]`}>{t('自住每月支出', 'Monthly cost to own')}</span>
+          <span className={`shrink-0 font-medium text-slate-500 text-[12px]`}>{t('自住每月支出', 'Monthly cost to own')}</span>
         </div>
-        <div className={`text-slate-500 ${compact ? 'mt-1 text-[11px]' : 'mt-1.5 text-[11px]'}`}>
+        <div className={`text-slate-500 ${compact ? 'mt-1 text-[12px]' : 'mt-1.5 text-[12px]'}`}>
           {t(`月供 ${r(own.inst)} + 管理费等 ${r(own.fees)} · 填你现在的租金就能对比`, `Instalment ${r(own.inst)} + fees ${r(own.fees)} · add your rent to compare`)}
         </div>
         {!compact && <OwnerNotes own={own} t={t} />}
@@ -238,9 +238,9 @@ export function BuyVsRent({ v, currentRent, compact = false, className = '' }) {
     <div className={`rounded-xl bg-slate-50 px-3 ${compact ? 'py-2' : 'py-2.5'} ${className}`} data-testid="buy-vs-rent">
       <div className="flex items-baseline justify-between gap-2">
         <div className={`font-semibold tabular-nums tracking-tight leading-none ${compact ? 'text-[20px]' : 'text-[26px]'}`} style={{ color: pal.text }} data-testid="buy-vs-rent-diff">
-          {Math.abs(diff) < 20 ? t('差不多', 'About even') : `${more ? '+' : '−'}${amt}`}{Math.abs(diff) < 20 ? null : <span className={`font-medium ${compact ? 'text-[11px]' : 'text-[13px]'}`}>{t('/月', '/mo')}</span>}
+          {Math.abs(diff) < 20 ? t('差不多', 'About even') : `${more ? '+' : '−'}${amt}`}{Math.abs(diff) < 20 ? null : <span className={`font-medium ${compact ? 'text-[12px]' : 'text-[13px]'}`}>{t('/月', '/mo')}</span>}
         </div>
-        <span className={`shrink-0 font-medium text-slate-500 text-[11px]`}>
+        <span className={`shrink-0 font-medium text-slate-500 text-[12px]`}>
           {more ? t('买了比租房每月多付', 'Owning costs more per month') : t('买了比租房每月少付', 'Owning costs less per month')}
         </span>
       </div>
@@ -256,7 +256,7 @@ export function BuyVsRent({ v, currentRent, compact = false, className = '' }) {
 function MiniBar({ label, value, max, color, compact }) {
   const pct = Math.max(2, Math.min(100, (value / max) * 100))
   return (
-    <div className={`flex items-center gap-2 tabular-nums ${compact ? 'text-[10px]' : 'text-[11px]'}`}>
+    <div className={`flex items-center gap-2 tabular-nums ${compact ? 'text-[12px]' : 'text-[12px]'}`}>
       <span className="shrink-0 w-[5.5rem] truncate text-slate-500">{label}</span>
       <div className="flex-1 min-w-0 h-1.5 rounded-full bg-slate-200/90 overflow-hidden">
         <div className="h-full rounded-full" style={{ width: `${pct}%`, background: color }} />
@@ -269,7 +269,7 @@ function MiniBar({ label, value, max, color, compact }) {
 function OwnerNotes({ own, t }) {
   const r = n => fmtRM(Math.round(n))
   return (
-    <div className="mt-2 border-t border-slate-200/80 pt-2 space-y-1 text-[11px] leading-snug text-slate-500 tabular-nums" data-testid="owner-notes">
+    <div className="mt-2 border-t border-slate-200/80 pt-2 space-y-1 text-[12px] leading-snug text-slate-500 tabular-nums" data-testid="owner-notes">
       <div>{t(`月供 ${r(own.inst)} + 管理费、门牌税、地税和保险 ${r(own.fees)}。`, `Instalment ${r(own.inst)} + maintenance, assessment, quit rent and insurance ${r(own.fees)}.`)}</div>
       {own.principal > 0 && (
         <div>{t(
@@ -328,12 +328,12 @@ export function EntryStack({ entry, t, className = '' }) {
           const width = Math.max(28, (p.value / max) * 100)
           return (
             <div key={p.id} className="flex items-center gap-2">
-              <span className="shrink-0 w-10 text-[11px] font-medium text-slate-500 text-right whitespace-nowrap">
+              <span className="shrink-0 w-10 text-[12px] font-medium text-slate-500 text-right whitespace-nowrap">
                 {t(p.zh, p.en)}
               </span>
               <div className="flex-1 min-w-0 h-7 rounded-md bg-slate-200/60 overflow-hidden">
                 <div
-                  className="h-full rounded-md flex items-center justify-end px-2 text-[11px] font-semibold tabular-nums text-white whitespace-nowrap"
+                  className="h-full rounded-md flex items-center justify-end px-2 text-[12px] font-semibold tabular-nums text-white whitespace-nowrap"
                   style={{ width: `${width}%`, background: LAYER_FILL[i], minWidth: '4.8rem' }}
                 >
                   {fmtRM(p.value)}

@@ -49,16 +49,16 @@ export function LoanPctControl({ variant = 'header', className = '' }) {
       data-testid="loan-pct"
       className={`flex items-center gap-1.5 min-w-0 ${className}`}
     >
-      <span className="shrink-0 text-[11px] font-medium text-slate-500">{t('贷款', 'Loan')}</span>
+      <span className="shrink-0 text-[12px] font-medium text-slate-500">{t('贷款', 'Loan')}</span>
       <button
         type="button"
         data-testid="loan-pct-dec"
         aria-label={t('降低贷款成数', 'Decrease loan percentage')}
         disabled={loan.ltv <= LTV_MIN}
         onClick={() => bump(-1)}
-        className="shrink-0 h-7 w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30 disabled:pointer-events-none"
+        className="shrink-0 h-11 w-11 sm:h-7 sm:w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30 disabled:pointer-events-none"
       >−</button>
-      <label className="shrink-0 inline-flex items-center h-7 rounded-full border border-slate-200 bg-white px-2">
+      <label className="shrink-0 inline-flex items-center h-11 sm:h-7 rounded-full border border-slate-200 bg-white px-2">
         <input
           data-testid="loan-pct-input"
           type="text"
@@ -70,7 +70,7 @@ export function LoanPctControl({ variant = 'header', className = '' }) {
           onBlur={e => commit(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') { e.currentTarget.blur() } }}
         />
-        <span className="text-[11px] font-semibold text-slate-500">%</span>
+        <span className="text-[12px] font-semibold text-slate-500">%</span>
       </label>
       <button
         type="button"
@@ -78,7 +78,7 @@ export function LoanPctControl({ variant = 'header', className = '' }) {
         aria-label={t('提高贷款成数', 'Increase loan percentage')}
         disabled={loan.ltv >= maxLtv}
         onClick={() => bump(1)}
-        className="shrink-0 h-7 w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30 disabled:pointer-events-none"
+        className="shrink-0 h-11 w-11 sm:h-7 sm:w-7 rounded-full border border-slate-200 bg-white text-[16px] leading-none text-slate-700 disabled:opacity-30 disabled:pointer-events-none"
       >+</button>
       {showSlider && (
         <input
@@ -89,7 +89,7 @@ export function LoanPctControl({ variant = 'header', className = '' }) {
           step={LTV_STEP}
           value={loan.ltv}
           aria-label={t('贷款成数', 'Loan percentage')}
-          className="min-w-0 flex-1 h-7 accent-slate-900"
+          className="min-w-0 flex-1 h-11 sm:h-7 accent-slate-900"
           onChange={e => setLoan({ ltv: capped(e.target.value) }, { source: 'user' })}
         />
       )}
@@ -125,7 +125,7 @@ export function LoanVerdict({ price, rentMo, maintMo = 0, className = '', compac
         <span className="text-[12.5px] font-semibold leading-snug">{line}</span>
       </div>
       {!compact && (
-        <div className="mt-1 flex flex-wrap gap-x-2.5 gap-y-0.5 text-[11px] font-medium tabular-nums text-slate-600">
+        <div className="mt-1 flex flex-wrap gap-x-2.5 gap-y-0.5 text-[12px] font-medium tabular-nums text-slate-600">
           <span>{t('月供', 'Inst.')} RM{Math.round(v.inst).toLocaleString('en-MY')}</span>
           <span>{t('持有', 'Costs')} RM{Math.round(v.holdMo).toLocaleString('en-MY')}</span>
           <span>{t('租金', 'Rent')} RM{Math.round(v.rentMo).toLocaleString('en-MY')}</span>
@@ -188,7 +188,7 @@ export function LtvCompare({ price, rentMo, maintMo, fixedRmYr, hideTitle = fals
         <div className="px-4 pt-[11px] pb-3 text-white" style={{ background: banner }} data-testid="monarch-banner">
           <div className="flex items-baseline justify-between gap-2">
             <div className="text-[12px] font-medium text-white/85 whitespace-nowrap" data-testid="tile-rental-label">{t('如果买来出租', 'If you buy to rent out')}</div>
-            {!hideTitle ? <div className="text-[11px] text-white/75 text-right">{t('叫租估算，非实收', 'Asking-rent estimate, not achieved rent')}</div> : null}
+            {!hideTitle ? <div className="text-[12px] text-white/75 text-right">{t('叫租估算，非实收', 'Asking-rent estimate, not achieved rent')}</div> : null}
           </div>
           <div className="mt-0.5 text-[22px] sm:text-[23px] font-bold leading-tight tracking-[-0.01em] whitespace-nowrap" data-testid="net-cash">
             {short
@@ -262,7 +262,7 @@ export function LoanRateYears({ className = '' }) {
     <>
     <div className={`mt-2 grid grid-cols-2 gap-2 ${className}`} data-testid="loan-rate-years">
       <label className="rounded-xl border border-slate-200 bg-white px-3 py-2">
-        <div className="text-[11px] text-slate-500">{t('年利率', 'Interest rate')}</div>
+        <div className="text-[12px] text-slate-500">{t('年利率', 'Interest rate')}</div>
         <div className="flex items-center gap-1">
           <input
             type="text"
@@ -284,11 +284,11 @@ export function LoanRateYears({ className = '' }) {
               if (e.key === 'Escape') setRateDraft(null)
             }}
           />
-          <span className="text-[11px] text-slate-400 shrink-0">% p.a.</span>
+          <span className="text-[12px] text-slate-400 shrink-0">% p.a.</span>
         </div>
       </label>
       <label className="rounded-xl border border-slate-200 bg-white px-3 py-2">
-        <div className="text-[11px] text-slate-500">{t('贷款年期', 'Tenure')}</div>
+        <div className="text-[12px] text-slate-500">{t('贷款年期', 'Tenure')}</div>
         <div className="flex items-center gap-1">
           <input
             type="text"
@@ -311,7 +311,7 @@ export function LoanRateYears({ className = '' }) {
               if (e.key === 'Escape') setYearsDraft(null)
             }}
           />
-          <span className="text-[11px] text-slate-400 shrink-0">{t('年', 'yrs')}</span>
+          <span className="text-[12px] text-slate-400 shrink-0">{t('年', 'yrs')}</span>
         </div>
       </label>
     </div>
