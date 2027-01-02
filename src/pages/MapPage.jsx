@@ -68,7 +68,7 @@ function noYieldText(p, rentMode, t) {
     if (p.str && p.str.status !== 'ok') return t('短租样本不足，无法计算回报', 'Not enough short-term listings — yield cannot be calculated')
     return t('未纳入本轮短租试做', 'Not in this short-term pilot')
   }
-  return t('暂无在租样本，无法计算回报', 'No rent listings — yield cannot be calculated')
+  return t('暂无出租广告，无法计算回报', 'No rent listings — yield cannot be calculated')
 }
 
 function KlHaloLabel({ enabled }) {
@@ -97,7 +97,7 @@ function KlHaloLabel({ enabled }) {
 
 function rentAdLabel(n, t) {
   const c = n ?? 0
-  return t(`${c} 则租盘`, c === 1 ? '1 rent ad' : `${c} rent ads`)
+  return t(`${c} 则出租广告`, c === 1 ? '1 rent ad' : `${c} rent ads`)
 }
 function saleLabel(n, t) {
   const c = n ?? 0
@@ -205,7 +205,7 @@ function SampleBadge({ p }) {
   const n = rentSampleN(p)
   return (
     <span className="mt-1 inline-flex items-center rounded-md bg-amber-50 px-1.5 py-0.5 text-[12px] font-medium text-amber-800 ring-1 ring-amber-200" data-testid="sample-badge">
-      {t(`仅 ${n} 则租盘 · 未排名`, n === 1 ? 'Only 1 rent ad · not ranked' : `Only ${n} rent ads · not ranked`)}
+      {t(`仅 ${n} 则出租广告 · 未排名`, n === 1 ? 'Only 1 rent ad · not ranked' : `Only ${n} rent ads · not ranked`)}
     </span>
   )
 }
@@ -278,7 +278,7 @@ function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact, p
             <SampleBadge p={p} />
           </div>
           <div>
-            <div className="text-[12px] text-slate-700 truncate">{p.value_source?.type !== 'iproperty_asking' && <>{t('成交 ', '')}{p.psf ? `RM${Number(p.psf).toLocaleString('en-MY')} psf` : priceTxt} · </>}{p.rent ? `${t('租', 'rent')} ${fmtRM(p.rent)}${t('/月', '/mo')}` : ''}</div>
+            <div className="text-[12px] text-slate-700 truncate">{p.value_source?.type !== 'iproperty_asking' && <>{t('成交 ', '')}{p.psf ? t(`每平方尺 RM${Number(p.psf).toLocaleString('en-MY')}`, `RM${Number(p.psf).toLocaleString('en-MY')} psf`) : priceTxt} · </>}{p.rent ? `${t('租', 'rent')} ${fmtRM(p.rent)}${t('/月', '/mo')}` : ''}</div>
             <div className="mt-0.5 text-[12px] font-semibold" style={{ color: bandColor(netY) }}>{pct(netY)} <span className="font-normal text-slate-600">{t('净回报', 'Net yield')}</span></div>
           </div>
         </div>
@@ -348,8 +348,8 @@ function PeekCard({ p, metric, rentMode, onClose, onLoan, pro = false }) {
               </div>
               {pro && (
                 <div className="mt-1 text-[12px] text-slate-600 truncate" data-testid="peek-pro">
-                  {t('毛', 'Gross')} <b style={{ color: bandColor(p.gross) }}>{pct(p.gross)}</b> · {t('净', 'Net')} <b>{pct(p.net)}</b>{p.psf ? ` · RM${Number(p.psf).toLocaleString('en-MY')} psf` : ''}
-                  <div className="truncate">{t(`${tr.nRent} 则租盘 · ${tr.nTx} 宗成交`, `${tr.nRent} rent ads · ${tr.nTx} sales`)}</div>
+                  {t('毛', 'Gross')} <b style={{ color: bandColor(p.gross) }}>{pct(p.gross)}</b> · {t('净', 'Net')} <b>{pct(p.net)}</b>{p.psf ? t(` · 每平方尺 RM${Number(p.psf).toLocaleString('en-MY')}`, ` · RM${Number(p.psf).toLocaleString('en-MY')} psf`) : ''}
+                  <div className="truncate">{t(`${tr.nRent} 则出租广告 · ${tr.nTx} 宗成交`, `${tr.nRent} rent ads · ${tr.nTx} sales`)}</div>
                 </div>
               )}
             </>
@@ -395,7 +395,7 @@ function AreaRows({ st, loan }) {
           </div>
         ))}
       </div>
-      <p className="mt-1 text-[12px] text-slate-500">{t(`按贷款 ${loan.ltv}%、利率 ${loan.rate}%、${loan.years} 年算。只算有租金数据的 ${st.n} 个楼盘，另 ${st.total - st.n} 个没算。“数据够多”= 至少 4 则租盘和 5 宗成交。`, `At ${loan.ltv}% loan, ${loan.rate}% rate, ${loan.years} years. Only the ${st.n} projects with rent data count; ${st.total - st.n} others don't. "Enough data" = at least 4 rent ads and 5 sales.`)}</p>
+      <p className="mt-1 text-[12px] text-slate-500">{t(`按贷款 ${loan.ltv}%、利率 ${loan.rate}%、${loan.years} 年算。只算有租金数据的 ${st.n} 个楼盘，另 ${st.total - st.n} 个没算。“数据够多”= 至少 4 则出租广告和 5 宗成交。`, `At ${loan.ltv}% loan, ${loan.rate}% rate, ${loan.years} years. Only the ${st.n} projects with rent data count; ${st.total - st.n} others don't. "Enough data" = at least 4 rent ads and 5 sales.`)}</p>
     </section>
   )
 }
@@ -619,7 +619,7 @@ export default function MapPage() {
       </div>
       {groupNoYield && thinY.length > 0 && (
         <div className="mt-6" data-testid="thin-sample-group">
-          <h3 className="text-[13px] font-semibold text-slate-700">{t(`另 ${thinY.length} 个楼盘租盘少于 ${RANK_MIN_SAMPLES} 则，不参与排名`, `${thinY.length} more projects have fewer than ${RANK_MIN_SAMPLES} rent ads and are not ranked`)}</h3>
+          <h3 className="text-[13px] font-semibold text-slate-700">{t(`另 ${thinY.length} 个楼盘出租广告少于 ${RANK_MIN_SAMPLES} 则，不参与排名`, `${thinY.length} more projects have fewer than ${RANK_MIN_SAMPLES} rent ads and are not ranked`)}</h3>
           <p className="text-[12px] text-slate-500 mb-2">{t('一两则叫租就能把回报拉高或拉低好几个百分点，只供参考。', 'One or two asking rents can move a yield by several points. Shown for reference only.')}</p>
           <div className={compact ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-1 min-[480px]:grid-cols-2 gap-x-5 gap-y-6 items-start'}>{renderCards(thinY, compact)}</div>
         </div>
@@ -790,7 +790,6 @@ export default function MapPage() {
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="text-[19px] font-bold text-slate-900 leading-tight truncate" data-testid="region-title">{regionTitle}</div>
-                {pro && <div className="mt-0.5 text-[12px] text-slate-500 truncate" data-testid="region-sub">{t(`按贷款 ${loan.ltv}% · ${st.n} 个楼盘有租金数据`, `At ${loan.ltv}% loan · ${st.n} projects with rent data`)}</div>}
               </div>
               <button type="button" data-testid="map-loan" onPointerDown={e => e.stopPropagation()} onClick={() => setLoanOpen(true)} className="ml-auto shrink-0 h-8 px-3 rounded-full border border-slate-300 bg-white text-[13px] font-semibold text-slate-900 whitespace-nowrap">{t(`贷款 ${loan.ltv}% · 改`, `${loan.ltv}% loan · Edit`)}</button>
               {region && <button type="button" data-testid="region-clear" onClick={clearRegion} aria-label={t('清除区域', 'Clear area')} className="shrink-0 w-8 h-8 rounded-full bg-slate-100 text-slate-700 text-[15px]">✕</button>}
@@ -820,8 +819,8 @@ export default function MapPage() {
                 <button type="button" onClick={() => setSnap('half')} className="min-w-0 h-10 px-3 rounded-full border border-slate-200 inline-flex items-center gap-1.5 text-[13px] text-slate-700 whitespace-nowrap" data-testid="chip-trust">
                   <i className="shrink-0 w-2.5 h-2.5 rounded-full inline-block" style={{ background: TRUST[st.level].dot }} /><span className="truncate">{t(TRUST[st.level].zh, TRUST[st.level].en)}</span>
                 </button>
-                <button type="button" onClick={() => setSnap('half')} className="min-w-0 h-10 px-3 rounded-full border border-slate-200 inline-flex items-center gap-1.5 text-[13px] text-slate-700 whitespace-nowrap" data-testid="chip-count">
-                  <span className="truncate">{t(`${st.total} 个楼盘`, `${st.total} projects`)}</span>
+                <button type="button" onClick={() => setSnap('half')} className="min-w-0 min-h-10 px-3 py-1 rounded-full border border-slate-200 inline-flex items-center text-left text-[13px] leading-tight text-slate-700" data-testid="chip-count">
+                  <span><span className="whitespace-nowrap">{t(`${st.total} 个楼盘，`, `${st.total} projects, `)}</span><span className="whitespace-nowrap">{t(`${st.n} 个有租金`, `${st.n} with rent`)}</span></span>
                 </button>
               </>) : (
                 <span className="col-span-2 h-10 px-3 rounded-full border border-slate-200 inline-flex items-center text-[13px] text-slate-500">{t(`${st.total} 个楼盘 · 暂无租金数据`, `${st.total} projects · no rent data yet`)}</span>

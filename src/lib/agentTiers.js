@@ -13,14 +13,14 @@ export const hideDelta = r => POINTS.hidden - POINTS.review - (r.helpful_paid ||
 
 export const TIERS = [
   { id: 'new', min: 0, zh: '新人', en: 'Newcomer', color: 'bg-slate-100 text-slate-700',
-    perks: [{ zh: '可以对任何新旧楼盘发表评语', en: 'Comment on any new or completed project' }] },
+    perks: [{ zh: '可以对任何新旧楼盘发表评论', en: 'Comment on any new or completed project' }] },
   { id: 'bronze', min: 50, zh: '铜牌', en: 'Bronze', color: 'bg-amber-100 text-amber-800',
-    perks: [{ zh: '评语旁显示铜牌徽章', en: 'Bronze badge beside your comments' }] },
+    perks: [{ zh: '评论旁显示铜牌徽章', en: 'Bronze badge beside your comments' }] },
   { id: 'silver', min: 150, zh: '银牌', en: 'Silver', color: 'bg-slate-200 text-slate-800',
-    perks: [{ zh: '评语下方显示 WhatsApp 联系按钮', en: 'WhatsApp contact button under your comments' }] },
+    perks: [{ zh: '评论下方显示 WhatsApp 联系按钮', en: 'WhatsApp contact button under your comments' }] },
   { id: 'gold', min: 400, zh: '金牌', en: 'Gold', color: 'bg-yellow-300 text-yellow-950',
     perks: [
-      { zh: '评语置顶，排在其他中介前面', en: 'Your comments are pinned above other agents' },
+      { zh: '评论置顶，排在其他中介前面', en: 'Your comments are pinned above other agents' },
       { zh: '楼盘页标注“金牌中介推荐”', en: '"Gold agent" highlight on project pages' },
     ] },
 ]

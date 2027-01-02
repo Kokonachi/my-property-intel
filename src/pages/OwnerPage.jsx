@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import { AppNav } from '../components/AppNav.jsx'
-import { Footer } from '../components/ui.jsx'
 import { TierBadge } from '../components/AgentReviews.jsx'
 import { ROOM_LABEL, rm, useUnitText } from '../components/UnitRentals.jsx'
 import { useLang } from '../lib/i18n.jsx'
 import { track } from '../lib/analytics.js'
 import { post, useRentals, waLink } from '../lib/ownerApi.js'
-import { AccountGate } from '../components/Account.jsx'
+import { AccountFooter, AccountGate } from '../components/Account.jsx'
 import LegacyLink from '../components/LegacyLink.jsx'
 import { projectByKey, searchProjects } from '../lib/rentalProjects.js'
 
@@ -194,7 +193,7 @@ export default function OwnerPage({ project }) {
       <main className="flex-1 max-w-2xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 space-y-3">
         <AccountGate purpose="owner"><OwnerContent projectKey={project} /></AccountGate>
       </main>
-      <Footer />
+      <AccountFooter />
     </div>
   )
 }

@@ -20,7 +20,7 @@ const REASONS = {
   suspend: [
     { zh: 'REN 卡已过期', en: 'The REN card has expired' },
     { zh: '已离开所属公司', en: 'No longer with this agency' },
-    { zh: '多次发布违规评语', en: 'Repeated comments that broke the rules' },
+    { zh: '多次发布违规评论', en: 'Repeated comments that broke the rules' },
   ],
 }
 
@@ -76,7 +76,7 @@ function ReasonForm({ kind, busy, onCancel, onSubmit }) {
   return (
     <form onSubmit={e => { e.preventDefault(); onSubmit(text.trim()) }} data-testid="admin-reason">
       <label htmlFor="admin-reason-text" className="text-[14px] font-semibold text-slate-900">{reject ? t('为什么拒绝？', 'Why reject?') : t('为什么暂停？', 'Why suspend?')}</label>
-      <p className="text-[13px] text-slate-600">{reject ? t('中介会看到这段话，改好后可以重新提交。', 'The agent sees this and can fix it and submit again.') : t('中介会看到这段话。暂停期间评语不会公开显示。', 'The agent sees this. Their comments stay off the site while suspended.')}</p>
+      <p className="text-[13px] text-slate-600">{reject ? t('中介会看到这段话，改好后可以重新提交。', 'The agent sees this and can fix it and submit again.') : t('中介会看到这段话。暂停期间评论不会公开显示。', 'The agent sees this. Their comments stay off the site while suspended.')}</p>
       <div className="mt-2.5 flex flex-wrap gap-1.5">
         {REASONS[kind].map(r => (
           <button type="button" key={r.en} aria-pressed={text === L(r)} onClick={() => setText(L(r))}
@@ -183,8 +183,8 @@ export function AgentDetail({ agent, comments, busy, act, onBack }) {
           {pending && check}
           {!pending && <Points agent={agent} busy={busy} act={act} />}
           {!pending && (
-            <Section title={t('评语', 'Comments')} aside={comments > 0 && <a href={`#/admin?view=reviews&agent=${agent.id}`} className={btn('neutral')}>{t('查看评语', 'View comments')}</a>}>
-              <p className="text-[14px] text-slate-700">{comments ? t(`写了 ${comments} 条评语。`, `${comments} comment${comments > 1 ? 's' : ''} written.`) : t('还没有写过评语。', 'No comments yet.')}</p>
+            <Section title={t('评论', 'Comments')} aside={comments > 0 && <a href={`#/admin?view=reviews&agent=${agent.id}`} className={btn('neutral')}>{t('查看评论', 'View comments')}</a>}>
+              <p className="text-[14px] text-slate-700">{comments ? t(`写了 ${comments} 条评论。`, `${comments} comment${comments > 1 ? 's' : ''} written.`) : t('还没有写过评论。', 'No comments yet.')}</p>
             </Section>
           )}
           <Section title={t('联系方式', 'Contact')}>

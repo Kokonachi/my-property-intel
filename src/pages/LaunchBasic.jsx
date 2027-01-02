@@ -25,7 +25,7 @@ function watchOut(p, t) {
   if (isAffordable(p)) return t('这看来是可负担房屋，只卖给符合资格的人。先查收入、公民身份和名下有没有房子这几项条件。', 'This looks like an affordable-housing scheme, sold only to eligible buyers. Check the income, citizenship and ownership rules first.')
   if (p.stage === 'upcoming') return t('还没开卖，价格和交房时间都可能改。先别付任何订金。', 'Not on sale yet, so the price and handover date can change. Do not pay a deposit yet.')
   if (years >= 3) return t(`最快 ${p.ready_year} 年才交房，要等约 ${years} 年。这几年要同时付现在的房租和银行的放款利息。`, `Handover is ${p.ready_year} at the earliest, about ${years} years away. Until then you pay your current rent and the bank's progress interest.`)
-  if (p.tenure === 'leasehold') return t(`是${p.lease_years ? ` ${p.lease_years} 年` : ''}租赁地契。剩下的年期越短，越难转售和贷款。`, `It is ${p.lease_years ? `${p.lease_years}-year ` : ''}leasehold. The shorter the remaining lease, the harder it is to resell or finance.`)
+  if (p.tenure === 'leasehold') return t(`是${p.lease_years ? ` ${p.lease_years} 年` : '租赁'}地契。剩下的年期越短，越难转售和贷款。`, `It is ${p.lease_years ? `${p.lease_years}-year ` : ''}leasehold. The shorter the remaining lease, the harder it is to resell or finance.`)
   if (!p.ready_year) return t('没有公布交房年份。签约前请问清楚合约上的交房日期。', 'No handover year is published. Ask for the date in the sale agreement before you sign.')
   return null
 }
@@ -73,7 +73,7 @@ export default function LaunchBasic({ p }) {
 
           <p className="mt-4 text-[18px] font-semibold leading-snug text-slate-900" data-testid="basic-verdict">
             {price
-              ? t(`最便宜的单位要先准备约 ${fmtRMk(entry.total)}，之后每月供 ${fmtRM(inst)}。`, `The cheapest unit needs about ${fmtRMk(entry.total)} in cash, then ${fmtRM(inst)} a month.`)
+              ? t(`最便宜的单位，先准备 ${fmtRMk(entry.total)}，每月供 ${fmtRM(inst)}。`, `Cheapest unit: ${fmtRMk(entry.total)} in cash, then ${fmtRM(inst)} a month.`)
               : p.price_min == null ? t('还没有公布价格，现在算不出要准备多少钱。', 'No price is published yet, so we cannot say how much cash you need.')
                 : t('记录里的价格低得不合理，我们没有拿来算。请向开发商确认。', 'The recorded price is too low to be right, so we do not calculate with it. Check with the developer.')}
           </p>
@@ -81,7 +81,7 @@ export default function LaunchBasic({ p }) {
 
           {price && (
             <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              <div className="col-span-2 sm:col-span-1"><Big testId="basic-price" label={t('开发商起价', 'Developer price from')} value={fmtRM(price)} sub={p.price_max && p.price_max !== p.price_min ? t(`最高 ${fmtRM(p.price_max)}`, `up to ${fmtRM(p.price_max)}`) : null} /></div>
+              <div className="col-span-2 sm:col-span-1"><Big testId="basic-price" label={t('起价', 'Price from')} value={fmtRM(price)} sub={p.price_max && p.price_max !== p.price_min ? t(`最高 ${fmtRM(p.price_max)}`, `up to ${fmtRM(p.price_max)}`) : null} /></div>
               <Big testId="basic-entry" label={<Term k="entry">{t('入场现金', 'Cash to enter')}</Term>} value={fmtRM(entry.total)} sub={t('没算装修：缺单位面积', 'Renovation not included: unit size unknown')} />
               <Big testId="basic-inst" label={<Term k="inst">{t('月供', 'Instalment')}</Term>} value={fmtRM(inst)} sub={t(`贷 ${loan.ltv}% · ${loan.rate}% · ${loan.years} 年`, `${loan.ltv}% loan · ${loan.rate}% · ${loan.years} yrs`)} />
             </div>
@@ -103,8 +103,8 @@ export default function LaunchBasic({ p }) {
           } : null} />
 
         <p className="px-1 text-[12px] leading-relaxed text-slate-500" data-testid="basic-note">
-          {t(`这个楼盘我们只有基本资料，还没做详细分析。资料整理自公开信息，截至 ${DATA.as_of}，价格是开发商标价，不一定还有单位。月供和入场现金是估算，不是银行报价，也不构成投资建议。`,
-            `We only have basic facts for this project, not a full analysis. Compiled from public information as of ${DATA.as_of}; prices are developer list prices and units may be gone. Instalment and cash figures are estimates, not a bank offer or investment advice.`)}
+          {t(`只有基本资料，截至 ${DATA.as_of}。价格是开发商标价，不一定还有单位；月供和入场现金是估算，不构成投资建议。`,
+            `Basic facts only, as of ${DATA.as_of}. Prices are developer list prices and units may be gone; instalment and cash figures are estimates, not investment advice.`)}
         </p>
       </main>
       <Footer />

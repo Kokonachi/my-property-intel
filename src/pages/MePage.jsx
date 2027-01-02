@@ -1,6 +1,5 @@
 import { AppNav } from '../components/AppNav.jsx'
-import { LegalLinks } from '../components/ui.jsx'
-import { AccountGate, MeIcons } from '../components/Account.jsx'
+import { AccountFooter, AccountGate, MeIcons } from '../components/Account.jsx'
 import { useLang } from '../lib/i18n.jsx'
 import { signOut } from '../lib/portfolioApi.js'
 import { useAgent } from '../lib/agentApi.js'
@@ -13,7 +12,7 @@ function ReturnToDiscussion() {
   if (!raw || !/^#\/(launch|property)\/[^/?]+\?discuss=1$/.test(raw)) return null
   return (
     <a href={raw} data-testid="me-return-discussion" className={"mb-3 w-full h-11 rounded-full flex items-center justify-center text-[14px] font-semibold " + (auth?.user ? 'bg-indigo-600 text-white' : 'bg-white text-indigo-700 ring-1 ring-slate-200')}>
-      ← {t('返回讨论区', 'Back to discussion')}
+      ← {t('返回评论', 'Back to comments')}
     </a>
   )
 }
@@ -70,7 +69,7 @@ export default function MePage() {
         <ReturnToDiscussion />
         <AccountGate>{user => <Hub user={user} />}</AccountGate>
       </main>
-      <footer className="py-5"><LegalLinks /></footer>
+      <AccountFooter />
     </div>
   )
 }

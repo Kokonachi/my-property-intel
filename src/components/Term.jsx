@@ -11,7 +11,7 @@ const TERMS = {
   gross: { zh: '一年租金除以房价，还没扣任何费用。', en: 'A year of rent divided by the price, before any costs.' },
   net: { zh: '一年租金先扣管理费、空置、门牌税等费用，再除以房价。', en: 'A year of rent after maintenance, vacancy, assessment and other costs, divided by the price.' },
   leverage: { zh: '租金扣掉费用后，赚的比贷款利息低。借得越多，每月要自己补的越多。', en: 'Rent after costs earns less than the loan rate, so the more you borrow, the more you top up each month.' },
-  trust: { zh: '看我们手上有多少租盘和成交。数据越少，数字越可能偏差。', en: 'How many rent ads and sales we have. With fewer, the numbers can be further off.' },
+  trust: { zh: '看我们手上有多少出租广告和成交。数据越少，数字越可能偏差。', en: 'How many rent ads and sales we have. With fewer, the numbers can be further off.' },
 }
 
 /** A word with a dotted underline; tap it for the meaning. */

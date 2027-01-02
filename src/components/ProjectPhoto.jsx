@@ -54,7 +54,7 @@ export default function ProjectPhoto({ p, className = '', compact = false, label
       <div className={`overflow-hidden flex items-center justify-center ${className}`} style={{ background: '#eef1f4' }} data-testid="photo-fallback">
         <div className="px-5 text-center">
           <div className="text-[13px] font-medium text-slate-500">{area}</div>
-          <div className="text-[12px] text-slate-500 mt-1">{t('暂无官方外观照片', 'No official exterior photo')}</div>
+          <div className="text-[12px] text-slate-500 mt-1">{t('暂无照片', 'No photo yet')}</div>
         </div>
       </div>
     )

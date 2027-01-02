@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { AppNav } from '../components/AppNav.jsx'
-import { Footer } from '../components/ui.jsx'
 import { useLang } from '../lib/i18n.jsx'
 import { api, useAgent, shrinkImage } from '../lib/agentApi.js'
-import { AccountGate } from '../components/Account.jsx'
+import { AccountFooter, AccountGate } from '../components/Account.jsx'
 import LegacyLink from '../components/LegacyLink.jsx'
 import { TIERS, POINTS, tierOf, nextTier } from '../lib/agentTiers.js'
 import AgentRentals from '../components/AgentRentals.jsx'
@@ -84,7 +83,7 @@ function Register({ onDone, user, previous }) {
     <form onSubmit={submit} noValidate className="rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-slate-200/80 space-y-3.5" data-testid="agent-register">
       <h2 className="text-[17px] font-semibold text-slate-900">{t('注册持牌中介', 'Register as a licensed agent')}</h2>
       <p className="text-[13px] text-slate-600 leading-snug">
-        {t('需要上传 REN 卡和名片。我们会对照 BOVAEA（LPPEH）注册名单人工核实，通常 1 个工作日内完成。核实后才能发表评语。',
+        {t('需要上传 REN 卡和名片。我们会对照 BOVAEA（LPPEH）注册名单人工核实，通常 1 个工作日内完成。核实后才能发表评论。',
           'Upload your REN card and business card. We check them by hand against the BOVAEA (LPPEH) register, usually within one working day. You can comment once checked.')}
       </p>
       <div className="grid sm:grid-cols-2 gap-3">
@@ -119,7 +118,7 @@ function Register({ onDone, user, previous }) {
       <input type="text" tabIndex={-1} autoComplete="off" value={f.website} onChange={set('website')} className="hidden" aria-hidden="true" name="website" />
       <label className="flex items-start gap-2 text-[13px] text-slate-700">
         <input type="checkbox" checked={f.consent} onChange={set('consent')} className="mt-0.5" data-testid="f-consent" />
-        <span>{t('我确认资料属实。我同意平台保存 REN 卡和名片仅用于核实身份（依据 PDPA 2010），评语会公开显示我的姓名、REN 号码和公司，并会如实声明我代理的楼盘。',
+        <span>{t('我确认资料属实。我同意平台保存 REN 卡和名片仅用于核实身份（依据 PDPA 2010），评论会公开显示我的姓名、REN 号码和公司，并会如实声明我代理的楼盘。',
           'I confirm these details are true. I agree that the site keeps my REN card and business card only to verify me (PDPA 2010), that my comments publicly show my name, REN number and agency, and that I will disclose projects I represent.')}</span>
       </label>
       {bad.includes('consent') && <p className="text-[12px] text-rose-700" role="alert">{t('请勾选确认。', 'Please tick to confirm.')}</p>}
@@ -139,8 +138,8 @@ function Dashboard({ agent }) {
   const cur = tierOf(pts), nxt = nextTier(pts)
   const pct = nxt ? Math.round(((pts - cur.min) / (nxt.min - cur.min)) * 100) : 100
   const status = {
-    pending: { cls: 'bg-amber-50 text-amber-900 ring-amber-200', zh: '审核中：我们正在核对你的 REN 卡和名片，通过后就可以发表评语。', en: 'Under review: we are checking your REN card and business card. You can comment once approved.' },
-    approved: { cls: 'bg-emerald-50 text-emerald-800 ring-emerald-200', zh: `已验证。你现在可以在任何新楼盘或二手楼盘页面发表评语。`, en: 'Verified. You can now comment on any new launch or completed project page.' },
+    pending: { cls: 'bg-amber-50 text-amber-900 ring-amber-200', zh: '审核中：我们正在核对你的 REN 卡和名片，通过后就可以发表评论。', en: 'Under review: we are checking your REN card and business card. You can comment once approved.' },
+    approved: { cls: 'bg-emerald-50 text-emerald-800 ring-emerald-200', zh: `已验证。你现在可以在任何新楼盘或二手楼盘页面发表评论。`, en: 'Verified. You can now comment on any new launch or completed project page.' },
     rejected: { cls: 'bg-rose-50 text-rose-800 ring-rose-200', zh: '未通过审核。你可以修改资料后重新提交。', en: 'Not approved. You can fix the details and submit again.' },
     suspended: { cls: 'bg-rose-50 text-rose-800 ring-rose-200', zh: '账户已暂停。', en: 'Account suspended.' },
   }[agent.status] || {}
@@ -155,7 +154,7 @@ function Dashboard({ agent }) {
         <p className={`mt-3 rounded-xl px-3 py-2.5 text-[13px] ring-1 ${status.cls}`} data-testid="agent-status">
           {L(status)}{agent.reject_reason ? ` ${t('原因：', 'Reason: ')}${agent.reject_reason}` : ''}
         </p>
-        {agent.status === 'approved' && <a href="#/" className="mt-3 inline-block text-[14px] font-medium text-blue-700 hover:underline">{t('去挑一个楼盘写评语 →', 'Pick a project to comment on →')}</a>}
+        {agent.status === 'approved' && <a href="#/" className="mt-3 inline-block text-[14px] font-medium text-blue-700 hover:underline">{t('去挑一个楼盘写评论 →', 'Pick a project to comment on →')}</a>}
       </section>
 
       {agent.status === 'approved' && <AgentRentals />}
@@ -171,7 +170,7 @@ function Dashboard({ agent }) {
         </div>
         <div className="mt-3 text-[13px] text-slate-700">
           {t('怎么赚积分：', 'How to earn: ')}
-          {t(`发表一条楼盘评语 +${POINTS.review}，每位登录用户给你的评语点 👍 +${POINTS.helpful}（每人每条只算一次），被选为编辑精选 +${POINTS.featured}。违规被隐藏 ${POINTS.hidden}，并扣回该评语所得积分。`,
+          {t(`发表一条楼盘评论 +${POINTS.review}，每位登录用户给你的评论点 👍 +${POINTS.helpful}（每人每条只算一次），被选为编辑精选 +${POINTS.featured}。违规被隐藏 ${POINTS.hidden}，并扣回该评论所得积分。`,
             `post a comment on a project +${POINTS.review}, each signed-in person who gives it a 👍 +${POINTS.helpful} (once per person per comment), picked as featured +${POINTS.featured}. A comment hidden for breaking the rules costs ${POINTS.hidden} and loses what it earned.`)}
         </div>
         <ul className="mt-3 grid sm:grid-cols-2 gap-2">
@@ -203,7 +202,7 @@ export default function AgentPage() {
       <main className="flex-1 max-w-2xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 space-y-3">
         <AccountGate purpose="agent">{user => <AgentContent user={user} />}</AccountGate>
       </main>
-      <Footer />
+      <AccountFooter />
     </div>
   )
 }
