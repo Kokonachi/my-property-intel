@@ -39,7 +39,7 @@
   border-radius: 999px;
   display: grid;
   place-items: center;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   color: #fff;
   border: 2px solid #fff;
@@ -68,7 +68,7 @@
   white-space: nowrap;
 }
 .pm-entry-count {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #1d4ed8;
   background: rgba(29, 78, 216, 0.12);
@@ -189,7 +189,7 @@
   min-width: 0;
 }
 .pm-kpi-lbl {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #475569;
   line-height: 1.1;
@@ -237,7 +237,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #475569;
   font-variant-numeric: tabular-nums;
@@ -344,7 +344,7 @@
   gap: 3px;
   padding: 2px 7px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
@@ -362,7 +362,7 @@
   color: #6b21a8;
 }
 .pm-c-time {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: #64748b;
   margin-left: auto;
@@ -452,7 +452,7 @@
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.28);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   color: #ffffff;
   white-space: nowrap;
@@ -470,7 +470,7 @@
   min-width: 0;
 }
 .pm-pos-lbl {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.78);
   display: flex;
@@ -797,7 +797,7 @@
   gap: 7px;
 }
 .pm-inline-open {
-  height: 36px;
+  height: 44px;
   padding: 0 13px;
   border-radius: 999px;
   border: none;

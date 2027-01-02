@@ -33,7 +33,7 @@ function PsfStrip({ launchName, psf, median, peers, t }) {
     const cx = x(p.psf)
     const near = dots.filter(q => Math.abs(q.cx - cx) < 13).length
     const label = shortName(p.name)
-    const half = label.length * 2.75 + 5
+    const half = label.length * 3.4 + 5
     const lx = Math.min(Math.max(cx, PAD + half - 6), W - PAD - half + 6)
     const row = rows.findIndex(r => r.every(([a, b]) => lx + half < a || lx - half > b))
     if (row >= 0) rows[row].push([lx - half, lx + half])
@@ -42,10 +42,10 @@ function PsfStrip({ launchName, psf, median, peers, t }) {
   const px = x(psf)
   const mx = median ? x(median) : null
   const tag = `${shortName(launchName)} · RM${Math.round(psf).toLocaleString('en-MY')}`
-  const tagW = tag.length * 6.6 + 18
+  const tagW = tag.length * 6.9 + 18
   const tagX = Math.min(Math.max(px - tagW / 2, 2), W - tagW - 2)
   return (
-    <svg width="100%" viewBox={`0 0 ${W} 126`} data-testid="psf-strip" role="img" aria-label={t('同区每平方尺价格', 'Price per sqft nearby')}>
+    <svg width="100%" viewBox={`0 0 ${W} 130`} data-testid="psf-strip" role="img" aria-label={t('同区每平方尺价格', 'Price per sqft nearby')}>
       <defs>
         <linearGradient id="nc-track" x1="0" x2="1"><stop offset="0" stopColor="#e2e8f0" /><stop offset="1" stopColor="#cbd5e1" /></linearGradient>
         <filter id="nc-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" floodColor="#b45309" floodOpacity=".28" /></filter>
@@ -55,16 +55,16 @@ function PsfStrip({ launchName, psf, median, peers, t }) {
       {mx != null && (
         <g>
           <line x1={mx} y1={AXIS + 9} x2={mx} y2={AXIS + 15} stroke="#64748b" strokeWidth="1.5" />
-          <text x={mx} y={AXIS + 27} fontSize="10" fontWeight="600" fill="#475569" textAnchor="middle">{t(`中位 ${median}`, `Median ${median}`)}</text>
+          <text x={mx} y={AXIS + 28} fontSize="12" fontWeight="600" fill="#475569" textAnchor="middle">{t(`中位 ${median}`, `Median ${median}`)}</text>
         </g>
       )}
       {dots.map(d => <circle key={d.id} cx={d.cx} cy={d.cy} r="5.5" fill="#fff" stroke="#94a3b8" strokeWidth="2" />)}
       {dots.filter(d => d.row >= 0).map(d => (
-        <text key={`l-${d.id}`} x={d.lx} y={AXIS + 42 + d.row * 13} fontSize="9.5" fill="#94a3b8" textAnchor="middle">{d.label}</text>
+        <text key={`l-${d.id}`} x={d.lx} y={AXIS + 44 + d.row * 15} fontSize="12" fill="#64748b" textAnchor="middle">{d.label}</text>
       ))}
       <g filter="url(#nc-shadow)">
         <rect x={tagX} y="4" width={tagW} height="24" rx="12" fill={AMBER} />
-        <text x={tagX + tagW / 2} y="20" fontSize="11.5" fontWeight="700" fill="#fff" textAnchor="middle">{tag}</text>
+        <text x={tagX + tagW / 2} y="20" fontSize="12" fontWeight="700" fill="#fff" textAnchor="middle">{tag}</text>
       </g>
       <line x1={px} y1="28" x2={px} y2={AXIS - 9} stroke={AMBER} strokeWidth="2" />
       <circle cx={px} cy={AXIS} r="8" fill={AMBER} stroke="#fff" strokeWidth="3" filter="url(#nc-shadow)" />
@@ -126,7 +126,7 @@ function RiskRow({ risks, t, L }) {
           const on = open === r.id
           return (
             <button key={r.id} type="button" data-testid={`risk-${r.id}`} aria-expanded={on} onClick={() => setOpen(on ? null : r.id)}
-              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full py-1.5 pl-1.5 pr-3 text-[12px] font-semibold transition ${on ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'}`}>
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full min-h-11 sm:min-h-0 py-1.5 pl-2 sm:pl-1.5 pr-3 text-[12px] font-semibold transition ${on ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'}`}>
               <span className={`grid h-6 w-6 place-items-center rounded-full ${on ? 'bg-white/15 text-white' : high ? 'bg-rose-100 text-rose-600' : 'bg-amber-100 text-amber-700'}`}><Svg d={ICON[r.id]} size={14} /></span>
               {L(r.short)}
             </button>
@@ -209,13 +209,13 @@ export function NeighbourCompare({ p, s, entry, loan, currentRent, firstHome = f
       <div>
         <div className="mb-1 flex items-baseline justify-between">
           <span className="text-[13px] font-semibold text-slate-900">{t(`同样一间 ${room} · ${typ.size.toLocaleString()} sqft`, `Same ${room} · ${typ.size.toLocaleString()} sqft`)}</span>
-          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500 tabular-nums">{t(`贷 ${loan.ltv}%`, `${loan.ltv}% loan`)}</span>
+          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[12px] font-medium text-slate-500 tabular-nums">{t(`贷 ${loan.ltv}%`, `${loan.ltv}% loan`)}</span>
         </div>
         <OptionTable cols={cols} rows={rows} />
       </div>
 
       <RiskRow risks={risks} t={t} L={L} />
-      <p className="text-[10px] leading-snug text-slate-400">{t('二手 = 同区成交中位 psf × 同面积，租金相同。估算，不构成投资建议。', 'Resale = area median psf × same size, same rent. Estimates, not advice.')}</p>
+      <p className="text-[12px] leading-snug text-slate-400">{t('二手 = 同区成交中位 psf × 同面积，租金相同。估算，不构成投资建议。', 'Resale = area median psf × same size, same rent. Estimates, not advice.')}</p>
     </div>
   )
 }

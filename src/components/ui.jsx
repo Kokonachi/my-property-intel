@@ -23,8 +23,8 @@ export function LegalLinks({ className = 'flex items-center justify-center gap-4
   const suffix = lang === 'en' ? '#en' : ''
   return (
     <div className={className} data-testid="legal-links">
-      <a href={'/privacy/' + suffix} className="underline underline-offset-2 hover:text-slate-900" data-testid="legal-privacy">{t('隐私政策', 'Privacy Policy')}</a>
-      <a href={'/terms/' + suffix} className="underline underline-offset-2 hover:text-slate-900" data-testid="legal-terms">{t('使用条款', 'Terms of Use')}</a>
+      <a href={'/privacy/' + suffix} className="py-[13px] -my-1 underline underline-offset-2 hover:text-slate-900" data-testid="legal-privacy">{t('隐私政策', 'Privacy Policy')}</a>
+      <a href={'/terms/' + suffix} className="py-[13px] -my-1 underline underline-offset-2 hover:text-slate-900" data-testid="legal-terms">{t('使用条款', 'Terms of Use')}</a>
     </div>
   )
 }

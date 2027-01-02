@@ -1,16 +1,18 @@
 import assert from 'node:assert/strict'
 import DATA from '../src/data/all_launches.json' with { type: 'json' }
-import { CATALOG_LAUNCHES, catalogById, hasLocation, nameKey } from '../src/data/launchCatalog.js'
+import { NEW_LAUNCHES, DATA_YEAR, CATALOG_LAUNCHES, catalogById, hasLocation, nameKey } from '../src/data/launchCatalog.js'
 import { CANDIDATES } from '../src/data/candidates.js'
 import { launchById } from '../src/data/launches.js'
 import { matchesQuery, detailHref, loanHref } from '../src/lib/launchInfo.js'
 
-assert.equal(CATALOG_LAUNCHES.length, DATA.projects.length)
-assert.deepEqual(CATALOG_LAUNCHES.map(p => p.slug), DATA.projects.map(p => p.slug))
-assert.equal(new Set(CATALOG_LAUNCHES.map(p => p.id)).size, DATA.projects.length)
+assert.equal(CATALOG_LAUNCHES.length, NEW_LAUNCHES.length)
+assert(NEW_LAUNCHES.every(p => p.ready_year == null || p.ready_year >= DATA_YEAR), 'already built projects are not new launches')
+assert(DATA.projects.filter(p => !NEW_LAUNCHES.includes(p)).every(p => p.ready_year < DATA_YEAR && !p.detail_id), 'only built projects are left out')
+assert.deepEqual(CATALOG_LAUNCHES.map(p => p.slug), NEW_LAUNCHES.map(p => p.slug))
+assert.equal(new Set(CATALOG_LAUNCHES.map(p => p.id)).size, NEW_LAUNCHES.length)
 for (const [i, p] of CATALOG_LAUNCHES.entries()) {
   assert.equal(catalogById(p.id), p)
-  assert.equal(p.price_min, DATA.projects[i].price_min)
+  assert.equal(p.price_min, NEW_LAUNCHES[i].price_min)
   assert.equal(p.source_url, undefined, 'source links stay in data/launch_sources.json')
   if (hasLocation(p)) {
     const sources = [launchById(p.detail_id), ...CANDIDATES].filter(Boolean)

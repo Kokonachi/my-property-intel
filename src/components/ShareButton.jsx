@@ -16,7 +16,7 @@ export default function ShareButton({ title, kind = 'page', id = '', className =
   }
   return (
     <button type="button" onClick={share} data-testid="share-button"
-      className={`h-8 shrink-0 inline-flex items-center gap-1 rounded-full border border-slate-300 bg-white px-3 text-[13px] font-medium text-slate-700 hover:bg-slate-50 ${className}`}>
+      className={`h-11 sm:h-8 shrink-0 inline-flex items-center gap-1 rounded-full border border-slate-300 bg-white px-3 text-[13px] font-medium text-slate-700 hover:bg-slate-50 ${className}`}>
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" strokeLinecap="round" strokeLinejoin="round" /></svg>
       {t('分享', 'Share')}
     </button>

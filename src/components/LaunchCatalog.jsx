@@ -3,9 +3,10 @@ import { useLang } from '../lib/i18n.jsx'
 import { track } from '../lib/analytics.js'
 import { isAffordable, matchesQuery, detailHref, loanHref, areaZh } from '../lib/launchInfo.js'
 import DATA from '../data/all_launches.json' with { type: 'json' }
+import { NEW_LAUNCHES } from '../data/launchCatalog.js'
 
 // The scheme flag is a heuristic, so each flagged row says eligibility rules apply rather than claiming more.
-const ALL = DATA.projects.map(p => ({ ...p, affordable: isAffordable(p) }))
+const ALL = NEW_LAUNCHES.map(p => ({ ...p, affordable: isAffordable(p) }))
 export const CATALOG_COUNT = ALL.length
 const N_KL = ALL.filter(p => p.state === 'kl').length
 const PAGE = 30
@@ -19,16 +20,16 @@ const short = v => {
 }
 
 const PRICE = [
-  { id: 'any', zh: '不限', en: 'Any', max: Infinity },
+  { id: 'any', zh: '价格不限', en: 'Any price', max: Infinity },
   { id: '500', zh: 'RM50 万以内', en: 'Under RM500k', max: 500000 },
   { id: '800', zh: 'RM80 万以内', en: 'Under RM800k', max: 800000 },
   { id: '1200', zh: 'RM120 万以内', en: 'Under RM1.2m', max: 1200000 },
 ]
 const READY = [
-  { id: 'any', zh: '不限', en: 'Any', test: () => true },
-  { id: 'soon', zh: '2027 年前', en: 'By 2027', test: y => y != null && y <= 2027 },
+  { id: 'any', zh: '年份不限', en: 'Any year', test: () => true },
+  { id: 'soon', zh: '2027 年或更早', en: '2027 or earlier', test: y => y != null && y <= 2027 },
   { id: 'mid', zh: '2028–2029', en: '2028–2029', test: y => y === 2028 || y === 2029 },
-  { id: 'late', zh: '2030 年后', en: '2030 or later', test: y => y != null && y >= 2030 },
+  { id: 'late', zh: '2030 年或更晚', en: '2030 or later', test: y => y != null && y >= 2030 },
 ]
 const SORTS = [
   { id: 'price', zh: '起价从低到高', en: 'Lowest starting price' },
@@ -40,7 +41,7 @@ const SORTS = [
 function Chip({ on, onClick, children, testid }) {
   return (
     <button type="button" onClick={onClick} data-testid={testid} aria-pressed={on}
-      className={`h-9 shrink-0 rounded-full px-3 text-[13px] font-medium transition-colors ${on ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:ring-slate-300'}`}>
+      className={`h-11 sm:h-9 shrink-0 rounded-full px-3 text-[13px] font-medium transition-colors ${on ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:ring-slate-300'}`}>
       {children}
     </button>
   )
@@ -84,14 +85,14 @@ function Row({ p }) {
         <div className="mt-2 flex items-end justify-between gap-3">
           <LaunchFacts p={p} />
           {loan && <a href={loan} data-testid={`row-loan-${p.slug}`} aria-label={t(`算 ${p.name} 的月供`, `Monthly payment for ${p.name}`)}
-            className="-my-2 shrink-0 py-2 text-[13px] font-semibold text-blue-700 hover:underline">{t('算月供 →', 'Monthly payment →')}</a>}
+            className="-my-3 shrink-0 py-3 text-[13px] font-semibold text-blue-700 hover:underline">{t('算月供 →', 'Monthly payment →')}</a>}
         </div>
         {sold != null && p.stage !== 'upcoming' && (
           <div className="mt-2.5">
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
               <div className="h-full rounded-full bg-slate-700" style={{ width: `${sold}%` }} />
             </div>
-            <div className="mt-1 flex justify-between text-[11px] tabular-nums text-slate-500">
+            <div className="mt-1 flex justify-between text-[12px] tabular-nums text-slate-500">
               <span>{t(`已售 ${sold}%`, `${sold}% sold`)}</span>
               <span>{t(`剩 ${p.units_left.toLocaleString()} / ${p.units_total.toLocaleString()} 个单位`, `${p.units_left.toLocaleString()} of ${p.units_total.toLocaleString()} units left`)}</span>
             </div>
@@ -159,7 +160,7 @@ export function CatalogSearch({ c }) {
         <Chip on={f.state === 'kl'} onClick={() => set({ state: 'kl' })} testid="state-kl">{t('吉隆坡', 'KL')}</Chip>
         <Chip on={f.state === 'sel'} onClick={() => set({ state: 'sel' })}>{t('雪兰莪', 'Selangor')}</Chip>
         <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} data-testid="more-filters"
-          className="ml-auto h-9 shrink-0 px-1 text-[13px] font-semibold text-blue-700">
+          className="ml-auto h-11 sm:h-9 shrink-0 px-1 text-[13px] font-semibold text-blue-700">
           {t('价格和交房', 'Price & ready year')}{extra ? ` (${extra})` : ''} {open ? '▴' : '▾'}
         </button>
       </div>
@@ -180,8 +181,8 @@ export function CatalogSearch({ c }) {
             : t(`共 ${ALL.length} 个：吉隆坡 ${N_KL} · 雪兰莪 ${ALL.length - N_KL}`, `KL ${N_KL} · Selangor ${ALL.length - N_KL}`)}
         </span>
         {c.active
-          ? <button type="button" onClick={c.clear} className="-my-2 py-2 font-semibold text-blue-700" data-testid="clear-filters">{t('清除', 'Clear')}</button>
-          : <a href="#/map?launches=1" data-testid="all-to-map" className="-my-2 shrink-0 whitespace-nowrap py-2 font-semibold text-blue-700">{t('在地图上看 →', 'See on map →')}</a>}
+          ? <button type="button" onClick={c.clear} className="-my-3 py-3 font-semibold text-blue-700" data-testid="clear-filters">{t('清除', 'Clear')}</button>
+          : <a href="#/map?launches=1" data-testid="all-to-map" className="-my-3 shrink-0 whitespace-nowrap py-3 font-semibold text-blue-700">{t('在地图上看 →', 'See on map →')}</a>}
       </div>
     </section>
   )
@@ -195,7 +196,7 @@ export function CatalogList({ c }) {
   if (!c.total) return (
     <div className="rounded-2xl bg-white p-6 text-center ring-1 ring-slate-200/80" data-testid="no-results">
       <p className="text-[14px] text-slate-600">{t('没有符合条件的新盘。换个楼盘名或地区，或放宽价格和交房年份。', 'No launches match. Try another name or area, or a wider price or ready year.')}</p>
-      <button type="button" onClick={c.clear} className="mt-3 h-10 rounded-full bg-slate-900 px-5 text-[14px] font-medium text-white">{t('看全部新盘', 'Show all launches')}</button>
+      <button type="button" onClick={c.clear} className="mt-3 h-11 rounded-full bg-slate-900 px-5 text-[14px] font-medium text-white">{t('看全部新盘', 'Show all launches')}</button>
     </div>
   )
   if (!rows.length) return null
@@ -205,7 +206,7 @@ export function CatalogList({ c }) {
         <h2 className="text-[17px] font-semibold text-slate-900">{c.detailIds.size ? t(`其他新盘 ${rows.length} 个`, `${rows.length} other launches`) : t(`新盘 ${rows.length} 个`, `${rows.length} ${rows.length === 1 ? 'launch' : 'launches'}`)}</h2>
         <label className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[13px] text-slate-600">
           <span className="max-sm:sr-only">{t('排序', 'Sort')}</span>
-          <select value={f.sort} onChange={e => set({ sort: e.target.value })} className="h-9 rounded-lg bg-white px-2 text-[13px] ring-1 ring-slate-200">
+          <select value={f.sort} onChange={e => set({ sort: e.target.value })} className="h-11 sm:h-9 rounded-lg bg-white px-2 text-[13px] ring-1 ring-slate-200">
             {SORTS.map(s => <option key={s.id} value={s.id}>{t(s.zh, s.en)}</option>)}
           </select>
         </label>
@@ -218,7 +219,7 @@ export function CatalogList({ c }) {
           {t(`再显示 ${Math.min(PAGE, rows.length - limit)} 个（还有 ${rows.length - limit} 个）`, `Show ${Math.min(PAGE, rows.length - limit)} more (${rows.length - limit} left)`)}
         </button>
       )}
-      <p className="mt-4 text-center text-[11px] leading-relaxed text-slate-500" data-testid="catalog-note">
+      <p className="mt-4 text-center text-[12px] leading-relaxed text-slate-500" data-testid="catalog-note">
         {t(`数据整理自公开资料，截至 ${DATA.as_of}，仅供参考。价格是开发商标价，买前请向开发商核实。`,
           `Compiled from public information as of ${DATA.as_of}, for reference only. Prices are developer list prices; check with the developer before you buy.`)}
       </p>

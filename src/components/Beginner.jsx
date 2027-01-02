@@ -38,7 +38,7 @@ export function TabBar({ active, onLoan }) {
   const { t } = useLang()
   const item = (id, href, label, icon, onClick) => {
     const on = active === id
-    const cls = `flex-1 flex flex-col items-center justify-center gap-0.5 h-full text-[11px] font-medium ${on ? 'text-slate-900' : 'text-slate-500'}`
+    const cls = `flex-1 flex flex-col items-center justify-center gap-0.5 h-full text-[12px] font-medium ${on ? 'text-slate-900' : 'text-slate-500'}`
     const inner = <>{icon(on)}<span>{label}</span></>
     return href
       ? <a key={id} href={href} className={cls} data-testid={`tab-${id}`} aria-current={on ? 'page' : undefined}>{inner}</a>

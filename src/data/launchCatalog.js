@@ -9,7 +9,12 @@ const key = nameKey
 export const hasLocation = p => Boolean(p) && Number.isFinite(p.lat) && Number.isFinite(p.lng)
 const located = new Map(CANDIDATES.filter(hasLocation).map(p => [key(p.name), p]))
 
-export const CATALOG_LAUNCHES = DATA.projects.map(p => {
+// A launch whose ready year is before the year the data was taken is already built, so it is not a new launch.
+export const DATA_YEAR = Number(DATA.as_of.slice(0, 4))
+export const isCompleted = p => p.ready_year != null && p.ready_year < DATA_YEAR
+export const NEW_LAUNCHES = DATA.projects.filter(p => !isCompleted(p))
+
+export const CATALOG_LAUNCHES = NEW_LAUNCHES.map(p => {
   const detailed = p.detail_id ? launchById(p.detail_id) : null
   const loc = hasLocation(detailed) ? detailed : located.get(key(p.name))
   return {

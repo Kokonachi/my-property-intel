@@ -55,12 +55,12 @@ export function MapLaunchList({ items, onSelect }) {
               <span className="flex-1 min-w-0 text-left">
                 <span className="block text-[14px] font-semibold leading-snug text-slate-900">{p.name}</span>
                 <span className="block mt-0.5 text-[12px] text-slate-500">{launchLocation(p, t)}{!mapped ? ' · ' + t('暂无位置', 'No location') : ''}</span>
-                {isAffordable(p) && <span className="block mt-0.5 text-[11px] font-medium text-amber-700">{t('可负担房屋：需符合购买资格', 'Affordable scheme: eligibility rules apply')}</span>}
+                {isAffordable(p) && <span className="block mt-0.5 text-[12px] font-medium text-amber-700">{t('可负担房屋：需符合购买资格', 'Affordable scheme: eligibility rules apply')}</span>}
               </span>
               <span className="shrink-0 text-right">
                 <b className="block text-[14px] tabular-nums text-violet-700">{p.price_min == null ? '—' : short(p.price_min)}</b>
-                <span className="block text-[11px] text-slate-500">{p.price_min == null ? t('未公布价格', 'No price') : t('起', 'from')}</span>
-                {!mapped && next && <span className="block text-[11px] font-semibold text-violet-700">{next.label}</span>}
+                <span className="block text-[12px] text-slate-500">{p.price_min == null ? t('未公布价格', 'No price') : t('起', 'from')}</span>
+                {!mapped && next && <span className="block text-[12px] font-semibold text-violet-700">{next.label}</span>}
               </span>
             </>
           )

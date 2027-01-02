@@ -61,7 +61,7 @@ export default function SubscribeBox({ source = 'home', className = '' }) {
         <a href={WHATSAPP_URL} target="_blank" rel="noopener" onClick={() => track('subscribe', { source, channel: 'whatsapp' })}
           className="mt-2 inline-block text-[13px] font-medium text-emerald-700 hover:underline">{t('或加入 WhatsApp 频道 →', 'Or join the WhatsApp channel →')}</a>
       ) : null}
-      <p className="mt-2 text-[11px] text-slate-500 leading-snug">
+      <p className="mt-2 text-[12px] text-slate-500 leading-snug">
         {t('我们只用你的邮箱发送这份简报，不会出售或分享给第三方（依据马来西亚 PDPA 2010）。',
           'We use your email only to send this brief and never sell or share it (Malaysia PDPA 2010).')}
       </p>

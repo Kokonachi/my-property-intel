@@ -50,7 +50,10 @@ export default function LegacyLink({ kind, onDone }) {
   )
   return (
     <details key={existing || 'none'} open={existing ? true : undefined} className="rounded-2xl bg-white px-4 py-3 text-[14px] text-slate-700 ring-1 ring-slate-200" data-testid={'legacy-' + kind}>
-      <summary className="cursor-pointer py-1">{isAgent ? t('关联旧中介账号', 'Link previous agent account') : t('关联旧出租单位', 'Link previous rental units')}</summary>
+      <summary className="cursor-pointer py-3 -my-2">{t('我以前登记过', 'I registered here before')}</summary>
+      <p className="mt-1 text-[13px] leading-relaxed text-slate-600">{isAgent
+        ? t('以前没用账号就申请过中介认证？贴上当时拿到的密钥，旧资料就会归到现在的账号。', 'Applied as an agent before accounts existed? Paste the key you were given and your old details move to this account.')
+        : t('以前没用账号就登记过出租单位？贴上当时拿到的管理链接，旧单位就会归到现在的账号。', 'Listed a unit before accounts existed? Paste the management link you were given and the unit moves to this account.')}</p>
       {body}
     </details>
   )

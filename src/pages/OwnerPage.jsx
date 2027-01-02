@@ -61,21 +61,22 @@ function AgentPicker({ project, value, onPick, noneLabel }) {
 function ProjectSearch() {
   const { t, L } = useLang()
   const [q, setQ] = useState('')
-  const hits = searchProjects(q)
+  const { hits, more } = searchProjects(q)
   return (
     <section className={card} data-testid="project-search">
       <label className="block">
         <span className="text-[16px] font-semibold text-slate-900">{t('你的单位在哪个楼盘？', 'Which project is your unit in?')}</span>
-        <input className={`${input} mt-2`} value={q} onChange={e => setQ(e.target.value)} placeholder={t('输入楼盘名称', 'Type the project name')} autoComplete="off" data-testid="project-input" />
+        <input className={`${input} mt-2`} value={q} onChange={e => setQ(e.target.value)} placeholder={t('楼盘名或地区，例如蕉赖', 'Project name or area, e.g. Cheras')} autoComplete="off" data-testid="project-input" />
       </label>
-      {hits.length ? (
+      {hits.length ? (<>
         <ul className="mt-2 divide-y divide-slate-200">
           {hits.map(p => (
             <li key={p.key}><a href={`#/me/rentals/${p.key}`} className="flex min-h-12 items-center justify-between gap-3 py-2 text-[15px] font-medium text-slate-900 hover:underline" data-testid="project-hit">
               <span>{p.name}</span><span className="shrink-0 text-[13px] font-normal text-slate-600">{L(p.area)}</span></a></li>
           ))}
         </ul>
-      ) : q.trim() ? <p className="mt-2 text-[13px] text-slate-700">{t('找不到这个楼盘，试试英文名称或其中一个字。', 'No match. Try the English name or just one word of it.')}</p> : null}
+        {more > 0 && <p className="mt-2 text-[13px] text-slate-700" data-testid="project-more">{t(`还有 ${more} 个，加上楼盘名里的一个字就能缩小。`, `${more} more. Add a word from the project name to narrow it down.`)}</p>}
+      </>) : q.trim() ? <p className="mt-2 text-[13px] text-slate-700">{t('找不到。楼盘名请用英文，或者输入中文地区名，例如蕉赖。', 'No match. Try one word of the project name, or the area.')}</p> : null}
     </section>
   )
 }

@@ -60,7 +60,7 @@ export function CompareTable({ items, onClose, onRemove, onClear }) {
                       </div>
                       <a href={`#/launch/${it.p.id}`} className="hover:underline" onClick={onClose}>{it.p.card_name || it.p.name}</a>
                       {onRemove ? (
-                        <button type="button" className="block mt-1 text-[11px] font-medium text-slate-400" onClick={() => onRemove(it.p.id)}>
+                        <button type="button" className="block mt-1 text-[12px] font-medium text-slate-400" onClick={() => onRemove(it.p.id)}>
                           {t('去掉', 'Remove')}
                         </button>
                       ) : null}

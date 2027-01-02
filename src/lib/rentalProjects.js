@@ -12,5 +12,6 @@ const BY_KEY = new Map(PROJECTS.map(p => [p.key, p]))
 export const projectByKey = key => BY_KEY.get(key) || null
 export function searchProjects(text, max = 8) {
   const words = text.toLowerCase().split(/\s+/).filter(Boolean)
-  return words.length ? PROJECTS.filter(p => words.every(w => p.find.includes(w))).slice(0, max) : []
+  const hits = words.length ? PROJECTS.filter(p => words.every(w => p.find.includes(w))) : []
+  return { hits: hits.slice(0, max), more: Math.max(0, hits.length - max) }
 }

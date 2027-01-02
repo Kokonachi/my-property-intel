@@ -182,7 +182,7 @@
 .pf-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pf-alertinfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .pf-yieldpill { display: flex; flex-direction: column; align-items: center; padding: 5px 12px; border-radius: 14px; background: linear-gradient(135deg, #10b981, #047857); color: #fff; font-size: 18px; line-height: 22px; font-weight: 800; box-shadow: 0 4px 10px -4px rgba(4,120,87,.6); }
-.pf-yieldpill small { font-size: 11px; line-height: 14px; font-weight: 600; color: #d1fae5; }
+.pf-yieldpill small { font-size: 12px; line-height: 14px; font-weight: 600; color: #d1fae5; }
 
 /* Sign-in */
 .pf-detailcard { background: #fff; border-radius: 24px; overflow: hidden; box-shadow: var(--sh); }
@@ -214,7 +214,7 @@
  .pf-main, .pf-header { padding-left: 12px; padding-right: 12px; }
  .pf-hero { padding: 18px 14px 14px; }
  .pf-hero-value { font-size: 52px; line-height: 60px; }
- .pf-wf-lab b { font-size: 11px; }
+ .pf-wf-lab b { font-size: 12px; }
  .pf-auto > span, .pf-auto > input { font-size: 19px; }
  .pf-month-value { font-size: 18px; }
  .pf-tiles2 { gap: 8px; }
@@ -273,6 +273,8 @@
 .pf4-props .pf-prop { min-width: 0; }
 .pf4-props .pf-prop-photo { position: relative; height: 140px; }
 .pf4-return { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px; color: #fff; font-size: 17px; line-height: 23px; font-weight: 800; white-space: nowrap; box-shadow: 0 3px 10px rgba(15,23,42,.28); border: 1.5px solid rgba(255,255,255,.9); }
+.pf4-return small { margin-left: 4px; font-size: 12px; font-weight: 600; }
+.pf4-basis { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: rgba(255,255,255,.85); }
 .pf4-return.pos { background: #059669; }
 .pf4-return.neg { background: #be123c; }
 .pf4-props .pf-prop-body { padding: 10px 12px 12px; gap: 3px; }
@@ -346,8 +348,8 @@
   font-size: 13px; font-weight: 700;
 }
 .pf-demo-bar button {
-  padding: 6px 12px; border-radius: 999px; border: 0;
-  background: #2563eb; color: #fff; font: 700 12px/1 inherit; cursor: pointer; white-space: nowrap;
+  min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 0;
+  background: #2563eb; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
 }
 
 .pf-empty-hero {
@@ -392,7 +394,7 @@
   background: #f8fafc; border-radius: 16px; padding: 12px;
 }
 .pf-sheet-meta div { display: grid; gap: 2px; }
-.pf-sheet-meta span { font-size: 11px; font-weight: 700; color: #64748b; }
+.pf-sheet-meta span { font-size: 12px; font-weight: 700; color: #64748b; }
 .pf-sheet-meta b { font-size: 15px; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; }
 
 .pf-gis-wrap { display: flex; justify-content: center; min-height: 48px; }
@@ -413,8 +415,8 @@
   display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
 }
 .pf-filter-select {
-  height: 38px; border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc;
-  padding: 0 10px; font: 700 13px/1 inherit; color: #0f172a;
+  width: 100%; min-width: 0; height: 44px; border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc;
+  padding: 0 10px; font-size: 16px; font-weight: 700; color: #0f172a;
 }
 
 /* Sticky bottom dock so it floats on scroll without overlapping cards in full-page view */
