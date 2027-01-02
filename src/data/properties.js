@@ -144,10 +144,10 @@ export const TYPE_LABEL = {
 export const areaById = Object.fromEntries(AREAS.map(a => [a.id, a]))
 
 export function yieldBand(y) {
-  if (y < 4) return { key: 'b1', color: '#94a3b8', label: '< 4%' }
-  if (y < 5) return { key: 'b2', color: '#3b82f6', label: '4–5%' }
-  if (y < 6) return { key: 'b3', color: '#f59e0b', label: '5–6%' }
-  return { key: 'b4', color: '#16a34a', label: '> 6%' }
+  if (y < 4) return { key: 'b1', color: '#64748b', label: '< 4%' }
+  if (y < 5) return { key: 'b2', color: '#2563eb', label: '4–5%' }
+  if (y < 6) return { key: 'b3', color: '#b45309', label: '5–6%' }
+  return { key: 'b4', color: '#15803d', label: '> 6%' }
 }
 export const BANDS = [yieldBand(3), yieldBand(4.5), yieldBand(5.5), yieldBand(6.5)]
 
@@ -158,8 +158,7 @@ export function distKm(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h))
 }
 
-export const fmtRM = v => 'RM ' + Math.round(v).toLocaleString('en-MY')
-export const fmtRMk = v => v >= 1e6 ? `RM ${(v / 1e6).toFixed(2)}M` : `RM ${Math.round(v / 1000)}k`
+export { fmtRM, fmtRMk } from '../lib/money.js'
 
 /** Brickz sometimes stores “Kl Gateway”; show “KL Gateway”. */
 export function displayName(pOrName) {

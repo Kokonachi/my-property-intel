@@ -12,8 +12,11 @@ export const isAffordable = p => {
 
 // In-site links only: a launch without its own analysis page leads to the loan calculator, never to another site.
 export const detailHref = p => p.detail_id ? '#/launch/' + p.detail_id : null
+/** Every launch has a page on this site: the full analysis, or the basic facts. */
+export const projectHref = p => '#/launch/' + (p.detail_id || p.slug)
 // The calculator starts at RM50,000; below that it would show a payment for the wrong price.
-export const loanHref = p => p.price_min == null || p.price_min < 50000 ? null : '#/loan?p=' + p.price_min
+export const hasLoanPrice = p => p.price_min != null && p.price_min >= 50000
+export const loanHref = p => !hasLoanPrice(p) ? null : `#/loan?p=${p.price_min}&n=${encodeURIComponent(p.detail_id || p.slug)}`
 
 // Chinese area names, so a search for 蕉赖 finds Cheras.
 const AREA_ZH = {
@@ -24,9 +27,15 @@ const AREA_ZH = {
   'Sungai Besi': '新街场', 'Selayang': '士拉央', 'Gombak': '鹅唛', 'Gombak Setia': '鹅唛', 'Jalan Klang Lama (Old Klang Road)': '旧巴生路',
   'TRX': '敦拉萨国际贸易中心', 'Wangsa Maju': '旺沙玛朱', 'Jinjang': '增江', 'Brickfields': '十五碑', 'Sungai Buloh': '双溪毛糯', 'Cyberjaya': '赛城',
   'KLCC': '吉隆坡城中城', 'Seputeh': '士布爹', 'Salak South': '沙叻南', 'Sri Hartamas': '斯里哈达马斯', 'Kepong': '甲洞', 'Beranang': '武来岸',
-  'Dengkil': '龙溪', 'Hulu Langat': '乌鲁冷岳',
+  'Dengkil': '龙溪', 'Hulu Langat': '乌鲁冷岳', 'Petaling': '八打灵', 'Kuala Langat': '瓜拉冷岳', 'Nilai': '汝来', 'Jenjarom': '仁嘉隆',
+  'Bandar Tasik Selatan': '南湖镇', 'Ara Damansara': '阿拉白沙罗', 'Bukit Damansara': '白沙罗高原', 'Kampung Bharu': '甘榜峇鲁', 'Batu': '峇都', 'Bandar Tun Razak': '敦拉萨镇',
 }
 export const areaZh = area => AREA_ZH[area] || area
+/** "蕉赖 · 吉隆坡"; just the state when the record has no area of its own. */
+export function launchPlace(p, t) {
+  const state = p.state === 'kl' ? t('吉隆坡', 'KL') : t('雪兰莪', 'Selangor')
+  return ['selangor', 'kuala lumpur'].includes((p.area || '').toLowerCase()) ? state : `${t(areaZh(p.area), p.area)} · ${state}`
+}
 const STATE_WORDS = { kl: 'kuala lumpur kl 吉隆坡', sel: 'selangor 雪兰莪' }
 
 /** Every word typed must appear in the project name, area (English or Chinese) or state. */

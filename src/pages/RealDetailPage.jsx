@@ -4,7 +4,7 @@ import { REAL, REAL_META, isThinSample, rentSampleN, RANK_MIN_SAMPLES } from '..
 import { TYPE_LABEL, fmtRM, fmtRMk, AREAS } from '../data/properties.js'
 import { Footer, Logo, LegalLinks } from '../components/ui.jsx'
 import UnitRentals from '../components/UnitRentals.jsx'
-import AgentReviews, { DiscussionEntryBar } from '../components/AgentReviews.jsx'
+import AgentReviews from '../components/AgentReviews.jsx'
 import ShareButton from '../components/ShareButton.jsx'
 import ProjectPhoto from '../components/ProjectPhoto.jsx'
 import { useLang, LangToggle } from '../lib/i18n.jsx'
@@ -14,20 +14,21 @@ import { areaCompletedStats } from '../lib/launchScore.js'
 import { LoanPctControl, LoanRateYears, LtvCompare } from '../components/LtvVerdict.jsx'
 import QuotePrice, { typKey, defaultTypKey, useQuoteOverrides } from '../components/QuotePrice.jsx'
 import { useLoanAssumptions } from '../lib/loanAssumptions.js'
-import { trustOf, cashOf, TRUST } from '../lib/beginner.js'
+import { trustOf, cashOf, yieldBasis, TRUST } from '../lib/beginner.js'
 import { monthlyInstalment, entryCost } from '../lib/mortgage.js'
 import { useHolder } from '../lib/holderProfile.js'
-import { EntryStack } from '../components/CompareTiles.jsx'
+import { EntryStack, ownerMonthly } from '../components/CompareTiles.jsx'
 import { FirstHomeCheck } from '../components/HolderSheet.jsx'
 import { useMode } from '../lib/mode.js'
 import { ModeSwitch } from '../components/Beginner.jsx'
+import { Term } from '../components/Term.jsx'
 import { yieldBand } from '../data/properties.js'
 
 const cashText = n => { const v = Math.round(n); const b = `RM${Math.abs(v).toLocaleString('en-MY')}`; return v > 0 ? `+${b}` : v < 0 ? `−${b}` : b }
 
 const pct = v => (v == null ? '—' : `${v.toFixed(2)}%`)
 const UPDATED = (REAL_META.generated_at || '2026-11-15').slice(0, 10)
-const rm = v => 'RM ' + Math.round(v).toLocaleString('en-MY')
+const rm = v => 'RM' + Math.round(v).toLocaleString('en-MY')
 
 // word joiners keep a place name (e.g. 孟沙南) from breaking across lines
 const keepTogether = s => String(s ?? '').split('').join('\u2060')
@@ -53,8 +54,8 @@ function YieldWorking({ p }) {
   const rows = [
     [t('空置（每年约 1 个月）', 'Vacancy (~1 month a year)'), `${p.gross.toFixed(2)}% × 1/12`, rm(R), c.pts.vacancy],
     [t('门牌税 Cukai Taksiran（年租值 4%）', 'Assessment tax (4% of annual rent)'), `${p.gross.toFixed(2)}% × 4%`, rm(R * 12 * c.assessment_rate), c.pts.assessment],
-    [t(`管理费 + 偿债基金（假设 RM${c.maint_psf.toFixed(2)} psf/月，${maintBasis}）`, `Maintenance + sinking fund (assumed RM${c.maint_psf.toFixed(2)} psf/mo, ${maintBasis})`),
-      c.maint_psf ? `RM${c.maint_psf.toFixed(2)} × 12 ÷ RM${psf} psf` : '—', c.maint_psf ? `${rm(c.maint_psf * S * 12)}` : 'RM 0', c.pts.maintenance],
+    [t(`管理费 + 偿债基金（假设每平方尺每月 RM${c.maint_psf.toFixed(2)}，${maintBasis}）`, `Maintenance + sinking fund (assumed RM${c.maint_psf.toFixed(2)} psf/mo, ${maintBasis})`),
+      c.maint_psf ? `RM${c.maint_psf.toFixed(2)} × 12 ÷ RM${psf} psf` : '—', c.maint_psf ? `${rm(c.maint_psf * S * 12)}` : 'RM0', c.pts.maintenance],
     [t('地税、保险（估算）', 'Quit rent, insurance (est.)'), `RM${c.fixed_rm_yr} ÷ ${rm(V)}`, rm(c.fixed_rm_yr), c.pts.quit_rent_insurance],
   ]
   return (
@@ -65,7 +66,7 @@ function YieldWorking({ p }) {
           ? t(`同面积月租 ${rm(R)} × 12 ÷ 叫价 ${rm(V)}（${S.toLocaleString()} sqft）`, `same-size rent ${rm(R)} × 12 ÷ asking price ${rm(V)} (${S.toLocaleString()} sqft)`)
           : est
           ? t(`区域租金 ${rm(R)} × 12 ÷ 成交中位价 ${rm(V)}`, `area rent ${rm(R)} × 12 ÷ median sale price ${rm(V)}`)
-          : t(`${adsPhrase}各自的「月租 × 12 ÷（成交中位 RM${psf} psf × 该单位面积）」取中位数`, `median over ${adsPhrase} of “rent × 12 ÷ (median transacted RM${psf} psf × that ad's size)”`)}</div>
+          : t(`${adsPhrase}各自的「月租 × 12 ÷（成交中位每平方尺 RM${psf} × 该单位面积）」取中位数`, `median over ${adsPhrase} of “rent × 12 ÷ (median transacted RM${psf} psf × that ad's size)”`)}</div>
         {!est && !ip && <div className="text-[12px] text-slate-600">{typDiffers
           ? t(`费用拆解用的代表单位：${S.toLocaleString()} sqft × RM${psf} = ${keepTogether('估值')} ${rm(V)}，该则月租 ${rm(R)}（本则回报 ${typY.toFixed(2)}%；楼盘毛回报 ${p.gross.toFixed(2)}% 为各则中位数）。以下 RM 金额按此单位计。`,
             `Representative unit for the cost breakdown: ${S.toLocaleString()} sqft × RM${psf} = value ${rm(V)}, this ad’s rent ${rm(R)}/mo (this ad ${typY.toFixed(2)}%; project gross ${p.gross.toFixed(2)}% is the median across ads). RM amounts below are for this unit.`)
@@ -80,7 +81,7 @@ function YieldWorking({ p }) {
         ))}
         <div className="py-2 flex items-center justify-between font-semibold text-slate-900"><span>{t('净回报（估）', 'Net yield (est.)')}</span><span className="tabular-nums" data-testid="net-total">{p.net.toFixed(2)}%</span></div>
       </div>
-      <p className="text-[12px] text-slate-500 mt-1">{t('管理费、空置、门牌税、地税和保险均为估算假设（参考：DBKL / MBSJ 住宅门牌税率 4%；孟沙南公寓管理费约 RM0.33–0.35 psf；梳邦公寓约 RM0.30–0.45 psf），实际以管理处账单为准。扣减以「点」计算，与毛回报同一估值基准。',
+      <p className="text-[12px] text-slate-500 mt-1">{t('管理费、空置、门牌税、地税和保险均为估算假设（参考：DBKL / MBSJ 住宅门牌税率 4%；孟沙南公寓管理费约 每平方尺 RM0.33–0.35；梳邦公寓约 RM0.30–0.45），实际以管理处账单为准。扣减以「点」计算，与毛回报同一估值基准。',
         'Maintenance, vacancy, assessment, quit rent and insurance are estimated assumptions (refs: DBKL / MBSJ residential assessment rate 4%; Bangsar South condos ≈ RM0.33–0.35 psf; Subang condos ≈ RM0.30–0.45 psf) — check the actual management bill. Deductions are in percentage points on the same value basis as gross.')}</p>
     </section>
   )
@@ -223,11 +224,11 @@ function DataConfidence({ p, nRent }) {
         data-testid="confidence"
         aria-expanded={open}
         onClick={() => setOpen(v => !v)}
-        className="inline-flex items-center gap-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-medium px-2 py-0.5"
+        className="inline-flex items-center gap-1 rounded-full bg-slate-100 text-slate-600 text-[12px] font-medium px-2 py-0.5"
         title={note}
       >
         <span>{head} · {rentBit}{saleBit}</span>
-        <span className="text-slate-400 text-[10px] leading-none" aria-hidden="true">{open ? '▴' : 'i'}</span>
+        <span className="text-slate-500 text-[12px] leading-none" aria-hidden="true">{open ? '▴' : 'i'}</span>
       </button>
       {open && (
         <p className="mt-1.5 text-[12px] leading-snug text-slate-500" data-testid="confidence-note">
@@ -242,7 +243,7 @@ function KeyFact({ label, value }) {
   if (value == null || value === '' || value === '—') return null
   return (
     <div className="min-w-0">
-      <div className="text-[11px] text-slate-500">{label}</div>
+      <div className="text-[12px] text-slate-500">{label}</div>
       <div className="mt-0.5 text-[15px] font-semibold tabular-nums text-slate-900 leading-snug whitespace-nowrap">{value}</div>
     </div>
   )
@@ -328,10 +329,9 @@ export default function RealDetailPage({ p }) {
       : null
   const setQuotePrice = n => quote.setPrice(quoteKey, n)
   const [tab, setTab] = useState('overview')
-  const { pro } = useMode()
+  const { pro, setMode } = useMode()
   // Simple mode: one screen only (no tabs); Pro keeps the tab the visitor was on.
   const view = pro ? tab : 'overview'
-  const [nearOpen, setNearOpen] = useState(false)
   // Hero number = the cash-flow card's number (same unit, price and loan); confidence from sample size.
   const { loan } = useLoanAssumptions()
   const { firstHome } = useHolder()
@@ -342,9 +342,12 @@ export default function RealDetailPage({ p }) {
   // While the card is on the yield's own unit and price, quote the project's net yield (same method as gross) so the
   // header and the card show one number; a user-picked unit or price gets its own figure.
   const sameBasis = useYieldBasis && quote.prices[quoteKey] == null
-  // Simple mode's one button: the 3 same-area projects (enough rent ads) with the best monthly result at this loan.
-  const nearby = inArea.filter(x => x.id !== p.id && x.gross != null && !x.excluded && !isThinSample(x))
-    .map(x => ({ x, v: cashOf(x, loan) })).filter(o => o.v).sort((a, b) => b.v.cash - a.v.cash).slice(0, 3)
+  const ownMo = ownerMonthly(heroV)
+  // Simple mode: the 3 same-area projects closest in price, compared on what someone living there pays.
+  const similar = calcPrice > 0 ? inArea.filter(x => x.id !== p.id && !x.excluded && (x.type === 'Landed') === (p.type === 'Landed'))
+    .map(x => ({ x, price: yieldBasis(x).price })).filter(o => o.price > 0 && Math.abs(o.price / calcPrice - 1) <= 0.25)
+    .sort((a, b) => Math.abs(a.price - calcPrice) - Math.abs(b.price - calcPrice)).slice(0, 3)
+    .map(o => ({ ...o, inst: monthlyInstalment(o.price * loan.ltv / 100, loan.rate, loan.years) })) : []
 
   const txCount = p.tx?.count || 0
   const areaStats = areaCompletedStats(p.area)
@@ -365,8 +368,8 @@ export default function RealDetailPage({ p }) {
         : t('成交中位价', 'Median sale'),
       value: fmtRM(p.tx.price_median),
     } : null,
-    !ip && p.tx.psf_median ? { label: t('成交 psf', 'Transacted psf'), value: `RM ${p.tx.psf_median.toLocaleString('en-MY')}` } : null,
-    !ip && p.ask_sale?.psf_median ? { label: t('叫价 psf', 'Asking psf'), value: `RM ${p.ask_sale.psf_median.toLocaleString('en-MY')}` } : null,
+    !ip && p.tx.psf_median ? { label: t('成交每平方尺', 'Transacted psf'), value: `RM${p.tx.psf_median.toLocaleString('en-MY')}` } : null,
+    !ip && p.ask_sale?.psf_median ? { label: t('叫价每平方尺', 'Asking psf'), value: `RM${p.ask_sale.psf_median.toLocaleString('en-MY')}` } : null,
   ].filter(Boolean)
 
   const goMap = (e) => {
@@ -419,28 +422,50 @@ export default function RealDetailPage({ p }) {
             </section>
             {!pro && ownInst > 0 && (
               <section className="rounded-2xl bg-white ring-1 ring-slate-200/80 px-4 py-4" data-testid="own-card">
-                <h2 className="text-[13px] font-semibold text-slate-700">{t('买来自住，每月供款', 'To live in, you pay the bank each month')}</h2>
+                <h2 className="text-[13px] font-semibold text-slate-700"><Term k="inst">{t('月供', 'Instalment')}</Term></h2>
                 <div className="mt-1.5 text-[40px] font-bold tabular-nums tracking-tight leading-none text-slate-900" data-testid="own-inst">{fmtRM(Math.round(ownInst))}<span className="text-[18px] font-semibold">{t('/月', '/mo')}</span></div>
                 <p className="mt-1.5 text-[13px] leading-snug text-slate-600 tabular-nums" data-testid="own-basis">
                   {t(`房价 ${fmtRM(calcPrice)}，借 ${loan.ltv}%，利率 ${loan.rate}%，${loan.years} 年还清。`, `Price ${fmtRM(calcPrice)}, ${loan.ltv}% loan at ${loan.rate}% over ${loan.years} years.`)}
-                  {calcMaint > 0 && t(`管理费另计，约 ${fmtRM(Math.round(calcMaint))}/月。`, ` Maintenance is extra, about ${fmtRM(Math.round(calcMaint))}/mo.`)}
+                  {!ownMo && calcMaint > 0 && t(`管理费另计，约 ${fmtRM(Math.round(calcMaint))}/月。`, ` Maintenance is extra, about ${fmtRM(Math.round(calcMaint))}/mo.`)}
                 </p>
+                {ownMo && (
+                  <div className="mt-3 flex items-baseline justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2.5" data-testid="own-monthly">
+                    <span className="text-[13px] text-slate-700"><Term k="own">{t('自住每月支出', 'Monthly cost to own')}</Term><span className="block text-[12px] text-slate-500">{t(`含管理费等 ${fmtRM(ownMo.fees)}`, `includes ${fmtRM(ownMo.fees)} in fees`)}</span></span>
+                    <b className="shrink-0 text-[18px] font-semibold tabular-nums text-slate-900">{fmtRM(ownMo.total)}{t('/月', '/mo')}</b>
+                  </div>
+                )}
                 <div className="mt-4 border-t border-slate-100 pt-3.5">
-                  <h2 className="text-[13px] font-semibold text-slate-700">{t('要准备的现金', 'Cash to prepare')}</h2>
+                  <h2 className="text-[13px] font-semibold text-slate-700"><Term k="entry">{t('入场现金', 'Cash to enter')}</Term></h2>
                   <div className="mt-1 text-[28px] font-bold tabular-nums tracking-tight leading-none text-slate-900" data-testid="own-cash">{fmtRM(Math.round(ownEntry.total))}</div>
                   <EntryStack entry={ownEntry} t={t} className="mt-3" />
                   <FirstHomeCheck entry={ownEntry} serviced={p.type === 'Serviced Residence'} className="mt-3" />
                   <p className="mt-2 text-[12px] leading-snug text-slate-500">{t('律师费、印花税和装修都是估算。', 'Legal fees, stamp duty and renovation are estimates.')}{ownEntry.renovation > 0 ? '' : t('没有面积资料，还没算装修。', ' No unit size on record, so renovation is not included.')}</p>
                 </div>
-                <a href={`#/loan?p=${Math.round(calcPrice)}${calcSize ? `&s=${Math.round(calcSize)}` : ''}`} data-testid="own-loan" className="mt-3.5 grid h-12 place-items-center rounded-xl bg-blue-600 text-[15px] font-semibold text-white">{t('看我供不供得起', 'See if I can afford it')}</a>
+                <a href={`#/loan?p=${Math.round(calcPrice)}${calcSize ? `&s=${Math.round(calcSize)}` : ''}&n=${encodeURIComponent(p.id)}`} data-testid="own-loan" className="mt-3.5 grid h-12 place-items-center rounded-xl bg-blue-600 text-[15px] font-semibold text-white">{t('算我供不供得起', 'Check if I can afford it')}</a>
               </section>
             )}
-            <section className="rounded-2xl bg-white ring-1 ring-slate-200/80 px-4 pt-4 pb-4 text-center" data-testid="estimate-card">
+            {!pro && ownInst > 0 && (
+              <section className="rounded-2xl bg-white ring-1 ring-slate-200/80 px-4 py-4" data-testid="simple-nearby">
+                <h2 className="text-[15px] font-semibold text-slate-900">{t('附近价格相近的楼盘', 'Similar prices nearby')}</h2>
+                {similar.length ? (
+                  <ul className="mt-1 divide-y divide-slate-100">
+                    {similar.map(({ x, price, inst }) => (
+                      <li key={x.id}><a href={`#/property/${x.id}`} className="flex items-center justify-between gap-3 py-3">
+                        <span className="min-w-0"><span className="block truncate text-[14px] font-medium text-slate-900">{x.name}</span><span className="text-[12px] tabular-nums text-slate-500">{fmtRMk(price)}</span></span>
+                        <span className="shrink-0 text-[14px] tabular-nums text-slate-700">{t('月供', 'Instalment')} <b className="font-semibold text-slate-900">{fmtRM(inst)}</b></span>
+                      </a></li>
+                    ))}
+                  </ul>
+                ) : <p className="mt-1.5 text-[13px] text-slate-600">{t('同区没有价格相近的楼盘', 'No similar-priced projects in this area')}</p>}
+                <button type="button" onClick={() => setMode('pro')} data-testid="to-rental" className="-mb-2 mt-1 py-3 text-[13px] font-semibold text-blue-700">{t('想买来出租？看租金和回报 →', 'Buying to let? See rent and yield →')}</button>
+              </section>
+            )}
+            {(pro || !(ownInst > 0)) && <section className="rounded-2xl bg-white ring-1 ring-slate-200/80 px-4 pt-4 pb-4 text-center" data-testid="estimate-card">
               <div className="text-[13px] font-semibold text-slate-700">{t('出租后，每月', 'If you let it out, each month')}</div>
               <button type="button" onClick={() => setTab('calc')} className="mt-2 inline-flex items-center gap-1.5 text-[14px] text-slate-700" data-testid="trust-pill" data-trust={trust.level}>
                 <i className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: TRUST[trust.level].dot }} />
                 <span className="font-medium">{t(TRUST[trust.level].zh, TRUST[trust.level].en)}</span>
-                {pro && <span className="text-slate-400 text-[12px]">· {trust.estimated ? t('租金按同区估算', 'rent estimated from the area') : p.value_source?.type === 'iproperty_asking'
+                {pro && <span className="text-slate-500 text-[12px]">· {trust.estimated ? t('租金按同区估算', 'rent estimated from the area') : p.value_source?.type === 'iproperty_asking'
                     ? t(`${trust.nRent} 则租盘`, trust.nRent === 1 ? '1 rent ad' : `${trust.nRent} rent ads`)
                     : t(`${trust.nRent} 则租盘 · ${trust.nTx} 宗成交`, `${trust.nRent} rent ads · ${trust.nTx} sales`)}</span>}
               </button>
@@ -456,25 +481,12 @@ export default function RealDetailPage({ p }) {
                     : <div className="mt-1 text-[12px] text-slate-500" data-testid="hero-loan-line">{t(`按贷款 ${loan.ltv}%`, `At ${loan.ltv}% loan`)}</div>}
                 </>
               ) : (
-                <div className="mt-2 text-[28px] font-bold text-slate-400" data-testid="hero-cash-none">—<div className="text-[13px] font-medium mt-1">{p.excluded ? t('不计算：附近没有住宅出租市场', 'Not calculated: no residential rental market here') : t('暂无租金数据，算不出来', 'No rent data yet')}</div></div>
+                <div className="mt-2 text-[28px] font-bold text-slate-500" data-testid="hero-cash-none">—<div className="text-[13px] font-medium mt-1">{p.excluded ? t('不计算：附近没有住宅出租市场', 'Not calculated: no residential rental market here') : t('暂无租金数据，算不出来', 'No rent data yet')}</div></div>
               )}
-              <button type="button" data-testid="primary-cta" aria-expanded={pro ? undefined : nearOpen}
-                onClick={() => (pro ? document.getElementById('peers')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) : setNearOpen(o => !o))}
-                className={`mt-4 w-full h-12 rounded-xl text-[15px] font-semibold ${pro || !(ownInst > 0) ? 'bg-blue-600 text-white' : 'border border-slate-300 bg-white text-slate-900'}`}>{t('比较附近的楼盘', 'Compare nearby projects')}</button>
-              {!pro && nearOpen && (
-                <div className="mt-3 text-left divide-y divide-slate-100 rounded-xl ring-1 ring-slate-200" data-testid="simple-nearby">
-                  {nearby.length ? nearby.map(({ x, v }) => (
-                    <a key={x.id} href={`#/property/${x.id}`} className="flex items-center gap-2 px-3 py-2.5">
-                      <i className="shrink-0 w-2.5 h-2.5 rounded-full inline-block" style={{ background: TRUST[trustOf(x).level].dot }} />
-                      <span className="min-w-0 flex-1 text-[14px] text-slate-900 truncate">{x.name}</span>
-                      <span className={`shrink-0 text-[17px] font-bold tabular-nums ${v.cash >= 0 ? 'text-[#176b45]' : 'text-[#9f1239]'}`}>{cashText(v.cash)}<span className="text-[12px] font-semibold">{t('/月', '/mo')}</span></span>
-                    </a>
-                  )) : <div className="px-3 py-3 text-[13px] text-slate-500">{t('附近没有数据够多的楼盘', 'No nearby projects with enough data')}</div>}
-                </div>
-              )}
-              <p className="mt-2 text-[11px] text-slate-500" data-testid="advice-note">{t('按网上叫租估算，不是投资建议', 'Based on asking rents online · not investment advice')}</p>
-            </section>
-            <div className="[&>.pm-entry]:mt-0">{!p.excluded && <DiscussionEntryBar kind="property" id={p.id} metrics={discussMetrics} />}</div>
+              {pro && <button type="button" data-testid="primary-cta" onClick={() => document.getElementById('peers')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                className="mt-4 h-12 w-full rounded-xl bg-blue-600 text-[15px] font-semibold text-white">{t('比较附近的楼盘', 'Compare nearby projects')}</button>}
+              <p className="mt-2 text-[12px] text-slate-500" data-testid="advice-note">{t('按网上叫租估算，不是投资建议', 'Based on asking rents online · not investment advice')}</p>
+            </section>}
           </>
         )}
 
@@ -492,7 +504,7 @@ export default function RealDetailPage({ p }) {
               <div className="mt-4" data-testid="gross-kpi">
                 {p.gross == null ? (
                   <div>
-                    <div className="text-[11px] text-slate-500">{t('毛回报', 'Gross yield')}</div>
+                    <div className="text-[12px] text-slate-500">{t('毛回报', 'Gross yield')}</div>
                     <div className="text-[28px] font-semibold text-slate-700 tabular-nums leading-none mt-0.5">{t('暂无', 'N/A')}</div>
                     <p className="mt-2 text-[13px] text-slate-600 leading-snug" data-testid="no-rent-note">{rentSampleN(p) > 0
                       ? t(`只找到 ${rentSampleN(p)} 条出租广告，少于 4 条，不算回报。`, `Only ${rentSampleN(p)} rent ad${rentSampleN(p) > 1 ? 's' : ''} found — fewer than 4, so no yield is shown.`)
@@ -500,12 +512,12 @@ export default function RealDetailPage({ p }) {
                   </div>
                 ) : (
                   <div>
-                    <div className="text-[11px] text-slate-500">{t('回报（一年租金 ÷ 房价）', 'Yield (a year of rent ÷ price)')}</div>
+                    <div className="text-[12px] text-slate-500"><Term k="gross">{t('毛回报', 'Gross yield')}</Term></div>
                     <div className="flex items-end gap-3 mt-0.5">
                       <div className="text-[32px] font-semibold tabular-nums leading-none tracking-tight" style={{ color: yieldBand(p.gross).color }}>{pct(p.gross)}</div>
                       {p.net != null && (
                         <div className="pb-0.5 text-[13px] text-slate-500 tabular-nums">
-                          {t('扣除费用后', 'After costs')} <span className="font-semibold text-slate-800">{pct(p.net)}</span>
+                          <Term k="net">{t('净回报', 'Net yield')}</Term> <span className="font-semibold text-slate-800">{pct(p.net)}</span>
                         </div>
                       )}
                     </div>
@@ -516,7 +528,7 @@ export default function RealDetailPage({ p }) {
                           `回报按 ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft 单位：叫价 ${fmtRM(p.net_costs.ref_value)}（同面积最便宜 3 个的中间价）。`,
                           `Yield is for a ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft unit: asking price ${fmtRM(p.net_costs.ref_value)} (middle of the 3 cheapest at this size).`,
                         ) : t(
-                          `回报按 ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft 单位计算：成交 RM${p.tx.psf_median?.toLocaleString('en-MY')} psf × 租盘面积 = ${keepTogether('估值')} ${fmtRM(p.net_costs.ref_value)}${p.tx.price_median && Math.abs(p.tx.price_median - p.net_costs.ref_value) / p.tx.price_median > 0.1 ? `（不是成交中位价 ${fmtRM(p.tx.price_median)}，两者户型大小不同）` : ''}。`,
+                          `回报按 ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft 单位计算：成交每平方尺 RM${p.tx.psf_median?.toLocaleString('en-MY')} × 租盘面积 = ${keepTogether('估值')} ${fmtRM(p.net_costs.ref_value)}${p.tx.price_median && Math.abs(p.tx.price_median - p.net_costs.ref_value) / p.tx.price_median > 0.1 ? `（不是成交中位价 ${fmtRM(p.tx.price_median)}，两者户型大小不同）` : ''}。`,
                           `Yield is for a ${Math.round(p.net_costs.ref_size).toLocaleString('en-MY')} sqft unit: transacted RM${p.tx.psf_median?.toLocaleString('en-MY')} psf × the rent ads' size = value ${fmtRM(p.net_costs.ref_value)}${p.tx.price_median && Math.abs(p.tx.price_median - p.net_costs.ref_value) / p.tx.price_median > 0.1 ? ` (not the median sale price of ${fmtRM(p.tx.price_median)}, which is for a different unit size)` : ''}.`,
                         )}
                       </p>
@@ -543,7 +555,7 @@ export default function RealDetailPage({ p }) {
                 {typLabel && <div className="mt-0.5 text-[12px] text-slate-500 truncate" data-testid="loan-typ">{typLabel}</div>}
               </div>
               <div className="shrink-0 text-right">
-                <div className="text-[11px] text-slate-500">{t('月供所用估值', 'Value used for loan')}</div>
+                <div className="text-[12px] text-slate-500">{t('月供所用估值', 'Value used for loan')}</div>
                 <QuotePrice value={calcPrice} market={marketPrice} onChange={setQuotePrice} />
               </div>
             </div>
@@ -592,7 +604,7 @@ export default function RealDetailPage({ p }) {
             <div className="hidden min-[480px]:block overflow-x-auto">
               <table className="w-full text-[13px]">
                 <thead>
-                  <tr className="text-[11px] text-slate-500 text-left border-t border-slate-100">
+                  <tr className="text-[12px] text-slate-500 text-left border-t border-slate-100">
                     <th className="py-2 pl-4 font-medium">{t('户型', 'Unit')}</th>
                     <th className="py-2 font-medium">{t('样本', 'Ads')}</th>
                     <th className="py-2 font-medium">{t('中位租金', 'Median rent')}</th>
@@ -632,9 +644,9 @@ export default function RealDetailPage({ p }) {
         {pro && view === 'overview' && !p.excluded && p.gross != null && (
           <section className="rounded-2xl bg-white ring-1 ring-slate-200/80 p-4" data-testid="pro-keyfacts">
             <div className={`grid gap-3 ${p.value_source?.type === 'iproperty_asking' ? 'grid-cols-2' : 'grid-cols-3'}`}>
-              <div><div className="text-[11px] text-slate-500">{t('毛回报', 'Gross yield')}</div><div className="text-[20px] font-bold tabular-nums" style={{ color: yieldBand(p.gross).color }}>{p.gross.toFixed(2)}%</div></div>
-              <div><div className="text-[11px] text-slate-500">{t('净回报', 'Net yield')}</div><div className="text-[20px] font-bold tabular-nums text-slate-900">{p.net != null ? `${p.net.toFixed(2)}%` : '—'}</div></div>
-              {p.value_source?.type !== 'iproperty_asking' && <div><div className="text-[11px] text-slate-500">{t('成交 psf', 'Sold psf')}</div><div className="text-[20px] font-bold tabular-nums text-slate-900">{p.tx?.psf_median ? `RM${Math.round(p.tx.psf_median).toLocaleString('en-MY')}` : '—'}</div></div>}
+              <div><div className="text-[12px] text-slate-500">{t('毛回报', 'Gross yield')}</div><div className="text-[20px] font-bold tabular-nums" style={{ color: yieldBand(p.gross).color }}>{p.gross.toFixed(2)}%</div></div>
+              <div><div className="text-[12px] text-slate-500">{t('净回报', 'Net yield')}</div><div className="text-[20px] font-bold tabular-nums text-slate-900">{p.net != null ? `${p.net.toFixed(2)}%` : '—'}</div></div>
+              {p.value_source?.type !== 'iproperty_asking' && <div><div className="text-[12px] text-slate-500">{t('成交每平方尺', 'Sold psf')}</div><div className="text-[20px] font-bold tabular-nums text-slate-900">{p.tx?.psf_median ? `RM${Math.round(p.tx.psf_median).toLocaleString('en-MY')}` : '—'}</div></div>}
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5 text-[12px] text-slate-700">
               <span className="rounded-full bg-slate-100 px-2.5 py-1">{tenure}</span>
@@ -656,12 +668,12 @@ export default function RealDetailPage({ p }) {
               return (
                 <li key={x.id} className="py-2.5 flex items-baseline justify-between gap-3">
                   <div className="min-w-0">
-                    <span className="text-[11px] text-slate-400 tabular-nums mr-1.5">{x.rank ?? '–'}</span>
+                    <span className="text-[12px] text-slate-500 tabular-nums mr-1.5">{x.rank ?? '–'}</span>
                     {me ? <span className="font-medium text-slate-900">{x.name}</span> : <a className="text-slate-800 hover:text-slate-950" href={`#/property/${x.id}`}>{x.name}</a>}
                   </div>
                   <span className="shrink-0 text-right">
                     <span className="font-semibold tabular-nums text-slate-900">{pct(x.gross)}</span>
-                    {x.gross != null && isThinSample(x) ? <span className="block text-[10px] text-amber-700">{t(`仅 ${rentSampleN(x)} 则租盘`, `${rentSampleN(x)} rent ad${rentSampleN(x) === 1 ? '' : 's'}`)}</span> : null}
+                    {x.gross != null && isThinSample(x) ? <span className="block text-[12px] text-amber-700">{t(`仅 ${rentSampleN(x)} 则租盘`, `${rentSampleN(x)} rent ad${rentSampleN(x) === 1 ? '' : 's'}`)}</span> : null}
                   </span>
                 </li>
               )
@@ -670,10 +682,10 @@ export default function RealDetailPage({ p }) {
           <div className="hidden sm:block overflow-x-auto">
             <table className="w-full mt-1 text-[13px]" data-testid="peer-table">
               <thead>
-                <tr className="text-[11px] text-slate-500 text-left">
+                <tr className="text-[12px] text-slate-500 text-left">
                   <th className="py-2 pl-0 font-medium">#</th>
                   <th className="font-medium">{t('楼盘', 'Project')}</th>
-                  <th className="text-right font-medium px-2 whitespace-nowrap">{t('成交 psf', 'Transacted psf')}</th>
+                  <th className="text-right font-medium px-2 whitespace-nowrap">{t('成交每平方尺', 'Transacted psf')}</th>
                   <th className="text-right font-medium px-2 whitespace-nowrap">{t('租金', 'Rent')}</th>
                   <th className="text-right font-medium pr-0 pl-2 whitespace-nowrap">{t('毛回报', 'Gross')}</th>
                 </tr>
@@ -683,11 +695,11 @@ export default function RealDetailPage({ p }) {
                   const me = x.id === p.id
                   return (
                     <tr key={x.id} className={`border-t border-slate-100 ${me ? 'bg-slate-50' : ''}`}>
-                      <td className="py-2 text-slate-400 tabular-nums">{x.rank ?? '–'}</td>
+                      <td className="py-2 text-slate-500 tabular-nums">{x.rank ?? '–'}</td>
                       <td>{me ? <span className="font-medium text-slate-900">{x.name}</span> : <a className="text-slate-800 hover:text-slate-950" href={`#/property/${x.id}`}>{x.name}</a>}</td>
                       <td className="text-right px-2 whitespace-nowrap tabular-nums">{x.value_source?.type === 'iproperty_asking' ? '' : x.tx.psf_median ? `RM${x.tx.psf_median.toLocaleString('en-MY')}` : '—'}</td>
                       <td className="text-right px-2 whitespace-nowrap tabular-nums">{x.rent ? fmtRM(x.rent) : '—'}</td>
-                      <td className="text-right font-semibold tabular-nums">{pct(x.gross)}{x.gross != null && isThinSample(x) ? <span className="block text-[10px] font-normal text-amber-700">{t(`仅 ${rentSampleN(x)} 则租盘`, `${rentSampleN(x)} rent ad${rentSampleN(x) === 1 ? '' : 's'}`)}</span> : null}</td>
+                      <td className="text-right font-semibold tabular-nums">{pct(x.gross)}{x.gross != null && isThinSample(x) ? <span className="block text-[12px] font-normal text-amber-700">{t(`仅 ${rentSampleN(x)} 则租盘`, `${rentSampleN(x)} rent ad${rentSampleN(x) === 1 ? '' : 's'}`)}</span> : null}</td>
                     </tr>
                   )
                 })}
@@ -706,8 +718,8 @@ export default function RealDetailPage({ p }) {
         <details open className="rounded-2xl bg-white ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)] group" data-testid="how-calculated">
           <summary className="cursor-pointer list-none px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-[15px] font-semibold text-slate-900">
             <span>{t('怎么计算 / 数据', 'How we calculate / Data')}</span>
-            <span className="text-slate-400 text-[13px] font-medium group-open:hidden">{t('展开', 'Show')}</span>
-            <span className="text-slate-400 text-[13px] font-medium hidden group-open:inline">{t('收起', 'Hide')}</span>
+            <span className="text-slate-500 text-[13px] font-medium group-open:hidden">{t('展开', 'Show')}</span>
+            <span className="text-slate-500 text-[13px] font-medium hidden group-open:inline">{t('收起', 'Hide')}</span>
           </summary>
           <div className="px-4 sm:px-5 pb-5 border-t border-slate-100 space-y-4">
             <p className="pt-3 text-[12px] text-slate-500" data-testid="scrape-date">
@@ -715,7 +727,7 @@ export default function RealDetailPage({ p }) {
             </p>
             {yieldMismatch && p.value_source?.type !== 'iproperty_asking' && (
               <p className="text-[12px] text-slate-600" data-testid="yield-method-note">
-                {t(`毛回报是各则整套出租广告「月租 × 12 ÷（成交中位 psf × 该广告面积）」的中位数，不是中位租金 ÷ 中位面积（按中位数相除约为 ${impliedFromMedians.toFixed(2)}%）。`,
+                {t(`毛回报是各则整套出租广告「月租 × 12 ÷（成交每平方尺中位价 × 该广告面积）」的中位数，不是中位租金 ÷ 中位面积（按中位数相除约为 ${impliedFromMedians.toFixed(2)}%）。`,
                   `Gross yield is the median of each whole-unit ad’s rent × 12 ÷ (transacted psf × that ad’s size), not median rent ÷ median size (that quotient is about ${impliedFromMedians.toFixed(2)}%).`)}
               </p>
             )}
@@ -725,7 +737,7 @@ export default function RealDetailPage({ p }) {
                   : rentRange || rentUnitBits.length ? <div>{t('租金样本面积', 'Rent sample size')}: {rentRange || rentUnitBits.join(' · ')}</div> : null}
                 {!ip && txUnitBits.length ? <div>{t('成交推算面积', 'Inferred sale size')}: {txUnitBits.join(' · ')}</div> : null}
                 {ip ? <div>{t(`同面积挂牌 ${p.value_source.n_at_size} 则，最便宜 3 个：${p.value_source.cheapest3.map(x => fmtRM(x.price)).join(' / ')}（${p.value_source.date}）`, `Listings at this size: ${p.value_source.n_at_size}; 3 cheapest: ${p.value_source.cheapest3.map(x => fmtRM(x.price)).join(' / ')} (${p.value_source.date})`)}</div> : null}
-                {!ip && p.tx.psf_q && p.tx.psf_q[0] !== p.tx.psf_q[1] ? <div>{t(`成交 psf 四分位 RM${p.tx.psf_q[0]}–${p.tx.psf_q[1]}`, `Transacted psf IQR RM${p.tx.psf_q[0]}–${p.tx.psf_q[1]}`)}</div> : null}
+                {!ip && p.tx.psf_q && p.tx.psf_q[0] !== p.tx.psf_q[1] ? <div>{t(`成交每平方尺四分位 RM${p.tx.psf_q[0]}–${p.tx.psf_q[1]}`, `Transacted psf IQR RM${p.tx.psf_q[0]}–${p.tx.psf_q[1]}`)}</div> : null}
                 {!ip && p.tx.count ? <div>{t(`成交 ${p.tx.count} 宗`, p.tx.count === 1 ? '1 registered sale' : `${p.tx.count} registered sales`)}{p.brickz_town ? ` · ${p.brickz_town}` : ''}</div> : null}
               </div>
             )}
@@ -761,7 +773,7 @@ export default function RealDetailPage({ p }) {
                 </div>
               ) : <div className="text-sm text-slate-600 mt-2">{p.excluded ? t('已排除，没有住宅出租市场。', 'Excluded — no residential rental market.') : t('此楼盘暂未找到可匹配的出租广告。', 'No matching rent ads found for this project.')}</div>}
               {samples.length > 2 ? (
-                <p className="text-[12px] text-slate-500 mt-2">{t(`每个点 = 一则整套出租广告。${p.value_source?.type === 'iproperty_asking' ? '回报率 = 同面积租金中位 ×12 ÷ 叫价。' : '回报率 = 每则租金 ×12 ÷（成交中位 psf × 该单位面积），再取中位数。'}`, `Each dot is one whole-unit ad; ${p.value_source?.type === 'iproperty_asking' ? 'yield = same-size median rent ×12 ÷ asking price.' : "yield = rent ×12 ÷ (transacted psf × that unit's size), median across ads."}`)}</p>
+                <p className="text-[12px] text-slate-500 mt-2">{t(`每个点 = 一则整套出租广告。${p.value_source?.type === 'iproperty_asking' ? '回报率 = 同面积租金中位 ×12 ÷ 叫价。' : '回报率 = 每则租金 ×12 ÷（成交每平方尺中位价 × 该单位面积），再取中位数。'}`, `Each dot is one whole-unit ad; ${p.value_source?.type === 'iproperty_asking' ? 'yield = same-size median rent ×12 ÷ asking price.' : "yield = rent ×12 ÷ (transacted psf × that unit's size), median across ads."}`)}</p>
               ) : est ? (
                 <p className="text-[12px] text-slate-500 mt-2">{t('有地住宅：取同区同类型（排屋/半独立/独立）出租广告的中位数，回报率 = 中位租金 ×12 ÷ 成交中位价。', 'Landed: median of rent ads for the same house type in the area; yield = median rent ×12 ÷ median sale price.')}</p>
               ) : null}
@@ -781,8 +793,7 @@ export default function RealDetailPage({ p }) {
           </div>
         </details>
         )}
-        {view !== 'overview' && !p.excluded && <div className="[&>.pm-entry]:mt-0"><DiscussionEntryBar kind="property" id={p.id} metrics={discussMetrics} /></div>}
-      <UnitRentals kind="property" id={p.id} name={p.name} />
+        <UnitRentals kind="property" id={p.id} name={p.name} />
         <AgentReviews kind="property" id={p.id} metrics={discussMetrics} />
       {pro ? <Footer /> : <footer className="py-5"><LegalLinks /></footer>}
       </main>

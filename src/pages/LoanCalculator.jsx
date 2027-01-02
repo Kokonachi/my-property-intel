@@ -9,27 +9,40 @@ import {
   cashVsRent, monthlyInstalment, parseMoney, salaryBurden,
 } from '../lib/mortgage.js'
 import { amortise, halfwayYear, cashToPrepare, priceForInstalment } from '../lib/amortise.js'
-import { LAUNCHES } from '../data/launches.js'
-import { CANDIDATES, fromPrice } from '../data/candidates.js'
 import { AppNav } from '../components/AppNav.jsx'
 import { FirstHomeCheck, LoansControl } from '../components/HolderSheet.jsx'
 import LoanTower, { Skyline } from '../components/LoanTower.jsx'
 import { drawPoster, sharePoster } from '../lib/loanPoster.js'
 import { Footer } from '../components/ui.jsx'
 import { track } from '../lib/analytics.js'
+import { fmtRM } from '../lib/money.js'
+import { backTo } from '../lib/nav.js'
+import { LAUNCHES, launchById } from '../data/launches.js'
+import { catalogBySlug, CATALOG_LAUNCHES } from '../data/launchCatalog.js'
+import { realById } from '../data/real.js'
+import { hasLoanPrice, launchPlace, projectHref } from '../lib/launchInfo.js'
 
 const PRICE_KEY = 'mpi-loan-price'
 const PRICE_MIN = 50000
 const PRICE_MAX = 50000000
 const EXTRAS = [0, 100, 300, 500, 1000]
-const rm = v => `RM${Math.round(v).toLocaleString('en-MY')}`
+const rm = fmtRM
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
 const card = 'rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-slate-200/80'
 
 function readQuery() {
   const q = new URLSearchParams(window.location.hash.split('?')[1] || '')
   const num = k => { const n = Number(q.get(k)); return q.get(k) && Number.isFinite(n) ? n : null }
-  return { price: num('p'), ltv: num('ltv'), rate: num('r'), years: num('y'), extra: num('x'), size: num('s') }
+  return { price: num('p'), ltv: num('ltv'), rate: num('r'), years: num('y'), extra: num('x'), size: num('s'), name: q.get('n') }
+}
+
+/** The project a link came from, so the page can say whose numbers these are. Unknown ids are ignored. */
+function projectOf(id) {
+  if (!id) return null
+  const launch = launchById(id) || catalogBySlug(id)
+  if (launch) return { id, name: launch.card_name || launch.name, href: '#/launch/' + id }
+  const done = realById(id)
+  return done ? { id, name: done.name, href: '#/property/' + id } : null
 }
 
 function initialPrice(q) {
@@ -133,7 +146,7 @@ function NightScene({ base, plan, loanAmt, loan, extra, setExtra, shareUrl }) {
         <Skyline className="absolute -inset-x-4 bottom-0 h-44 w-[calc(100%+2rem)] sm:-inset-x-7 sm:h-60 sm:w-[calc(100%+3.5rem)]" />
         <div className="relative col-span-2 lg:col-span-1">
         <h1 className="tracking-[-0.02em]">
-          <span className="block text-[17px] sm:text-[19px] font-medium text-[#dbe5f5] tracking-normal">{extra ? t(`每月供（含多还的 ${rm(extra)}）`, `You pay each month (with ${rm(extra)} extra)`) : t('每月要供', 'You pay each month')}</span>
+          <span className="block text-[17px] sm:text-[19px] font-medium text-[#dbe5f5] tracking-normal">{extra ? t(`月供（含多还的 ${rm(extra)}）`, `You pay each month (with ${rm(extra)} extra)`) : t('月供', 'Instalment each month')}</span>
           <span className={`block font-semibold leading-[1.05] tabular-nums ${rm(plan.pay).length > 8 ? 'text-[44px] sm:text-[60px] lg:text-[44px] xl:text-[60px]' : 'text-[60px] sm:text-[76px] lg:text-[60px] xl:text-[76px]'}`} data-testid="loan-inst">{rm(plan.pay)}</span>
         </h1>
         <p className="mt-2 max-w-[46ch] text-[14px] sm:text-[16px] leading-relaxed text-[#dbe5f5] tabular-nums" data-testid="loan-verdict-line">
@@ -294,7 +307,7 @@ function CashCard({ price, loanAmt, size, setSize }) {
   ]
   return (
     <section className={card} data-testid="loan-cash">
-      <h2 className="text-[18px] font-semibold text-slate-900">{t('要准备多少现金？', 'How much cash do I need?')}</h2>
+      <h2 className="text-[18px] font-semibold text-slate-900">{t('入场现金要多少？', 'How much cash to enter?')}</h2>
       <div className="mt-2 text-[32px] font-semibold leading-none tracking-tight tabular-nums text-slate-900" data-testid="cash-total">{rm(c.total)}</div>
       <FirstHomeCheck entry={c} className="mt-3.5" />
       <dl className="mt-3.5 divide-y divide-slate-100 border-t border-slate-100 text-[14px] tabular-nums">
@@ -340,8 +353,8 @@ function RateCard({ loanAmt, loan }) {
 
 /** New launches whose from-price is at or just under this price, closest first. */
 function matches(price) {
-  const full = LAUNCHES.flatMap(p => p.typologies.filter(ty => ty.price_from).map(ty => ({ id: `${p.id}-${ty.id}`, name: p.card_name || p.name, from: ty.price_from, size: ty.size, zh: p.area_zh, en: p.area_en, href: `#/launch/${p.id}` })))
-  const list = CANDIDATES.filter(fromPrice).map(p => ({ id: p.id, name: p.name, from: fromPrice(p), size: p.open_market_from_rm ? p.open_market_from_size : null, zh: p.area_zh, en: p.area_en }))
+  const full = LAUNCHES.flatMap(p => p.typologies.filter(ty => ty.price_from).map(ty => ({ id: `${p.id}-${ty.id}`, name: p.card_name || p.name, from: ty.price_from, size: ty.size, place: t => t(p.area_zh, p.area_en), href: `#/launch/${p.id}` })))
+  const list = CATALOG_LAUNCHES.filter(p => !p.detail_id && hasLoanPrice(p)).map(p => ({ id: p.id, name: p.name, from: p.price_min, size: null, place: t => launchPlace(p, t), href: projectHref(p) }))
   const under = [...full, ...list].filter(p => p.from <= price).sort((a, b) => b.from - a.from)
   return { n: under.length, top: under.slice(0, 4) }
 }
@@ -359,8 +372,8 @@ function MatchCard({ price, loan, setPrice }) {
             {top.map(p => (
               <li key={p.id} className="flex items-center justify-between gap-3 py-2.5">
                 <div className="min-w-0">
-                  <div className="truncate text-[14px] font-semibold text-slate-900">{p.href ? <a href={p.href} className="underline decoration-slate-300 hover:decoration-slate-900">{p.name}</a> : p.name}</div>
-                  <div className="text-[12.5px] text-slate-500 tabular-nums">{t(p.zh, p.en)} · {t(`${rm(p.from)} 起`, `from ${rm(p.from)}`)}{p.size ? ` · ${p.size.toLocaleString()} sqft` : ''}</div>
+                  <div className="truncate text-[14px] font-semibold text-slate-900"><a href={p.href} className="underline decoration-slate-300 hover:decoration-slate-900">{p.name}</a></div>
+                  <div className="text-[12px] text-slate-500 tabular-nums">{p.place(t)} · {t(`${rm(p.from)} 起`, `from ${rm(p.from)}`)}{p.size ? ` · ${p.size.toLocaleString()} sqft` : ''}</div>
                 </div>
                 <button type="button" onClick={() => { setPrice(p.from, p.size); window.scrollTo({ top: 0, behavior: 'smooth' }) }} aria-label={t(`用 ${p.name} 的价格算`, `Use ${p.name}'s price`)}
                   className="h-9 shrink-0 rounded-full border border-slate-300 px-3 text-[13px] font-semibold tabular-nums text-slate-900 hover:bg-slate-50">
@@ -369,7 +382,7 @@ function MatchCard({ price, loan, setPrice }) {
               </li>
             ))}
           </ul>
-          <a href="#/map" className="mt-1.5 inline-block text-[13px] font-semibold text-blue-700 hover:underline">{t('在地图上看全部', 'See all on the map')}</a>
+          <a href="#/map?launches=1" className="mt-1.5 inline-block text-[13px] font-semibold text-blue-700 hover:underline">{t('在地图上看全部', 'See all on the map')}</a>
         </>
       ) : <p className="mt-2 text-[14px] leading-snug text-slate-600">{t('目前收录的新盘起价都高于这个数。可以到地图看二手楼盘。', 'Every launch we list starts above this. Try completed projects on the map.')} <a href="#/map" className="font-semibold text-blue-700 hover:underline">{t('打开地图', 'Open the map')}</a></p>}
     </section>
@@ -381,6 +394,7 @@ export default function LoanCalculator() {
   const { loan, setLoan } = useLoanAssumptions()
   const { ltvCap } = useHolder()
   const [q] = useState(readQuery)
+  const project = useMemo(() => projectOf(q.name), [q])
   const [price, setPriceRaw] = useState(() => initialPrice(q))
   const [extra, setExtra] = useState(() => (EXTRAS.includes(q.extra) ? q.extra : 0))
   const [size, setSizeRaw] = useState(() => (q.size >= 100 && q.size <= 20000 ? Math.round(q.size) : null))
@@ -397,13 +411,15 @@ export default function LoanCalculator() {
   }, [q])
   useEffect(() => { try { localStorage.setItem(PRICE_KEY, String(price)) } catch { /* ignore */ } }, [price])
 
+  // Once the price is changed the numbers are no longer that project's.
+  const onProjectPrice = Boolean(project && q.price && price === Math.round(q.price))
   const loanAmt = price * loan.ltv / 100
   const down = price - loanAmt
   const base = useMemo(() => amortise(loanAmt, loan.rate, loan.years), [loanAmt, loan.rate, loan.years])
   const plan = useMemo(() => amortise(loanAmt, loan.rate, loan.years, extra), [loanAmt, loan.rate, loan.years, extra])
   const minDown = 100 - ltvCap
   const setDownPct = v => setLoan({ ltv: 100 - clamp(Math.round(v), minDown, 100 - LTV_MIN) }, { source: 'user' })
-  const shareUrl = () => `${window.location.origin}${window.location.pathname}#/loan?p=${price}&ltv=${loan.ltv}&r=${loan.rate}&y=${loan.years}${extra ? `&x=${extra}` : ''}${size ? `&s=${size}` : ''}`
+  const shareUrl = () => `${window.location.origin}${window.location.pathname}#/loan?p=${price}&ltv=${loan.ltv}&r=${loan.rate}&y=${loan.years}${extra ? `&x=${extra}` : ''}${size ? `&s=${size}` : ''}${onProjectPrice ? `&n=${encodeURIComponent(project.id)}` : ''}`
   const num = v => { const n = Number(String(v).replace(/,/g, '')); return v.trim() && Number.isFinite(n) ? n : null }
   const downShown = Math.round(100 - loan.ltv)
 
@@ -411,11 +427,15 @@ export default function LoanCalculator() {
     <div className="flex min-h-full flex-col bg-[#f6f7f8]" data-testid="loan-calculator">
       <AppNav active="loan" />
       <main className="mx-auto grid w-full max-w-xl flex-1 gap-3 px-3 py-3 sm:px-5 sm:py-5 lg:max-w-[72rem] lg:grid-cols-[minmax(0,1fr)_23rem] lg:grid-rows-[auto_auto_auto] lg:items-start lg:gap-5 lg:px-6 lg:py-7">
-        <NightScene base={base} plan={plan} loanAmt={loanAmt} loan={loan} extra={extra} setExtra={setExtra} shareUrl={shareUrl} />
-
         <section className={`${card} space-y-4 lg:sticky lg:top-[88px] lg:col-start-2 lg:row-start-1 lg:row-span-3`} data-testid="loan-controls" aria-label={t('贷款条件', 'Loan details')}>
+          {project && (
+            <p className="-mb-1 text-[13px] leading-snug text-slate-600" data-testid="loan-project">
+              {onProjectPrice ? t('正在算：', 'For: ') : t('你改了房价，原本在看：', 'You changed the price. You were viewing: ')}
+              <a href={project.href} onClick={backTo(new RegExp('^' + project.href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\?|$)'))} className="font-semibold text-blue-700 hover:underline">{project.name}</a>
+            </p>
+          )}
           <p className="flex items-baseline justify-between gap-3 border-b border-slate-100 pb-3 lg:hidden" aria-hidden="true">
-            <span className="text-[14px] text-slate-600">{extra ? t('每月供（含多还）', 'Per month, with extra') : t('每月供', 'Per month')}</span>
+            <span className="text-[14px] text-slate-600">{extra ? t('月供（含多还）', 'Instalment, with extra') : t('月供', 'Instalment')}</span>
             <span className="text-[26px] font-semibold leading-none tracking-tight tabular-nums text-slate-900">{rm(plan.pay)}</span>
           </p>
           <Dial label={t('房价', 'Home price')} testId="price-slider" min={100000} max={3000000} step={10000} value={price} onChange={setPrice} valueText={rm(price)}
@@ -432,6 +452,8 @@ export default function LoanCalculator() {
           <LoansControl className="border-t border-slate-100 pt-3.5" />
         </section>
 
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1"><NightScene base={base} plan={plan} loanAmt={loanAmt} loan={loan} extra={extra} setExtra={setExtra} shareUrl={shareUrl} /></div>
+
         <div className="grid gap-3 min-w-0 grid-cols-[minmax(0,1fr)] lg:col-start-1 lg:gap-5 xl:grid-cols-2 xl:items-start">
           <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 lg:gap-5">
             <AffordCard inst={base.inst} price={price} loan={loan} setPrice={setPrice} />
@@ -444,7 +466,7 @@ export default function LoanCalculator() {
           </div>
         </div>
         <p className="px-1 text-[12px] leading-relaxed text-slate-500 lg:col-start-1">
-          {t('按等额供款（reducing balance）估算，不是银行报价。提前还款的效果假设多还的钱立刻抵本金；灵活房贷（flexi）通常可以，普通定期房贷请先问银行。',
+          {t('按每月还款额固定（reducing balance）估算，不是银行报价。提前还款的效果假设多还的钱立刻抵本金；灵活房贷（flexi）通常可以，普通定期房贷请先问银行。',
             'Estimated on a reducing-balance loan; not a bank offer. Savings from paying extra assume it reduces principal straight away. Flexi loans usually do this; with a basic term loan, ask your bank first.')}
         </p>
       </main>

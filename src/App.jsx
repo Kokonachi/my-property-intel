@@ -1,11 +1,11 @@
-import { Suspense, lazy, useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useLayoutEffect, useState } from 'react'
 import LaunchHome from './pages/LaunchHome.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 // Map, detail, explore and loan pages pull in Leaflet, MapLibre GL and Recharts; load them only when opened so the home page stays light.
 const MapPage = lazy(() => import('./pages/MapPage.jsx'))
 const RealDetailPage = lazy(() => import('./pages/RealDetailPage.jsx'))
-const LaunchExplore = lazy(() => import('./pages/LaunchExplore.jsx'))
 const LaunchDetail = lazy(() => import('./pages/LaunchDetail.jsx'))
+const LaunchBasic = lazy(() => import('./pages/LaunchBasic.jsx'))
 const LoanCalculator = lazy(() => import('./pages/LoanCalculator.jsx'))
 const AgentPage = lazy(() => import('./pages/AgentPage.jsx'))
 const OwnerPage = lazy(() => import('./pages/OwnerPage.jsx'))
@@ -14,15 +14,18 @@ const PortfolioPage = lazy(() => import('./pages/PortfolioPage.jsx'))
 const MePage = lazy(() => import('./pages/MePage.jsx'))
 import { realById } from './data/real.js'
 import { launchById } from './data/launches.js'
+import { catalogBySlug, catalogByDetail } from './data/launchCatalog.js'
+import { noteEntry, restoreScroll } from './lib/nav.js'
 import { takeOwnerKey } from './lib/ownerApi.js'
 import { initAnalytics, trackPage } from './lib/analytics.js'
 
 takeOwnerKey()
+noteEntry()
 
 function useHash() {
   const [h, setH] = useState(window.location.hash || '#/')
   useEffect(() => {
-    const on = () => { takeOwnerKey(); setH(window.location.hash || '#/') }
+    const on = () => { takeOwnerKey(); noteEntry(); setH(window.location.hash || '#/') }
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])
@@ -50,15 +53,17 @@ export default function App() {
   const redirect = legacyAgentRoute ? '#/me/agent'
     : legacyOwnerRoute ? '#/me/rentals' + (legacyOwnerRoute[1] ? '/' + legacyOwnerRoute[1] : '')
     : legacyAll ? '#/' + (legacyAll[1] || '')
+    // The separate launch map was merged into the main map.
+    : explore ? '#/map?launches=1' + (explore[1] && catalogByDetail(decodeURIComponent(explore[1])) ? '&id=' + catalogByDetail(decodeURIComponent(explore[1])).slug : '')
     : null
   useEffect(() => {
     if (!redirect) return
-    window.history.replaceState(null, '', redirect)
+    window.history.replaceState(window.history.state, '', redirect)
     window.dispatchEvent(new HashChangeEvent('hashchange'))
   }, [redirect])
   useEffect(() => { initAnalytics() }, [])
   useEffect(() => { trackPage(hash) }, [hash])
-  useEffect(() => { window.scrollTo(0, 0) }, [hash])
+  useLayoutEffect(() => restoreScroll(), [hash])
   // Agent, owner, admin and personal portfolio pages share the SPA document; keep them out of search indexes while open.
   useEffect(() => {
     const meta = document.querySelector('meta[name="robots"]')
@@ -77,11 +82,11 @@ export default function App() {
   } else if (launch) {
     const id = decodeURIComponent(launch[1])
     const p = launchById(id)
+    const basic = p ? null : catalogBySlug(id)
     if (p) page = <LaunchDetail key={p.id} p={p} />
+    else if (basic?.detail_id) { window.location.replace('#/launch/' + basic.detail_id); return null }
+    else if (basic) page = <LaunchBasic key={basic.id} p={basic} />
     else { window.location.replace('#/'); return null }
-  } else if (explore) {
-    const id = explore[1] ? decodeURIComponent(explore[1]) : null
-    page = <LaunchExplore focusId={id} />
   } else if (isMap) {
     page = <MapPage />
   } else if (isLoan) {

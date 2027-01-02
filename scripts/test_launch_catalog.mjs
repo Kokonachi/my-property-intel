@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import DATA from '../src/data/all_launches.json' with { type: 'json' }
-import { NEW_LAUNCHES, DATA_YEAR, CATALOG_LAUNCHES, catalogById, hasLocation, nameKey } from '../src/data/launchCatalog.js'
+import { NEW_LAUNCHES, DATA_YEAR, CATALOG_LAUNCHES, catalogById, catalogBySlug, hasLocation, nameKey } from '../src/data/launchCatalog.js'
 import { CANDIDATES } from '../src/data/candidates.js'
 import { launchById } from '../src/data/launches.js'
-import { matchesQuery, detailHref, loanHref } from '../src/lib/launchInfo.js'
+import { matchesQuery, detailHref, hasLoanPrice, loanHref, projectHref } from '../src/lib/launchInfo.js'
 
 assert.equal(CATALOG_LAUNCHES.length, NEW_LAUNCHES.length)
 assert(NEW_LAUNCHES.every(p => p.ready_year == null || p.ready_year >= DATA_YEAR), 'already built projects are not new launches')
@@ -22,6 +22,11 @@ for (const [i, p] of CATALOG_LAUNCHES.entries()) {
     assert.equal(p.lng, null)
   }
 }
+for (const p of CATALOG_LAUNCHES) {
+  assert.match(projectHref(p), /^#\/./, 'every launch has a page')
+  if (!p.detail_id) assert.equal(catalogBySlug(projectHref(p).split('/').pop()), p, p.slug)
+}
+assert(!hasLoanPrice({ price_min: 1200 }) && !hasLoanPrice({ price_min: null }) && hasLoanPrice({ price_min: 300000 }))
 for (const p of DATA.projects) for (const href of [detailHref(p), loanHref(p)]) assert(href === null || href.startsWith('#/'), p.name)
 const find = q => DATA.projects.filter(p => matchesQuery(p, q))
 assert(find('cheras').length > 0)

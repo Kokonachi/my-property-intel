@@ -1,7 +1,7 @@
 // District choropleth data: OSM admin polygons (same ones the pin validator uses, scraper/kv_landed.py),
 // each district's average gross yield computed from the real projects pinned inside it.
-import polyData from '../data/district_polys.json'
-import subData from '../data/subarea_polys.json'
+import polyData from '../data/district_polys.json' with { type: 'json' }
+import subData from '../data/subarea_polys.json' with { type: 'json' }
 import { REAL, yieldOf } from '../data/real.js'
 
 export const DISTRICT_NAMES = {
@@ -37,6 +37,14 @@ function districtOf(lat, lng) {
 // Fewer yields than this: light neutral fill and "—" instead of a coloured % (a 2-project average is not a signal).
 export const MIN_YIELDS = 3
 
+const MIN_PRICED = 5
+/** Median resale price of these projects, or null when fewer than 5 have one. */
+export function medianPrice(ps) {
+  const v = ps.filter(p => p.price > 0 && !p.excluded).map(p => p.price).sort((a, b) => a - b)
+  const m = v.length >> 1
+  return { n: v.length, price: v.length < MIN_PRICED ? null : v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2 }
+}
+
 export const DISTRICTS = Object.entries(polyData.districts).map(([name, d]) => {
   const ps = REAL.filter(p => p.lat != null && p.lng != null && districtOf(p.lat, p.lng) === name)
   const ys = ps.map(p => yieldOf(p, 'long', 'gross')).filter(v => v != null)
@@ -46,6 +54,7 @@ export const DISTRICTS = Object.entries(polyData.districts).map(([name, d]) => {
     // Leaflet wants [lat, lng]; GeoJSON rings are [lng, lat].
     latlngs: d.polys.map(poly => poly.map(ring => ring.map(([x, y]) => [y, x]))),
     projects: ps.length,
+    median: medianPrice(ps).price,
     withYield: ys.length,
     gross: ys.length ? ys.reduce((s, v) => s + v, 0) / ys.length : null,
   }
@@ -70,7 +79,7 @@ export const SUBAREAS = subList.map(a => {
     district: districtOf(a.label[0], a.label[1]),
     latlngs: a.polys.map(poly => poly.map(ring => ring.map(([x, y]) => [y, x]))),
     spanLng: big.w, spanLat: big.h,   // biggest part, used to hide labels that do not fit
-    projects: ps.length, withYield: ys.length, gross,
+    projects: ps.length, median: medianPrice(ps).price, withYield: ys.length, gross,
     shown: ys.length >= MIN_YIELDS ? gross : null,
   }
 })

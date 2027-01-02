@@ -57,7 +57,7 @@ export function areaStats(projects, loan) {
 }
 
 export const TRUST = {
-  high: { zh: '可信度高', en: 'High confidence', dot: '#16a34a' },
-  mid: { zh: '可信度中', en: 'Medium confidence', dot: '#f59e0b' },
-  low: { zh: '可信度低', en: 'Low confidence', dot: '#94a3b8' },
+  high: { zh: '数据充足', en: 'Plenty of data', dot: '#15803d' },
+  mid: { zh: '数据一般', en: 'Some data', dot: '#b45309' },
+  low: { zh: '数据偏少', en: 'Little data', dot: '#94a3b8' },
 }

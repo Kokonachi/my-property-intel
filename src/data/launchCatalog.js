@@ -29,5 +29,7 @@ export const CATALOG_LAUNCHES = NEW_LAUNCHES.map(p => {
 
 const BY_ID = new Map(CATALOG_LAUNCHES.map(p => [p.id, p]))
 export const catalogById = id => BY_ID.get(id)
+export const catalogBySlug = slug => BY_ID.get('catalog-' + slug)
+export const catalogByDetail = id => CATALOG_LAUNCHES.find(p => p.detail_id === id)
 
 export { isAffordable } from '../lib/launchInfo.js'

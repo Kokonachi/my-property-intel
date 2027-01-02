@@ -17,3 +17,8 @@ export function nodataMark(p) {
 }
 
 export { HOUSE_PATH }
+
+/** Inner HTML of a price tag on the map (Simple mode). One neutral colour: a price is not good or bad by itself. */
+export function priceTag(p, text) {
+  return `<div data-pid="${p.id}" style="--c:#334155">${isLanded(p) ? `<i class="hm">${houseSvg('#fff')}</i>` : ''}${text}</div>`
+}

@@ -68,7 +68,7 @@ export function LoanSheet({ onClose }) {
         <LoansChoice showSelected />
         <div>
           <div className="text-[16px] font-semibold text-slate-900">{t('借几成？', 'Borrow how much?')}</div>
-          <div className="mt-0.5 text-[12px] text-slate-500">{t('每个楼盘的每月赚亏都按这个算', 'Every monthly figure uses this')}</div>
+          <div className="mt-0.5 text-[12px] text-slate-500">{t('月供和每月支出都按这个算', 'Every monthly figure uses this')}</div>
           <LoanPctControl variant="full" className="mt-2 rounded-xl bg-slate-50 border border-slate-200/80 px-2 py-1.5" />
         </div>
         {pro && <div data-testid="loan-rate-years"><div className="text-[16px] font-semibold text-slate-900 mb-1">{t('利率和年限', 'Rate and years')}</div><LoanRateYears /></div>}

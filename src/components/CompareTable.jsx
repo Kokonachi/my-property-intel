@@ -1,4 +1,6 @@
 import { useLang } from '../lib/i18n.jsx'
+import { useMode } from '../lib/mode.js'
+import { ownerMonthly } from './CompareTiles.jsx'
 import { useHolder } from '../lib/holderProfile.js'
 import { fmtRM } from '../data/properties.js'
 import { entryCostOf } from '../lib/launchScore.js'
@@ -9,25 +11,29 @@ const rm = v => (v == null || Number.isNaN(v) ? '—' : fmtRM(v))
 export function CompareTable({ items, onClose, onRemove, onClear }) {
   const { t } = useLang()
   const { firstHome } = useHolder()
+  const { pro } = useMode()
   if (!items?.length) return null
 
+  // `main` = the five rows a phone shows. Rental rows are only for people buying to let (Pro).
   const rows = [
-    { key: 'price', label: t('表价起', 'List from'), render: it => it.s.price ? rm(it.s.price) : '—' },
-    { key: 'psf', label: t('每尺价', 'Price psf'), render: it => it.s.psf ? `RM${Math.round(it.s.psf).toLocaleString('en-MY')}` : '—' },
-    { key: 'net', label: t('净回报', 'Net yield'), render: it => it.s.yields?.net != null ? `${it.s.yields.net.toFixed(2)}%` : '—' },
-    { key: 'gross', label: t('毛回报', 'Gross yield'), render: it => it.s.yields?.gross != null ? `${it.s.yields.gross.toFixed(2)}%` : '—' },
-    { key: 'entry', label: t('入场现金', 'Cash to enter'), render: it => rm(entryCostOf(it.s, firstHome)?.total) },
-    { key: 'inst', label: t('月供', 'Instalment'), render: it => it.s.v?.inst != null ? `${rm(it.s.v.inst)}${t('/月', '/mo')}` : '—' },
-    { key: 'cash', label: t('每月净现金流', 'Net cash flow'), render: it => {
-      const c = it.s.v?.cash
-      if (c == null) return '—'
-      const n = Math.round(c)
-      return n >= 0 ? t(`每月剩 ${fmtRM(n)}`, `${fmtRM(n)} /mo left`) : t(`每月补 ${fmtRM(Math.abs(n))}`, `${fmtRM(Math.abs(n))} /mo short`)
-    } },
-    { key: 'down', label: t('首付', 'Down payment'), render: it => it.s.down != null ? rm(it.s.down) : '—' },
-    { key: 'comps', label: t('可比租盘', 'Rent comps'), render: it => it.s.bandN ? t(`${it.s.bandN} 则`, `${it.s.bandN} ads`) : '—' },
-    { key: 'vp', label: t('交房', 'Handover'), render: it => it.p.expected_completion_year || '—' },
-    { key: 'tenure', label: t('地契', 'Tenure'), render: it => /freehold/i.test(it.p.tenure) ? t('永久地契', 'Freehold') : t('99年租契', it.p.tenure_short || '99-year leasehold') },
+    { key: 'price', main: true, label: t('起价', 'Price from'), render: it => rm(it.s.price) },
+    { key: 'entry', main: true, label: t('入场现金', 'Cash to enter'), render: it => rm(entryCostOf(it.s, firstHome)?.total) },
+    { key: 'inst', main: true, label: t('月供', 'Instalment'), render: it => rm(it.s.v?.inst) },
+    { key: 'own', main: true, label: t('自住每月支出', 'Monthly cost to own'), render: it => rm(ownerMonthly(it.s.v)?.total) },
+    { key: 'vp', main: true, label: t('交房', 'Handover'), render: it => it.p.expected_completion_year ? t(`${it.p.expected_completion_year} 年`, String(it.p.expected_completion_year)) : '—' },
+    { key: 'size', label: t('面积', 'Size'), render: it => it.s.typ?.size ? `${it.s.typ.size.toLocaleString()} sqft` : '—' },
+    { key: 'psf', label: t('每平方尺', 'Per sqft'), render: it => rm(it.s.psf) },
+    { key: 'down', label: t('首付', 'Down payment'), render: it => rm(it.s.down) },
+    { key: 'tenure', label: t('地契', 'Tenure'), render: it => /freehold/i.test(it.p.tenure) ? t('永久地契', 'Freehold') : t('99 年地契', it.p.tenure_short || '99-year leasehold') },
+    ...(pro ? [
+      { key: 'net', label: t('净回报', 'Net yield'), render: it => it.s.yields?.net != null ? `${it.s.yields.net.toFixed(2)}%` : '—' },
+      { key: 'gross', label: t('毛回报', 'Gross yield'), render: it => it.s.yields?.gross != null ? `${it.s.yields.gross.toFixed(2)}%` : '—' },
+      { key: 'cash', label: t('出租后每月', 'Each month if let'), render: it => {
+        const n = it.s.v?.cash == null ? null : Math.round(it.s.v.cash)
+        return n == null ? '—' : n >= 0 ? t(`剩 ${fmtRM(n)}`, `${fmtRM(n)} left`) : t(`补 ${fmtRM(-n)}`, `${fmtRM(-n)} short`)
+      } },
+      { key: 'comps', label: t('可比租盘', 'Rent comps'), render: it => it.s.bandN ? t(`${it.s.bandN} 则`, `${it.s.bandN} ads`) : '—' },
+    ] : []),
   ]
 
   return (
@@ -47,20 +53,20 @@ export function CompareTable({ items, onClose, onRemove, onClear }) {
           </div>
         </div>
         <div className="overflow-x-auto overflow-y-auto" data-testid="compare-table-scroll">
-          <table className="min-w-[36rem] w-full text-[13px] border-separate border-spacing-0">
+          <table className={`w-full border-separate border-spacing-0 text-[13px] ${items.length > 2 ? 'min-w-[36rem]' : 'max-sm:table-fixed'}`}>
             <thead>
               <tr>
-                <th className="sticky left-0 z-10 bg-white text-left font-medium text-slate-400 w-28 px-4 py-3 border-b border-slate-100" />
+                <th className="sticky left-0 z-10 bg-white text-left font-medium text-slate-500 w-[5.75rem] sm:w-36 pl-4 pr-1 sm:px-4 py-3 border-b border-slate-100" />
                 {items.map(it => {
                   const photo = it.p.render?.card || it.p.render?.pin || it.p.render?.src
                   return (
-                    <th key={it.p.id} className="align-bottom text-left font-semibold text-slate-900 px-3 py-3 border-b border-slate-100 min-w-[10.5rem]">
+                    <th key={it.p.id} className="align-bottom text-left font-semibold text-slate-900 px-2 sm:px-3 py-3 border-b border-slate-100 sm:min-w-[10.5rem]">
                       <div className="h-16 w-full rounded-lg overflow-hidden bg-slate-100 mb-2">
                         {photo ? <img src={photo} alt="" className="w-full h-full object-cover" /> : null}
                       </div>
                       <a href={`#/launch/${it.p.id}`} className="hover:underline" onClick={onClose}>{it.p.card_name || it.p.name}</a>
                       {onRemove ? (
-                        <button type="button" className="block mt-1 text-[12px] font-medium text-slate-400" onClick={() => onRemove(it.p.id)}>
+                        <button type="button" className="block mt-1 text-[12px] font-medium text-slate-500" onClick={() => onRemove(it.p.id)}>
                           {t('去掉', 'Remove')}
                         </button>
                       ) : null}
@@ -71,10 +77,10 @@ export function CompareTable({ items, onClose, onRemove, onClear }) {
             </thead>
             <tbody>
               {rows.map((row, i) => (
-                <tr key={row.key} className={i % 2 ? 'bg-slate-50/80' : 'bg-white'}>
-                  <th className={`sticky left-0 z-10 text-left font-medium text-slate-500 px-4 py-2.5 whitespace-nowrap ${i % 2 ? 'bg-slate-50' : 'bg-white'}`}>{row.label}</th>
+                <tr key={row.key} className={`${i % 2 ? 'bg-slate-50/80' : 'bg-white'} ${row.main ? '' : 'max-sm:hidden'}`}>
+                  <th className={`sticky left-0 z-10 text-left font-medium text-slate-600 pl-4 pr-1 sm:px-4 py-3 leading-snug ${i % 2 ? 'bg-slate-50' : 'bg-white'}`}>{row.label}</th>
                   {items.map(it => (
-                    <td key={it.p.id} className="px-3 py-2.5 tabular-nums text-slate-800 whitespace-nowrap">{row.render(it)}</td>
+                    <td key={it.p.id} className="px-2 sm:px-3 py-3 text-[14px] font-semibold tabular-nums text-slate-900">{row.render(it)}</td>
                   ))}
                 </tr>
               ))}

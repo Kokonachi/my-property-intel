@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useCallback } from 'react'
-import { pinMark, nodataMark } from '../lib/pinMark.js'
+import { nodataMark, priceTag } from '../lib/pinMark.js'
 import { MapContainer, Marker, Circle, Tooltip, useMapEvents, useMap } from 'react-leaflet'
 import L from '../lib/leaflet-globals.js'
 import { AREAS, REGIONS, yieldBand, BANDS, TYPE_LABEL, fmtRM, fmtRMk } from '../data/properties.js'
@@ -10,21 +10,20 @@ import { REAL, REAL_META, realAreaStats, yieldOf, rentSampleN, isThinSample, RAN
 import ClusterGroup from '../components/ClusterGroup.jsx'
 import { resolveMapCollisions, watchMapObstacles } from '../lib/mapCollisions.js'
 import DistrictLayer from '../components/DistrictLayer.jsx'
-import { REGION_BOUNDS, inRegion, regionName } from '../lib/districts.js'
+import { REGION_BOUNDS, inRegion, regionName, medianPrice } from '../lib/districts.js'
 import Basemap from '../components/Basemap.jsx'
 import { useLang, LangToggle } from '../lib/i18n.jsx'
 import { AccountButtons, AppNav, NavTabs } from '../components/AppNav.jsx'
-import { LAUNCHES } from '../data/launches.js'
-import { LaunchMarkers, LaunchCard } from '../components/LaunchPins.jsx'
-import { CATALOG_LAUNCHES, catalogById, hasLocation } from '../data/launchCatalog.js'
+import { CATALOG_LAUNCHES, catalogById, catalogBySlug, hasLocation } from '../data/launchCatalog.js'
 import { matchesQuery } from '../lib/launchInfo.js'
 import { MapLaunchHead, MapLaunchList, MapLaunchPeek } from '../components/MapLaunchList.jsx'
 import { MapSearchResults } from '../components/MapSearchResults.jsx'
-import { detailHref, loanHref } from '../lib/launchInfo.js'
+import { projectHref } from '../lib/launchInfo.js'
+import { useKept } from '../lib/nav.js'
+import { ownerMonthly } from '../components/CompareTiles.jsx'
 import { CandidateMarkers } from '../components/CandidatePins.jsx'
-import { LoanSheet, LoansChoice, ModeSwitch } from '../components/Beginner.jsx'
+import { LoanSheet, ModeSwitch } from '../components/Beginner.jsx'
 import { useMode } from '../lib/mode.js'
-import { useHolder } from '../lib/holderProfile.js'
 import { useLoanAssumptions } from '../lib/loanAssumptions.js'
 import { monthlyInstalment } from '../lib/mortgage.js'
 import { trustOf, cashOf, yieldBasis, areaStats, TRUST } from '../lib/beginner.js'
@@ -35,7 +34,8 @@ import { houseSvg, isLanded } from '../lib/pinMark.js'
 const TOP_PAD = 104
 const PEEK_REGION = 144 // simple: title + two big numbers
 const PEEK_PRO = 190 // pro: title + line + 2x2 chips
-const PEEK_ASK = 136
+const N_MAPPED = CATALOG_LAUNCHES.filter(hasLocation).length
+const query = () => new URLSearchParams(window.location.hash.split('?')[1] || '')
 const cashText = n => { const v = Math.round(n); const b = `RM${Math.abs(v).toLocaleString('en-MY')}`; return v > 0 ? `+${b}` : v < 0 ? `−${b}` : b }
 const pct0 = v => `${Math.round(v * 100)}%`
 
@@ -57,9 +57,10 @@ const PRICE_RANGES = [
   { id: 'all', zh: '全部价格', en: 'Any price', min: 0, max: Infinity },
   { id: 'lt500', zh: '< RM500k', en: '< RM500k', min: 0, max: 500000 },
   { id: '500-1m', zh: 'RM500k–1M', en: 'RM500k–1M', min: 500000, max: 1000000 },
-  { id: 'gt1m', zh: '> RM1M', en: '> RM1M', min: 1000000, max: Infinity },
+  { id: 'gt1m', zh: '> RM1m', en: '> RM1m', min: 1000000, max: Infinity },
 ]
 const SORTS = [
+  { id: 'tx', zh: '成交最多', en: 'Most sales' },
   { id: 'yd', zh: '回报率 高→低', en: 'Yield: high → low' }, { id: 'ya', zh: '回报率 低→高', en: 'Yield: low → high' }, { id: 'pa', zh: '价格 低→高', en: 'Price: low → high' }, { id: 'psf', zh: '每平方尺 低→高', en: 'PSF: low → high' },
 ]
 function noYieldText(p, rentMode, t) {
@@ -143,7 +144,10 @@ function CollisionResolver() {
   })
   return null
 }
-function pillIcon(p, y, active) {
+function pillIcon(p, y, active, pro) {
+  if (!pro && p.price > 0) {
+    return L.divIcon({ className: 'ab-pill rf-tag' + (active ? ' active' : ''), html: priceTag(p, fmtRMk(p.price)), iconSize: [0, 0], iconAnchor: [0, 0] })
+  }
   if (y == null) {
     return L.divIcon({
       className: 'ab-pill nodata' + (active ? ' active' : ''),
@@ -158,7 +162,7 @@ function pillIcon(p, y, active) {
   })
 }
 
-function MapEvents({ onMove, onClick, onFocus }) {
+function MapEvents({ onMove, onClick, onFocus, start, near }) {
   const map = useMapEvents({ moveend: () => onMove(map.getBounds(), map.getZoom()), click: () => onClick() })
   useEffect(() => {
     // Fixed zoom (not fit-all-points): a full-KV fit zooms out past Putrajaya and
@@ -173,7 +177,12 @@ function MapEvents({ onMove, onClick, onFocus }) {
     const sk = new URLSearchParams((window.location.hash.split('?')[1]) || '').get('s')
     const sub = sk ? SUBAREAS.find(a => a.code === sk) : null
     const subParent = sub ? (dist ? dist.name : sub.district) : null
-    if (sub && subParent) {
+    if (start) {
+      map.setView([start.lat, start.lng], start.z, { animate: false })
+    } else if (near?.length) {
+      map.fitBounds(L.latLngBounds(near), { animate: false, maxZoom: 15, paddingTopLeft: [16, isM ? TOP_PAD : 16], paddingBottomRight: [16, isM ? PEEK_REGION + 8 : 16] })
+      if (near.length > 1 && map.getZoom() < SUB_ZOOM_MAX) map.setZoom(SUB_ZOOM_MAX, { animate: false })
+    } else if (sub && subParent) {
       map.fitBounds(L.latLngBounds(sub.latlngs.flat(2)), { animate: false, paddingTopLeft: [16, isM ? TOP_PAD : 16], paddingBottomRight: [16, isM ? PEEK_PRO + 8 : 16] })
       if (map.getZoom() < SUB_ZOOM_MAX) map.setZoom(SUB_ZOOM_MAX, { animate: false })
       onFocus?.({ level: 'district', key: subParent })
@@ -195,19 +204,44 @@ function SampleBadge({ p }) {
   if (!isThinSample(p) || p.gross == null) return null
   const n = rentSampleN(p)
   return (
-    <span className="mt-1 inline-flex items-center rounded-md bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800 ring-1 ring-amber-200" data-testid="sample-badge">
+    <span className="mt-1 inline-flex items-center rounded-md bg-amber-50 px-1.5 py-0.5 text-[12px] font-medium text-amber-800 ring-1 ring-amber-200" data-testid="sample-badge">
       {t(`仅 ${n} 则租盘 · 未排名`, n === 1 ? 'Only 1 rent ad · not ranked' : `Only ${n} rent ads · not ranked`)}
     </span>
   )
 }
 
-function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact }) {
+function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact, pro }) {
   const { t, L: tl } = useLang()
+  const { loan } = useLoanAssumptions()
   const grossY = yieldOf(p, rentMode, 'gross')
   const netY = yieldOf(p, rentMode, 'net')
   const noYield = yieldOf(p, rentMode, metric) == null
   const nRent = p.rent_estimate ? p.rent_estimate.n : p.ask_rent.count
   const priceTxt = p.price ? fmtRMk(p.price) : (p.tx?.price_median ? fmtRMk(p.tx.price_median) : '—')
+
+  if (!pro) {
+    const inst = p.price > 0 ? monthlyInstalment(p.price * loan.ltv / 100, loan.rate, loan.years) : null
+    return (
+      <a href={`#/property/${p.id}`} data-card={p.id}
+        onMouseEnter={() => onHover(p.id)} onMouseLeave={() => onHover(null)} onClick={onClick}
+        className={`group block min-w-0 rounded-2xl ${active ? 'ring-2 ring-slate-900' : ''}`}>
+        {p.photo
+          ? <ProjectPhoto p={p} className="aspect-[16/10] rounded-2xl" />
+          : <ProjectPhoto p={p} className="h-10 rounded-xl" />}
+        <div className="px-0.5 pt-2">
+          <div className="flex items-start justify-between gap-2">
+            <div className="truncate text-[15px] font-semibold leading-tight text-slate-900">{p.name}</div>
+            <div className="shrink-0 text-[15px] font-bold leading-tight tabular-nums text-slate-900">{priceTxt}</div>
+          </div>
+          <div className="mt-0.5 flex items-baseline justify-between gap-2 text-[12px] text-slate-600">
+            <span className="truncate">{tl({ zh: p.area_zh, en: p.area_en })} · {tl(TYPE_LABEL[p.type])}</span>
+            {inst && <span className="shrink-0 tabular-nums">{t('月供', 'Instalment')} <b className="font-semibold text-slate-900">{fmtRM(inst)}</b></span>}
+          </div>
+          {!onMapOk(p) && <div className="text-[12px] text-slate-600">{t('位置待核实，未在地图显示', 'Location unverified, not shown on map')}</div>}
+        </div>
+      </a>
+    )
+  }
 
   if (noYield) {
     return (
@@ -267,7 +301,7 @@ function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact })
         <div className="text-[12px] text-slate-600 truncate">{tl({ zh: p.area_zh, en: p.area_en })} · {tl(TYPE_LABEL[p.type])} · {p.tenure === 'Freehold' ? t('永久地契', 'Freehold') : t('租赁地契', 'Leasehold')}</div>
         <SampleBadge p={p} />
         <div className="text-[12px] text-slate-600 truncate">
-          {p.value_source?.type === 'iproperty_asking' ? `${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}` : t(`成交 RM${p.psf ? Number(p.psf).toLocaleString('en-MY') : '—'} psf · ${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}`, `Transacted RM${p.psf ? Number(p.psf).toLocaleString('en-MY') : '—'} psf · ${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}`)}
+          {p.value_source?.type === 'iproperty_asking' ? `${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}` : t(`成交每平方尺 RM${p.psf ? Number(p.psf).toLocaleString('en-MY') : '—'} · ${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}`, `Transacted RM${p.psf ? Number(p.psf).toLocaleString('en-MY') : '—'} psf · ${rentAdLabel(nRent, t)} / ${saleLabel(p.tx.count, t)}`)}
         </div>
         <div className="text-[14px] text-slate-900 mt-0.5"><b>{priceTxt}</b><span className="text-[12px] text-slate-600">{p.size ? t(` 按 ${Number(p.size).toLocaleString('en-MY')} sqft 估值`, ` value at ${Number(p.size).toLocaleString('en-MY')} sqft`) : t(' 典型单位', ' typical unit')}</span> · {t('租', 'Rent')} <b>{p.rent ? fmtRM(p.rent) : '—'}</b>{t('/月', '/mo')}{p.rent_method === 'area_comps' && <span className="text-[12px] text-amber-800"> · {t('区域估算', 'area est.')}</span>}</div>
         {!onMapOk(p) && <div className="text-[12px] text-slate-600">📍 {t('位置待核实，未在地图显示', 'Location unverified — not shown on map')}</div>}
@@ -277,17 +311,18 @@ function ListingCard({ p, metric, rentMode, active, onHover, onClick, compact })
   )
 }
 
-function PeekCard({ p, metric, rentMode, onClose, pro = false }) {
+function PeekCard({ p, metric, rentMode, onClose, onLoan, pro = false }) {
   const { t, L: tl } = useLang()
   const { loan } = useLoanAssumptions()
   const noYield = yieldOf(p, rentMode, metric) == null
   const v = noYield ? null : cashOf(p, loan)
   const tr = trustOf(p)
   const price = yieldBasis(p).price
+  const own = ownerMonthly(cashOf(p, loan))
   const inst = price > 0 ? monthlyInstalment(price * loan.ltv / 100, loan.rate, loan.years) : null
   return (
-    <div className="relative bg-white rounded-2xl shadow-[0_8px_28px_rgba(15,23,42,.28)] overflow-hidden flex" data-testid="peek-card">
-      <button onClick={onClose} aria-label="close" className="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-white/95 shadow text-slate-700 text-sm">✕</button>
+    <div className="relative bg-white rounded-2xl shadow-[0_8px_28px_rgba(15,23,42,.28)] overflow-hidden" data-testid="peek-card">
+      <button onClick={onClose} aria-label={t('关闭', 'Close')} className="absolute top-2 right-2 z-10 w-9 h-9 rounded-full bg-white/95 shadow text-slate-700 text-sm">✕</button>
       <a href={`#/property/${p.id}`} className="flex w-full">
         {p.photo
           ? <ProjectPhoto p={p} compact className="w-[34%] shrink-0 min-h-[128px]" />
@@ -295,16 +330,18 @@ function PeekCard({ p, metric, rentMode, onClose, pro = false }) {
         <div className="p-3 min-w-0 flex-1">
           <div className="font-semibold text-slate-900 text-[15px] leading-tight pr-7 truncate">{p.name}</div>
           {pro && <div className="text-[12px] text-slate-500 truncate">{tl({ zh: p.area_zh, en: p.area_en })} · {tl(TYPE_LABEL[p.type])}</div>}
-          {!pro && inst > 0 && (
-            <div className="mt-1 text-[24px] font-bold tabular-nums leading-tight text-slate-900" data-testid="peek-inst">{fmtRM(Math.round(inst))}<span className="text-[13px] font-semibold">{t('/月 供款', '/mo instalment')}</span></div>
-          )}
-          {noYield || !v ? (
+          {!pro && (inst > 0 ? (
+            <div className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1.5 tabular-nums">
+              <div><div className="text-[12px] text-slate-600">{p.value_source?.type === 'iproperty_asking' ? t('叫价', 'Asking price') : t('二手价', 'Resale price')}</div><div className="text-[16px] font-semibold text-slate-900">{fmtRMk(price)}</div></div>
+              <div><div className="text-[12px] text-slate-600">{t('月供', 'Instalment')}</div><div className="text-[16px] font-semibold text-slate-900" data-testid="peek-inst">{fmtRM(inst)}</div></div>
+              {own && <div className="col-span-2 text-[12px] text-slate-600" data-testid="peek-own">{t('自住每月支出', 'Monthly cost to own')} <b className="font-semibold text-slate-900">{fmtRM(own.total)}</b></div>}
+            </div>
+          ) : <div className="mt-2 text-[13px] text-slate-600">{t('没有价格资料', 'No price on record')}</div>)}
+          {pro && (noYield || !v ? (
             <div className="text-[13px] text-slate-600 mt-2">{noYieldText(p, rentMode, t)}</div>
           ) : (
             <>
-              <div className={pro || !inst ? `mt-1 text-[24px] font-bold tabular-nums leading-tight ${v.cash >= 0 ? 'text-[#176b45]' : 'text-[#9f1239]'}` : 'mt-0.5 text-[13px] tabular-nums text-slate-700'} data-testid="peek-cash">
-                {!pro && inst ? t('出租后每月 ', 'If let, ') : ''}{cashText(v.cash)}<span className={pro || !inst ? 'text-[13px] font-semibold' : ''}>{t('/月', '/mo')}</span>
-              </div>
+              <div className={`mt-1 text-[24px] font-bold tabular-nums leading-tight ${v.cash >= 0 ? 'text-[#176b45]' : 'text-[#9f1239]'}`} data-testid="peek-cash">{cashText(v.cash)}<span className="text-[13px] font-semibold">{t('/月', '/mo')}</span></div>
               {pro && <div className="text-[12px] text-slate-500">{t(`出租后每月 · 贷款 ${loan.ltv}%`, `Each month if let · ${loan.ltv}% loan`)}</div>}
               <div className="mt-1 inline-flex items-center gap-1.5 text-[13px] text-slate-700" data-testid="peek-trust">
                 <i className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: TRUST[tr.level].dot }} />{t(TRUST[tr.level].zh, TRUST[tr.level].en)}
@@ -316,10 +353,11 @@ function PeekCard({ p, metric, rentMode, onClose, pro = false }) {
                 </div>
               )}
             </>
-          )}
+          ))}
           <div className="text-[13px] font-semibold text-blue-700 mt-1">{pro ? t('查看详情 →', 'View details →') : t('看这个楼盘 →', 'Open →')}</div>
         </div>
       </a>
+      <button type="button" onClick={onLoan} data-testid="peek-loan" className="flex min-h-11 w-full items-center justify-between border-t border-slate-100 px-3.5 text-[13px] text-slate-700"><span>{t(`按贷款 ${loan.ltv}%、${loan.rate}%、${loan.years} 年算`, `At ${loan.ltv}% loan, ${loan.rate}%, ${loan.years} years`)}</span><span className="font-semibold text-blue-700">{t('改', 'Edit')}</span></button>
     </div>
   )
 }
@@ -330,7 +368,7 @@ function AreaRows({ st, loan }) {
   if (!st.n) return <p className="text-[13px] text-slate-500 mb-4" data-testid="area-stats-empty">{t('这里还没有租金数据。', 'No rent data here yet.')}</p>
   const rows = [
     { k: 'earn', v: st.earnShare, color: '#176b45', icon: 'coin', zh: '每月能赚钱的楼盘', en: 'Projects that earn each month' },
-    { k: 'ge5', v: st.ge5Share, color: '#16a34a', icon: 'up', zh: '回报 5% 以上的楼盘', en: 'Projects yielding 5% or more' },
+    { k: 'ge5', v: st.ge5Share, color: '#15803d', icon: 'up', zh: '回报 5% 以上的楼盘', en: 'Projects yielding 5% or more' },
     { k: 'avg', v: st.avg / 100, txt: `${st.avg.toFixed(1)}%`, bar: Math.min(1, st.avg / 8), color: yieldBand(st.avg).color, icon: 'pct', zh: '平均回报（一年租金 ÷ 房价）', en: 'Average yield (a year of rent ÷ price)' },
     { k: 'trust', v: st.trustShare, color: TRUST[st.level].dot, icon: 'dot', zh: '数据够多的楼盘', en: 'Projects with enough data' },
   ]
@@ -357,7 +395,7 @@ function AreaRows({ st, loan }) {
           </div>
         ))}
       </div>
-      <p className="mt-1 text-[11px] text-slate-500">{t(`按贷款 ${loan.ltv}%、利率 ${loan.rate}%、${loan.years} 年算。只算有租金数据的 ${st.n} 个楼盘，另 ${st.total - st.n} 个没算。“数据够多”= 至少 4 则租盘和 5 宗成交。`, `At ${loan.ltv}% loan, ${loan.rate}% rate, ${loan.years} years. Only the ${st.n} projects with rent data count; ${st.total - st.n} others don't. "Enough data" = at least 4 rent ads and 5 sales.`)}</p>
+      <p className="mt-1 text-[12px] text-slate-500">{t(`按贷款 ${loan.ltv}%、利率 ${loan.rate}%、${loan.years} 年算。只算有租金数据的 ${st.n} 个楼盘，另 ${st.total - st.n} 个没算。“数据够多”= 至少 4 则租盘和 5 宗成交。`, `At ${loan.ltv}% loan, ${loan.rate}% rate, ${loan.years} years. Only the ${st.n} projects with rent data count; ${st.total - st.n} others don't. "Enough data" = at least 4 rent ads and 5 sales.`)}</p>
     </section>
   )
 }
@@ -394,33 +432,36 @@ function BottomSheet({ head, children, snap, setSnap, peekH, locked = false }) {
 }
 
 export default function MapPage() {
-  const [q, setQ] = useState('')
-  const [searching, setSearching] = useState(false) // phone: results list open under the search box
-  const [minYield, setMinYield] = useState(0)
-  const [types, setTypes] = useState([])
-  const [tenure, setTenure] = useState('all')
-  const [price, setPrice] = useState('all')
-  const [sort, setSort] = useState('yd')
+  const [q, setQ] = useKept('map-q', () => query().get('q') || '')
+  const [searching, setSearching] = useState(() => Boolean(query().get('q'))) // phone: results list open under the search box
+  const [minYield, setMinYield] = useKept('map-yield', 0)
+  const [types, setTypes] = useKept('map-types', [])
+  const [tenure, setTenure] = useKept('map-tenure', 'all')
+  const [price, setPrice] = useKept('map-price', 'all')
+  const [sortPick, setSort] = useKept('map-sort', 'yd')
   const [metric, setMetric] = useState('gross')
   const rentMode = 'long' // STR UI parked; user asked not to launch short-term yield
   const [heat, setHeat] = useState(false)
   const [inView, setInView] = useState(true)
   const [bounds, setBounds] = useState(null)
   const [hover, setHover] = useState(null)
-  const [selected, setSelected] = useState(null)
-  const [selectedLaunch, setSelectedLaunch] = useState(null)
-  const [selectedCand, setSelectedCand] = useState(null)
-  const [showCand, setShowCand] = useState(() => new URLSearchParams(window.location.hash.split('?')[1] || '').get('launches') === '1')
+  const [selected, setSelected] = useKept('map-selected', null)
+  const [selectedCand, setSelectedCand] = useKept('map-launch', () => catalogBySlug(query().get('id'))?.id || null)
+  const [showCand, setShowCand] = useKept('map-launches', () => query().get('launches') === '1')
   const [layersOpen, setLayersOpen] = useState(false)
   const [basemap, setBasemap] = useState('map')
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const [snap, setSnap] = useState(() => new URLSearchParams(window.location.hash.split('?')[1] || '').get('launches') === '1' ? 'half' : 'peek')
+  const [snap, setSnap] = useKept('map-snap', () => (query().get('launches') === '1' ? 'half' : 'peek'))
+  // Where the map was when the visitor left; only set when they come back with Back.
+  const [view, setView] = useKept('map-view', null)
+  const [start] = useState(() => view || (() => { const p = catalogById(selectedCand); return hasLocation(p) ? { lat: p.lat, lng: p.lng, z: 15 } : null })())
   // Region filter for the list (set by tapping a district / sub-area; cleared by zooming back out to the whole-region view).
-  const [region, setRegion] = useState(null)
+  const [region, setRegion] = useKept('map-region', null)
   const [zoom, setZoom] = useState(null)
   const [loanOpen, setLoanOpen] = useState(false)
-  const { holder } = useHolder()
   const { pro } = useMode()
+  const sort = pro && sortPick === 'tx' ? 'yd' : !pro && (sortPick === 'yd' || sortPick === 'ya') ? 'tx' : sortPick
+  const sorts = SORTS.filter(s => pro ? s.id !== 'tx' : s.id !== 'yd' && s.id !== 'ya')
   useEffect(() => { if (!pro && !showCand) setSnap('peek') }, [pro])
   const { loan } = useLoanAssumptions()
   const mapRef = useRef(null)
@@ -444,7 +485,7 @@ export default function MapPage() {
     const s = q.trim().toLowerCase()
     const list = ALL.filter(p => {
       const y = yieldOf(p, rentMode, metric)
-      if (minYield > 0 && (y == null || y < minYield)) return false
+      if (pro && minYield > 0 && (y == null || y < minYield)) return false
       if (types.length && !types.includes(p.type)) return false
       if (tenure !== 'all' && p.tenure !== tenure) return false
       if (price !== 'all' && (p.price == null || p.price < pr.min || p.price >= pr.max)) return false
@@ -460,9 +501,9 @@ export default function MapPage() {
       return dir * (x - y)
     }
     const yv = p => yieldOf(p, rentMode, metric)
-    const cmp = { yd: by(yv, -1), ya: by(yv, 1), pa: by(p => p.price, 1), psf: by(p => p.psf, 1) }[sort]
+    const cmp = { tx: by(p => (p.value_source?.type === 'iproperty_asking' ? null : p.tx?.count || null), -1), yd: by(yv, -1), ya: by(yv, 1), pa: by(p => p.price, 1), psf: by(p => p.psf, 1) }[sort]
     return list.sort(cmp)
-  }, [q, minYield, types, tenure, price, sort, metric, rentMode])
+  }, [q, minYield, types, tenure, price, sort, metric, rentMode, pro])
 
   // A selected region replaces the "in map view" restriction, so panning inside it keeps the same list.
   const listed = useMemo(() => (region ? filtered.filter(p => inRegion(p, region)) : inView && bounds ? filtered.filter(p => onMapOk(p) && bounds.contains([p.lat, p.lng])) : filtered), [filtered, inView, bounds, region])
@@ -476,41 +517,44 @@ export default function MapPage() {
   // Area summary uses every project on the map in the region (or view), whatever the list filters are.
   const areaBase = useMemo(() => ALL.filter(p => onMapOk(p) && (region ? inRegion(p, region) : bounds ? bounds.contains([p.lat, p.lng]) : true)), [region, bounds])
   const st = useMemo(() => areaStats(areaBase, loan), [areaBase, loan])
-  const asking = !holder.loansAnswered
-  const peekH = showCand ? 112 : asking ? PEEK_ASK : pro ? PEEK_PRO : PEEK_REGION
+  const med = useMemo(() => medianPrice(areaBase), [areaBase])
+  const peekH = showCand ? 112 : pro ? PEEK_PRO : PEEK_REGION
   const mapLaunches = useMemo(() => {
     return CATALOG_LAUNCHES.filter(p => matchesQuery(p, q))
       .sort((a, b) => Number(hasLocation(b)) - Number(hasLocation(a)) || (a.price_min ?? 1e12) - (b.price_min ?? 1e12))
   }, [q])
   const toggleLaunches = () => {
     setShowCand(!showCand)
-    setSelected(null); setSelectedLaunch(null); setSelectedCand(null)
+    setSelected(null); setSelectedCand(null)
     setSnap(showCand ? 'peek' : 'half')
   }
   const closeLaunches = () => { setShowCand(false); setSelectedCand(null); setSnap('peek') }
   const selectMapLaunch = p => {
-    setSelected(null); setSelectedLaunch(null); setSelectedCand(p.id); setSnap('half')
+    setSelected(null); setSelectedCand(p.id); setSnap('half')
     if (hasLocation(p) && mapRef.current) mapRef.current.setView([p.lat, p.lng], Math.max(mapRef.current.getZoom(), 13), { animate: false })
   }
+  const [nearPts] = useState(() => (query().get('q') ? filtered.filter(onMapOk).map(p => [p.lat, p.lng]) : []))
   const resultsOpen = isMobile && searching && q.trim().length > 0
   const pickResult = (kind, p) => {
     const located = p.lat != null && p.lng != null
     if (!located) {
-      const href = kind === 'launch' ? detailHref(p) || loanHref(p) : `#/property/${p.id}`
-      if (href) { window.location.hash = href; return }
+      window.location.hash = kind === 'launch' ? projectHref(p) : `#/property/${p.id}`
+      return
     }
     setSearching(false); setQ(p.name); setRegion(null)
     if (kind === 'launch') { setShowCand(true); selectMapLaunch(p); return }
     // A filter chip set earlier must not hide the project someone just picked.
     setMinYield(0); setTypes([]); setTenure('all'); setPrice('all')
-    setShowCand(false); setSelectedLaunch(null); setSelectedCand(null); setSnap('peek'); setSelected(p.id)
+    setShowCand(false); setSelectedCand(null); setSnap('peek'); setSelected(p.id)
     mapRef.current?.setView([p.lat, p.lng], Math.max(mapRef.current.getZoom(), 15), { animate: false })
   }
   const launchHead = <MapLaunchHead items={mapLaunches} query={q.trim()} onClose={closeLaunches} />
+  const skipFit = useRef(Boolean(start))
   // Put the launch pins in the part of the map that remains visible above the list.
   useEffect(() => {
     // A launch picked from search opens this layer already centred on itself.
     if (!showCand || selectedCand) return
+    if (skipFit.current) { skipFit.current = false; return }
     const timer = setTimeout(() => {
       const m = mapRef.current
       if (!m?.getContainer()) return
@@ -528,12 +572,12 @@ export default function MapPage() {
 
   const regionTitle = region ? tl(regionName(region)) : (zoom != null && zoom < DISTRICT_ZOOM_MAX ? t('吉隆坡和雪兰莪', 'KL & Selangor') : t('地图范围内', 'In this map view'))
   const activeId = hover || selected
-  const groupNoYield = sort === 'yd' || sort === 'ya'
+  const groupNoYield = pro && (sort === 'yd' || sort === 'ya')
 
   const toggleType = typ => setTypes(ts => (ts.includes(typ) ? ts.filter(x => x !== typ) : [...ts, typ]))
   const reset = () => { setQ(''); setMinYield(0); setTypes([]); setTenure('all'); setPrice('all') }
-  const nFilters = (minYield > 0) + (types.length > 0) + (tenure !== 'all') + (price !== 'all')
-  const onMove = useCallback((b, z) => { setBounds(b); if (z != null) setZoom(z) }, [])
+  const nFilters = (pro && minYield > 0) + (types.length > 0) + (tenure !== 'all') + (price !== 'all')
+  const onMove = useCallback((b, z) => { setBounds(b); if (z != null) setZoom(z); const c = b.getCenter(); setView({ lat: c.lat, lng: c.lng, z }) }, [setView])
   useEffect(() => {
     for (const p of ALL) { const m = markerRefs.current[p.id]; if (m) m.options.yieldVal = yieldOf(p, rentMode, metric) ?? undefined }
     clusterRef.current?.refreshClusters()
@@ -564,7 +608,7 @@ export default function MapPage() {
   )
 
   const renderCards = (items, compact) => items.map(p => (
-    <ListingCard key={p.id} p={p} metric={metric} rentMode={rentMode} active={hover === p.id} onHover={setHover} onClick={() => {}} compact={compact} />
+    <ListingCard key={p.id} p={p} metric={metric} rentMode={rentMode} active={hover === p.id} onHover={setHover} onClick={() => {}} compact={compact} pro={pro} />
   ))
 
   const listBody = (compact) => (
@@ -595,16 +639,16 @@ export default function MapPage() {
     <>
       <button type="button" data-testid="toggle-candidates" data-map-obstacle="true" onClick={toggleLaunches}
         className={`absolute z-[650] left-3 top-[74px] md:top-auto md:bottom-4 md:left-4 rounded-full px-3 h-9 text-[12px] font-semibold shadow-md border transition ${showCand ? 'bg-violet-600 text-white border-violet-700' : 'bg-white/95 text-slate-800 border-slate-200 hover:bg-slate-50'}`}>
-        {showCand ? t(`隐藏新盘 (${CATALOG_LAUNCHES.length})`, `Hide launches (${CATALOG_LAUNCHES.length})`) : t(`显示 ${CATALOG_LAUNCHES.length} 新盘`, `Show ${CATALOG_LAUNCHES.length} launches`)}
+        {showCand ? t('收起新盘', 'Hide launches') : t(`看 ${N_MAPPED} 个新盘`, `Show ${N_MAPPED} launches`)}
       </button>
-      <div className="hidden md:block absolute top-3 left-1/2 -translate-x-1/2 z-[650]">
+      <div className={`hidden absolute top-3 left-1/2 ${showCand ? '' : 'md:block'} -translate-x-1/2 z-[650]`}>
         <div className="flex items-center gap-2 bg-white rounded-full shadow-[0_3px_12px_rgba(15,23,42,.18)] px-3.5 py-2 text-[13px] font-medium text-slate-800 whitespace-nowrap">
           <Switch on={inView} onChange={setInView} testid="inview-switch-desktop" />
           {t('只列地图范围内的', 'List only what the map shows')}
         </div>
       </div>
       <div className="absolute right-3 top-3 max-md:top-[60px] z-[660] flex flex-col items-end gap-2">
-        <div className={`relative ${pro ? '' : 'max-md:hidden'}`}>
+        <div className={`relative ${pro ? '' : 'hidden'}`}>
           <button data-map-obstacle onClick={() => setLayersOpen(o => !o)} data-testid="layers-btn" aria-expanded={layersOpen}
             aria-label={t('图层', 'Layers')} className={`flex items-center gap-1.5 rounded-full shadow-[0_3px_12px_rgba(15,23,42,.18)] max-md:w-9 max-md:justify-center px-2.5 sm:px-3 h-9 text-[12px] font-semibold max-w-[200px] ${layersOpen ? 'bg-slate-900 text-white' : 'bg-white text-slate-800'}`}>
             <svg width="16" height="16" className="shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></svg>
@@ -637,11 +681,10 @@ export default function MapPage() {
           <button className="w-9 h-9 text-lg hover:bg-slate-100 border-t border-slate-100" onClick={() => mapRef.current?.zoomOut()} aria-label="zoom out">−</button>
         </div>
       </div>
-      <div data-map-obstacle className="absolute left-3 bottom-3 max-md:bottom-auto max-md:top-[118px] z-[640] bg-white/95 rounded-full md:rounded-xl shadow px-3 md:px-2.5 py-1.5 max-md:h-9 flex flex-wrap items-center gap-x-2.5 md:gap-x-2 gap-y-1 text-[12px] text-slate-700 md:text-slate-600 max-w-[calc(100%-1.5rem)] max-md:max-w-[calc(100%-4.5rem)] max-md:flex-nowrap" data-testid="legend" hidden={zoom == null || zoom < SUB_ZOOM_MAX}>
+      <div data-map-obstacle className="absolute left-3 bottom-3 max-md:bottom-auto max-md:top-[118px] z-[640] bg-white/95 rounded-full md:rounded-xl shadow px-3 md:px-2.5 py-1.5 max-md:h-9 flex flex-wrap items-center gap-x-2.5 md:gap-x-2 gap-y-1 text-[12px] text-slate-700 md:text-slate-600 max-w-[calc(100%-1.5rem)] max-md:max-w-[calc(100%-4.5rem)] max-md:flex-nowrap" data-testid="legend" hidden={!pro || showCand || zoom == null || zoom < SUB_ZOOM_MAX}>
         {BANDS.map(b => <span key={b.key} className="flex items-center gap-1"><i className="w-2 h-2 rounded-full inline-block" style={{ background: b.color }} />{b.label}</span>)}
         <span className="max-md:hidden flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full inline-block bg-white border-2 border-slate-500" />{t('暂无回报', 'No yield')}</span>
         <span className="max-md:hidden flex items-center gap-1" data-testid="legend-landed"><HouseGlyph />{t('有地', 'Landed')}</span>
-        {pro && <span className="flex items-center gap-1.5 font-semibold text-slate-800"><span className="nl-legend-pin" aria-hidden="true" />{t('新盘', 'New')}</span>}
         <span className="hidden md:inline border-l border-slate-200 pl-2 font-semibold text-slate-700">{metricLabel}</span>
       </div>
     </>
@@ -651,7 +694,7 @@ export default function MapPage() {
     <MapContainer ref={mapRef} center={REGIONS.kv.center} zoom={11.75} zoomSnap={0.25} zoomDelta={0.5} maxZoom={19} minZoom={5} className="absolute inset-0" zoomControl={false} attributionControl>
       <Basemap kind={basemap} />
       <CollisionResolver />
-      <MapEvents onMove={onMove} onFocus={setRegion} onClick={() => { setSelected(null); setSelectedLaunch(null); setLayersOpen(false); setSearching(false) }} />
+      <MapEvents onMove={onMove} onFocus={setRegion} start={start} near={nearPts} onClick={() => { setSelected(null); setLayersOpen(false); setSearching(false) }} />
       {heat && AREAS.map(a => {
         const st = realAreaStats(a.id, rentMode); const v = metric === 'gross' ? st.gross : st.net
         if (v == null) return null
@@ -662,21 +705,21 @@ export default function MapPage() {
         )
       })}
       {basemap === 'map' && <KlHaloLabel enabled />}
-      <DistrictLayer onSelect={r => { setRegion(r); setSelected(null); setSnap('peek') }} onLevel={onRegionLevel} selected={region} padT={TOP_PAD} padB={peekH + 8} />
-      <ClusterGroup ref={clusterRef}>
+      <DistrictLayer prices={!showCand} onSelect={r => { setRegion(r); setSelected(null); setSnap('peek') }} onLevel={onRegionLevel} selected={region} padT={TOP_PAD} padB={peekH + 8} />
+      <ClusterGroup key={pro ? 'pro' : 'simple'} ref={clusterRef}>
         {filtered.filter(onMapOk).map(p => (
-          <Marker key={p.id} position={[p.lat, p.lng]} icon={pillIcon(p, yieldOf(p, rentMode, metric), activeId === p.id)}
+          <Marker key={p.id} position={[p.lat, p.lng]} icon={pillIcon(p, yieldOf(p, rentMode, metric), activeId === p.id, pro)}
+            showPrice={!pro} priceVal={p.price}
             yieldVal={yieldOf(p, rentMode, metric) ?? undefined}
             zIndexOffset={activeId === p.id ? 2000 : Math.round((yieldOf(p, rentMode, metric) ?? 0) * 10)}
             ref={el => { if (el) markerRefs.current[p.id] = el }}
             eventHandlers={{
-              click: e => { L.DomEvent.stopPropagation(e); setSelected(p.id); setSelectedLaunch(null); setSelectedCand(null); setSnap('peek') },
+              click: e => { L.DomEvent.stopPropagation(e); setSelected(p.id); setSelectedCand(null); setSnap('peek') },
               mouseover: () => setHover(p.id), mouseout: () => setHover(null),
             }} />
         ))}
       </ClusterGroup>
-      {showCand && <CandidateMarkers items={mapLaunches.filter(hasLocation)} selectedId={selectedCand} onSelect={id => { setSelected(null); setSelectedLaunch(null); setSelectedCand(id); setSnap('half') }} />}
-      {pro && !showCand && <LaunchMarkers launches={LAUNCHES} selectedId={selectedLaunch} onSelect={id => { setSelected(null); setSelectedCand(null); setSelectedLaunch(id); setSnap('peek') }} />}
+      {showCand && <CandidateMarkers items={mapLaunches.filter(hasLocation)} selectedId={selectedCand} onSelect={id => { setSelected(null); setSelectedCand(id); setSnap('half') }} />}
     </MapContainer>
   )
 
@@ -687,7 +730,7 @@ export default function MapPage() {
     : t(`${listed.length} / 共 ${REAL.length} 个楼盘`, `${listed.length} / ${REAL.length} projects`)
 
   return (
-    <div className="h-full flex flex-col bg-white" style={{ '--peek-h': `${(sel || selectedLaunch || selectedCand) ? PEEK_REGION : peekH}px` }}>
+    <div className="h-full flex flex-col bg-white" style={{ '--peek-h': `${(sel || selectedCand) ? PEEK_REGION : peekH}px` }}>
       <AppNav active="map" className="md:hidden shrink-0" />
       <header className="hidden md:flex h-[72px] shrink-0 items-center gap-2 lg:gap-4 px-6 border-b border-slate-200 bg-white z-[1100] relative">
         <Logo />
@@ -706,10 +749,11 @@ export default function MapPage() {
           <div className="flex items-end justify-between mb-4">
             <div>
               <h2 className="text-[20px] font-bold text-slate-900">{countLabel}</h2>
-              <div className="text-[13px] text-slate-600">{metric === 'gross' ? t('平均毛回报', 'Avg gross yield') : t('平均净回报', 'Avg net yield')} <b className="text-slate-900">{avg.toFixed(2)}%</b> · {t('按成交价或叫价，以及叫租计算', 'Based on sale or asking prices, and asking rents')}</div>
+              {!pro && <div className="text-[13px] text-slate-600">{med.price ? <>{t('地图范围内二手中位价', 'Median resale price in view')} <b className="text-slate-900">{fmtRMk(med.price)}</b> · </> : null}{t('按成交价或叫价', 'From sale or asking prices')}</div>}
+              {pro && <div className="text-[13px] text-slate-600">{metric === 'gross' ? t('平均毛回报', 'Avg gross yield') : t('平均净回报', 'Avg net yield')} <b className="text-slate-900">{avg.toFixed(2)}%</b> · {t('按成交价或叫价，以及叫租计算', 'Based on sale or asking prices, and asking rents')}</div>}
             </div>
             <select value={sort} onChange={e => setSort(e.target.value)} className="rounded-full border border-slate-300 px-3 py-1.5 text-[13px] bg-white" aria-label="sort">
-              {SORTS.map(s => <option key={s.id} value={s.id}>{tl(s)}</option>)}
+              {sorts.map(s => <option key={s.id} value={s.id}>{tl(s)}</option>)}
             </select>
           </div>
           {listBody(false)}
@@ -721,23 +765,18 @@ export default function MapPage() {
           <div className="absolute inset-0 md:inset-4 md:left-0 md:rounded-2xl overflow-hidden">
             {map}
             {mapControls}
-            {!resultsOpen && (sel || selectedLaunch || selectedCand) && (
+            {!resultsOpen && (sel || selectedCand) && (
               <div data-map-obstacle className="absolute z-[1060] left-3 right-3 md:left-auto md:right-4 md:w-[380px] bottom-3 max-md:fixed max-md:bottom-[max(12px,env(safe-area-inset-bottom))]">
                 {selectedCand ? (
                   <MapLaunchPeek p={catalogById(selectedCand)} onClose={() => setSelectedCand(null)} />
-                ) : selectedLaunch ? (
-                  <div className="relative" data-testid="launch-peek">
-                    <button onClick={() => setSelectedLaunch(null)} aria-label="close" className="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-white/95 shadow text-slate-700 text-sm">✕</button>
-                    <LaunchCard p={LAUNCHES.find(l => l.id === selectedLaunch)} selected onSelect={() => {}} variant="peek" />
-                  </div>
                 ) : (
-                  <PeekCard p={sel} metric={metric} rentMode={rentMode} onClose={() => setSelected(null)} pro={pro} />
+                  <PeekCard p={sel} metric={metric} rentMode={rentMode} onClose={() => setSelected(null)} onLoan={() => setLoanOpen(true)} pro={pro} />
                 )}
               </div>
             )}
           </div>
 
-          <div data-map-obstacle className="md:hidden absolute top-0 left-0 right-0 z-[800] pt-3 px-3 pointer-events-none">
+          <div data-map-obstacle className="md:hidden absolute top-0 left-0 right-0 z-[1001] pt-3 px-3 pointer-events-none">
             <div className="flex items-center gap-2 pointer-events-auto">
               <div className="flex-1 min-w-0">{searchBar}</div>
               <ModeSwitch />
@@ -746,9 +785,7 @@ export default function MapPage() {
           </div>
         </div>
 
-        {isMobile && !resultsOpen && !(sel || selectedLaunch || selectedCand) && <BottomSheet snap={snap} setSnap={setSnap} peekH={peekH} head={showCand ? launchHead : asking ? (
-          <div data-testid="loans-question" onPointerDown={e => e.stopPropagation()}><LoansChoice /></div>
-        ) : (
+        {isMobile && !resultsOpen && !(sel || selectedCand) && <BottomSheet snap={snap} setSnap={setSnap} peekH={peekH} head={showCand ? launchHead : (
           <div data-testid="region-card" data-mode={pro ? 'pro' : 'simple'}>
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
@@ -759,18 +796,18 @@ export default function MapPage() {
               {region && <button type="button" data-testid="region-clear" onClick={clearRegion} aria-label={t('清除区域', 'Clear area')} className="shrink-0 w-8 h-8 rounded-full bg-slate-100 text-slate-700 text-[15px]">✕</button>}
             </div>
             {!pro ? (
-              st.n ? (
+              med.price ? (
                 <div className="mt-2 grid grid-cols-2 gap-2" data-testid="region-big">
-                  <div className="rounded-2xl bg-slate-50 px-3 py-2" data-testid="big-earn">
-                    <div className="text-[30px] font-bold leading-none tabular-nums text-[#176b45]">{pct0(st.earnShare)}</div>
-                    <div className="mt-1 text-[12px] text-slate-600 leading-tight">{t(`楼盘每月能赚钱 · 贷款 ${loan.ltv}%`, `earn monthly · ${loan.ltv}% loan`)}</div>
+                  <div className="rounded-2xl bg-slate-50 px-3 py-2" data-testid="big-price">
+                    <div className="text-[28px] font-bold leading-none tabular-nums text-slate-900">{fmtRMk(med.price)}</div>
+                    <div className="mt-1 text-[12px] text-slate-600 leading-tight">{t(`二手中位价 · ${med.n} 个楼盘`, `median resale · ${med.n} projects`)}</div>
                   </div>
-                  <div className="rounded-2xl bg-slate-50 px-3 py-2" data-testid="big-avg">
-                    <div className="text-[30px] font-bold leading-none tabular-nums" style={{ color: yieldBand(st.avg).color }}>{st.avg.toFixed(1)}%</div>
-                    <div className="mt-1 text-[12px] text-slate-600 leading-tight">{t('平均回报', 'average yield')}</div>
+                  <div className="rounded-2xl bg-slate-50 px-3 py-2" data-testid="big-inst">
+                    <div className="text-[28px] font-bold leading-none tabular-nums text-slate-900">{fmtRM(monthlyInstalment(med.price * loan.ltv / 100, loan.rate, loan.years))}</div>
+                    <div className="mt-1 text-[12px] text-slate-600 leading-tight">{t(`这个价的月供 · 贷 ${loan.ltv}%`, `instalment · ${loan.ltv}% loan`)}</div>
                   </div>
                 </div>
-              ) : <div className="mt-2 text-[14px] text-slate-500" data-testid="region-none">{t('这里还没有租金数据', 'No rent data here yet')}</div>
+              ) : <div className="mt-2 text-[14px] text-slate-600" data-testid="region-none">{t(`这里只有 ${med.n} 个楼盘有价格，太少，算不出中位价`, `Only ${med.n} projects here have a price, too few for a median`)}</div>
             ) : (
             <div className="mt-2.5 grid grid-cols-2 gap-2" onPointerDown={e => e.stopPropagation()} data-testid="region-chips">
               {st.n ? (<>
@@ -794,7 +831,7 @@ export default function MapPage() {
           </div>
         )} locked={!pro && !showCand}>
           {showCand && <MapLaunchList items={mapLaunches} onSelect={selectMapLaunch} />}
-          {!showCand && !asking && pro && <>
+          {!showCand && pro && <>
           <AreaRows st={st} loan={loan} />
           {snap !== 'peek' && (
             <div className="relative mb-3 -mx-1">
@@ -805,7 +842,7 @@ export default function MapPage() {
           <div className="flex items-center justify-between mb-3">
             <div className="text-[15px] font-semibold text-slate-900" data-testid="list-count">{t(`${listed.length} 个楼盘`, `${listed.length} projects`)}</div>
             <select value={sort} onChange={e => setSort(e.target.value)} className="rounded-full border border-slate-300 px-3 py-1.5 text-[13px] bg-white" aria-label="sort">
-              {SORTS.map(s => <option key={s.id} value={s.id}>{tl(s)}</option>)}
+              {sorts.map(s => <option key={s.id} value={s.id}>{tl(s)}</option>)}
             </select>
           </div>
           {listBody(true)}
@@ -818,10 +855,10 @@ export default function MapPage() {
         <div className="fixed inset-0 z-[1300] bg-black/40 flex items-end md:items-center justify-center" onClick={() => setFiltersOpen(false)}>
           <div className="bg-white w-full md:w-[520px] rounded-t-3xl md:rounded-3xl p-5 space-y-5 max-h-[85vh] overflow-y-auto" onClick={e => e.stopPropagation()} data-testid="filters-modal">
             <div className="flex items-center justify-between"><h3 className="font-bold text-lg">{t('筛选', 'Filters')}</h3><button onClick={() => setFiltersOpen(false)} className="w-8 h-8 rounded-full hover:bg-slate-100">✕</button></div>
-            <div>
+            {pro && <div>
               <div className="flex justify-between text-sm mb-1"><span>{metric === 'gross' ? t('最低毛回报率', 'Min gross yield') : t('最低净回报率', 'Min net yield')}</span><b>{minYield === 0 ? t('不限', 'Any') : `${minYield.toFixed(1)}%`}</b></div>
               <input type="range" min="0" max="8" step="0.5" value={minYield} onChange={e => setMinYield(+e.target.value)} className="w-full" />
-            </div>
+            </div>}
             <div><div className="text-sm mb-2">{t('类型', 'Type')}</div><div className="flex flex-wrap gap-2">{Object.entries(TYPE_LABEL).map(([k, v]) => <button key={k} className={chip(types.includes(k))} onClick={() => toggleType(k)}>{tl(v)}</button>)}</div></div>
             <div><div className="text-sm mb-2">{t('地契', 'Tenure')}</div><div className="flex flex-wrap gap-2">{[['all', t('全部', 'Any')], ['Freehold', t('永久地契', 'Freehold')], ['Leasehold', t('租赁地契', 'Leasehold')]].map(([k, l]) => <button key={k} className={chip(tenure === k)} onClick={() => setTenure(k)}>{l}</button>)}</div></div>
             <div><div className="text-sm mb-2">{t('价格', 'Price')}</div><div className="flex flex-wrap gap-2">{PRICE_RANGES.map(r => <button key={r.id} className={chip(price === r.id)} onClick={() => setPrice(r.id)}>{tl(r)}</button>)}</div></div>
