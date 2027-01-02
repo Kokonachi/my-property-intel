@@ -93,7 +93,7 @@ export function launchRisks(p, s, { loan, today = new Date() } = {}) {
       id: 'leasehold',
       level: 'medium',
       short: { zh: '99 年地契', en: '99-yr leasehold' },
-      zh: '99 年租赁地契：剩余年期越短，转售和再贷款越难，长期升值通常不如永久地契。',
+      zh: '99 年地契：剩余年期越短，转售和再贷款越难，长期升值通常不如永久地契。',
       en: '99-year leasehold: as the remaining lease shortens, resale and refinancing get harder, and long-run gains usually trail freehold.',
     })
   }

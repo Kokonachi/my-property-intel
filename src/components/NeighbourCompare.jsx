@@ -6,18 +6,15 @@ import { cashVsRent, entryCost } from '../lib/mortgage.js'
 import { fmtRMk } from '../lib/money.js'
 import { launchVerdict } from '../lib/launchVerdict.js'
 import { ownerMonthly } from './CompareTiles.jsx'
-import { Term } from './Term.jsx'
 
 // One accent (amber = this launch), one good (green), one bad (rose). Everything else is slate.
 const AMBER = '#f59e0b'
 const AMBER_INK = '#b45309'
 const GOOD = '#15803d'
-const BAD = '#e11d48'
 const INK = '#0b1220'
 
 const k = n => (n == null ? '—' : Math.abs(n) >= 10000 ? fmtRMk(n).slice(2) : Math.round(n).toLocaleString('en-MY'))
 const money = n => (n == null ? '—' : Math.round(n).toLocaleString('en-MY'))
-const signed = n => (n == null ? '—' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(Math.round(n)).toLocaleString('en-MY')}`)
 const shortName = s => s.replace(/\s*\(.*\)$/, '').replace(/\s+(Bangsar South|Residences?|Serviced Suites|Serviced Residence)$/ig, '').replace(/\s+(Bangsar South|Residences?)$/ig, '').replace(/^Residensi\s+/i, '').replace(/^Pantai\s+/i, '')
 
 /** Completed projects on one psf axis; this launch is the amber pin above the line. */
@@ -146,7 +143,7 @@ function RiskRow({ risks, t, L }) {
   if (!risks.length) return null
   return (
     <div data-testid="risk-list">
-      <h3 className="mb-2 text-[13px] font-semibold text-slate-900">{t('还要留意，点开看说明', 'Also check. Tap for details')}</h3>
+      <h3 className="mb-2 text-[13px] font-semibold text-slate-900">{t('还要留意', 'Also check')}</h3>
       <div className="flex flex-wrap gap-2">
         {risks.map(r => {
           const high = r.level === 'high'
@@ -161,15 +158,6 @@ function RiskRow({ risks, t, L }) {
         })}
       </div>
       {sel && <p className="mt-2 rounded-xl bg-slate-50 px-3 py-2.5 text-[12px] leading-snug text-slate-600" data-testid="risk-detail">{t(sel.zh, sel.en)}</p>}
-    </div>
-  )
-}
-
-function Stat({ value, label, color, testId }) {
-  return (
-    <div className="min-w-0" data-testid={testId}>
-      <div className="text-[30px] font-extrabold leading-none tracking-[-0.03em] tabular-nums" style={{ color }}>{value}</div>
-      <div className="mt-1.5 text-[12px] text-slate-500">{label}</div>
     </div>
   )
 }
@@ -229,13 +217,6 @@ export function NeighbourCompare({ p, s, entry, loan, currentRent, firstHome = f
   return (
     <div className="mt-4 space-y-5" data-testid="neighbour-compare">
       <Verdict v={verdict} risk={top} progress={p.construction_progress_pct} t={t} L={L} />
-      <div className="grid grid-cols-2 gap-4" data-testid="compare-hero">
-        <Stat testId="sum-premium" value={premium == null ? '—' : `${premium >= 0 ? '+' : '−'}${Math.round(Math.abs(premium))}%`} color={premium != null && premium > 0 ? AMBER_INK : GOOD}
-          label={<Term k="psf">{t('每平方尺比同区二手', 'Per sqft vs resale nearby')}</Term>} />
-        <Stat testId="sum-monthly" value={gapMo == null ? '—' : signed(gapMo).replace(/^([+−]?)/, '$1RM')} color={gapMo > 0 ? BAD : GOOD}
-          label={t('每月比买二手多付', 'Per month vs buying resale')} />
-      </div>
-
       {median != null && <PsfStrip launchName={p.name} psf={s.psf} median={median} peers={peers} t={t} />}
 
       <div>
@@ -247,7 +228,7 @@ export function NeighbourCompare({ p, s, entry, loan, currentRent, firstHome = f
       </div>
 
       <RiskRow risks={risks.slice(1)} t={t} L={L} />
-      <p className="text-[12px] leading-snug text-slate-500">{t('二手 = 同区每平方尺成交中位价 × 同样面积，维修等费用假设相同。都是估算，不构成投资建议。', 'Resale = area median sale price per sqft × the same size, with the same running costs assumed. Estimates, not advice.')}</p>
+      <p className="text-[12px] leading-snug text-slate-500">{t('二手按同区成交中位价、同样面积估算。', 'Resale is estimated from the area median sale price for the same size.')}</p>
     </div>
   )
 }

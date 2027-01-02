@@ -92,10 +92,7 @@ function Row({ p }) {
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
               <div className="h-full rounded-full bg-slate-700" style={{ width: `${sold}%` }} />
             </div>
-            <div className="mt-1 flex justify-between text-[12px] tabular-nums text-slate-500">
-              <span>{t(`已售 ${sold}%`, `${sold}% sold`)}</span>
-              <span>{t(`剩 ${p.units_left.toLocaleString()} / ${p.units_total.toLocaleString()} 个单位`, `${p.units_left.toLocaleString()} of ${p.units_total.toLocaleString()} units left`)}</span>
-            </div>
+            <div className="mt-1 text-right text-[12px] tabular-nums text-slate-500">{t(`剩 ${p.units_left.toLocaleString()} / ${p.units_total.toLocaleString()}`, `${p.units_left.toLocaleString()} of ${p.units_total.toLocaleString()} left`)}</div>
           </div>
         )}
       </a>
@@ -158,13 +155,16 @@ export function CatalogSearch({ c }) {
         placeholder={t('搜索楼盘名或地区，例如蕉赖', 'Search a project or area, e.g. Cheras')}
         className="h-11 w-full rounded-xl bg-slate-50 px-3 text-[16px] sm:text-[14px] ring-1 ring-slate-200 placeholder:text-slate-500" data-testid="all-search" />
       <div className="flex flex-wrap items-center gap-1.5">
-        <Chip on={f.state === 'all'} onClick={() => set({ state: 'all' })}>{t('全部', 'All')}</Chip>
-        <Chip on={f.state === 'kl'} onClick={() => set({ state: 'kl' })} testid="state-kl">{t('吉隆坡', 'KL')}</Chip>
-        <Chip on={f.state === 'sel'} onClick={() => set({ state: 'sel' })}>{t('雪兰莪', 'Selangor')}</Chip>
+        <Chip on={f.state === 'all'} onClick={() => set({ state: 'all' })}>{t('全部', 'All')} {ALL.length}</Chip>
+        <Chip on={f.state === 'kl'} onClick={() => set({ state: 'kl' })} testid="state-kl">{t('吉隆坡', 'KL')} {N_KL}</Chip>
+        <Chip on={f.state === 'sel'} onClick={() => set({ state: 'sel' })}>{t('雪兰莪', 'Selangor')} {ALL.length - N_KL}</Chip>
+      </div>
+      <div className={`flex items-center justify-between gap-3 text-[13px] -mt-2 ${open || c.active ? '' : '-mb-5'}`}>
         <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} data-testid="more-filters"
-          className="ml-auto h-11 sm:h-9 shrink-0 px-1 text-[13px] font-semibold text-blue-700">
+          className="h-11 sm:h-9 shrink-0 text-[13px] font-semibold text-blue-700">
           {t('价格和交房', 'Price & ready year')}{extra ? ` (${extra})` : ''} {open ? '▴' : '▾'}
         </button>
+        {!c.active && <a href="#/map?launches=1" data-testid="all-to-map" className="shrink-0 whitespace-nowrap py-3 font-semibold text-blue-700">{t(`地图上看 ${N_MAPPED} 个 →`, `See ${N_MAPPED} on the map →`)}</a>}
       </div>
       {open && (
         <div className="space-y-3 border-t border-slate-100 pt-3" data-testid="filter-panel">
@@ -175,15 +175,13 @@ export function CatalogSearch({ c }) {
           </>)}
         </div>
       )}
-      <div className="flex items-center justify-between gap-3 text-[13px] text-slate-600">
+      <div className={`flex items-center justify-between gap-3 text-[13px] text-slate-600 ${c.active ? '' : 'sr-only'}`}>
         <span data-testid="all-count" aria-live="polite">
-          {c.active
-            ? t(`找到 ${c.total} 个新盘`, `${c.total} ${c.total === 1 ? 'launch' : 'launches'} found`)
-            : t(`共 ${ALL.length} 个：吉隆坡 ${N_KL} · 雪兰莪 ${ALL.length - N_KL}`, `KL ${N_KL} · Selangor ${ALL.length - N_KL}`)}
+          {c.active ? t(`找到 ${c.total} 个新盘`, `${c.total} ${c.total === 1 ? 'launch' : 'launches'} found`) : null}
         </span>
         {c.active
           ? <button type="button" onClick={c.clear} className="-my-3 py-3 font-semibold text-blue-700" data-testid="clear-filters">{t('清除', 'Clear')}</button>
-          : <a href="#/map?launches=1" data-testid="all-to-map" className="-my-3 shrink-0 whitespace-nowrap py-3 font-semibold text-blue-700">{t(`地图上看 ${N_MAPPED} 个 →`, `See ${N_MAPPED} on the map →`)}</a>}
+          : null}
       </div>
     </section>
   )

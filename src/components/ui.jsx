@@ -29,14 +29,19 @@ export function LegalLinks({ className = 'flex items-center justify-center gap-4
   )
 }
 
-export function Footer() {
-  const { t } = useLang()
+// Each page says only what applies to it: 'estimate' for new launches, 'yield' where rent and yield are shown, nothing elsewhere.
+// Map and photo credits sit on the map and the photos themselves.
+const FOOT_NOTE = {
+  estimate: { zh: '都是估算，仅供参考，不构成投资建议。', en: 'Estimates for reference only. Not investment advice.' },
+  yield: { zh: '都是估算，仅供参考，不构成投资建议。租金用叫租，有地住宅按同区估算；净回报的费用是假设。', en: 'Estimates for reference only. Not investment advice. Rents are asking rents, area-level for landed homes; net-yield costs are assumed.' },
+}
+
+export function Footer({ note = null }) {
+  const { L } = useLang()
   return (
-    <footer className="text-[12px] text-slate-600 leading-relaxed px-4 py-6 text-center">
-      {t('※ 数据整理自公开资料，仅供参考（房价用成交中位价，部分吉隆坡楼盘用同面积叫价；租金用叫租，有地住宅为区域同类房源估算）。净回报中的管理费、空置、门牌税等为估算假设。叫租不等于实际租金，不构成投资建议。',
-        '※ Compiled from public information, for reference only (prices are transacted medians, or same-size asking prices for some KL projects; rents are asking rents; landed rents are area-level estimates). Net-yield costs (maintenance, vacancy, assessment etc.) are estimated assumptions. Asking rents are not achieved rents. Not investment advice.')}
-      {' '}Map © OpenFreeMap / OpenMapTiles / OpenStreetMap contributors; imagery © Esri.
-      <LegalLinks className="flex items-center justify-center gap-4 text-[12px] text-slate-600 mt-3" />
+    <footer className="text-[12px] text-slate-600 leading-relaxed px-4 py-6 text-center" data-testid="footer">
+      {note && <p className="mb-3" data-testid="footer-note">{L(FOOT_NOTE[note])}</p>}
+      <LegalLinks />
     </footer>
   )
 }

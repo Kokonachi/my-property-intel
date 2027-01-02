@@ -186,12 +186,12 @@ function NightScene({ base, plan, loanAmt, loan, extra, setExtra, shareUrl }) {
         </div>
 
         <p className="mt-3 text-[13px] sm:text-[14px] leading-snug text-[#dbe5f5]">
-          {t('一层楼是一年房贷，亮灯的窗是还掉的本金。', 'Each floor is one loan year. Lit windows are principal repaid. ')}
-          {half > 1 && t(`要到第 ${half} 年，还的钱才有一半以上是本金。`, `It takes until year ${half} for principal to make up half of what you pay.`)}
+          {t('一层楼 = 一年，亮灯 = 已还本金。', 'One floor = one year. Lit = principal repaid. ')}
+          {half > 1 && t(`第 ${half} 年起，还的才多半是本金。`, `From year ${half}, most of what you pay is principal.`)}
         </p>
 
         <div className="mt-5 rounded-2xl bg-[#0b1526] p-3.5 sm:p-4" data-testid="loan-extra">
-          <h2 className="text-[16px] font-semibold">{t('每月多还一点，能少供几层楼？', 'Pay a little extra: how many floors go?')}</h2>
+          <h2 className="text-[16px] font-semibold">{t('每月多还（RM），能少供几层楼？', 'Pay extra each month (RM): how many floors go?')}</h2>
           <div className="mt-2.5 grid grid-cols-5 gap-1.5" role="radiogroup" aria-label={t('每月多还', 'Extra each month')}>
             {EXTRAS.map(v => (
               <button key={v} type="button" role="radio" aria-checked={extra === v} data-testid={`extra-${v}`} onClick={() => setExtra(v)}
@@ -200,11 +200,11 @@ function NightScene({ base, plan, loanAmt, loan, extra, setExtra, shareUrl }) {
               </button>
             ))}
           </div>
-          <p className="mt-2.5 min-h-[2.6em] text-[14px] leading-snug text-[#dbe5f5] tabular-nums" aria-live="polite" data-testid="extra-result">
+          <p className={`text-[14px] leading-snug text-[#dbe5f5] tabular-nums ${savedMonths > 0 ? 'mt-2.5' : ''}`} aria-live="polite" data-testid="extra-result">
             {savedMonths > 0
               ? t(<>早 <b className="text-[#7be0b8]">{duration(savedMonths, t)}</b>还清，省利息 <b className="text-[#7be0b8]">{rm(savedInterest)}</b>。绿色虚线就是不用供的楼层。</>,
                 <>Done <b className="text-[#7be0b8]">{duration(savedMonths, t)}</b> sooner, saving <b className="text-[#7be0b8]">{rm(savedInterest)}</b> in interest. The green dashed floors are gone.</>)
-              : t('选一个金额（RM/月），看楼顶哪几层会消失。', 'Pick an amount (RM a month) and watch floors come off the top.')}
+              : null}
           </p>
         </div>
 
@@ -258,7 +258,7 @@ function AffordCard({ inst, price, loan, setPrice }) {
           )}
           <p className="mt-3 text-[12px] leading-snug text-slate-500">{t('一般参考，不是银行审批标准。银行还会把车贷、信用卡和其他贷款算进去。', 'A general guide, not a bank approval rule. Banks also count car loans, credit cards and other debts.')}</p>
         </>
-      ) : <p className="mt-2 text-[14px] leading-snug text-slate-600">{t('填月薪，看月供占多少，以及适合你的房价上限。只存在你的手机或电脑里。', 'Enter your salary to see the share this takes and a price ceiling that suits you. It stays on your device.')}</p>}
+      ) : <p className="mt-2 text-[14px] leading-snug text-slate-600">{t('只存在你的手机或电脑里。', 'It stays on your device.')}</p>}
     </section>
   )
 }
@@ -290,7 +290,7 @@ function RentCard({ price, loan }) {
           <p className="mt-2 text-[12px] leading-snug text-slate-500">{t('持有成本按每年空置 1 个月、门牌税为年租 4%、地税和保险每年 RM250 估算，加上你填的管理费。未扣所得税。',
             'Holding costs assume one vacant month a year, assessment at 4% of annual rent, RM250 a year for quit rent and insurance, plus your maintenance figure. Before income tax.')}</p>
         </>
-      ) : <p className="mt-2 text-[14px] leading-snug text-slate-600">{t('填预计月租，直接看每月是赚还是要补。', 'Enter the expected rent to see whether you gain or top up each month.')}</p>}
+      ) : null}
     </section>
   )
 }
@@ -319,8 +319,8 @@ function CashCard({ price, loanAmt, size, setSize }) {
         </div>
       </dl>
       <p className="mt-2 text-[12px] leading-snug text-slate-500">
-        {t(`装修按每平方尺 RM${RENO_PSF} 预留，和楼盘页同一套算法。不含估价费；外国买家印花税更高。`,
-          `Renovation is set aside at RM${RENO_PSF} per sqft, the same method as the project pages. Excludes valuation fees; foreign buyers pay higher duty.`)}
+        {t(`装修按每平方尺 RM${RENO_PSF} 算。不含估价费；外国买家印花税更高。`,
+          `Renovation at RM${RENO_PSF} per sqft. Excludes valuation fees; foreign buyers pay higher duty.`)}
       </p>
     </section>
   )
@@ -334,7 +334,7 @@ function RateCard({ loanAmt, loan }) {
   return (
     <section className={card} data-testid="loan-rates">
       <h2 className="text-[18px] font-semibold text-slate-900">{t('如果利率变了？', 'What if rates move?')}</h2>
-      <p className="mt-1 text-[13px] leading-snug text-slate-600">{t('大多数房贷是浮动利率，国家银行加息，月供会跟着涨。', 'Most home loans float, so your instalment rises when Bank Negara raises its rate.')}</p>
+      <p className="mt-1 text-[13px] leading-snug text-slate-600">{t('多数房贷利率会浮动。', 'Most home loan rates float.')}</p>
       <table className="mt-2.5 w-full text-[14px] tabular-nums">
         <thead><tr className="text-left text-[12px] text-slate-500"><th className="py-1.5 font-medium">{t('利率', 'Rate')}</th><th className="py-1.5 text-right font-medium">{t('月供', 'Instalment')}</th><th className="py-1.5 text-right font-medium">{t('每月相差', 'Difference')}</th></tr></thead>
         <tbody>
@@ -367,7 +367,7 @@ function MatchCard({ price, loan, setPrice }) {
       <h2 className="text-[18px] font-semibold text-slate-900">{t('这个预算，能看哪些新盘？', 'Which new launches fit this budget?')}</h2>
       {top.length ? (
         <>
-          <p className="mt-1 text-[13px] leading-snug text-slate-600">{t(`吉隆坡和雪兰莪有 ${n} 个新盘户型起价不超过 ${rm(price)}，这几个最接近：`, `${n} new-launch options in KL and Selangor start at or below ${rm(price)}. The closest:`)}</p>
+          <p className="mt-1 text-[13px] leading-snug text-slate-600">{t(`${n} 个新盘起价在 ${rm(price)} 内，最接近的：`, `${n} launches start within ${rm(price)}. The closest:`)}</p>
           <ul className="mt-2 divide-y divide-slate-100">
             {top.map(p => (
               <li key={p.id} className="flex items-center justify-between gap-3 py-2.5">
@@ -466,8 +466,8 @@ export default function LoanCalculator() {
           </div>
         </div>
         <p className="px-1 text-[12px] leading-relaxed text-slate-500 lg:col-start-1">
-          {t('按每月还款额固定（reducing balance）估算，不是银行报价。提前还款的效果假设多还的钱立刻抵本金；灵活房贷（flexi）通常可以，普通定期房贷请先问银行。',
-            'Estimated on a reducing-balance loan; not a bank offer. Savings from paying extra assume it reduces principal straight away. Flexi loans usually do this; with a basic term loan, ask your bank first.')}
+          {t('估算，不是银行报价，也不构成投资建议。多还的钱假设立刻抵本金；普通房贷请先问银行可不可以。',
+            'An estimate, not a bank offer or investment advice. Paying extra is assumed to cut principal straight away; with a basic term loan, ask your bank first.')}
         </p>
       </main>
       <Footer />

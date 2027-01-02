@@ -39,7 +39,7 @@ function Comment({ r, agent, busy, act }) {
         <div className="mt-3 rounded-lg bg-rose-50 p-3 ring-1 ring-rose-200" role="group">
           <p className="text-[14px] text-rose-950">{isUser(r)
             ? t('隐藏后网站上看不到这条评论。之后可以恢复。', 'This comment will no longer show on the site. You can restore it later.')
-            : t(`隐藏后买家看不到这条评语，并扣中介 ${-hideDelta(r)} 分。之后可以恢复。`, `Buyers will not see this comment and the agent loses ${-hideDelta(r)} points. You can restore it later.`)}</p>
+            : t(`隐藏后买家看不到这条评论，并扣中介 ${-hideDelta(r)} 分。之后可以恢复。`, `Buyers will not see this comment and the agent loses ${-hideDelta(r)} points. You can restore it later.`)}</p>
           <div className="mt-2.5 flex gap-2"><Btn v="dangerSolid" autoFocus disabled={busy} onClick={() => run('hide')} data-testid="admin-hide-confirm">{t('隐藏这条', 'Hide it')}</Btn><Btn v="quiet" onClick={() => setAsking(false)}>{t('取消', 'Cancel')}</Btn></div>
         </div>
       ) : (
@@ -70,7 +70,7 @@ export function Comments({ reviews, agents, agentId, busy, act }) {
       <div className="mx-auto max-w-[860px] px-4 py-4 sm:px-6 lg:py-6">
         <div className="space-y-2.5">
           <Search value={q} onChange={setQ} label={t('搜索楼盘、姓名或内容', 'Search project, name or text')} testid="admin-review-search" />
-          <Filters label={t('筛选评语', 'Filter comments')} value={filter} onChange={setFilter} items={Object.keys(tests).map(k => [k, names[k], base.filter(tests[k]).length])} />
+          <Filters label={t('筛选评论', 'Filter comments')} value={filter} onChange={setFilter} items={Object.keys(tests).map(k => [k, names[k], base.filter(tests[k]).length])} />
           {agentId && <a href="#/admin?view=reviews" className={btn('neutral')}>{t(`只看 ${only?.name || agentId}`, `Only ${only?.name || agentId}`)}<IcX size={14} /><span className="sr-only">{t('清除筛选', 'Clear filter')}</span></a>}
         </div>
         {list.length ? <ul className="mt-2 divide-y divide-slate-200">{list.map(r => <Comment key={r.id} r={r} agent={byId.get(r.agent_id)} busy={busy} act={act} />)}</ul>

@@ -8,7 +8,7 @@ import UnitRentals from '../components/UnitRentals.jsx'
 import AgentReviews from '../components/AgentReviews.jsx'
 import { NoteChip } from '../components/NoteChip.jsx'
 import { useLang } from '../lib/i18n.jsx'
-import { typRentPsf, AREA_RENT_PSF } from '../data/launches.js'
+import { typRentPsf } from '../data/launches.js'
 import { typYields, workingPrice } from '../lib/launchYield.js'
 import { fmtRM } from '../data/properties.js'
 import { REAL_META } from '../data/real.js'
@@ -21,6 +21,7 @@ import { cashVsRent, entryCost } from '../lib/mortgage.js'
 import { SalaryBox } from '../components/SalaryBox.jsx'
 import { NextSteps } from '../components/NextSteps.jsx'
 import { Term } from '../components/Term.jsx'
+import { launchRisks } from '../lib/launchRisk.js'
 import { HOME_HASH, backTo } from '../lib/nav.js'
 import { catalogByDetail } from '../data/launchCatalog.js'
 import { EntryFacts, EntryStack, BuyVsRent } from '../components/CompareTiles.jsx'
@@ -86,7 +87,7 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
         </div>
         {list ? (
           <div className="text-right shrink-0">
-            <div className="text-[12px] text-slate-500">{discounted ? t('折后价', 'After discount') : t('表价起', 'List from')}</div>
+            <div className="text-[12px] text-slate-500">{discounted ? t('折后价', 'After discount') : t('起价', 'Price from')}</div>
             <div className="text-[16px] font-semibold text-slate-900 tabular-nums leading-tight">{rm(discounted ? after : list)}</div>
             {discounted ? <div className="text-[12px] text-slate-500 tabular-nums line-through">{rm(list)}</div> : null}
             {!discounted && typ.price_to && typ.price_to !== list ? (
@@ -94,7 +95,7 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
             ) : null}
           </div>
         ) : (
-          <div className="text-right shrink-0 text-[12px] text-slate-500">{t('暂无表价', 'No list price')}</div>
+          <div className="text-right shrink-0 text-[12px] text-slate-500">{t('暂无起价', 'No starting price')}</div>
         )}
       </div>
 
@@ -103,7 +104,7 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
       )}
       {thin && impliedRent ? (
         <div className="mt-3 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[12px] leading-snug text-amber-900 ring-1 ring-amber-200" data-testid={`rent-estimated-${typ.id}`}>
-          {t(`租金 ${rm(impliedRent)}/月是推算：附近同面积租盘不足，改用区域中位租金，每平方尺 RM${psf.toFixed(2)}。小户型每尺租金通常更高，这个数字可能偏低。`,
+          {t(`租金 ${rm(impliedRent)}/月是推算：附近同面积出租广告不足，改用区域中位租金，每平方尺 RM${psf.toFixed(2)}。小户型每尺租金通常更高，这个数字可能偏低。`,
             `Rent ${rm(impliedRent)}/mo is estimated: too few same-size ads nearby, so the area median of RM${psf.toFixed(2)} psf is used. Small units usually rent for more per sqft, so this may be low.`)}
           {band?.listings?.length
             ? t(` 最近的一则：${band.listings[0].project} ${band.listings[0].size} sqft，叫租 ${rm(band.listings[0].rent)}/月。`,
@@ -112,7 +113,7 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
         </div>
       ) : null}
       {v?.inst != null && (
-        <BuyVsRent className="mt-3" compact v={v} currentRent={currentRent} />
+        <BuyVsRent className="mt-3" compact bare v={v} currentRent={currentRent} />
       )}
 
       <div className="mt-3">
@@ -146,7 +147,7 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
               <label className={`flex-[1.3] min-w-[10rem] rounded-xl border bg-white px-3 py-2 ${d.mode === 'price' || !list ? 'border-slate-900' : 'border-slate-200'}`}>
                 <div className="text-[12px] text-slate-500">{t('折后价（RM）', 'Net price (RM)')}</div>
                 <input inputMode="decimal" data-testid={`disc-price-${typ.id}`} className="w-full bg-transparent outline-none font-semibold tabular-nums"
-                  placeholder={list ? t(`表价 ${list.toLocaleString('en-MY')}`, `List ${list.toLocaleString('en-MY')}`) : t('例如 850000', 'e.g. 850000')}
+                  placeholder={list ? t(`起价 ${list.toLocaleString('en-MY')}`, `From ${list.toLocaleString('en-MY')}`) : t('例如 850000', 'e.g. 850000')}
                   value={d.mode === 'price' ? d.price : (discounted && after ? String(Math.round(after)) : '')}
                   onChange={e => onChange({ mode: 'price', price: e.target.value, pct: '' })} />
               </label>
@@ -177,11 +178,10 @@ export default function LaunchDetail({ p }) {
   const entry = entryCostOf(scored, firstHome)
   const selTyp = selTypId ?? scored.typ?.id ?? p.typologies[0]?.id
   const selRow = p.typologies.find(ty => ty.id === selTyp)
-  const selPrice = selRow?.price_from
 
   const tenureLabel = /freehold/i.test(p.tenure)
     ? t('永久地契', 'Freehold')
-    : t('99年租契', p.tenure_short || '99-year leasehold')
+    : t('99 年地契', p.tenure_short || '99-year leasehold')
   const metaLine = [t(p.area_zh, p.area_en) || p.area_en, shortLabel(t(p.property_type_zh, p.property_type)), tenureLabel].filter(Boolean).join(' · ')
   const transitName = p.transit?.[0] ? shortLabel(t(p.transit[0].zh, p.transit[0].en)) : null
   const transitM = p.kerinchi_lrt?.official_m || (typeof p.transit?.[0]?.official_m === 'number' ? p.transit[0].official_m : null)
@@ -197,13 +197,14 @@ export default function LaunchDetail({ p }) {
     : null
 
   const facts = [
-    { label: t('地契', 'Tenure'), value: tenureLabel },
-    { label: t('交房', 'Handover / VP'), value: t(`${p.expected_completion_year} 年`, String(p.expected_completion_year)) },
+    // Tenure is in the line under the name; handover is in the comparison table when there is one.
+    scored.v && scored.typ ? null : { label: t('交房', 'Handover'), value: t(`${p.expected_completion_year} 年`, String(p.expected_completion_year)) },
     unitsValue ? { label: t('单位数', 'Units'), value: unitsValue } : null,
     p.maint_psf != null ? { label: t('管理费', 'Maintenance'), value: t(`每平方尺 RM${p.maint_psf.toFixed(2)}/月`, `RM${p.maint_psf.toFixed(2)} psf/mo`) } : null,
     transitValue ? { label: t('轨道交通', 'Transit'), value: transitValue } : null,
     midValleyValue ? { label: t('到 Mid Valley', 'To Mid Valley'), value: midValleyValue } : null,
-    p.construction_progress_pct != null ? { label: t('开工进度', 'Construction'), value: `${p.construction_progress_pct}%` } : null,
+    // Shown in the risk box when the delay is the top risk.
+    p.construction_progress_pct != null && !(scored.v && launchRisks(p, scored, { loan })[0]?.id === 'extension') ? { label: t('开工进度', 'Construction'), value: `${p.construction_progress_pct}%` } : null,
   ].filter(Boolean)
 
   const loanFor = ty => (ty?.price_from ? `#/loan?p=${ty.price_from}${ty.size ? `&s=${ty.size}` : ''}&n=${encodeURIComponent(p.id)}` : null)
@@ -288,13 +289,13 @@ export default function LaunchDetail({ p }) {
               )}
               {p.bumi_discount_pct ? (
                 <NoteChip testId="bumi-discount" label={t(`土著折扣 ${p.bumi_discount_pct}%`, `Bumi discount ${p.bumi_discount_pct}%`)}>
-                  {t(`官已公布土著折扣 ${p.bumi_discount_pct}%（须符合资格），和下面你自己填的销售折扣不是同一回事，不会自动套用。`,
+                  {t(`已公布土著折扣 ${p.bumi_discount_pct}%（须符合资格），和下面你自己填的销售折扣不是同一回事，不会自动套用。`,
                     `A published Bumiputera discount of ${p.bumi_discount_pct}% (eligibility rules apply) is separate from the user-entered sales discount below, and is not applied automatically.`)}
                 </NoteChip>
               ) : null}
               {!p.maint_is_published && p.maint_psf != null ? (
                 <NoteChip testId="maint-note" label={t('管理费为假设', 'Assumed maintenance')}>
-                  {t(`管理费每平方尺每月 RM${p.maint_psf.toFixed(2)} 是假设，发展商没有公布，用孟沙南已建成楼盘的假设。`, `RM${p.maint_psf.toFixed(2)} psf/mo is not published; this uses the Bangsar South assumption.`)}
+                  {t(`管理费每平方尺每月 RM${p.maint_psf.toFixed(2)} 是假设，开发商没有公布，用孟沙南已建成楼盘的假设。`, `RM${p.maint_psf.toFixed(2)} psf/mo is not published; this uses the Bangsar South assumption.`)}
                 </NoteChip>
               ) : null}
             </div>
@@ -306,11 +307,6 @@ export default function LaunchDetail({ p }) {
         )}
 
         <LoanAssumptionsBar end={<FirstBuyerNote compact />} />
-        {selPrice ? (
-          <a href={loanFor(selRow)} data-testid="to-loan" className="block px-1 py-3 -my-2 text-[13px] font-semibold text-blue-700 hover:underline">
-            {t(`用 ${fmtRM(selPrice)} 算完整房贷：利息、多还能省多少 →`, `Full loan breakdown at ${fmtRM(selPrice)}: interest and overpaying →`)}
-          </a>
-        ) : null}
 
         <h2 className="pt-1 text-[15px] font-semibold text-slate-900">{t('各户型的入场现金', 'Cash to enter by unit type')}</h2>
         <div className="-mx-3 px-3 sm:mx-0 sm:px-0 flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label={t('户型', 'Unit types')} data-testid="typ-tabs">
@@ -370,45 +366,21 @@ export default function LaunchDetail({ p }) {
               </p>
             ) : null}
             <ul className="mt-3 space-y-1.5 list-disc pl-5">
-              <li>{t('参考毛回报 = 同面积段叫租中位（每平方尺）× 户型面积 × 12 ÷ 表价。净回报沿用现有算法：减去约 1 个月空置、门牌税（年租 4%）、管理费、地税和保险（公寓按每年 RM250 估）。',
-                'Indicative gross = size-band median asking rent psf × typ size × 12 ÷ list price. Net yield uses the existing method: subtract about one month of vacancy, assessment tax (4% of annual rent), maintenance, and quit rent plus insurance (RM250/year for strata).')}</li>
-              <li>{t('参考毛回报用的是附近已建成楼盘、接近同一面积的叫租中位数，不是地图上“每条租盘各自算完再取中位”的方法，也不能当成交房后的实际租金。', 'Indicative gross uses the median asking rent psf of nearby completed projects in the same size band. It is not the live map’s per-listing median, and it is not achieved rent after handover.')}</li>
-              <li>{t(p.maint_source_zh || p.maint_source, p.maint_source)}</li>
-              <li>{t('可比样本已去掉安卡莎布里组屋（租金每平方尺约 RM1.88，和这类新盘不可比），KL Gateway / Suezcap 的重复广告只计一次。', 'Angkasapuri low-cost flats (about RM1.88 psf) are excluded; duplicate ads under the KL Gateway / Suezcap records are counted once.')}</li>
-              <li>{t('开发商给的议价折扣通常不会挂在网上。本页数字默认是表价；只有你填了销售报价之后，折扣后的回报和月供才会按折后价重算。', 'Negotiated developer discounts are rarely listed online. Figures default to the list price; after-discount yields and instalments appear only after you enter a sales quote.')}</li>
-              <li>{t('月供用等额本息公式，贷款成数默认 90%，可在 50%–90% 之间改，首页、地图小窗和本页共用。年利率默认 4.3%、年期默认 35 年，可在本页修改。国行 2026 年 11 月 5 日维持隔夜政策利率 2.75%，各银行标准化基准利率（SBR）同为 2.75%。4.3% 是目前市面常见浮动房贷（约 4.10–4.75%）的中间假设，不是银行批复利率；投资客贷款可能更高。年期通常会受年龄上限（多为 70 岁）限制。租金是叫租估算，不是交房后的实收租金。',
-                'The instalment uses a standard amortising formula. Loan percentage defaults to 90% and can be set from 50% to 90%; the same value is shared on the home list, the map panel and this page. Interest defaults to 4.3% p.a. over 35 years, editable here. Bank Negara held the OPR at 2.75% on 5 Nov 2026, so every bank’s SBR is 2.75%. 4.3% is a mid-market assumption among advertised floating packages in November 2026 (about 4.10–4.75%), not a bank offer; investor loans can be higher. Tenure is often capped by age (commonly 70). Rent is an asking-rent estimate, not achieved rent after handover.')}</li>
-              <li>{t('入场现金 = 首付 + 买卖合约和贷款协议印花税 + 律师费（按常见律师收费表估算，并加上 8% 服务税）+ 按每平方尺 RM40 预留的装修。这些都是估算。',
-                'Cash to enter = down payment + SPA and loan-agreement stamp duty + legal fees (estimated on the commonly published solicitors’ scale, plus 8% SST) + a RM40 per sqft renovation allowance. These are estimates.')}</li>
-              <li>{t('地图上显示的楼盘回报分满分 10 分，只看楼盘本身：租售比（参考毛回报）最多 4 分（3% 得 0 分，6% 或以上得满分），与同区域已建成楼盘毛回报中位相比最多 2 分（不含组屋和租盘少于 3 则的楼盘；持平得 1 分，高或低 2 个百分点到满分或 0 分），可比租盘样本数量最多 1 分（同面积段 20 则以上得满分，样本不足改用区域中位则只得 0.2 分），合计换算成 10 分。它不随你的贷款成数变化：你借多少影响的是每月现金流。评分用表价，不会编造缺失的价格或租金。',
-                'The project score shown on the map is out of 10 and describes the project only: up to 4 points for rent-to-price (indicative gross; 3% scores 0, 6% or more scores 4), up to 2 points versus the area’s completed-project median gross yield (excluding low-cost flats and projects with fewer than 3 rent ads; in line scores 1, ±2 percentage points reach 2 or 0), and up to 1 point for comparable-rent sample size (a size band of 20+ ads scores 1; an area-median fallback scores 0.2), scaled to 10. It does not move with your loan percentage: how much you borrow changes the monthly cash flow. The score uses the list price. Missing prices or rents are not invented.')}</li>
-              <li>{t('交房前利息：假设银行按施工进度放款，已完成的部分现在就放，其余到交房前平均放出，所以平均欠款 ≈ 贷款 ×（进度 +（1 − 进度）÷ 2）。这是粗估，实际按发展商的进度款时间表。',
-                'Interest before handover: the bank is assumed to release the loan with construction — what is built now is drawn now, the rest evenly until handover — so the average balance ≈ loan × (progress + (1 − progress) ÷ 2). A rough estimate; the developer’s billing schedule decides the real figure.')}</li>
+              <li>{t('入场现金 = 首付 + 印花税（买卖合约和贷款协议）+ 律师费（按常见收费表估算，加 8% 服务税）+ 装修（每平方尺 RM40）。不含银行手续费和家具。',
+                'Cash to enter = down payment + stamp duty (SPA and loan agreement) + legal fees (common scale, plus 8% SST) + renovation (RM40 per sqft). Bank fees and furniture are not included.')}</li>
+              <li>{t('月供按贷款成数、年利率和年期算，默认 90%、4.3%、35 年，都可以改。4.3% 是目前常见浮动房贷（约 4.10–4.75%，2026 年 11 月）的中间值，不是银行批复利率。年期多半不能超过 70 岁。',
+                'The instalment comes from the loan share, rate and tenure: 90%, 4.3% and 35 years by default, all editable. 4.3% is the middle of common floating packages (about 4.10–4.75%, November 2026), not a bank offer. Most loans must end by age 70.')}</li>
+              <li>{t('月供里的本金等于存进房子里，真正花掉的是利息和杂费。首付本来可以赚的利息没有算进去。',
+                'Principal in the instalment stays in the home; what you actually spend is interest and fees. Returns the down payment could have earned elsewhere are not counted.')}</li>
+              <li>{t('交房前利息：假设银行按施工进度放款，已完成的部分现在放，其余到交房前平均放出。这是粗估，实际按开发商的进度款时间表。',
+                'Interest before handover assumes the bank releases the loan with construction: what is built is drawn now, the rest evenly until handover. A rough estimate; the developer’s billing schedule decides the real figure.')}</li>
+              <li>{t('数字默认用起价；填了销售报价，才按折后价重算。', 'Figures use the starting price; they switch to the discounted price once you enter a sales quote.')}</li>
+              <li>{t('租金按附近同面积出租广告的中位数估算，不是交房后的实收租金。毛回报 = 一年租金 ÷ 价格，填折扣后才显示。',
+                'Rent is the median of nearby same-size ads, not achieved rent after handover. Gross yield = a year of rent ÷ price, shown once you enter a discount.')}</li>
+              <li>{t(p.maint_source_zh, p.maint_source)}</li>
+              {(p.data_notes || []).map(n => <li key={n.en}>{t(n.zh, n.en)}</li>)}
             </ul>
-                        {(p.render?.credit_zh || p.developer_note || p.handover_note || p.handover_note_zh || p.total_units_note || p.total_units_note_zh || p.abdullah_hukum || p.transit?.[0] || p.mid_valley || p.title_note) && (
-              <div className="text-[12px] text-slate-500 space-y-1.5">
-                {p.render?.credit_zh ? <p>{t('效果图', 'Render')}: {t(p.render.credit_zh, p.render.credit_en)}</p> : null}
-                {p.developer_note ? <p>{t('开发商主体是 Kumpulan Gapadu Sdn Bhd，母公司为 Malton Berhad。官网和销售邮箱用的是 Malton 名义。', p.developer_note)}</p> : null}
-                {(p.handover_note_zh || p.handover_note) ? <p>{t('交房', 'Handover')}: {t(p.handover_note_zh || p.handover_note, p.handover_note)}</p> : null}
-                {(p.total_units_note || p.total_units_note_zh) ? <p>{t(p.total_units_note_zh || p.total_units_note, p.total_units_note)}</p> : null}
-                {p.transit?.[0] ? <p>{t('轨道交通', 'Transit')}: {t(p.transit[0].zh, p.transit[0].en)}{p.transit[0].official ? ` · ${p.transit[0].official}` : ''}</p> : null}
-                {p.abdullah_hukum ? <p>{t('到 Abdullah Hukum LRT：官网写 3.8 km，公开新盘清单写 1.0 km，这里以官网为准并记下差异。', p.abdullah_hukum.note)}</p> : null}
-                {p.mid_valley ? <p>{t('到 Mid Valley', 'To Mid Valley')}: {t(p.mid_valley.zh, p.mid_valley.en)}{p.mid_valley.source ? ` · ${p.mid_valley.source}` : ''}</p> : null}
-                {p.title_note ? <p>{p.title_note}</p> : null}
-              </div>
-            )}
-            {pricedTyp && <p className="text-[12px] text-slate-500">{t(`区域楼盘租金中位（不含组屋）为每平方尺 RM${AREA_RENT_PSF.toFixed(2)}，仅作对照，户型回报优先用同面积段。`, `The area project-median rent (excluding flats) is RM${AREA_RENT_PSF.toFixed(2)} psf, shown only as a cross-check. Typ yields prefer the same-size band.`)}</p>}
-            {p.typologies.some(ty => ty.price_source || ty.price_source_zh) && (
-              <div>
-                <div className="font-medium text-slate-800">{t('各户型价格来源', 'Price source by unit type')}</div>
-                <ul className="mt-1 space-y-1 text-[12px]">
-                  {p.typologies.filter(ty => ty.price_source || ty.price_source_zh).map(ty => (
-                    <li key={ty.id}><span className="font-medium text-slate-700">{t(ty.type_zh, ty.type)}：</span>{t(ty.price_source_zh || ty.price_source, ty.price_source)}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            <p className="text-[12px] text-slate-500" data-testid="data-note">{t('数据整理自公开资料，仅供参考。', 'Compiled from public information, for reference only.')}</p>
+            {p.render?.credit_zh ? <p className="text-[12px] text-slate-500">{t('效果图', 'Render')}: {t(p.render.credit_zh, p.render.credit_en)}</p> : null}
             <a href="#/map" className="inline-block text-[13px] font-medium text-slate-700 hover:text-slate-950">{t('打开孟沙南已建成楼盘的租金回报地图 →', 'Open the rental-yield map of completed Bangsar South projects →')}</a>
           </div>
         </details>
@@ -419,7 +391,7 @@ export default function LaunchDetail({ p }) {
         <UnitRentals kind="launch" id={p.id} name={p.name} compact />
         <AgentReviews kind="launch" id={p.id} metrics={{ name: p.name, gross: scored?.v?.gross ?? null, rent: scored?.v?.rent ?? null, price: scored?.v?.price ?? null, areaMedian: null }} />
       </main>
-      <Footer />
+      <Footer note="estimate" />
     </div>
   )
 }

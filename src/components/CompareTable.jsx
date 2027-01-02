@@ -32,7 +32,7 @@ export function CompareTable({ items, onClose, onRemove, onClear }) {
         const n = it.s.v?.cash == null ? null : Math.round(it.s.v.cash)
         return n == null ? '—' : n >= 0 ? t(`剩 ${fmtRM(n)}`, `${fmtRM(n)} left`) : t(`补 ${fmtRM(-n)}`, `${fmtRM(-n)} short`)
       } },
-      { key: 'comps', label: t('可比租盘', 'Rent comps'), render: it => it.s.bandN ? t(`${it.s.bandN} 则`, `${it.s.bandN} ads`) : '—' },
+      { key: 'comps', label: t('可比出租广告', 'Rent comps'), render: it => it.s.bandN ? t(`${it.s.bandN} 则`, `${it.s.bandN} ads`) : '—' },
     ] : []),
   ]
 

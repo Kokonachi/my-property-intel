@@ -78,11 +78,11 @@ export function pointsReason(reason, t) {
   const rest = i < 0 ? '' : reason.slice(i + 1)
   const name = projectOf(rest).name
   switch (kind) {
-    case 'review': return t(`发表评语：${name}`, `Comment on ${name}`)
+    case 'review': return t(`发表评论：${name}`, `Comment on ${name}`)
     case 'helpful': return t(`有人点了 👍：${name}`, `👍 on your comment: ${name}`)
     case 'feature': return t(`被选为精选：${name}`, `Featured: ${name}`)
-    case 'hide': return t(`评语被隐藏：${name}`, `Comment hidden: ${name}`)
-    case 'unhide': return t(`评语恢复显示：${name}`, `Comment restored: ${name}`)
+    case 'hide': return t(`评论被隐藏：${name}`, `Comment hidden: ${name}`)
+    case 'unhide': return t(`评论恢复显示：${name}`, `Comment restored: ${name}`)
     case 'admin': return rest === 'manual' || rest === 'adjust' ? t('后台手动调整', 'Manual adjustment') : t(`后台调整：${rest}`, `Adjustment: ${rest}`)
     default: return String(reason)
   }

@@ -207,7 +207,8 @@ export function ownerMonthly(v) {
   return { total: v.inst + fees, fees, inst: v.inst, principal: v.principalMo || 0, interest: v.interestMo || 0, spent: (v.interestMo || 0) + fees }
 }
 
-export function BuyVsRent({ v, currentRent, compact = false, className = '' }) {
+/** `bare` leaves out the breakdown, for places where the same page already shows it. */
+export function BuyVsRent({ v, currentRent, compact = false, bare = false, className = '' }) {
   const { t } = useLang()
   const own = ownerMonthly(v)
   if (!own) return null
@@ -222,9 +223,7 @@ export function BuyVsRent({ v, currentRent, compact = false, className = '' }) {
           </div>
           <span className={`shrink-0 font-medium text-slate-500 text-[12px]`}>{t('自住每月支出', 'Monthly cost to own')}</span>
         </div>
-        <div className={`text-slate-500 ${compact ? 'mt-1 text-[12px]' : 'mt-1.5 text-[12px]'}`}>
-          {t(`月供 ${r(own.inst)} + 管理费等 ${r(own.fees)} · 填你现在的租金就能对比`, `Instalment ${r(own.inst)} + fees ${r(own.fees)} · add your rent to compare`)}
-        </div>
+        {compact && !bare && <div className="mt-1 text-[12px] text-slate-500">{t(`月供 ${r(own.inst)} + 管理费等 ${r(own.fees)}`, `Instalment ${r(own.inst)} + fees ${r(own.fees)}`)}</div>}
         {!compact && <OwnerNotes own={own} t={t} />}
       </div>
     )
@@ -273,8 +272,8 @@ function OwnerNotes({ own, t }) {
       <div>{t(`月供 ${r(own.inst)} + 管理费、门牌税、地税和保险 ${r(own.fees)}。`, `Instalment ${r(own.inst)} + maintenance, assessment, quit rent and insurance ${r(own.fees)}.`)}</div>
       {own.principal > 0 && (
         <div>{t(
-          `其中约 ${r(own.principal)} 是还本金，等于存进房子里；真正花掉的是利息和杂费，约 ${r(own.spent)}/月。首付本来可以赚的利息没有算进去。`,
-          `About ${r(own.principal)} repays principal, which stays in the home; what is actually spent is interest and fees, about ${r(own.spent)}/mo. Returns the down payment could have earned elsewhere are not counted.`,
+          `其中约 ${r(own.principal)} 是还本金，等于存进房子里。`,
+          `About ${r(own.principal)} repays principal, which stays in the home.`,
         )}</div>
       )}
     </div>

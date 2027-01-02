@@ -28,9 +28,7 @@ export function SalaryBox({ inst, salary, onSave, t }) {
               `The instalment is ${rm(inst)} against the monthly salary you entered, ${rm(salary)}. This is only a general guideline: under 30% is comfortable, 30–40% is tight, and over 40% is stretched. It is not a bank’s approval rule.`)}
           </p>
         </>
-      ) : (
-        <p className="mt-1 text-[13px] text-slate-600 leading-snug">{t('填写月薪后，可以看到月供大概占收入的多少。', 'Enter your monthly salary to see how much of it the instalment would take.')}</p>
-      )}
+      ) : null}
       <label className="mt-3 flex items-end gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
         <div className="flex-1 min-w-0">
           <div className="text-[12px] text-slate-500">{t('月薪（RM）', 'Monthly salary (RM)')}</div>

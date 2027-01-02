@@ -31,7 +31,7 @@ function PremiumTag({ psf, area }) {
     <span
       className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[12px] font-medium ring-1 ${near ? 'bg-slate-100 text-slate-700 ring-slate-200' : up ? 'bg-amber-50 text-amber-800 ring-amber-200' : 'bg-emerald-50 text-emerald-800 ring-emerald-200'}`}
       data-testid="premium-tag"
-      title={t(`表价每平方尺 RM${Math.round(psf)}；同区已建成楼盘成交中位 RM${area.medianPsf}（${area.n} 个楼盘）`, `List RM${Math.round(psf)} psf; completed projects nearby transact at a median RM${area.medianPsf} psf (${area.n} projects)`)}
+      title={t(`起价每平方尺 RM${Math.round(psf)}；同区已建成楼盘成交中位 RM${area.medianPsf}（${area.n} 个楼盘）`, `Starting price RM${Math.round(psf)} psf; completed projects nearby transact at a median RM${area.medianPsf} psf (${area.n} projects)`)}
     >
       {near ? t('和同区二手差不多', 'About the same as resale nearby') : up
         ? t(`比同区二手贵 ${Math.round(d)}%`, `${Math.round(d)}% above resale nearby`)
@@ -133,15 +133,15 @@ export default function LaunchHome() {
         </div>
         {rows.length > 0 && (
           <p className="px-1 text-[12px] leading-snug text-slate-500" data-testid="scope-note">
-            {t(`这几个都在孟沙南，拿同区已建成楼盘做对照：二手成交中位价是每平方尺 RM${area.medianPsf}（${area.n} 个楼盘）。`,
-              `All in Bangsar South, checked against completed projects nearby: resale median RM${area.medianPsf} per sqft (${area.n} projects).`)}
+            {t(`同区二手：每平方尺 RM${area.medianPsf}（${area.n} 个楼盘中位价）`,
+              `Resale nearby: RM${area.medianPsf} per sqft (median of ${area.n} projects)`)}
           </p>
         )}
 
         {rows.length >= 2 && (
           <button type="button" data-testid="compare-all" onClick={() => setCompareOpen(true)}
             className="w-full h-11 rounded-full bg-slate-900 text-white text-[14px] font-medium">
-            {t(`并排对比这 ${rows.length} 个新盘`, `Compare these ${rows.length} side by side`)}
+            {t('并排对比', 'Compare side by side')}
           </button>
         )}
         <CatalogList c={catalog} />

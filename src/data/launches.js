@@ -49,9 +49,13 @@ export const LAUNCHES = [
     construction_progress_pct: 0,
     bumi_quota_pct: 40,
     maint_psf: 0.5,
-    maint_source: 'The developer said in an October 2026 interview: “The maintenance fee is 50 sen psf, inclusive of the sinking fund.” Another public source lists RM0.55 — that third-party figure is not used.',
-    maint_source_zh: '管理费采用开发商 2026 年 10 月公开访谈里的说法：50 sen psf，已含偿债基金。另有公开资料写 RM0.55，属于第三方数字，这里不用。',
+    maint_source: 'Maintenance is RM0.50 per sqft a month including the sinking fund, as the developer said in an October 2026 interview.',
+    maint_source_zh: '管理费按开发商 2026 年 10 月访谈的说法：每平方尺每月 RM0.50，含偿债基金。',
     maint_is_published: true,
+    data_notes: [
+      { zh: '价格来自 2026-10-20 公开价目表；260 和 1,625 sqft 两种来自官网起价或中介资料。', en: 'Prices come from the public price list of 2026-10-20; the 260 and 1,625 sqft units come from the official starting price or agent material.' },
+      { zh: '剩余单位只算目前开售的 669 个。', en: 'Units left counts only the 669 units now on sale.' },
+    ],
     transit: [
       { zh: '柯林奇 LRT（有盖人行天桥直达）', en: 'Kerinchi LRT (covered pedestrian bridge)', official: 'Developer / official site: direct covered-bridge access across the Federal Highway. Official site also lists Kerinchi LRT as 750 m. Public launch listing: 400–470 m straight line / about a 6-minute walk.', mid_valley: 'One LRT stop to Mid Valley City (Abdullah Hukum); official site lists Mid Valley Megamall and Mid Valley KTM as 4.0 km.' },
     ],
@@ -132,9 +136,13 @@ export const LAUNCHES = [
     list_price_max: 1291200,
     list_price_note: 'Official Tower B permit: RM783,600–RM1,291,200. The official homepage still says “homes from RM626,000*”, which is lower than the Tower B permit minimum and may refer to earlier phases or older marketing — it is not used as the Phase 2B from-price. The public launch listing’s sidebar also showed RM808k–RM1.29m; the typ card and the permit minimum of RM783,600 are used for Type A1/A2.',
     maint_psf: 0.35,
-    maint_source: 'No published maintenance fee was found on the official site, permit footer, or the public launch listing. The map’s Bangsar South assumption of RM0.35 psf/month (including sinking fund) is used and labelled as an assumption.',
-    maint_source_zh: '官网、许可证和公开新盘清单都没有公布管理费。这里采用地图上孟沙南公寓的假设值 RM0.35 psf/月（含偿债基金），并标明这是假设。',
+    maint_source: 'The developer has not published a maintenance fee. We assume RM0.35 per sqft a month including the sinking fund, as for other Bangsar South condos.',
+    maint_source_zh: '开发商没有公布管理费，按孟沙南公寓假设每平方尺每月 RM0.35，含偿债基金。',
     maint_is_published: false,
+    data_notes: [
+      { zh: '812 sqft 的价格来自官方许可证和公开户型资料；861 和 1,180 sqft 没有公布起价。', en: 'The 812 sqft price comes from the official permit and public unit details; no starting price is published for 861 and 1,180 sqft.' },
+      { zh: '转让、出租或抵押须州政府同意（官网说明）。', en: 'Transfer, lease or mortgage needs State Authority consent (official site).' },
+    ],
     transit: [
       { zh: '安卡莎布里 KTM：官方 300 米步行廊', en: 'Angkasapuri KTM: official 300 m pedestrian walkway', official: 'Official site: 300 m pedestrian walkway to KTM Angkasapuri. The public launch listing also quotes 150 m and 300 m straight line.' },
     ],

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../lib/i18n.jsx'
 import { accountMode, useSession } from '../lib/session.js'
 import { loadGoogleGsi, signInWithGoogle } from '../lib/portfolioApi.js'
-import { LegalLinks } from './ui.jsx'
+import { Footer, LegalLinks } from './ui.jsx'
 
 function GoogleSignIn({ mode }) {
   const { t, lang } = useLang()
@@ -56,7 +56,7 @@ export const MeIcons = {
 // What someone gets for signing in, one line per entry.
 const BENEFITS = {
   owner: { icon: 'rentals', color: 'bg-blue-600', zh: '业主', en: 'Owners', lineZh: '登记出租，自己决定谁能联系你。', lineEn: 'List your unit and choose who can contact you.' },
-  agent: { icon: 'agent', color: 'bg-indigo-600', zh: 'REN 中介', en: 'REN agents', lineZh: '通过认证后，可以在楼盘页发言，并接受业主授权出租。', lineEn: 'Once verified, comment on project pages and take rental units owners authorise.' },
+  agent: { icon: 'agent', color: 'bg-indigo-600', zh: 'REN 中介', en: 'REN agents', lineZh: '通过认证后，可以在楼盘页评论，并接受业主授权出租。', lineEn: 'Once verified, comment on project pages and take rental units owners authorise.' },
   portfolio: { icon: 'portfolio', color: 'bg-emerald-600', zh: '有房的人', en: 'Home owners', lineZh: '记录自己的房产，看每间每月赚还是补。', lineEn: 'Track your homes and see what each one gains or costs a month.' },
 }
 
@@ -83,6 +83,12 @@ export function SignedOut({ purpose = null }) {
       <GoogleSignIn mode={mode} />
     </section>
   )
+}
+
+/** The signed-out card already has the legal links beside the sign-in button. */
+export function AccountFooter() {
+  const { auth } = useSession()
+  return auth && !auth.user ? null : <Footer />
 }
 
 export function AccountGate({ children, purpose = null }) {

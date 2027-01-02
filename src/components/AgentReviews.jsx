@@ -221,7 +221,7 @@ function ComposerGoogleSignIn({ kind, id }) {
       <div className="pm-signin-row">
       <a href={returnTo} className="pm-google-fallback w-full" data-testid="discussion-me-link" style={{ flex: 'none', height: 44 }}>
         <GoogleG />
-        <span>{t('注册 / 登录后发言', 'Sign up / Sign in to comment')}</span>
+        <span>{t('注册 / 登录后评论', 'Sign up / Sign in to comment')}</span>
       </a>
       </div>
       <LegalLinks className="flex items-center justify-center gap-4 text-[12px] text-slate-600 mt-2" />
@@ -403,7 +403,7 @@ export default function AgentReviews({ kind, id, metrics }) {
     <p className="pm-empty" data-testid="discussion-empty">
       {loadFailed
         ? t('暂时读取不到评论，请稍后再试。', 'Comments could not be loaded. Please try again later.')
-        : t('还没有评论，欢迎第一个发言。', 'No comments yet. Be the first to post.')}
+        : t('还没有评论，欢迎写第一条。', 'No comments yet. Be the first to post.')}
     </p>
   )
 
@@ -420,7 +420,7 @@ export default function AgentReviews({ kind, id, metrics }) {
       let r
       if (agentMe) {
         if (cleanText.length < 10) {
-          setErr(t('中介短评至少 10 个字', 'Agent comments need at least 10 characters'))
+          setErr(t('中介评论至少 10 个字', 'Agent comments need at least 10 characters'))
           setBusy(false)
           return
         }
@@ -429,7 +429,7 @@ export default function AgentReviews({ kind, id, metrics }) {
         r = await postUserComment({ project, text: cleanText, card: attachedCard })
       }
       if (!r.ok) {
-        if (r.error === 'rate_limited') setErr(t('发言太频繁，请稍后再试', 'Too many comments — try again shortly'))
+        if (r.error === 'rate_limited') setErr(t('评论太频繁，请稍后再试', 'Too many comments — try again shortly'))
         else if (r.error === 'not_signed_in') setErr(t('请先登录', 'Please sign in first'))
         else setErr(t('发送失败，请重试', 'Could not post — please try again'))
       } else {
@@ -448,18 +448,18 @@ export default function AgentReviews({ kind, id, metrics }) {
       {/* The page's only way into the discussion: one quiet line until someone has commented, then a preview. */}
       {loaded && realComments.length === 0 ? (
       <section className="flex items-center justify-between gap-3 px-1" data-testid="agent-reviews">
-        <span className="text-[13px] text-slate-600" data-testid="discussion-empty-line">{loadFailed ? t('暂时读取不到评论', 'Comments could not be loaded') : t('还没有人讨论这个楼盘', 'No comments on this project yet')}</span>
-        <button type="button" className="-my-1 shrink-0 py-3 text-[13px] font-semibold text-blue-700" onClick={() => setOpen(true)} data-testid="open-discussion-inline">{t('写一句 →', 'Write one →')}</button>
+        {loadFailed && <span className="text-[13px] text-slate-600" data-testid="discussion-empty-line">{t('暂时读取不到评论', 'Comments could not be loaded')}</span>}
+        <button type="button" className="-my-1 shrink-0 py-3 text-[13px] font-semibold text-blue-700" onClick={() => setOpen(true)} data-testid="open-discussion-inline">{loadFailed ? t('写评论 →', 'Write a comment →') : t('写第一条评论 →', 'Write the first comment →')}</button>
       </section>
       ) : (
       <section className="pm-inline-sec" data-testid="agent-reviews">
         <div className="pm-inline-head">
           <div className="pm-inline-title">
-            <span>{t('实盘讨论区', 'Discussion')}</span>
+            <span>{t('评论', 'Comments')}</span>
             {realComments.length > 0 && <span className="pm-entry-count">{t(`${realComments.length} 条`, `${realComments.length}`)}</span>}
           </div>
           <button type="button" className="pm-inline-open" onClick={() => setOpen(true)} data-testid="open-discussion-inline">
-            {t('打开讨论 / 发言', 'Open & Post')}
+            {t('看全部 / 写评论', 'See all / Write')}
           </button>
         </div>
         <div className="pm-inline-body">
@@ -480,12 +480,12 @@ export default function AgentReviews({ kind, id, metrics }) {
 
       {/* Full-height Polymarket-style Discussion Sheet */}
       {open && typeof document !== 'undefined' && createPortal(
-        <div className="pm-backdrop" role="dialog" aria-modal="true" aria-label={t('实盘讨论区', 'Project Discussion')} onClick={e => { if (e.target === e.currentTarget) setOpen(false) }}>
+        <div className="pm-backdrop" role="dialog" aria-modal="true" aria-label={t('评论', 'Comments')} onClick={e => { if (e.target === e.currentTarget) setOpen(false) }}>
           <div className="pm-sheet" data-testid="discussion-sheet">
             {/* Pinned Key Numbers Header */}
             <header className="pm-header" data-testid="discussion-pinned-header">
               <div className="pm-header-row">
-                <div className="pm-header-name">{metrics?.name || t('楼盘讨论', 'Discussion')}</div>
+                <div className="pm-header-name">{metrics?.name || t('评论', 'Comments')}</div>
                 <button type="button" className="pm-close-btn" onClick={() => setOpen(false)} aria-label={t('关闭', 'Close')} data-testid="discussion-close">
                   ×
                 </button>
@@ -511,14 +511,14 @@ export default function AgentReviews({ kind, id, metrics }) {
                   <div className="pm-gauge-fill" style={{ width: `${yieldFillPct}%` }} />
                 </div>
                 <div className="pm-gauge-meta">
-                  <span>{metrics?.areaMedian != null ? t(`片区中位 ${pct(metrics.areaMedian)}`, `Area median ${pct(metrics.areaMedian)}`) : t('实盘讨论', 'Live discussion')}</span>
+                  <span>{metrics?.areaMedian != null ? t(`片区中位 ${pct(metrics.areaMedian)}`, `Area median ${pct(metrics.areaMedian)}`) : t('评论', 'Comments')}</span>
                   <span className="pm-gauge-pill">
                     {metrics?.gross != null && metrics?.areaMedian != null
                       ? (metrics.gross >= metrics.areaMedian
                           ? t(`高于片区 +${(metrics.gross - metrics.areaMedian).toFixed(2)}%`, `+${(metrics.gross - metrics.areaMedian).toFixed(2)}% vs area`)
                           : t(`低于片区 ${(metrics.gross - metrics.areaMedian).toFixed(2)}%`, `${(metrics.gross - metrics.areaMedian).toFixed(2)}% vs area`))
                       : (realComments.length > 0
-                          ? t(`${realComments.length} 条讨论`, `${realComments.length} comments`)
+                          ? t(`${realComments.length} 条评论`, `${realComments.length} comments`)
                           : t('欢迎首评', 'Be first'))}
                   </span>
                 </div>
@@ -598,7 +598,7 @@ export default function AgentReviews({ kind, id, metrics }) {
                   {agentMe && (
                     <label className="pm-declare">
                       <input type="checkbox" checked={represents} onChange={e => setRepresents(e.target.checked)} data-testid="composer-represents" />
-                      <span>{t('我代理这个楼盘（会公开显示在评语上）', 'I sell this project (shown publicly on my comment)')}</span>
+                      <span>{t('我代理这个楼盘（会公开显示在评论上）', 'I sell this project (shown publicly on my comment)')}</span>
                     </label>
                   )}
                   <form className="pm-input-row" onSubmit={submit}>
@@ -617,7 +617,7 @@ export default function AgentReviews({ kind, id, metrics }) {
                       value={text}
                       onChange={e => setText(e.target.value)}
                       maxLength={500}
-                      placeholder={agentMe ? t('以认证中介身份发言…', 'Comment as a certified agent…') : viewer.isOwner ? t('以业主身份分享实盘看法…', 'Share as an owner…') : t('写一句实盘看法…', 'Share your take…')}
+                      placeholder={agentMe ? t('以认证中介身份评论…', 'Comment as a certified agent…') : viewer.isOwner ? t('以业主身份分享实盘看法…', 'Share as an owner…') : t('写一句实盘看法…', 'Share your take…')}
                       data-testid="composer-input"
                     />
                     <button
