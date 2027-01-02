@@ -284,7 +284,7 @@ export function LoanRateYears({ className = '' }) {
               if (e.key === 'Escape') setRateDraft(null)
             }}
           />
-          <span className="text-[12px] text-slate-400 shrink-0">% p.a.</span>
+          <span className="text-[12px] text-slate-500 shrink-0">% p.a.</span>
         </div>
       </label>
       <label className="rounded-xl border border-slate-200 bg-white px-3 py-2">
@@ -311,7 +311,7 @@ export function LoanRateYears({ className = '' }) {
               if (e.key === 'Escape') setYearsDraft(null)
             }}
           />
-          <span className="text-[12px] text-slate-400 shrink-0">{t('年', 'yrs')}</span>
+          <span className="text-[12px] text-slate-500 shrink-0">{t('年', 'yrs')}</span>
         </div>
       </label>
     </div>

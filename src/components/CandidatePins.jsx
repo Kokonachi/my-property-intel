@@ -2,17 +2,15 @@ import { Marker, useMap } from 'react-leaflet'
 import { useEffect, useState } from 'react'
 import L from '../lib/leaflet-globals.js'
 import { useLang } from '../lib/i18n.jsx'
-import { fmtRM } from '../data/properties.js'
-import { STATUS_LABEL, fromPrice, CANDIDATES_META } from '../data/candidates.js'
+import { fmtRMk } from '../lib/money.js'
+import { hasLoanPrice } from '../lib/launchInfo.js'
 import { track } from '../lib/analytics.js'
 
-const k = v => (v >= 1e6 ? `RM${(v / 1e6).toFixed(v >= 1e7 ? 0 : 2)}m` : `RM${Math.round(v / 1000)}k`)
-
 function icon(p, active, badge) {
-  const price = p.catalog ? p.price_min : fromPrice(p)
+  const price = hasLoanPrice(p) ? p.price_min : null
   return L.divIcon({
     className: 'cand-pill' + (active ? ' active' : ''),
-    html: `<div data-cid="${p.id}"><b>${badge}</b>${price ? k(price) : ''}</div>`,
+    html: `<div data-cid="${p.id}"><b>${badge}</b>${price ? fmtRMk(price) : ''}</div>`,
     iconSize: [0, 0], iconAnchor: [0, 0],
   })
 }
@@ -38,43 +36,4 @@ export function CandidateMarkers({ items, selectedId, onSelect }) {
       zIndexOffset={selectedId === p.id ? 3900 : 2600}
       eventHandlers={{ click: e => { L.DomEvent.stopPropagation(e); onSelect?.(p.id); track('result_view', { kind: 'candidate', id: p.id }) } }} />
   ))
-}
-
-/** Compact facts for a research-list launch, used on the map peek and in the home list. */
-export function CandidateFacts({ p, className = '' }) {
-  const { t, L: Lx } = useLang()
-  const price = fromPrice(p)
-  const st = STATUS_LABEL[p.status]
-  return (
-    <div className={`flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-slate-600 ${className}`}>
-      {price ? <span><b className="text-slate-900 tabular-nums">{fmtRM(price)}</b> {t('起', 'from')}{p.open_market_from_size ? ` · ${p.open_market_from_size} sqft` : ''}</span> : null}
-      {p.entry_psf ? <span className="tabular-nums">RM{p.entry_psf.toLocaleString('en-MY')} psf</span> : null}
-      {p.expected_completion_year ? <span>{t(`${p.expected_completion_year} 年交房`, `Ready ${p.expected_completion_year}`)}</span> : null}
-      {st ? <span>{Lx(st)}</span> : null}
-      {p.indicative_gross_pct != null ? <span>{t('粗估毛回报', 'Rough gross yield')} <b className="text-slate-900 tabular-nums">{p.indicative_gross_pct.toFixed(1)}%</b></span> : null}
-      {p.units_left != null && p.total_units ? <span className="tabular-nums">{t(`剩 ${p.units_left}/${p.total_units} 单位`, `${p.units_left}/${p.total_units} units left`)}</span> : null}
-    </div>
-  )
-}
-
-
-export function CandidatePeek({ p, onClose }) {
-  const { t } = useLang()
-  if (!p) return null
-  return (
-    <div className="relative rounded-2xl bg-white p-3.5 pr-10 shadow-[0_8px_28px_rgba(15,23,42,.28)] ring-1 ring-slate-200" data-testid={`candidate-peek-${p.id}`}>
-      <button onClick={onClose} aria-label="close" className="absolute top-2 right-2 w-7 h-7 rounded-full bg-slate-100 text-slate-700 text-sm">✕</button>
-      <div className="flex items-center gap-1.5">
-        <span className="rounded bg-slate-900 px-1.5 py-0.5 text-[10px] font-semibold text-white">{t('新盘', 'NEW')}</span>
-        <span className="rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium text-amber-800 ring-1 ring-amber-200">{t('参考数据', 'Reference data')}</span>
-      </div>
-      <div className="mt-1.5 font-bold text-[15px] leading-tight text-slate-900">{p.name}</div>
-      <div className="text-[12px] text-slate-500">{t(`${p.area_zh} · ${p.locality || ''}`, `${p.area_en} · ${p.locality || ''}`)}{p.developer ? ` · ${p.developer_parent || p.developer}` : ''}</div>
-      <CandidateFacts p={p} className="mt-2" />
-      {p.affordable_scheme ? <p className="mt-1.5 text-[11px] text-slate-500 leading-snug">{p.affordable_scheme}</p> : null}
-      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="text-[11px] text-slate-400">{t(`资料截至 ${p.units_left_as_of || CANDIDATES_META.generated_at} · 位置为大致区域`, `As of ${p.units_left_as_of || CANDIDATES_META.generated_at} · approximate location`)}</span>
-      </div>
-    </div>
-  )
 }

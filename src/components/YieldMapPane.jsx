@@ -1,6 +1,8 @@
 /** Side map used on completed-project detail. Visuals must stay in sync with MapPage (pins, legend, layers, zoom). */
 import { useEffect, useRef, useState } from 'react'
-import { pinMark, nodataMark } from '../lib/pinMark.js'
+import { pinMark, nodataMark, priceTag } from '../lib/pinMark.js'
+import { useMode } from '../lib/mode.js'
+import { fmtRMk } from '../lib/money.js'
 import { MapContainer, Marker, Circle, Tooltip, useMapEvents, useMap } from 'react-leaflet'
 import L from '../lib/leaflet-globals.js'
 import { AREAS, REGIONS, yieldBand, BANDS } from '../data/properties.js'
@@ -9,13 +11,18 @@ import ClusterGroup from './ClusterGroup.jsx'
 import HouseGlyph from './HouseGlyph.jsx'
 import Basemap from './Basemap.jsx'
 import { useLang } from '../lib/i18n.jsx'
-import { LAUNCHES } from '../data/launches.js'
-import { LaunchMarkers } from './LaunchPins.jsx'
+import { CATALOG_LAUNCHES } from '../data/launchCatalog.js'
+import { CandidateMarkers } from './CandidatePins.jsx'
+
+const ANALYSED = CATALOG_LAUNCHES.filter(p => p.detail_id && p.lat != null)
 
 const onMapOk = p => p.lat != null && p.lng != null
 const bandColor = v => (v == null ? '#94a3b8' : yieldBand(v).color)
 
-export function pillIcon(p, y, active) {
+export function pillIcon(p, y, active, simple = false) {
+  if (simple && p.price > 0) {
+    return L.divIcon({ className: 'ab-pill rf-tag' + (active ? ' active' : ''), html: priceTag(p, fmtRMk(p.price)), iconSize: [0, 0], iconAnchor: [0, 0] })
+  }
   if (y == null) {
     return L.divIcon({
       className: 'ab-pill nodata' + (active ? ' active' : ''),
@@ -82,6 +89,7 @@ export default function YieldMapPane({
   className = 'absolute inset-0',
 }) {
   const { t, L: tl } = useLang()
+  const { pro } = useMode()
   const [metric, setMetric] = useState('gross')
   const rentMode = 'long'
   const [heat, setHeat] = useState(false)
@@ -119,9 +127,10 @@ export default function YieldMapPane({
           )
         })}
         {basemap === 'map' && <KlHaloLabel enabled />}
-        <ClusterGroup ref={clusterRef}>
+        <ClusterGroup key={pro ? 'pro' : 'simple'} ref={clusterRef}>
           {projects.map(p => (
-            <Marker key={p.id} position={[p.lat, p.lng]} icon={pillIcon(p, yieldOf(p, rentMode, metric), activeId === p.id)}
+            <Marker key={p.id} position={[p.lat, p.lng]} icon={pillIcon(p, yieldOf(p, rentMode, metric), activeId === p.id, !pro)}
+              showPrice={!pro} priceVal={p.price}
               yieldVal={yieldOf(p, rentMode, metric) ?? undefined}
               zIndexOffset={activeId === p.id ? 2000 : Math.round((yieldOf(p, rentMode, metric) ?? 0) * 10)}
               ref={el => { if (el) markerRefs.current[p.id] = el }}
@@ -134,9 +143,9 @@ export default function YieldMapPane({
               }} />
           ))}
         </ClusterGroup>
-        <LaunchMarkers launches={LAUNCHES} selectedId={selectedLaunch} onSelect={id => {
+        <CandidateMarkers items={ANALYSED} selectedId={selectedLaunch} onSelect={id => {
           setSelectedLaunch(id)
-          if (onLaunchClick) onLaunchClick(id)
+          if (onLaunchClick) onLaunchClick(ANALYSED.find(p => p.id === id).detail_id)
         }} />
       </MapContainer>
 
@@ -149,7 +158,7 @@ export default function YieldMapPane({
         </div>
       )}
       <div className="absolute right-3 top-3 z-[660] flex flex-col items-end gap-2">
-        <div className="relative">
+        {pro && <div className="relative">
           <button onClick={() => setLayersOpen(o => !o)} data-testid="layers-btn" aria-expanded={layersOpen}
             className={`flex items-center gap-1.5 rounded-full shadow-[0_3px_12px_rgba(15,23,42,.18)] px-2.5 sm:px-3 h-9 text-[12px] font-semibold max-w-[200px] ${layersOpen ? 'bg-slate-900 text-white' : 'bg-white text-slate-800'}`}>
             <svg width="16" height="16" className="shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></svg>
@@ -172,19 +181,19 @@ export default function YieldMapPane({
               </label>
             </div>
           )}
-        </div>
+        </div>}
         <div className="hidden md:flex flex-col bg-white rounded-xl shadow-[0_3px_12px_rgba(15,23,42,.18)] overflow-hidden">
           <button className="w-9 h-9 text-lg hover:bg-slate-100" onClick={() => mapRef.current?.zoomIn()} aria-label="zoom in">+</button>
           <button className="w-9 h-9 text-lg hover:bg-slate-100 border-t border-slate-100" onClick={() => mapRef.current?.zoomOut()} aria-label="zoom out">−</button>
         </div>
       </div>
-      <div className="absolute left-3 bottom-3 z-[640] bg-white/95 rounded-xl shadow px-2.5 py-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-slate-600 max-w-[calc(100%-1.5rem)]" data-testid="legend">
+      {pro && <div className="absolute left-3 bottom-3 z-[640] bg-white/95 rounded-xl shadow px-2.5 py-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-slate-600 max-w-[calc(100%-1.5rem)]" data-testid="legend">
         {BANDS.map(b => <span key={b.key} className="flex items-center gap-1"><i className="w-2 h-2 rounded-full inline-block" style={{ background: b.color }} />{b.label}</span>)}
         <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full inline-block bg-white border-2 border-slate-500" />{t('暂无回报', 'No yield')}</span>
         <span className="flex items-center gap-1" data-testid="legend-landed"><HouseGlyph />{t('有地', 'Landed')}</span>
-        <span className="flex items-center gap-1.5 font-semibold text-slate-800"><span className="nl-legend-pin" aria-hidden="true" />{t('新盘', 'New')}</span>
+        <span className="flex items-center gap-1.5 font-semibold text-slate-800"><i className="h-2.5 w-2.5 rounded-full bg-violet-600" aria-hidden="true" />{t('新盘', 'New')}</span>
         <span className="hidden md:inline border-l border-slate-200 pl-2 font-semibold text-slate-700">{metricLabel}</span>
-      </div>
+      </div>}
     </>
   )
 }

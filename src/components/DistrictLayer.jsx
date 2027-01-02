@@ -4,6 +4,7 @@ import L from '../lib/leaflet-globals.js'
 import { DISTRICTS, DISTRICT_NAMES, SUBAREAS, DISTRICT_ZOOM_MAX, SUB_ZOOM_MAX } from '../lib/districts.js'
 import { REAL } from '../data/real.js'
 import { useLang } from '../lib/i18n.jsx'
+import { fmtRMk } from '../lib/money.js'
 import { placeLabels, placePoints } from '../lib/labelPlace.js'
 
 // One fill for every district and sub-area: a near-transparent grey, same colour throughout.
@@ -34,7 +35,7 @@ function labelInView(map, latlng, name, valText, padT = 112, padB = 200) {
 }
 
 
-// Label shapes to try, best first: one line at 12px, one line at 11px, two lines at 11px, two lines at 10px.
+// Label shapes to try, best first: name with the area's median price under it, then the name alone; one line, then two.
 function splitTwo(name) {
   const words = name.split(/\s+/)
   if (words.length < 2) return null
@@ -46,16 +47,14 @@ function splitTwo(name) {
   }
   return best.lines
 }
-function labelVariants(name) {
+function labelVariants(name, price) {
   const c = measureLabel.ctx || (measureLabel.ctx = document.createElement('canvas').getContext('2d'))
   const family = typeof document !== 'undefined' ? (getComputedStyle(document.body).fontFamily || 'sans-serif') : 'sans-serif'
   const w = (lines, fs) => { c.font = `700 ${fs}px ${family}`; return Math.max(...lines.map(l => c.measureText(l).width)) + 8 }
   const two = splitTwo(name)
-  const out = [{ lines: [name], fs: 12 }]
-  out.push({ lines: [name], fs: 11 })
-  if (two) out.push({ lines: two, fs: 11 })
-  if (two) out.push({ lines: two, fs: 10 })
-  return out.map(v => ({ ...v, w: w(v.lines, v.fs), h: v.lines.length * v.fs * 1.1 + 4 }))
+  const names = two ? [[name], two] : [[name]]
+  const out = [...(price ? names.map(lines => ({ lines, price })) : []), ...names.map(lines => ({ lines }))]
+  return out.map(v => ({ ...v, w: Math.max(w(v.lines, 12), v.price ? w([v.price], 13) : 0), h: v.lines.length * 13.5 + (v.price ? 15 : 0) + 4 }))
 }
 // Secondary names from the basemap's own place layer (real OSM names only), revealed as you zoom in:
 // cities first, then towns, then villages / neighbourhoods. Our own sub-area names always win a collision.
@@ -65,8 +64,8 @@ const norm = s => String(s || '').toLowerCase().replace(/\b(district|daerah|city
 function measurePlace(name) {
   const c = measureLabel.ctx || (measureLabel.ctx = document.createElement('canvas').getContext('2d'))
   const family = typeof document !== 'undefined' ? (getComputedStyle(document.body).fontFamily || 'sans-serif') : 'sans-serif'
-  c.font = `600 11px ${family}`
-  return { w: c.measureText(name).width + 8, h: 15 }
+  c.font = `600 12px ${family}`
+  return { w: c.measureText(name).width + 8, h: 16 }
 }
 // Same place as one of our own names (Petaling Jaya, Subang / Subang Jaya …): skip it, we already label that area.
 const OWN_NAMES = [...DISTRICTS.map(d => [DISTRICT_NAMES[d.name].en, DISTRICT_NAMES[d.name].zh]), ...SUBAREAS.map(a => [a.name, a.zh])].flat().map(norm).filter(n => n.length >= 3)
@@ -121,7 +120,7 @@ const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;'
 /** Three levels by zoom: 10 districts (low) → parliament-constituency sub-areas (mid) → the existing pins (high).
  *  Every area uses the same near-transparent fill; the name and a big coloured % sit in the middle (or "—" if fewer than 3 yields).
  *  Pins/clusters are hidden (CSS class on the map container) except at high zoom. Tapping drills down one level. */
-export default function DistrictLayer({ onSelect, onLevel, selected = null, padT = 112, padB = 200 }) {
+export default function DistrictLayer({ onSelect, onLevel, selected = null, padT = 112, padB = 200, prices = true }) {
   const map = useMap()
   const { lang } = useLang()
   const [z, setZ] = useState(map.getZoom() ?? 99)
@@ -206,15 +205,15 @@ export default function DistrictLayer({ onSelect, onLevel, selected = null, padT
   const onDistrict = d => { onSelect?.({ level: 'district', key: d.name }); flyTo(d.latlngs, DISTRICT_ZOOM_MAX + 0.25, SUB_ZOOM_MAX - 0.25) }
   const onSub = a => { onSelect?.({ level: 'sub', key: a.code }); flyTo(a.latlngs, SUB_ZOOM_MAX + 0.5, 15) }
 
-  // On-map area labels: name only. The user found the district / sub-area % on the map not meaningful;
-  // percentages stay on the pins and in the bottom cards.
+  // On-map area labels: name and median resale price. The user found the district / sub-area % on the map not
+  // meaningful; percentages stay on the pins (Pro) and in the bottom cards.
   const mk = (key, name, v) => {
-    const vv = v || { lines: [name], fs: 12 }
-    const html = `<div class="dl"><div class="dl-name" style="font-size:${vv.fs}px">${vv.lines.map(esc).join('<br>')}</div></div>`
+    const vv = v || { lines: [name] }
+    const html = `<div class="dl"><div class="dl-name">${vv.lines.map(esc).join('<br>')}</div>${vv.price ? `<div class="dl-price">${vv.price}</div>` : ''}</div>`
     return L.divIcon({ className: 'district-label', html, iconSize: [0, 0] })
   }
-  const dLabels = useMemo(() => DISTRICTS.map(d => { const name = lang === 'zh' ? DISTRICT_NAMES[d.name].zh : DISTRICT_NAMES[d.name].en; const valText = d.shown == null ? '—' : d.shown.toFixed(1) + '%'; return { d, name, valText, icon: mk(d.name, name) } }), [lang])
-  const sLabels = useMemo(() => SUBAREAS.map(a => { const name = lang === 'zh' ? a.zh : a.name; const valText = a.shown == null ? '—' : a.shown.toFixed(1) + '%'; return { a, name, valText, icon: mk(a.code, name) } }), [lang])
+  const dLabels = useMemo(() => DISTRICTS.map(d => { const name = lang === 'zh' ? DISTRICT_NAMES[d.name].zh : DISTRICT_NAMES[d.name].en; const valText = d.shown == null ? '—' : d.shown.toFixed(1) + '%'; return { d, name, valText, price: prices && d.median ? fmtRMk(d.median) : null, icon: mk(d.name, name) } }), [lang, prices])
+  const sLabels = useMemo(() => SUBAREAS.map(a => { const name = lang === 'zh' ? a.zh : a.name; const valText = a.shown == null ? '—' : a.shown.toFixed(1) + '%'; return { a, name, valText, price: prices && a.median ? fmtRMk(a.median) : null, icon: mk(a.code, name) } }), [lang, prices])
 
   // Place each label inside the part of its area that is visible on screen (pole of inaccessibility of the visible
   // part), trying smaller / two-line variants before giving up, and avoiding other labels. Recomputed on pan/zoom.
@@ -225,7 +224,7 @@ export default function DistrictLayer({ onSelect, onLevel, selected = null, padT
     const size = map.getSize()
     const isM = size.x < 768
     const rect = { l: 6, r: size.x - 6, t: (isM ? padT : 16) - 4, b: size.y - (isM ? padB : 16) + 4 }
-    const areas = items.map(it => ({ key: keyOf(it), latlngs: shapeOf(it), variants: labelVariants(it.name) }))
+    const areas = items.map(it => ({ key: keyOf(it), latlngs: shapeOf(it), variants: labelVariants(it.name, it.price) }))
     const res = placeLabels(map, areas, rect)
     placed.current = { boxes: res.boxes || [], rect }
     return items.filter(it => res.has(keyOf(it))).map(it => {

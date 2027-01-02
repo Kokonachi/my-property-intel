@@ -3,7 +3,10 @@ import { useLang } from '../lib/i18n.jsx'
 import { areaCompletedProjects } from '../lib/launchScore.js'
 import { launchRisks } from '../lib/launchRisk.js'
 import { cashVsRent, entryCost } from '../lib/mortgage.js'
+import { fmtRMk } from '../lib/money.js'
+import { launchVerdict } from '../lib/launchVerdict.js'
 import { ownerMonthly } from './CompareTiles.jsx'
+import { Term } from './Term.jsx'
 
 // One accent (amber = this launch), one good (green), one bad (rose). Everything else is slate.
 const AMBER = '#f59e0b'
@@ -12,7 +15,7 @@ const GOOD = '#15803d'
 const BAD = '#e11d48'
 const INK = '#0b1220'
 
-const k = n => (n == null ? '—' : Math.abs(n) >= 10000 ? `${Math.round(n / 1000)}k` : Math.round(n).toLocaleString('en-MY'))
+const k = n => (n == null ? '—' : Math.abs(n) >= 10000 ? fmtRMk(n).slice(2) : Math.round(n).toLocaleString('en-MY'))
 const money = n => (n == null ? '—' : Math.round(n).toLocaleString('en-MY'))
 const signed = n => (n == null ? '—' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(Math.round(n)).toLocaleString('en-MY')}`)
 const shortName = s => s.replace(/\s*\(.*\)$/, '').replace(/\s+(Bangsar South|Residences?|Serviced Suites|Serviced Residence)$/ig, '').replace(/\s+(Bangsar South|Residences?)$/ig, '').replace(/^Residensi\s+/i, '').replace(/^Pantai\s+/i, '')
@@ -114,13 +117,37 @@ function OptionTable({ cols, rows }) {
   )
 }
 
+/** Conclusion first, then the single biggest risk in full. */
+function Verdict({ v, risk, progress, t, L }) {
+  return (
+    <div className="space-y-3" data-testid="launch-verdict">
+      {v && (
+        <div>
+          <h2 className="text-[20px] font-semibold leading-snug tracking-tight text-slate-900" data-testid="verdict-title">{L(v.title)}</h2>
+          <p className="mt-1.5 text-[14px] leading-relaxed text-slate-700" data-testid="verdict-body">{L(v.body)}</p>
+        </div>
+      )}
+      {risk && (
+        <div className={`flex gap-3 rounded-xl px-3.5 py-3 ring-1 ${risk.level === 'high' ? 'bg-rose-50 text-rose-950 ring-rose-200' : 'bg-amber-50 text-amber-950 ring-amber-200'}`} data-testid="top-risk">
+          <span className="mt-0.5 shrink-0"><Svg d={ICON[risk.id]} size={20} /></span>
+          <div className="min-w-0">
+            <div className="text-[15px] font-semibold leading-snug">{t('最大风险：', 'Biggest risk: ')}{L(risk.short)}{risk.id === 'extension' && progress != null ? t(`，开工进度 ${progress}%`, `, construction at ${progress}%`) : ''}</div>
+            <p className="mt-1 text-[13px] leading-snug">{t(risk.zh, risk.en)}</p>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
 function RiskRow({ risks, t, L }) {
   const [open, setOpen] = useState(null)
   const sel = risks.find(r => r.id === open)
   if (!risks.length) return null
   return (
     <div data-testid="risk-list">
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-0.5 no-scrollbar">
+      <h3 className="mb-2 text-[13px] font-semibold text-slate-900">{t('还要留意，点开看说明', 'Also check. Tap for details')}</h3>
+      <div className="flex flex-wrap gap-2">
         {risks.map(r => {
           const high = r.level === 'high'
           const on = open === r.id
@@ -167,7 +194,8 @@ export function NeighbourCompare({ p, s, entry, loan, currentRent, firstHome = f
   const hasRent = Number(currentRent) > 0
   const rentNow = hasRent ? Number(currentRent) : v.rentMo
   const year = p.expected_completion_year
-  const risks = launchRisks(p, s, { loan })
+  // Yield against the loan rate is an investor's question; this page answers the person who will live there.
+  const risks = launchRisks(p, s, { loan }).filter(r => r.id !== 'negative-leverage')
 
   // Green marks the best value in a row (lowest cost / highest cash / soonest).
   const best = (vals, pick = Math.min) => {
@@ -187,19 +215,23 @@ export function NeighbourCompare({ p, s, entry, loan, currentRent, firstHome = f
   ]
   const soon = [year ?? 9999, 0, 0]
   const rows = [
-    row('price', t('总价', 'Price'), [k(s.price), k(resalePrice), '—'], [s.price, resalePrice, null]),
-    row('entry', t('入场现金', 'Cash in'), [k(entry?.total), k(rEntry?.total), '0'], [entry?.total, rEntry?.total, 0]),
+    row('price', t('总价（RM）', 'Price (RM)'), [k(s.price), k(resalePrice), '—'], [s.price, resalePrice, null]),
+    row('entry', t('入场现金', 'Cash to enter'), [k(entry?.total), k(rEntry?.total), '0'], [entry?.total, rEntry?.total, 0]),
     row('mo', hasRent ? t('每月', 'Per month') : t('每月 · 租按市价', 'Per month'), [money(own?.total), money(rOwn?.total), money(rentNow)], [own?.total, rOwn?.total, rentNow]),
     row('in', t('入住', 'Move in'), [year || '—', t('现在', 'Now'), t('现在', 'Now')], soon),
   ]
 
   const gapMo = own && rOwn ? own.total - rOwn.total : null
 
+  const verdict = launchVerdict({ premium, gapMo, year })
+  const top = risks[0]
+
   return (
-    <div className="mt-5 space-y-4" data-testid="neighbour-compare">
+    <div className="mt-4 space-y-5" data-testid="neighbour-compare">
+      <Verdict v={verdict} risk={top} progress={p.construction_progress_pct} t={t} L={L} />
       <div className="grid grid-cols-2 gap-4" data-testid="compare-hero">
         <Stat testId="sum-premium" value={premium == null ? '—' : `${premium >= 0 ? '+' : '−'}${Math.round(Math.abs(premium))}%`} color={premium != null && premium > 0 ? AMBER_INK : GOOD}
-          label={t('每平方尺比同区二手', 'Per sqft vs resale nearby')} />
+          label={<Term k="psf">{t('每平方尺比同区二手', 'Per sqft vs resale nearby')}</Term>} />
         <Stat testId="sum-monthly" value={gapMo == null ? '—' : signed(gapMo).replace(/^([+−]?)/, '$1RM')} color={gapMo > 0 ? BAD : GOOD}
           label={t('每月比买二手多付', 'Per month vs buying resale')} />
       </div>
@@ -214,8 +246,8 @@ export function NeighbourCompare({ p, s, entry, loan, currentRent, firstHome = f
         <OptionTable cols={cols} rows={rows} />
       </div>
 
-      <RiskRow risks={risks} t={t} L={L} />
-      <p className="text-[12px] leading-snug text-slate-400">{t('二手 = 同区成交中位 psf × 同面积，租金相同。估算，不构成投资建议。', 'Resale = area median psf × same size, same rent. Estimates, not advice.')}</p>
+      <RiskRow risks={risks.slice(1)} t={t} L={L} />
+      <p className="text-[12px] leading-snug text-slate-500">{t('二手 = 同区每平方尺成交中位价 × 同样面积，维修等费用假设相同。都是估算，不构成投资建议。', 'Resale = area median sale price per sqft × the same size, with the same running costs assumed. Estimates, not advice.')}</p>
     </div>
   )
 }

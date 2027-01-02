@@ -6,12 +6,13 @@ import { useLang } from '../lib/i18n.jsx'
 import {
   listReviews, postReview, deleteReview,
   postUserComment, deleteUserComment, toggleReaction,
-  fetchMe, getAgentToken,
+  fetchMe,
 } from '../lib/agentApi.js'
 import { getAuth } from '../lib/portfolioApi.js'
 import { track } from '../lib/analytics.js'
 import './Discussion.css'
 import { TIERS } from '../lib/agentTiers.js'
+import { fmtRMk } from '../lib/money.js'
 
 export const STANCE = {
   home: { zh: '适合自住', en: 'Good to live in', cls: 'bg-sky-50 text-sky-800 ring-sky-200' },
@@ -23,16 +24,12 @@ export const STANCE = {
 export function TierBadge({ tier, className = '' }) {
   const { L } = useLang()
   const t = TIERS.find(x => x.id === tier) || TIERS[0]
-  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${t.color} ${className}`} data-testid="tier-badge">{L(t)}</span>
+  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[12px] font-semibold ${t.color} ${className}`} data-testid="tier-badge">{L(t)}</span>
 }
 
 
-const rm = v => (v ? 'RM ' + Math.round(v).toLocaleString('en-MY') : '—')
-const rmK = v => {
-  if (!v) return '—'
-  if (v >= 1000000) return `RM ${(v / 1000000).toFixed(2)}M`
-  return `RM ${Math.round(v / 1000)}k`
-}
+const rm = v => (v ? 'RM' + Math.round(v).toLocaleString('en-MY') : '—')
+const rmK = v => (v ? fmtRMk(v) : '—')
 const pct = v => (v != null && Number.isFinite(v) ? `${Number(v).toFixed(2)}%` : '—')
 
 function relTime(iso, t) {
@@ -229,50 +226,6 @@ function ComposerGoogleSignIn({ kind, id }) {
       </div>
       <LegalLinks className="flex items-center justify-center gap-4 text-[12px] text-slate-600 mt-2" />
     </div>
-  )
-}
-
-/** Prominent Polymarket-style entry bar mounted near the hero key numbers on the project page. */
-export function DiscussionEntryBar({ kind, id, metrics }) {
-  const { t } = useLang()
-  const project = `${kind}-${id}`
-  const [count, setCount] = useState(null)
-
-  useEffect(() => {
-    let alive = true
-    listReviews(project).then(r => {
-      if (alive && r.ok) setCount((r.comments || r.reviews || []).length)
-    }).catch(() => {})
-    const onUpdated = ev => {
-      if (ev?.detail?.project === project && typeof ev.detail.count === 'number') setCount(ev.detail.count)
-    }
-    window.addEventListener('mpi-discussion-count', onUpdated)
-    return () => { alive = false; window.removeEventListener('mpi-discussion-count', onUpdated) }
-  }, [project])
-
-  const openSheet = () => {
-    window.dispatchEvent(new CustomEvent('mpi-open-discussion', { detail: { project } }))
-  }
-
-  const highlight = count > 0
-    ? t('查看最新实盘报价与业主回报', 'See latest quotes & owner returns')
-    : t('中介报价 · 业主实盘', 'REN quotes · Owner returns')
-
-  const badgeText = count > 0 ? t(`${count} 条`, `${count}`) : t('欢迎首评', 'Be first')
-
-  return (
-    <button type="button" className="pm-entry" onClick={openSheet} data-testid="discussion-entry-bar">
-      <div className="pm-entry-left">
-        <div className="pm-entry-text">
-          <div className="pm-entry-top">
-            <span className="pm-entry-title">{t('实盘讨论区', 'Discussion')}</span>
-            {count != null && <span className="pm-entry-count">{badgeText}</span>}
-          </div>
-          <div className="pm-entry-sub">{highlight}</div>
-        </div>
-      </div>
-      <span className="pm-entry-cta">{t('进入 →', 'Open →')}</span>
-    </button>
   )
 }
 
@@ -492,7 +445,13 @@ export default function AgentReviews({ kind, id, metrics }) {
 
   return (
     <>
-      {/* Inline preview card at the bottom of the project page */}
+      {/* The page's only way into the discussion: one quiet line until someone has commented, then a preview. */}
+      {loaded && realComments.length === 0 ? (
+      <section className="flex items-center justify-between gap-3 px-1" data-testid="agent-reviews">
+        <span className="text-[13px] text-slate-600" data-testid="discussion-empty-line">{loadFailed ? t('暂时读取不到评论', 'Comments could not be loaded') : t('还没有人讨论这个楼盘', 'No comments on this project yet')}</span>
+        <button type="button" className="-my-1 shrink-0 py-3 text-[13px] font-semibold text-blue-700" onClick={() => setOpen(true)} data-testid="open-discussion-inline">{t('写一句 →', 'Write one →')}</button>
+      </section>
+      ) : (
       <section className="pm-inline-sec" data-testid="agent-reviews">
         <div className="pm-inline-head">
           <div className="pm-inline-title">
@@ -517,6 +476,7 @@ export default function AgentReviews({ kind, id, metrics }) {
           ))}
         </div>
       </section>
+      )}
 
       {/* Full-height Polymarket-style Discussion Sheet */}
       {open && typeof document !== 'undefined' && createPortal(

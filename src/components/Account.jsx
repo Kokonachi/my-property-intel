@@ -53,7 +53,14 @@ export const MeIcons = {
   agent: <Icon><path d="M12 3 20 6v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6l8-3Z" /><path d="M9 10h6M9 14h6" /></Icon>,
 }
 
-export function SignedOut() {
+// What someone gets for signing in, one line per entry.
+const BENEFITS = {
+  owner: { icon: 'rentals', color: 'bg-blue-600', zh: '业主', en: 'Owners', lineZh: '登记出租，自己决定谁能联系你。', lineEn: 'List your unit and choose who can contact you.' },
+  agent: { icon: 'agent', color: 'bg-indigo-600', zh: 'REN 中介', en: 'REN agents', lineZh: '通过认证后，可以在楼盘页发言，并接受业主授权出租。', lineEn: 'Once verified, comment on project pages and take rental units owners authorise.' },
+  portfolio: { icon: 'portfolio', color: 'bg-emerald-600', zh: '有房的人', en: 'Home owners', lineZh: '记录自己的房产，看每间每月赚还是补。', lineEn: 'Track your homes and see what each one gains or costs a month.' },
+}
+
+export function SignedOut({ purpose = null }) {
   const { t } = useLang()
   const mode = accountMode()
   return (
@@ -62,12 +69,23 @@ export function SignedOut() {
         <Icon className="w-10 h-10"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></Icon>
       </div>
       <h1 className="text-[28px] font-bold text-slate-900 mb-6">{mode === 'signup' ? t('注册', 'Sign up') : mode === 'signin' ? t('登录', 'Sign in') : t('注册 / 登录', 'Sign up / Sign in')}</h1>
+      <ul className="-mt-2 mb-6 space-y-3 text-left" data-testid="signin-benefits">
+        {(purpose ? [purpose] : ['portfolio', 'owner', 'agent']).map(k => {
+          const b = BENEFITS[k]
+          return (
+            <li key={k} className="flex items-start gap-3">
+              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white [&>svg]:h-5 [&>svg]:w-5 ${b.color}`}>{MeIcons[b.icon]}</span>
+              <span className="min-w-0 text-[14px] leading-snug text-slate-700"><b className="block text-[15px] font-semibold text-slate-900">{t(b.zh, b.en)}</b>{t(b.lineZh, b.lineEn)}</span>
+            </li>
+          )
+        })}
+      </ul>
       <GoogleSignIn mode={mode} />
     </section>
   )
 }
 
-export function AccountGate({ children }) {
+export function AccountGate({ children, purpose = null }) {
   const { auth, loading, error, reload } = useSession()
   const { t } = useLang()
   if (loading) return <div className="h-48 rounded-3xl bg-white ring-1 ring-slate-200 animate-pulse" aria-busy="true" />
@@ -76,6 +94,6 @@ export function AccountGate({ children }) {
       <button className="h-12 px-6 rounded-full bg-slate-900 text-white" onClick={reload}>{t('读取失败，重试', 'Could not load. Retry')}</button>
     </div>
   )
-  if (!auth?.user) return <SignedOut />
+  if (!auth?.user) return <SignedOut purpose={purpose} />
   return typeof children === 'function' ? children(auth.user) : children
 }

@@ -7,7 +7,7 @@ export const LOAN_YEARS = 35
 
 export const digits = s => String(s ?? '').replace(/\D/g, '')
 export const num = n => Math.round(Math.abs(n)).toLocaleString('en-US')
-export const rm = n => 'RM ' + num(n)
+export const rm = n => 'RM' + num(n)
 export const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + rm(n)
 export const returnPct = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(1) + '%'
 

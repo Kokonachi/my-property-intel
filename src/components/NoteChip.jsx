@@ -14,7 +14,7 @@ export function NoteChip({ label, children, testId, className = '' }) {
         className="inline-flex items-center gap-1 rounded-full bg-slate-100 text-slate-600 text-[12px] font-medium min-h-11 px-3.5 sm:min-h-0 sm:px-2 sm:py-0.5"
       >
         <span>{label}</span>
-        <span className="text-slate-400 text-[12px] leading-none" aria-hidden="true">{open ? '▴' : 'i'}</span>
+        <span className="text-slate-500 text-[12px] leading-none" aria-hidden="true">{open ? '▴' : 'i'}</span>
       </button>
       {open && (
         <div className="mt-1.5 text-[12px] leading-snug text-slate-500" data-testid={testId ? `${testId}-note` : undefined}>

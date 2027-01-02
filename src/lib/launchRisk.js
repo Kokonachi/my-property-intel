@@ -66,8 +66,8 @@ export function launchRisks(p, s, { loan, today = new Date() } = {}) {
       level: ci.years >= 2 ? 'high' : 'medium',
       amount: ci.total,
       short: { zh: `交房前利息 RM${Math.round(ci.total / 1000)}k`, en: `RM${Math.round(ci.total / 1000)}k interest pre-handover` },
-      zh: `交房前约 ${ci.years.toFixed(1)} 年没有租金，但要付分期放款的利息，估计共约 RM${amt}（开工进度 ${progress ?? 0}%，按进度平均放款估算）。这笔钱不在入场成本里。`,
-      en: `About ${ci.years.toFixed(1)} years with no rent before handover, while paying interest on progressive disbursement: roughly RM${amt} in total (construction ${progress ?? 0}%, even drawdown assumed). This is not in the cash to enter.`,
+      zh: `交房前约 ${ci.years.toFixed(1)} 年还不能入住，也不能出租，但已经要付银行分期放款的利息，估计共约 RM${amt}（开工进度 ${progress ?? 0}%，按进度平均放款估算）。这笔钱没算进入场现金。`,
+      en: `About ${ci.years.toFixed(1)} years before you can move in or let it, while already paying interest on the money the bank releases: roughly RM${amt} in total (construction ${progress ?? 0}%, even drawdown assumed). This is not in the cash to enter.`,
     })
   }
   if (p.total_units >= 400 && progress != null && progress < 100) {
@@ -75,15 +75,15 @@ export function launchRisks(p, s, { loan, today = new Date() } = {}) {
       id: 'supply',
       level: 'medium',
       short: { zh: `${p.total_units.toLocaleString()} 户同时交房`, en: `${p.total_units.toLocaleString()} units at once` },
-      zh: `${p.total_units.toLocaleString()} 个单位会在差不多同一时间交房、同时招租，交房头一两年的实际租金可能低于这里用的叫租。`,
-      en: `${p.total_units.toLocaleString()} units hand over at about the same time and look for tenants together, so rent in the first year or two may be below the asking rent used here.`,
+      zh: `${p.total_units.toLocaleString()} 个单位会在差不多同一时间交房。头一两年想出租或转售的人多，竞争会比较大。`,
+      en: `${p.total_units.toLocaleString()} units hand over at about the same time, so expect more competition if you let or resell in the first year or two.`,
     })
   }
   if (s?.v?.negativeLeverage) {
     out.push({
       id: 'negative-leverage',
       level: 'high',
-      short: { zh: '负杠杆', en: 'Negative leverage' },
+      short: { zh: '租金回报低过贷款利率', en: 'Yield below loan rate' },
       zh: `净回报 ${s.v.netYield.toFixed(2)}% 低于贷款利率 ${loan?.rate}%：借得越多，每月倒贴越多，回本要靠升值。`,
       en: `Net yield ${s.v.netYield.toFixed(2)}% is below the ${loan?.rate}% loan rate: the more you borrow, the more you top up, and the return depends on capital gain.`,
     })

@@ -157,7 +157,7 @@ export function CompareTiles({ inst, currentRent, rentMo, cash, v = null, compac
             ? (compact
               ? t(`月供+持有 ${fmtRM(outMo)}`, `Inst. + costs ${fmtRM(outMo)}`)
               : t(`月供 ${fmtRM(model.inst)} + 持有 ${fmtRM(holdMo)}`, `Inst. ${fmtRM(model.inst)} + costs ${fmtRM(holdMo)}`))
-            : `${t('月供', 'Monthly')} ${fmtRM(model.inst)}`}
+            : `${t('月供', 'Instalment')} ${fmtRM(model.inst)}`}
         </span>
         {over ? null : <span className="min-w-0 truncate text-right">{t('租金', 'Rent')} {fmtRM(model.rentMo)}</span>}
       </div>
@@ -287,12 +287,12 @@ export function EntryFacts({ entry, inst, compact = false, className = '' }) {
   return (
     <div className={`flex flex-wrap items-center gap-x-4 gap-y-1.5 ${className}`}>
       {entry?.total != null && (
-        <Metric testId="metric-entry" icon={<IconKey size={15} />} label={t('入场', 'Entry')}>
+        <Metric testId="metric-entry" icon={<IconKey size={15} />} label={t('入场现金', 'Cash to enter')}>
           {fmtRM(entry.total)}
         </Metric>
       )}
       {inst != null && (
-        <Metric testId="metric-inst" icon={<IconCalendar size={15} />} label={t('月供', 'Monthly')}>
+        <Metric testId="metric-inst" icon={<IconCalendar size={15} />} label={t('月供', 'Instalment')}>
           {fmtRM(inst)}{t('/月', '/mo')}
         </Metric>
       )}

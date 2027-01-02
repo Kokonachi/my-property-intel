@@ -6,7 +6,7 @@ import { useRentals, waLink, projectKey } from '../lib/ownerApi.js'
 export const ROOM_LABEL = [
   { zh: 'Studio', en: 'Studio' }, { zh: '1 房', en: '1 bed' }, { zh: '2 房', en: '2 beds' }, { zh: '3 房', en: '3 beds' }, { zh: '4 房以上', en: '4+ beds' },
 ]
-export const rm = v => `RM ${Number(v).toLocaleString('en-MY')}`
+export const rm = v => `RM${Number(v).toLocaleString('en-MY')}`
 const publicGet = path => api(path, { auth: false })
 
 /** "2 房" */
@@ -16,7 +16,7 @@ export function useUnitText() {
 }
 
 /** "正在出租" on a project page: how many units owners have entered, and the agent each owner authorised. */
-export default function UnitRentals({ kind, id, name }) {
+export default function UnitRentals({ kind, id, name, compact = false }) {
   const { t, L } = useLang()
   const unitText = useUnitText()
   const project = projectKey(kind, id)
@@ -25,6 +25,10 @@ export default function UnitRentals({ kind, id, name }) {
   const byRoom = ROOM_LABEL.map((l, i) => [l, units.filter(u => u.rooms === i).length]).filter(([, n]) => n)
   const rents = units.map(u => u.rent)
   const lo = Math.min(...rents), hi = Math.max(...rents)
+  // A launch nobody has moved into yet has nothing for rent: keep the owner's way in, as one line.
+  if (compact && !units.length) return (
+    <a href={`#/me/rentals/${project}`} data-testid="owner-cta" className="block px-1 py-3 text-[13px] font-medium text-slate-600 hover:text-slate-900">{t('我是业主，登记出租 →', "I'm an owner, list my unit →")}</a>
+  )
   return (
     <section className="rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-slate-200/80" data-testid="unit-rentals">
       <h2 className="text-[17px] font-semibold text-slate-900">{t('业主直接登记的出租单位', 'Units for rent, entered by owners')}</h2>

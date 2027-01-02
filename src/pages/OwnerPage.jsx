@@ -112,7 +112,7 @@ function AddUnit({ project, onDone }) {
         <label className="block">
           <span className="text-[13px] font-medium text-slate-800">{t('月租（RM）', 'Monthly rent (RM)')}</span>
           <input className={`${input} mt-1.5`} inputMode="numeric" value={f.rent} onChange={e => set('rent', e.target.value.replace(/\D/g, '').slice(0, 6))} data-testid="o-rent" />
-          {bad.includes('rent') ? <span className="mt-1 block text-[12px] text-rose-700" role="alert">{t('请填月租，最少 RM 200。', 'Enter the rent, at least RM 200.')}</span>
+          {bad.includes('rent') ? <span className="mt-1 block text-[12px] text-rose-700" role="alert">{t('请填月租，最少 RM200。', 'Enter the rent, at least RM200.')}</span>
             : project.rent ? <span className="mt-1 block text-[12px] text-slate-600">{t(`同楼盘叫租中位 ${rm(project.rent)}`, `Median asking rent here: ${rm(project.rent)}`)}</span> : null}
         </label>
       </div>
@@ -192,7 +192,7 @@ export default function OwnerPage({ project }) {
     <div className="min-h-full bg-[#f6f7f8] flex flex-col">
       <AppNav active="me" />
       <main className="flex-1 max-w-2xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 space-y-3">
-        <AccountGate><OwnerContent projectKey={project} /></AccountGate>
+        <AccountGate purpose="owner"><OwnerContent projectKey={project} /></AccountGate>
       </main>
       <Footer />
     </div>

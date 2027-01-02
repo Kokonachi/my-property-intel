@@ -1,24 +1,28 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { AppNav } from '../components/AppNav.jsx'
 import { Footer } from '../components/ui.jsx'
 import ShareButton from '../components/ShareButton.jsx'
 import SubscribeBox from '../components/SubscribeBox.jsx'
 import { NOTIFICATIONS_READY } from '../lib/features.js'
 import UnitRentals from '../components/UnitRentals.jsx'
-import AgentReviews, { DiscussionEntryBar } from '../components/AgentReviews.jsx'
+import AgentReviews from '../components/AgentReviews.jsx'
 import { NoteChip } from '../components/NoteChip.jsx'
 import { useLang } from '../lib/i18n.jsx'
 import { typRentPsf, AREA_RENT_PSF } from '../data/launches.js'
 import { typYields, workingPrice } from '../lib/launchYield.js'
 import { fmtRM } from '../data/properties.js'
 import { REAL_META } from '../data/real.js'
-import { LoanAssumptionsBar, LoanPctControl, LoanRateYears } from '../components/LtvVerdict.jsx'
+import { LoanAssumptionsBar } from '../components/LtvVerdict.jsx'
 import { useLoanAssumptions } from '../lib/loanAssumptions.js'
 import { launchScore, entryCostOf } from '../lib/launchScore.js'
 import { FirstBuyerNote, FirstHomeCheck, RentPrompt } from '../components/HolderSheet.jsx'
 import { useHolder } from '../lib/holderProfile.js'
-import { cashVsRent, entryCost, salaryBurden, parseMoney } from '../lib/mortgage.js'
-import { salaryBandCopy } from '../lib/plainCopy.js'
+import { cashVsRent, entryCost } from '../lib/mortgage.js'
+import { SalaryBox } from '../components/SalaryBox.jsx'
+import { NextSteps } from '../components/NextSteps.jsx'
+import { Term } from '../components/Term.jsx'
+import { HOME_HASH, backTo } from '../lib/nav.js'
+import { catalogByDetail } from '../data/launchCatalog.js'
 import { EntryFacts, EntryStack, BuyVsRent } from '../components/CompareTiles.jsx'
 import { NeighbourCompare } from '../components/NeighbourCompare.jsx'
 import { IconKey, IconCalendar, IconInfo } from '../components/icons.jsx'
@@ -84,9 +88,9 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
           <div className="text-right shrink-0">
             <div className="text-[12px] text-slate-500">{discounted ? t('折后价', 'After discount') : t('表价起', 'List from')}</div>
             <div className="text-[16px] font-semibold text-slate-900 tabular-nums leading-tight">{rm(discounted ? after : list)}</div>
-            {discounted ? <div className="text-[12px] text-slate-400 tabular-nums line-through">{rm(list)}</div> : null}
+            {discounted ? <div className="text-[12px] text-slate-500 tabular-nums line-through">{rm(list)}</div> : null}
             {!discounted && typ.price_to && typ.price_to !== list ? (
-              <div className="text-[12px] text-slate-400 tabular-nums">{rm(list)}–{rm(typ.price_to)}</div>
+              <div className="text-[12px] text-slate-500 tabular-nums">{rm(list)}–{rm(typ.price_to)}</div>
             ) : null}
           </div>
         ) : (
@@ -99,7 +103,7 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
       )}
       {thin && impliedRent ? (
         <div className="mt-3 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[12px] leading-snug text-amber-900 ring-1 ring-amber-200" data-testid={`rent-estimated-${typ.id}`}>
-          {t(`租金 ${rm(impliedRent)}/月是推算：附近同面积租盘不足，改用区域中位 RM${psf.toFixed(2)} psf。小户型每尺租金通常更高，这个数字可能偏低。`,
+          {t(`租金 ${rm(impliedRent)}/月是推算：附近同面积租盘不足，改用区域中位租金，每平方尺 RM${psf.toFixed(2)}。小户型每尺租金通常更高，这个数字可能偏低。`,
             `Rent ${rm(impliedRent)}/mo is estimated: too few same-size ads nearby, so the area median of RM${psf.toFixed(2)} psf is used. Small units usually rent for more per sqft, so this may be low.`)}
           {band?.listings?.length
             ? t(` 最近的一则：${band.listings[0].project} ${band.listings[0].size} sqft，叫租 ${rm(band.listings[0].rent)}/月。`,
@@ -133,10 +137,10 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
                       <input inputMode="decimal" data-testid={`disc-pct-${typ.id}`} className="w-full bg-transparent outline-none font-semibold tabular-nums"
                         placeholder={t('例如 8', 'e.g. 8')} value={d.mode === 'pct' ? d.pct : ''}
                         onChange={e => onChange({ mode: 'pct', pct: e.target.value, price: '' })} />
-                      <span className="text-slate-400">%</span>
+                      <span className="text-slate-500">%</span>
                     </div>
                   </label>
-                  <span className="self-center text-[12px] text-slate-400">{t('或', 'or')}</span>
+                  <span className="self-center text-[12px] text-slate-500">{t('或', 'or')}</span>
                 </>
               ) : null}
               <label className={`flex-[1.3] min-w-[10rem] rounded-xl border bg-white px-3 py-2 ${d.mode === 'price' || !list ? 'border-slate-900' : 'border-slate-200'}`}>
@@ -155,54 +159,6 @@ function TypCard({ p, typ, t, draft, onChange, currentRent = null }) {
           </div>
         )}
       </div>
-    </section>
-  )
-}
-
-function SalaryBox({ inst, salary, onSave, t }) {
-  const [raw, setRaw] = useState(() => (salary != null ? String(Math.round(salary)) : ''))
-  useEffect(() => {
-    setRaw(salary != null ? String(Math.round(salary)) : '')
-  }, [salary])
-  const burden = salaryBurden(inst, salary)
-  const bandColor = burden?.band === 'comfortable' ? '#059669' : burden?.band === 'tight' ? '#d97706' : '#e11d48'
-
-  return (
-    <section className="rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)]" data-testid="salary-box">
-      <div className="text-[12px] text-slate-500">{t('月供占工资的比例', 'Instalment as a share of salary')}</div>
-      {burden ? (
-        <>
-          <div className="mt-0.5 flex items-end gap-3">
-            <div className="text-[28px] font-semibold tabular-nums leading-none tracking-tight text-slate-900">{burden.pct.toFixed(0)}%</div>
-            <div className="pb-0.5 text-[13px] font-medium" style={{ color: bandColor }}>{salaryBandCopy(burden.band, t)}</div>
-          </div>
-          <p className="mt-2 text-[12px] text-slate-500 leading-snug">
-            {t(`月供 ${rm(inst)}，以你填写的月薪 ${rm(salary)} 来算。这只是一般参考：30% 以下比较轻松，30%–40% 有点紧，超过 40% 压力较大。不是银行审批标准。`,
-              `The instalment is ${rm(inst)} against the monthly salary you entered, ${rm(salary)}. This is only a general guideline: under 30% is comfortable, 30–40% is tight, and over 40% is stretched. It is not a bank’s approval rule.`)}
-          </p>
-        </>
-      ) : (
-        <p className="mt-1 text-[13px] text-slate-600 leading-snug">{t('填写月薪后，可以看到月供大概占收入的多少。', 'Enter your monthly salary to see how much of it the instalment would take.')}</p>
-      )}
-      <label className="mt-3 flex items-end gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
-        <div className="flex-1 min-w-0">
-          <div className="text-[12px] text-slate-500">{t('每月工资（RM）', 'Monthly salary (RM)')}</div>
-          <div className="flex items-baseline gap-1">
-            <span className="text-[13px] text-slate-400">RM</span>
-            <input
-              data-testid="inline-salary"
-              inputMode="decimal"
-              className="w-full bg-transparent outline-none text-[16px] font-semibold tabular-nums text-slate-900"
-              placeholder="8,000"
-              value={raw}
-              onChange={e => setRaw(e.target.value)}
-              onBlur={() => onSave(parseMoney(raw))}
-            />
-          </div>
-        </div>
-        <button type="button" data-testid="inline-salary-save" onClick={() => onSave(parseMoney(raw))}
-          className="shrink-0 h-11 sm:h-8 px-4 sm:px-3 rounded-full bg-slate-900 text-white text-[12px] font-medium">{t('保存', 'Save')}</button>
-      </label>
     </section>
   )
 }
@@ -244,11 +200,13 @@ export default function LaunchDetail({ p }) {
     { label: t('地契', 'Tenure'), value: tenureLabel },
     { label: t('交房', 'Handover / VP'), value: t(`${p.expected_completion_year} 年`, String(p.expected_completion_year)) },
     unitsValue ? { label: t('单位数', 'Units'), value: unitsValue } : null,
-    p.maint_psf != null ? { label: t('管理费', 'Maintenance'), value: `RM${p.maint_psf.toFixed(2)} psf` } : null,
+    p.maint_psf != null ? { label: t('管理费', 'Maintenance'), value: t(`每平方尺 RM${p.maint_psf.toFixed(2)}/月`, `RM${p.maint_psf.toFixed(2)} psf/mo`) } : null,
     transitValue ? { label: t('轨道交通', 'Transit'), value: transitValue } : null,
     midValleyValue ? { label: t('到 Mid Valley', 'To Mid Valley'), value: midValleyValue } : null,
     p.construction_progress_pct != null ? { label: t('开工进度', 'Construction'), value: `${p.construction_progress_pct}%` } : null,
   ].filter(Boolean)
+
+  const loanFor = ty => (ty?.price_from ? `#/loan?p=${ty.price_from}${ty.size ? `&s=${ty.size}` : ''}&n=${encodeURIComponent(p.id)}` : null)
 
   const dataAsOf = REAL_META?.generated_at
 
@@ -257,8 +215,8 @@ export default function LaunchDetail({ p }) {
       <AppNav active="launches" end={<ShareButton title={p.name} kind="launch" id={p.id} />} />
       <main className="flex-1 max-w-2xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 space-y-3">
         <div className="flex flex-wrap items-center gap-3 text-[13px] font-medium text-slate-600">
-          <a href="#/" className="-my-3 py-3 hover:text-slate-900">{t('← 全部新楼盘', '← All new launches')}</a>
-          <a href={`#/explore/${p.id}`} className="-my-3 py-3 hover:text-slate-900">{t('在地图上看', 'See on the map')}</a>
+          <a href="#/" onClick={backTo(HOME_HASH)} data-testid="back-list" className="-my-3 py-3 hover:text-slate-900">{t('← 全部新楼盘', '← All new launches')}</a>
+          <a href={`#/map?launches=1&id=${catalogByDetail(p.id)?.slug || ''}`} className="-my-3 py-3 hover:text-slate-900">{t('在地图上看', 'See on the map')}</a>
         </div>
 
         <section className="rounded-2xl bg-white overflow-hidden ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)]">
@@ -285,13 +243,14 @@ export default function LaunchDetail({ p }) {
               <div className="mt-4 rounded-2xl bg-slate-50 px-3.5 py-3.5" data-testid="entry-cost">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
+                    <div className="mb-1.5 text-[13px] font-medium text-slate-600"><Term k="entry">{t('入场现金', 'Cash to enter')}</Term></div>
                     <div className="flex items-center gap-2 text-slate-900">
                       <span className="grid place-items-center rounded-lg bg-white ring-1 ring-slate-200/80 text-slate-700" style={{ width: 28, height: 28 }}><IconKey size={16} /></span>
                       <div className="text-[28px] font-semibold tabular-nums leading-none tracking-tight">{rm(entry.total)}</div>
                     </div>
                   </div>
                   <details className="relative shrink-0">
-                    <summary className="cursor-pointer list-none grid place-items-center h-11 w-11 -my-2 sm:my-0 sm:h-7 sm:w-7 rounded-full text-slate-400 hover:text-slate-700" aria-label={t('说明', 'About')}>
+                    <summary className="cursor-pointer list-none grid place-items-center h-11 w-11 -my-2 sm:my-0 sm:h-7 sm:w-7 rounded-full text-slate-500 hover:text-slate-700" aria-label={t('说明', 'About')}>
                       <IconInfo size={15} />
                     </summary>
                     <p className="absolute right-0 top-8 z-20 w-64 rounded-xl bg-white p-3 text-[12px] leading-snug text-slate-600 ring-1 ring-slate-200 shadow-[0_8px_24px_rgba(15,23,42,.12)]">
@@ -303,6 +262,7 @@ export default function LaunchDetail({ p }) {
                 <FirstHomeCheck entry={entry} serviced={/servic|suite/i.test(p.property_type || '')} className="mt-3" />
                 {scored.v?.inst != null ? (
                   <div className="mt-3 pt-3 border-t border-slate-200/80">
+                    <div className="mb-1.5 text-[13px] font-medium text-slate-600"><Term k="inst">{t('月供', 'Instalment')}</Term></div>
                     <div className="flex items-center gap-2 text-slate-900">
                       <span className="grid place-items-center rounded-lg bg-white ring-1 ring-slate-200/80 text-slate-700" style={{ width: 28, height: 28 }}><IconCalendar size={16} /></span>
                       <div className="text-[18px] font-semibold tabular-nums leading-none">{rm(scored.v.inst)}{t('/月', '/mo')}</div>
@@ -319,8 +279,6 @@ export default function LaunchDetail({ p }) {
                 {facts.map(f => <KeyFact key={f.label} label={f.label} value={f.value} />)}
               </div>
             )}
-            <DiscussionEntryBar kind="launch" id={p.id} metrics={{ name: p.name, gross: scored?.v?.gross ?? null, rent: scored?.v?.rent ?? null, price: scored?.v?.price ?? null, areaMedian: null }} />
-
             <div className="mt-3 flex flex-wrap items-start gap-1.5">
               {p.price_conflict && (
                 <NoteChip testId="price-conflict" label={t('两种起价', 'Two from-prices')}>
@@ -336,7 +294,7 @@ export default function LaunchDetail({ p }) {
               ) : null}
               {!p.maint_is_published && p.maint_psf != null ? (
                 <NoteChip testId="maint-note" label={t('管理费为假设', 'Assumed maintenance')}>
-                  {t(`RM${p.maint_psf.toFixed(2)} psf/月未公布，用孟沙南已建成楼盘的假设。`, `RM${p.maint_psf.toFixed(2)} psf/mo is not published; this uses the Bangsar South assumption.`)}
+                  {t(`管理费每平方尺每月 RM${p.maint_psf.toFixed(2)} 是假设，发展商没有公布，用孟沙南已建成楼盘的假设。`, `RM${p.maint_psf.toFixed(2)} psf/mo is not published; this uses the Bangsar South assumption.`)}
                 </NoteChip>
               ) : null}
             </div>
@@ -349,12 +307,12 @@ export default function LaunchDetail({ p }) {
 
         <LoanAssumptionsBar end={<FirstBuyerNote compact />} />
         {selPrice ? (
-          <a href={`#/loan?p=${selPrice}${selRow.size ? `&s=${selRow.size}` : ''}`} data-testid="to-loan" className="block px-1 py-3 -my-2 text-[13px] font-semibold text-blue-700 hover:underline">
+          <a href={loanFor(selRow)} data-testid="to-loan" className="block px-1 py-3 -my-2 text-[13px] font-semibold text-blue-700 hover:underline">
             {t(`用 ${fmtRM(selPrice)} 算完整房贷：利息、多还能省多少 →`, `Full loan breakdown at ${fmtRM(selPrice)}: interest and overpaying →`)}
           </a>
         ) : null}
 
-        <h2 className="pt-1 text-[15px] font-semibold text-slate-900">{t('各户型要准备多少', 'Cash to enter by unit type')}</h2>
+        <h2 className="pt-1 text-[15px] font-semibold text-slate-900">{t('各户型的入场现金', 'Cash to enter by unit type')}</h2>
         <div className="-mx-3 px-3 sm:mx-0 sm:px-0 flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label={t('户型', 'Unit types')} data-testid="typ-tabs">
           {p.typologies.map(typ => {
             const on = typ.id === selTyp
@@ -377,8 +335,8 @@ export default function LaunchDetail({ p }) {
           <details className="rounded-2xl bg-white ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,.04)] group" data-testid="facilities">
             <summary className="cursor-pointer list-none px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-[15px] font-semibold text-slate-900">
               <span>{t('设施与位置', 'Facilities and location')}</span>
-              <span className="text-slate-400 text-[13px] font-medium group-open:hidden">{t('展开', 'Show')}</span>
-              <span className="text-slate-400 text-[13px] font-medium hidden group-open:inline">{t('收起', 'Hide')}</span>
+              <span className="text-slate-500 text-[13px] font-medium group-open:hidden">{t('展开', 'Show')}</span>
+              <span className="text-slate-500 text-[13px] font-medium hidden group-open:inline">{t('收起', 'Hide')}</span>
             </summary>
             <div className="px-4 sm:px-5 pb-5 border-t border-slate-100 text-[13px] text-slate-600">
               {p.facilities?.map(g => (
@@ -401,8 +359,8 @@ export default function LaunchDetail({ p }) {
         >
           <summary className="cursor-pointer list-none px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-[15px] font-semibold text-slate-900">
             <span>{t('怎么计算 / 数据', 'How we calculate / Data')}</span>
-            <span className="text-slate-400 text-[13px] font-medium group-open:hidden">{t('展开', 'Show')}</span>
-            <span className="text-slate-400 text-[13px] font-medium hidden group-open:inline">{t('收起', 'Hide')}</span>
+            <span className="text-slate-500 text-[13px] font-medium group-open:hidden">{t('展开', 'Show')}</span>
+            <span className="text-slate-500 text-[13px] font-medium hidden group-open:inline">{t('收起', 'Hide')}</span>
           </summary>
           <div className="px-4 sm:px-5 pb-5 border-t border-slate-100 space-y-3 text-[13px] text-slate-600 leading-relaxed">
             {dataAsOf || p.units_left_as_of ? (
@@ -416,11 +374,11 @@ export default function LaunchDetail({ p }) {
                 'Indicative gross = size-band median asking rent psf × typ size × 12 ÷ list price. Net yield uses the existing method: subtract about one month of vacancy, assessment tax (4% of annual rent), maintenance, and quit rent plus insurance (RM250/year for strata).')}</li>
               <li>{t('参考毛回报用的是附近已建成楼盘、接近同一面积的叫租中位数，不是地图上“每条租盘各自算完再取中位”的方法，也不能当成交房后的实际租金。', 'Indicative gross uses the median asking rent psf of nearby completed projects in the same size band. It is not the live map’s per-listing median, and it is not achieved rent after handover.')}</li>
               <li>{t(p.maint_source_zh || p.maint_source, p.maint_source)}</li>
-              <li>{t('可比样本已去掉安卡莎布里组屋（租金约 RM1.88 psf，和这类新盘不可比），KL Gateway / Suezcap 的重复广告只计一次。', 'Angkasapuri low-cost flats (about RM1.88 psf) are excluded; duplicate ads under the KL Gateway / Suezcap records are counted once.')}</li>
+              <li>{t('可比样本已去掉安卡莎布里组屋（租金每平方尺约 RM1.88，和这类新盘不可比），KL Gateway / Suezcap 的重复广告只计一次。', 'Angkasapuri low-cost flats (about RM1.88 psf) are excluded; duplicate ads under the KL Gateway / Suezcap records are counted once.')}</li>
               <li>{t('开发商给的议价折扣通常不会挂在网上。本页数字默认是表价；只有你填了销售报价之后，折扣后的回报和月供才会按折后价重算。', 'Negotiated developer discounts are rarely listed online. Figures default to the list price; after-discount yields and instalments appear only after you enter a sales quote.')}</li>
               <li>{t('月供用等额本息公式，贷款成数默认 90%，可在 50%–90% 之间改，首页、地图小窗和本页共用。年利率默认 4.3%、年期默认 35 年，可在本页修改。国行 2026 年 11 月 5 日维持隔夜政策利率 2.75%，各银行标准化基准利率（SBR）同为 2.75%。4.3% 是目前市面常见浮动房贷（约 4.10–4.75%）的中间假设，不是银行批复利率；投资客贷款可能更高。年期通常会受年龄上限（多为 70 岁）限制。租金是叫租估算，不是交房后的实收租金。',
                 'The instalment uses a standard amortising formula. Loan percentage defaults to 90% and can be set from 50% to 90%; the same value is shared on the home list, the map panel and this page. Interest defaults to 4.3% p.a. over 35 years, editable here. Bank Negara held the OPR at 2.75% on 5 Nov 2026, so every bank’s SBR is 2.75%. 4.3% is a mid-market assumption among advertised floating packages in November 2026 (about 4.10–4.75%), not a bank offer; investor loans can be higher. Tenure is often capped by age (commonly 70). Rent is an asking-rent estimate, not achieved rent after handover.')}</li>
-              <li>{t('入场要准备的钱 = 首付 + 买卖合约和贷款协议印花税 + 律师费（按常见律师收费表估算，并加上 8% 服务税）+ 按每平方尺 RM40 预留的装修。这些都是估算。',
+              <li>{t('入场现金 = 首付 + 买卖合约和贷款协议印花税 + 律师费（按常见律师收费表估算，并加上 8% 服务税）+ 按每平方尺 RM40 预留的装修。这些都是估算。',
                 'Cash to enter = down payment + SPA and loan-agreement stamp duty + legal fees (estimated on the commonly published solicitors’ scale, plus 8% SST) + a RM40 per sqft renovation allowance. These are estimates.')}</li>
               <li>{t('地图上显示的楼盘回报分满分 10 分，只看楼盘本身：租售比（参考毛回报）最多 4 分（3% 得 0 分，6% 或以上得满分），与同区域已建成楼盘毛回报中位相比最多 2 分（不含组屋和租盘少于 3 则的楼盘；持平得 1 分，高或低 2 个百分点到满分或 0 分），可比租盘样本数量最多 1 分（同面积段 20 则以上得满分，样本不足改用区域中位则只得 0.2 分），合计换算成 10 分。它不随你的贷款成数变化：你借多少影响的是每月现金流。评分用表价，不会编造缺失的价格或租金。',
                 'The project score shown on the map is out of 10 and describes the project only: up to 4 points for rent-to-price (indicative gross; 3% scores 0, 6% or more scores 4), up to 2 points versus the area’s completed-project median gross yield (excluding low-cost flats and projects with fewer than 3 rent ads; in line scores 1, ±2 percentage points reach 2 or 0), and up to 1 point for comparable-rent sample size (a size band of 20+ ads scores 1; an area-median fallback scores 0.2), scaled to 10. It does not move with your loan percentage: how much you borrow changes the monthly cash flow. The score uses the list price. Missing prices or rents are not invented.')}</li>
@@ -439,7 +397,7 @@ export default function LaunchDetail({ p }) {
                 {p.title_note ? <p>{p.title_note}</p> : null}
               </div>
             )}
-            {pricedTyp && <p className="text-[12px] text-slate-500">{t(`区域楼盘租金中位（不含组屋）为 RM${AREA_RENT_PSF.toFixed(2)} psf，仅作对照，户型回报优先用同面积段。`, `The area project-median rent (excluding flats) is RM${AREA_RENT_PSF.toFixed(2)} psf, shown only as a cross-check. Typ yields prefer the same-size band.`)}</p>}
+            {pricedTyp && <p className="text-[12px] text-slate-500">{t(`区域楼盘租金中位（不含组屋）为每平方尺 RM${AREA_RENT_PSF.toFixed(2)}，仅作对照，户型回报优先用同面积段。`, `The area project-median rent (excluding flats) is RM${AREA_RENT_PSF.toFixed(2)} psf, shown only as a cross-check. Typ yields prefer the same-size band.`)}</p>}
             {p.typologies.some(ty => ty.price_source || ty.price_source_zh) && (
               <div>
                 <div className="font-medium text-slate-800">{t('各户型价格来源', 'Price source by unit type')}</div>
@@ -456,7 +414,9 @@ export default function LaunchDetail({ p }) {
         </details>
 
         {NOTIFICATIONS_READY && <SubscribeBox source="launch" />}
-        <UnitRentals kind="launch" id={p.id} name={p.name} />
+        <NextSteps id={p.id} name={p.name} loan={loanFor(selRow?.price_from ? selRow : pricedTyp)}
+          resale={{ href: `#/map?q=${encodeURIComponent(p.area_en)}`, zh: '和同区二手比', en: 'Compare with resale nearby' }} />
+        <UnitRentals kind="launch" id={p.id} name={p.name} compact />
         <AgentReviews kind="launch" id={p.id} metrics={{ name: p.name, gross: scored?.v?.gross ?? null, rent: scored?.v?.rent ?? null, price: scored?.v?.price ?? null, areaMedian: null }} />
       </main>
       <Footer />

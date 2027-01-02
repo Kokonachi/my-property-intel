@@ -37,7 +37,7 @@ function PhotoPick({ label, hint, value, onChange, error, testid }) {
     <div>
       <div className="text-[13px] font-medium text-slate-800">{label}</div>
       <label className={`mt-1 flex items-center gap-3 rounded-xl border-2 border-dashed p-3 cursor-pointer ${error && !value ? 'border-rose-400' : 'border-slate-300'} hover:border-slate-500`}>
-        {value ? <img src={value} alt="" className="h-16 w-24 rounded-lg object-cover ring-1 ring-slate-200" /> : <div className="h-16 w-24 rounded-lg bg-slate-100 grid place-items-center text-2xl text-slate-400">+</div>}
+        {value ? <img src={value} alt="" className="h-16 w-24 rounded-lg object-cover ring-1 ring-slate-200" /> : <div className="h-16 w-24 rounded-lg bg-slate-100 grid place-items-center text-2xl text-slate-500">+</div>}
         <span className="text-[13px] text-slate-700">{busy ? t('处理中…', 'Processing…') : value ? t('已上传，点击更换', 'Uploaded. Tap to change') : t('点击拍照或选择图片', 'Tap to take or choose a photo')}</span>
         <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={pick} data-testid={testid} />
       </label>
@@ -201,7 +201,7 @@ export default function AgentPage() {
     <div className="min-h-full bg-[#f6f7f8] flex flex-col">
       <AppNav active="me" />
       <main className="flex-1 max-w-2xl mx-auto w-full px-3 sm:px-5 py-3 sm:py-5 space-y-3">
-        <AccountGate>{user => <AgentContent user={user} />}</AccountGate>
+        <AccountGate purpose="agent">{user => <AgentContent user={user} />}</AccountGate>
       </main>
       <Footer />
     </div>

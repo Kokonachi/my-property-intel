@@ -1,72 +1,6 @@
 /* Polymarket-inspired project discussion UI (mobile-first 390px) */
 
-/* 1. Prominent Entry Bar on the project detail hero */
-.pm-entry {
-  margin-top: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  padding: 11px 12px;
-  border-radius: 16px;
-  border: 1px solid rgba(29, 78, 216, 0.16);
-  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 55%, #fff7ed 100%);
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-  text-align: left;
-  cursor: pointer;
-  min-height: 54px;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-.pm-entry:active {
-  transform: scale(0.99);
-}
-.pm-entry-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  flex: 1;
-}
-.pm-avatars {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-.pm-mini-av {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  font-weight: 800;
-  color: #fff;
-  border: 2px solid #fff;
-  margin-left: -8px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
-}
-.pm-mini-av:first-child { margin-left: 0; }
-.pm-mini-av.em { background: linear-gradient(135deg, #059669, #10b981); }
-.pm-mini-av.am { background: linear-gradient(135deg, #ea580c, #f59e0b); }
-.pm-mini-av.bl { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
-
-.pm-entry-text {
-  min-width: 0;
-  flex: 1;
-}
-.pm-entry-top {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: nowrap;
-}
-.pm-entry-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: #0f172a;
-  white-space: nowrap;
-}
+/* 1. Comment count */
 .pm-entry-count {
   font-size: 12px;
   font-weight: 700;
@@ -77,32 +11,6 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.pm-entry-sub {
-  margin-top: 2px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #047857;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.pm-entry-cta {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 36px;
-  padding: 0 13px;
-  border-radius: 999px;
-  background: #1d4ed8;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.28);
-  white-space: nowrap;
-}
-
 /* 2. Full-height Polymarket Discussion Sheet */
 .pm-backdrop {
   position: fixed;

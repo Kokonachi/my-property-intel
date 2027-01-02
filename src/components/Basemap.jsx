@@ -91,7 +91,7 @@ export default function Basemap({ kind = 'map', hideShields = false }) {
     layers.forEach(l => l.addTo(map))
     // The MapLibre plugin injects the style's own attribution and never removes it; own the list ourselves.
     const ac = map.attributionControl
-    const reset = () => { if (ac) { ac._attributions = {}; ac.addAttribution(attr) } }
+    const reset = () => { if (ac) { ac.setPrefix(false); ac._attributions = {}; ac.addAttribution(attr) } }
     reset()
     const t = setTimeout(reset, 1500)
     // The plugin adds the TileJSON attribution on the GL map's "load" event, which can be after 1.5 s on a slow
@@ -107,7 +107,7 @@ export default function Basemap({ kind = 'map', hideShields = false }) {
     const a1 = hookAttr() ? null : setTimeout(hookAttr, 400)
     const onPlaces = e => { window.__mpiHidePlaces = !!e.detail; setPlaceLabels(layers[0]?.getMaplibreMap?.(), !!e.detail) }
     window.addEventListener('mpi-hide-places', onPlaces)
-    return () => { window.removeEventListener('mpi-hide-places', onPlaces); clearTimeout(t); if (a1) clearTimeout(a1); layers.forEach(l => { (l._klTimers || []).forEach(clearTimeout); map.removeLayer(l) }); if (ac) { ac._attributions = {}; ac._update() } }
+    return () => { window.removeEventListener('mpi-hide-places', onPlaces); clearTimeout(t); if (a1) clearTimeout(a1); layers.forEach(l => { (l._klTimers || []).forEach(clearTimeout); map.removeLayer(l) }); if (ac) { ac.setPrefix(false); ac._attributions = {}; ac._update() } }
   }, [kind, map, hideShields])
   return null
 }

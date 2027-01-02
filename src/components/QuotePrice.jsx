@@ -119,7 +119,7 @@ export default function QuotePrice({
         data-testid={`${testId}-btn`}
         hidden={open}
       >
-        <Pencil className={edited ? 'text-slate-700' : 'text-slate-400'} />
+        <Pencil className={edited ? 'text-slate-700' : 'text-slate-500'} />
         <span data-testid={`${testId}-value`}>{shown}</span>
       </button>
       {open && (

@@ -21,7 +21,7 @@ const SITE_ZH = '马来西亚房地产智能平台'
 const SITE_EN = 'Malaysia Property Intelligence'
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const rm = n => (n == null || Number.isNaN(+n)) ? null : 'RM ' + Math.round(+n).toLocaleString('en-MY')
+const rm = n => (n == null || Number.isNaN(+n)) ? null : 'RM' + Math.round(+n).toLocaleString('en-MY')
 const pct = n => (n == null || Number.isNaN(+n)) ? null : (+n).toFixed(2) + '%'
 const num = n => (n == null || Number.isNaN(+n)) ? null : Math.round(+n).toLocaleString('en-MY')
 const isIp = p => p.value_source?.type === 'iproperty_asking'
@@ -113,7 +113,7 @@ const stat = (label, value, sub = '') => '<div class="stat"><div class="k">' + l
 function projRow(p, rank) {
   const a = areaByCode[p.area]
   return '<tr><td>' + (rank != null ? rank : '') + '</td><td><a href="' + projUrl(p) + '">' + esc(p.name) + '</a><small>' + esc(typeZh(p.type)) + ' · ' + esc(tenZh(p.tenure)) + '</small></td>' +
-    '<td class="n">' + (isIp(p) ? '' : p.psf != null ? 'RM ' + num(p.psf) : '—') + '</td><td class="n">' + (p.rent != null ? rm(p.rent) : '—') + '</td>' +
+    '<td class="n">' + (isIp(p) ? '' : p.psf != null ? 'RM' + num(p.psf) : '—') + '</td><td class="n">' + (p.rent != null ? rm(p.rent) : '—') + '</td>' +
     '<td class="n g">' + (p.gross != null ? pct(p.gross) : '—') + '</td><td class="n">' + (p.net != null ? pct(p.net) : '—') + '</td></tr>'
 }
 const tableHead = '<thead><tr><th>#</th><th>楼盘 Project</th><th class="n">成交 psf<br>Transacted psf</th><th class="n">月租<br>Rent / mo</th><th class="n">毛回报<br>Gross</th><th class="n">净回报<br>Net</th></tr></thead>'
@@ -146,7 +146,7 @@ for (const p of projects) {
   } else {
     zhBits.push(p.excluded ? '此楼盘不计算回报。' : '没有租金数据，暂不能计算回报。')
   }
-  if (!ip && p.psf != null) zhBits.push('成交中位 RM ' + num(p.psf) + ' psf' + (p.tx?.count ? '（' + p.tx.count + ' 宗成交' + (period ? '，' + period : '') + '）' : '') + '。')
+  if (!ip && p.psf != null) zhBits.push('成交中位 RM' + num(p.psf) + ' psf' + (p.tx?.count ? '（' + p.tx.count + ' 宗成交' + (period ? '，' + period : '') + '）' : '') + '。')
   if (a.grossMed != null && p.gross != null) zhBits.push(areaLabelZh(a).split(' ')[0] + '可比已建成楼盘毛回报中位为 ' + pct(a.grossMed) + '。')
   if (thin) zhBits.push('租盘少于 ' + RANK_MIN_SAMPLES + ' 则，回报仅供参考。')
 
@@ -161,13 +161,13 @@ for (const p of projects) {
   } else {
     enBits.push(p.excluded ? 'No yield is shown for this project.' : 'No rent data, so yield cannot be calculated.')
   }
-  if (!ip && p.psf != null) enBits.push('Median transacted price RM ' + num(p.psf) + ' psf' + (p.tx?.count ? ' (' + p.tx.count + ' transactions' + (periodEn ? ', ' + periodEn : '') + ')' : '') + '.')
+  if (!ip && p.psf != null) enBits.push('Median transacted price RM' + num(p.psf) + ' psf' + (p.tx?.count ? ' (' + p.tx.count + ' transactions' + (periodEn ? ', ' + periodEn : '') + ')' : '') + '.')
   if (a.grossMed != null && p.gross != null) enBits.push('Median gross yield of comparable completed projects in ' + a.en + ' (excluding low-cost flats and projects with fewer than 3 rent ads): ' + pct(a.grossMed) + '.')
   if (thin) enBits.push('Fewer than ' + RANK_MIN_SAMPLES + ' rent ads, so the yield is indicative only.')
 
   const title = p.name + ' 租金回报' + (p.gross != null ? ' ' + pct(p.gross) : '') + ' · ' + a.en + ' | ' + SITE_EN
   const desc = (p.gross != null ? p.name + '（' + a.zh + '）毛回报 ' + pct(p.gross) + (p.net != null ? '，净回报 ' + pct(p.net) : '') + '。' : p.name + '（' + a.zh + '）成交价与租金资料。') +
-    (ip && p.price != null ? '估值用叫价 ' + rm(p.price) + '。' : !ip && p.psf != null ? '成交中位 RM ' + num(p.psf) + ' psf。' : '') + ' ' + enBits.slice(1, 2).join(' ')
+    (ip && p.price != null ? '估值用叫价 ' + rm(p.price) + '。' : !ip && p.psf != null ? '成交中位 RM' + num(p.psf) + ' psf。' : '') + ' ' + enBits.slice(1, 2).join(' ')
   const photo = p.photo?.src ? '/' + p.photo.src : null
   const others = a.list.filter(x => x !== p)
   const body = '<nav class="bc" aria-label="breadcrumb"><a href="/">首页 Home</a> › <a href="/areas/">地区 Areas</a> › <a href="' + areaUrl(a) + '">' + esc(a.zh) + ' ' + esc(a.en) + '</a> › <span>' + esc(p.name) + '</span></nav>\n' +
@@ -180,7 +180,7 @@ for (const p of projects) {
         ? stat('同面积月租 Same-size rent', p.net_costs?.ref_rent != null ? rm(p.net_costs.ref_rent) : null, p.net_costs?.ref_size ? num(p.net_costs.ref_size) + ' sqft' : '') +
           stat('叫价 Asking price', p.price != null ? rm(p.price) : null, (p.size ? num(p.size) + ' sqft · ' : '') + p.value_source.date)
         : stat(landed ? '区域估算月租 Area rent' : '中位月租 Median rent', p.rent != null ? rm(p.rent) : null, rentN ? rentN + ' 则租盘 rent ads' : '') +
-          stat('成交 psf Transacted psf', p.psf != null ? 'RM ' + num(p.psf) : null, p.tx?.count ? p.tx.count + ' 宗成交 sales' : '') +
+          stat('成交 psf Transacted psf', p.psf != null ? 'RM' + num(p.psf) : null, p.tx?.count ? p.tx.count + ' 宗成交 sales' : '') +
           stat('成交中位价 Median sale price', p.tx?.price_median != null ? rm(p.tx.price_median) : null) +
           stat('回报所用估值 Value used for yield', p.price != null ? rm(p.price) : null, p.size ? num(p.size) + ' sqft' : '')) +
     '</div>' +
@@ -235,14 +235,14 @@ for (const a of areas) {
   const desc = zh + '（' + a.en + '）' + a.n + ' 个楼盘' + (a.grossMed != null ? '，可比已建成楼盘毛回报中位 ' + pct(a.grossMed) : '') + (a.netMed != null ? '，净回报中位 ' + pct(a.netMed) : '') + '。Rental yields for ' + a.n + ' projects in ' + a.en + (a.grossMed != null ? ', median gross yield of comparable projects ' + pct(a.grossMed) : '') + '.'
   const zhText = zh + '（' + a.en + '）共收录 ' + a.n + ' 个楼盘，其中 ' + a.nYield + ' 个有租金回报数据。' +
     (a.grossMed != null ? '可比已建成楼盘毛回报中位 ' + pct(a.grossMed) + (a.netMed != null ? '，净回报中位 ' + pct(a.netMed) : '') + '。' : '') +
-    (a.psfMed != null ? '成交中位价的中位为 RM ' + num(a.psfMed) + ' psf。' : '')
+    (a.psfMed != null ? '成交中位价的中位为 RM' + num(a.psfMed) + ' psf。' : '')
   const enText = a.en + ' has ' + a.n + ' projects on this site, ' + a.nYield + ' of them with rental yield data. ' +
     (a.grossMed != null ? 'Median gross yield of comparable completed projects ' + pct(a.grossMed) + (a.netMed != null ? ', median net yield ' + pct(a.netMed) : '') + '. ' : '') +
-    (a.psfMed != null ? 'Median of project median transacted prices: RM ' + num(a.psfMed) + ' psf.' : '')
+    (a.psfMed != null ? 'Median of project median transacted prices: RM' + num(a.psfMed) + ' psf.' : '')
   const body = '<nav class="bc" aria-label="breadcrumb"><a href="/">首页 Home</a> › <a href="/areas/">地区 Areas</a> › <span>' + esc(zh) + ' ' + esc(a.en) + '</span></nav>\n' +
     '<article class="card"><h1>' + esc(zh) + ' ' + esc(a.en) + ' <span class="h1s">楼盘租金回报 · Rental yields</span></h1>' +
     '<div class="stats">' + stat('楼盘 Projects', String(a.n)) + stat('可比楼盘毛回报中位 Median gross', a.grossMed != null ? pct(a.grossMed) : null, a.nComparable + ' 个可比楼盘 comparable') +
-    stat('净回报中位 Median net', a.netMed != null ? pct(a.netMed) : null) + stat('成交 psf 中位 Median psf', a.psfMed != null ? 'RM ' + num(a.psfMed) : null) + '</div>' +
+    stat('净回报中位 Median net', a.netMed != null ? pct(a.netMed) : null) + stat('成交 psf 中位 Median psf', a.psfMed != null ? 'RM' + num(a.psfMed) : null) + '</div>' +
     '<section lang="zh-Hans"><p>' + esc(zhText) + '</p></section><section lang="en"><p>' + esc(enText) + '</p></section>' +
     '<p class="note">回报按毛回报从高到低排列；“—”表示没有租金数据。/ Sorted by gross yield, high to low; “—” means no rent data.' + (UPDATED ? ' 数据更新 / Updated: ' + UPDATED : '') + '</p>' +
     '<p class="cta"><a class="btn" href="/#/map">在互动地图查看 · Open the interactive yield map</a></p></article>\n' +
@@ -260,7 +260,7 @@ for (const a of areas) {
   const url = '/areas/'
   const title = '吉隆坡与雪兰莪各地区楼盘租金回报 · Areas | ' + SITE_EN
   const desc = '吉隆坡与雪兰莪 ' + areas.length + ' 个地区、' + projects.length + ' 个楼盘的租金回报、成交 psf 和租金。Rental yields by area across Kuala Lumpur and Selangor.'
-  const rows = areas.map(a => '<tr><td><a href="' + areaUrl(a) + '">' + esc(a.zh) + ' ' + esc(a.en) + '</a></td><td class="n">' + a.n + '</td><td class="n g">' + (a.grossMed != null ? pct(a.grossMed) : '—') + '</td><td class="n">' + (a.netMed != null ? pct(a.netMed) : '—') + '</td><td class="n psf">' + (a.psfMed != null ? 'RM ' + num(a.psfMed) : '—') + '</td></tr>').join('')
+  const rows = areas.map(a => '<tr><td><a href="' + areaUrl(a) + '">' + esc(a.zh) + ' ' + esc(a.en) + '</a></td><td class="n">' + a.n + '</td><td class="n g">' + (a.grossMed != null ? pct(a.grossMed) : '—') + '</td><td class="n">' + (a.netMed != null ? pct(a.netMed) : '—') + '</td><td class="n psf">' + (a.psfMed != null ? 'RM' + num(a.psfMed) : '—') + '</td></tr>').join('')
   const body = '<nav class="bc"><a href="/">首页 Home</a> › <span>地区 Areas</span></nav><article class="card"><h1>各地区楼盘租金回报 <span class="h1s">Rental yields by area</span></h1>' +
     '<p lang="zh-Hans">吉隆坡与雪兰莪共 ' + areas.length + ' 个地区、' + projects.length + ' 个已建成楼盘，其中 ' + totalWithYield + ' 个有租金回报数据。点地区查看楼盘列表。</p>' +
     '<p lang="en">' + areas.length + ' areas and ' + projects.length + ' completed projects in Kuala Lumpur and Selangor; ' + totalWithYield + ' have rental yield data. Open an area to see its projects.</p>' +
@@ -295,7 +295,7 @@ for (const l of launches) {
   const from = prices.length ? Math.min(...prices) : null
   const title = l.name + ' 新楼盘 · ' + (l.area_zh || '') + ' ' + (l.area_en || '') + ' | ' + SITE_EN
   const desc = l.name + '（' + (l.area_zh || '') + '）新楼盘资料' + (from != null ? '，所列户型最低起价 ' + rm(from) : '') + (l.tenure ? '，' + (TENURE[l.tenure] ? tenZh(l.tenure) : (/^leasehold/i.test(l.tenure) ? '租赁地契' : /^freehold/i.test(l.tenure) ? '永久地契' : l.tenure)) : '') + '。New launch details for ' + l.name + '.'
-  const typRows = typs.map(t => '<tr><td>' + esc(t.type_zh || t.type || '') + '<small>' + esc(t.type || '') + (t.tower ? ' · ' + esc(t.tower) : '') + '</small></td><td class="n">' + (t.size ? num(t.size) + ' sqft' : '—') + '</td><td class="n">' + (t.price_from != null ? rm(t.price_from) : '—') + '</td><td class="n">' + (t.price_to != null ? rm(t.price_to) : '—') + '</td><td class="n">' + (t.psf_from != null ? 'RM ' + num(t.psf_from) : '—') + '</td></tr>').join('')
+  const typRows = typs.map(t => '<tr><td>' + esc(t.type_zh || t.type || '') + '<small>' + esc(t.type || '') + (t.tower ? ' · ' + esc(t.tower) : '') + '</small></td><td class="n">' + (t.size ? num(t.size) + ' sqft' : '—') + '</td><td class="n">' + (t.price_from != null ? rm(t.price_from) : '—') + '</td><td class="n">' + (t.price_to != null ? rm(t.price_to) : '—') + '</td><td class="n">' + (t.psf_from != null ? 'RM' + num(t.psf_from) : '—') + '</td></tr>').join('')
   const facts = [
     ['发展商 Developer', l.developer],
     ['地点 Location', l.address],
@@ -303,7 +303,7 @@ for (const l of launches) {
     ['类型 Type', l.property_type ? (l.property_type_zh ? l.property_type_zh + ' ' : '') + l.property_type : null],
     ['总单位 Total units', l.total_units ? num(l.total_units) : null],
     ['预计交房 Expected completion', l.expected_completion_year],
-    ['管理费 Maintenance', l.maint_psf != null ? 'RM ' + l.maint_psf + ' psf' : null],
+    ['管理费 Maintenance', l.maint_psf != null ? 'RM' + l.maint_psf + ' psf' : null],
   ].filter(f => f[1] != null && f[1] !== '')
   const body = '<nav class="bc"><a href="/">首页 Home</a> › <span>新楼盘 New launch</span> › <span>' + esc(l.name) + '</span></nav>' +
     '<article class="card"><h1>' + esc(l.name) + ' <span class="h1s">新楼盘 · New launch</span></h1><p class="sub">' + esc(l.area_zh || '') + ' ' + esc(l.area_en || '') + '</p>' +

@@ -4,7 +4,7 @@ import { useLang } from '../lib/i18n.jsx'
 
 const pct = v => (v == null ? '—' : `${v.toFixed(2)}%`)
 const yColor = v => (v == null ? '#64748b' : yieldBand(v).color)
-const rm = v => (v == null ? '—' : 'RM ' + Math.round(v).toLocaleString('en-MY'))
+const rm = v => (v == null ? '—' : 'RM' + Math.round(v).toLocaleString('en-MY'))
 
 export default function StrCompare({ p }) {
   const { t } = useLang()

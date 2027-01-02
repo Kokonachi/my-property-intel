@@ -14,7 +14,7 @@ export function RentPrompt({ className = '', compact = false }) {
   return (
     <label className={`flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 min-h-11 sm:min-h-0 ${compact ? 'py-1.5' : 'py-2'} ${className}`} data-testid="rent-prompt">
       <span className="shrink-0 text-[12px] text-slate-500">{t('你现在每月租金', 'Your rent now')}</span>
-      <span className="text-[12px] text-slate-400">RM</span>
+      <span className="text-[12px] text-slate-500">RM</span>
       <input
         data-testid="rent-input"
         inputMode="decimal"
@@ -78,7 +78,7 @@ export function LoansControl({ className = '' }) {
 export function FirstBuyerNote({ compact = false } = {}) {
   const { t } = useLang()
   const items = [
-    { icon: IconKey, text: t('入场要准备的钱 = 首付 + 律师费和印花税（估算）+ 装修预留。', 'Cash to enter = down payment + estimated legal fees and stamp duty + a renovation allowance.') },
+    { icon: IconKey, text: t('入场现金 = 首付 + 律师费和印花税（估算）+ 装修预留。', 'Cash to enter = down payment + estimated legal fees and stamp duty + a renovation allowance.') },
     { icon: IconCalendar, text: t('月供是按你选定的贷款成数、利率和年期估算的，不是银行批复的数字。', 'The instalment is an estimate from the loan percentage, rate and tenure you chose — not a bank offer.') },
     { icon: IconHouse, text: t('自住每月支出 = 月供 + 管理费 + 门牌税 + 地税和保险。月供里有一部分是还本金，等于存进房子里的钱。', 'Monthly cost of owning = instalment + maintenance + assessment + quit rent and insurance. Part of the instalment repays principal, which is money kept in the home.') },
   ]
@@ -88,7 +88,7 @@ export function FirstBuyerNote({ compact = false } = {}) {
         {compact ? <IconInfo size={16} /> : (
           <>
             <span>{t('第一次买房，先看这三件事', 'Buying for the first time? Start with these three things')}</span>
-            <span className="text-slate-400 text-[12px] font-medium">{t('说明', 'About')}</span>
+            <span className="text-slate-500 text-[12px] font-medium">{t('说明', 'About')}</span>
           </>
         )}
       </summary>
