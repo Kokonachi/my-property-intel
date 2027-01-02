@@ -159,7 +159,7 @@ export function CatalogSearch({ c }) {
         <Chip on={f.state === 'kl'} onClick={() => set({ state: 'kl' })} testid="state-kl">{t('吉隆坡', 'KL')} {N_KL}</Chip>
         <Chip on={f.state === 'sel'} onClick={() => set({ state: 'sel' })}>{t('雪兰莪', 'Selangor')} {ALL.length - N_KL}</Chip>
       </div>
-      <div className="flex items-center justify-between gap-3 text-[13px]">
+      <div className={`flex items-center justify-between gap-3 text-[13px] -mt-2 ${open || c.active ? '' : '-mb-5'}`}>
         <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} data-testid="more-filters"
           className="h-11 sm:h-9 shrink-0 text-[13px] font-semibold text-blue-700">
           {t('价格和交房', 'Price & ready year')}{extra ? ` (${extra})` : ''} {open ? '▴' : '▾'}
